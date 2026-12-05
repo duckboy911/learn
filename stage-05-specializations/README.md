@@ -1,6 +1,6 @@
 # 阶段 5：细分方向进阶（6 大方向全深度展开）
 
-> **建议周期**：第 9 个月以后 ｜ **当前进度**：**0 / 278** 篇已完成 ｜ [返回总览](../README.md)
+> **建议周期**：第 9 个月以后 ｜ **当前进度**：**110 / 278** 篇已完成 ｜ [返回总览](../README.md)
 
 > [!NOTE]
 > **本阶段目标**：在扎实的逆向基本功之上，系统深入恶意软件脱壳、多平台样本、C++/符号执行、Pwn、硬件固件及 Windows/游戏底层六大专精方向。
@@ -9,12 +9,12 @@
 
 | 状态 | 课程目录 | 完成进度 | 原视频/官网 |
 | :---: | :--- | :---: | :---: |
-| ⏳ | [5.1.1 OALabs — 安全分析实验室搭建 & IDA Free 入门](./01-malware-analysis/01-oalabs-setup-and-ida/README.md) | 0 / 2 | [原链接](https://www.youtube.com/watch?v=adAr0KBJm4U) |
-| ⏳ | [5.1.2 OALabs — Patreon Unlocked（深度逆向与脱壳课，已去重）](./01-malware-analysis/02-oalabs-patreon-unlocked/README.md) | 0 / 19 | [原链接](https://www.youtube.com/playlist?list=PLGf_j68jNtWF6QdWNxAR5sU64up2HLOUG) |
-| ⏳ | [5.1.3 OALabs — Open Analysis Live!（主系列真实样本拆解，已去重）](./01-malware-analysis/03-oalabs-open-analysis-live/README.md) | 0 / 76 | [原链接](https://www.youtube.com/playlist?list=PLGf_j68jNtWG_6ZwFN4kx7jfKTQXoG_BN) |
-| ⏳ | [5.1.4 OALabs — Quick Tips（高频脱壳与逆向技巧，已去重）](./01-malware-analysis/04-oalabs-quick-tips/README.md) | 0 / 7 | [原链接](https://www.youtube.com/playlist?list=PLGf_j68jNtWFA_K0IEgdXUuigbTWFj9_u) |
-| ⏳ | [5.1.5 OALabs — REvil (Sodinokibi) 勒索软件完整拆解](./01-malware-analysis/05-oalabs-revil-analysis/README.md) | 0 / 4 | [原链接](https://www.youtube.com/playlist?list=PLGf_j68jNtWG_H85OLEBpvkMSsREubo7n) |
-| ⏳ | [5.1.6 OALabs — 脱壳精选实战单集](./01-malware-analysis/06-oalabs-unpacking-highlights/README.md) | 0 / 2 | [原链接](https://www.youtube.com/watch?v=2zYokTkzIC8) |
+| ✅ | [5.1.1 OALabs — 安全分析实验室搭建 & IDA Free 入门](./01-malware-analysis/01-oalabs-setup-and-ida/README.md) | 2 / 2 | [原链接](https://www.youtube.com/watch?v=adAr0KBJm4U) |
+| ✅ | [5.1.2 OALabs — Patreon Unlocked（深度逆向与脱壳课，已去重）](./01-malware-analysis/02-oalabs-patreon-unlocked/README.md) | 19 / 19 | [原链接](https://www.youtube.com/playlist?list=PLGf_j68jNtWF6QdWNxAR5sU64up2HLOUG) |
+| ✅ | [5.1.3 OALabs — Open Analysis Live!（主系列真实样本拆解，已去重）](./01-malware-analysis/03-oalabs-open-analysis-live/README.md) | 76 / 76 | [原链接](https://www.youtube.com/playlist?list=PLGf_j68jNtWG_6ZwFN4kx7jfKTQXoG_BN) |
+| ✅ | [5.1.4 OALabs — Quick Tips（高频脱壳与逆向技巧，已去重）](./01-malware-analysis/04-oalabs-quick-tips/README.md) | 7 / 7 | [原链接](https://www.youtube.com/playlist?list=PLGf_j68jNtWFA_K0IEgdXUuigbTWFj9_u) |
+| ✅ | [5.1.5 OALabs — REvil (Sodinokibi) 勒索软件完整拆解](./01-malware-analysis/05-oalabs-revil-analysis/README.md) | 4 / 4 | [原链接](https://www.youtube.com/playlist?list=PLGf_j68jNtWG_H85OLEBpvkMSsREubo7n) |
+| ✅ | [5.1.6 OALabs — 脱壳精选实战单集](./01-malware-analysis/06-oalabs-unpacking-highlights/README.md) | 2 / 2 | [原链接](https://www.youtube.com/watch?v=2zYokTkzIC8) |
 | ⏳ | [5.1.7 John Hammond — Malware 恶意软件分析专题合集](./01-malware-analysis/07-john-hammond-malware/README.md) | 0 / 45 | [原链接](https://www.youtube.com/playlist?list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv) |
 | ⏳ | [5.2.1 LaurieWired — Linux 恶意样本分析（[RE]lax Linux）](./02-multiplatform-malware/01-lauriewired-linux-malware/README.md) | 0 / 4 | [原链接](https://www.youtube.com/playlist?list=PLn_It163He32y0-CvO4s-Tg6yNhbO1PMF) |
 | ⏳ | [5.2.2 LaurieWired — Android 恶意样本分析（[RE]lax Android）](./02-multiplatform-malware/02-lauriewired-android-malware/README.md) | 0 / 6 | [原链接](https://www.youtube.com/playlist?list=PLn_It163He3168Q21sPfiyb0j5K6_riG7) |
