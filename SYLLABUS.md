@@ -1,6 +1,6 @@
 # 全量课表总索引（SYLLABUS）
 
-> [返回总览](./README.md) ｜ 全库共计 **602 篇**，当前已完成 **131 篇**。可使用浏览器 `Ctrl+F` 快速检索任意课程或知识点。
+> [返回总览](./README.md) ｜ 全库共计 **602 篇**，当前已完成 **208 篇**。可使用浏览器 `Ctrl+F` 快速检索任意课程或知识点。
 
 ## 阶段 0：通用打底——Python、计算机通识与 Linux（35 / 35）
 
@@ -168,71 +168,71 @@
 | 10 | ARM Assembly: Lesson 10 (Function Calls) | 14:39 | ✅ [阅读](./stage-02-assembly/02-lauriewired-arm-assembly/10-arm-assembly-lesson-10-function-calls.md) | [直达](https://www.youtube.com/watch?v=pnnOL7kfkz0&list=PLn_It163He32Ujm-l_czgEBhbJjOUgFhg&index=10) |
 | 11 | ARM Assembly: Lesson 11 (Stack Operations) | 13:03 | ✅ [阅读](./stage-02-assembly/02-lauriewired-arm-assembly/11-arm-assembly-lesson-11-stack-operations.md) | [直达](https://www.youtube.com/watch?v=56VrSY-F7_o&list=PLn_It163He32Ujm-l_czgEBhbJjOUgFhg&index=11) |
 
-## 阶段 3：建立逆向思维 + 核心免费工具（Ghidra / GDB）（1 / 78）
+## 阶段 3：建立逆向思维 + 核心免费工具（Ghidra / GDB）（78 / 78）
 
-### 3.1 逆向与二进制思维启蒙 — LiveOverflow Binary Exploitation（0 / 59）
+### 3.1 逆向与二进制思维启蒙 — LiveOverflow Binary Exploitation（59 / 59）
 
 | # | 课节 | 时长/范围 | 文档 | 原链接 |
 | :---: | :--- | :---: | :--- | :---: |
-| 01 | LiveOverflow Channel Introduction and Backstory - bin 0x00 | 3:14 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=iyAyN3GFM7A&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=1) |
-| 02 | Introduction to Linux - Installation and the Terminal - bin 0x01 | 12:20 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=navuBR4aJSs&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=2) |
-| 03 | Writing a simple Program in C | 12:27 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=JGoUaCmMNpE&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=3) |
-| 04 | Writing a simple Program in Python - bin 0x03 | 9:48 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=ajy1PHWYeyQ&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=4) |
-| 05 | How a CPU works and Introduction to Assembler - bin 0x04 | 11:52 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=6jSKldt7Eqs&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=5) |
-| 06 | Reversing and Cracking first simple Program - bin 0x05 | 9:03 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=VroEiMOJPm8&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=6) |
-| 07 | Simple Tools and Techniques for Reversing a binary - bin 0x06 | 12:09 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=3NTXFUxcKPc&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=7) |
-| 08 | Uncrackable Programs? Key validation with Algorithm and creating a Keygen - Part 1/2 - bin 0x07 | 13:15 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=qS4VWL5R_OM&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=8) |
-| 09 | Uncrackable Program? Finding a Parser Differential in loading ELF - Part 2/2 - bin 0x08 | 8:04 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=OZvc-c1OLnM&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=9) |
-| 10 | Syscalls, Kernel vs. User Mode and Linux Kernel Source Code - bin 0x09 | 13:24 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=fLS99zJDHOc&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=10) |
-| 11 | The deal with numbers: hexadecimal, binary and decimals - bin 0x0A | 8:26 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=mT1V7IL2FHY&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=11) |
-| 12 | Smashing the Stack for Fun and Profit - setuid, ssh and exploit.education - bin 0x0B | 9:41 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=Y-4WHf0of6Y&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=12) |
-| 13 | First Stack Buffer Overflow to modify Variable - bin 0x0C | 11:21 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=T03idxny9jE&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=13) |
-| 14 | Buffer Overflows can Redirect Program Execution - bin 0x0D | 7:23 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=8QzOC8HfOqU&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=14) |
-| 15 | First Exploit! Buffer Overflow with Shellcode - bin 0x0E | 12:23 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=HSlhY4Uy8SA&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=15) |
-| 16 | Doing ret2libc with a Buffer Overflow because of restricted return pointer - bin 0x0F | 10:38 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=m17mV24TgwY&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=16) |
-| 17 | Exploit Fails? Debug Your Shellcode - bin 0x2B | 10:01 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=re4teYmSoXA&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=17) |
-| 18 | Reverse engineering C programs (64bit vs 32bit) - bin 0x10 | 9:53 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=vXWHmucgZW0&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=18) |
-| 19 | Finding main() in Stripped Binary - bin 0x2C | 6:33 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=N1US3c6CpSw&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=19) |
-| 20 | Reversing Statically-Linked Binaries with Function Signatures - bin 0x2D | 13:35 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=CgGha_zLqlo&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=20) |
-| 21 | A simple Format String exploit example - bin 0x11 | 10:01 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=0WvrSfcdq1I&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=21) |
-| 22 | Global Offset Table (GOT) and Procedure Linkage Table (PLT) - bin 0x12 | 6:58 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=kUk5pw4w0h4&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=22) |
-| 23 | Format String Exploit and overwrite the Global Offset Table - bin 0x13 | 11:58 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=t1LH9D5cuK4&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=23) |
-| 24 | Exploit Dev Pitfall Corrupted Shellcode | 16:36 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=Xvh8FkczNUc&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=24) |
-| 25 | Writing a Simple Buffer Overflow Exploit | 19:41 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=oS2O75H57qU&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=25) |
-| 26 | The Heap: what does malloc() do? - bin 0x14 | 9:52 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=HPDBOhiKaD8&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=26) |
-| 27 | The Heap: How to exploit a Heap Overflow - bin 0x15 | 12:11 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=TfJrU95q1J4&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=27) |
-| 28 | Explaining Dirty COW local root exploit - CVE-2016-5195 | 12:17 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=kEsshExn7aE&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=28) |
-| 29 | The Heap: How do use-after-free exploits work? - bin 0x16 | 8:42 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=ZHghwsTRyzQ&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=29) |
-| 30 | The Heap: Once upon a free() - bin 0x17 | 15:12 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=gL45bjQvZSU&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=30) |
-| 31 | The Heap: dlmalloc unlink() exploit - bin 0x18 | 10:33 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=HWhzH--89UQ&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=31) |
-| 32 | First steps into networking with net0 from exploit.education protostar - bin 0x19 | 9:53 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=2CL-AAcgyuo&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=32) |
-| 33 | TCP Protocol introduction - bin 0x1A | 9:23 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=0EHo0HsTKJw&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=33) |
-| 34 | Socket programming in python and Integer Overflow - bin 0x1B | 8:01 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=d6BU8DWxb3c&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=34) |
-| 35 | Linux signals and core dumps - bin 0x1C | 9:31 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=_shKdU7mGxs&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=35) |
-| 36 | First remote root exploit - bin 0x1D | 7:23 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=HAN8Qun26cQ&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=36) |
-| 37 | Remote format string exploit in syslog() - bin 0x1E | 13:45 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=MBz5C9Wa6KM&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=37) |
-| 38 | [Live] Remote oldschool dlmalloc Heap exploit - bin 0x1F | 2:33:15 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=2GVi8_9u5TY&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=38) |
-| 39 | Rooting a CTF server to get all the flags with Dirty COW - CVE-2016-5195 | 4:06 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=Lj2YRCXCBv8&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=39) |
-| 40 | Developing an intuition for binary exploitation - bin 0x20 | 11:43 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=akCce7vSSfw&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=40) |
-| 41 | Buffer overflow on a modern system impossible? stack0: part 1 - bin 0x21 | 12:17 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=4HxUmbOcN6Y&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=41) |
-| 42 | Identifying another exploit mitigation and find bypass. stack0: part 2 - bin 0x22 | 9:36 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=MMm0I2Dj51A&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=42) |
-| 43 | Bruteforce 32bit Stack Cookie. stack0: part 3 - bin 0x23 | 12:53 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=KGzHcqJV-QM&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=43) |
-| 44 | Playing around with a Format String vulnerability and ASLR. format0 - bin 0x24 | 11:11 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=CyazDp-Kkr0&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=44) |
-| 45 | Stack grooming and 100% reliable exploit for format0 - bin 0x25 | 10:44 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=AahpiYxKR2c&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=45) |
-| 46 | format2 on a modern Ubuntu - bin 0x26 | 9:32 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=Kc6_PpdbcCw&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=46) |
-| 47 | Adapting the 32bit exploit to 64bit for format4 - bin 0x27 | 9:46 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=_lO_rwaK_pY&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=47) |
-| 48 | heap0 exploit speedrun & weird ASCII string on the Heap - bin 0x28 | 11:47 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=fJMnH0kCAak&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=48) |
-| 49 | Introducing Weird Machines: ROP Differently Explaining part 1 - bin 0x29 | 11:59 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=8Dcj19KGKWM&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=49) |
-| 50 | Weird Return-Oriented Programming Tutorial - bin 0x2A | 15:12 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=zaQVNM3or7k&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=50) |
-| 51 | Mindmapping a Pwnable Challenge - intro_pwn/pwn1 CSCG 2020 | 17:28 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=hhu7vhmuISY&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=51) |
-| 52 | Cannot access memory at address // Debugging PIE Binaries affected by ASLR - bin 0x2E | 13:22 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=pphfcaGnWSA&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=52) |
-| 53 | Patching Binaries (with vim, Binary Ninja, Ghidra and radare2) | 21:00 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=LyNyf3UM9Yc&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=53) |
-| 54 | File Path Race Condition & How To Prevent It - bin 0x31 | 7:55 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=5g137gsB9Wk&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=54) |
-| 55 | Race Condition Trick /proc/self/fd | 8:40 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=1hScemFvnzw&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=55) |
-| 56 | Introduction to Docker for CTFs | 11:30 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=cPGZMt4cJ0I&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=56) |
-| 57 | Solving Pwnable CTF Challenge With Docker Workflow | 20:42 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=OqTpc_ljPYk&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=57) |
-| 58 | Finding iOS Kernel Exploit // SockPuppet Jailbreak - CVE-2019-8605 | 23:45 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=YV3jewkUJ54&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=58) |
-| 59 | Self-Learning Reverse Engineering in 2022 | 9:09 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=gPsYkV7-yJk&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=59) |
+| 01 | LiveOverflow Channel Introduction and Backstory - bin 0x00 | 3:14 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/01-liveoverflow-channel-introduction-and-backstory-bin-0x00.md) | [直达](https://www.youtube.com/watch?v=iyAyN3GFM7A&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=1) |
+| 02 | Introduction to Linux - Installation and the Terminal - bin 0x01 | 12:20 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/02-introduction-to-linux-installation-and-the-terminal-bin-0x.md) | [直达](https://www.youtube.com/watch?v=navuBR4aJSs&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=2) |
+| 03 | Writing a simple Program in C | 12:27 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/03-writing-a-simple-program-in-c.md) | [直达](https://www.youtube.com/watch?v=JGoUaCmMNpE&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=3) |
+| 04 | Writing a simple Program in Python - bin 0x03 | 9:48 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/04-writing-a-simple-program-in-python-bin-0x03.md) | [直达](https://www.youtube.com/watch?v=ajy1PHWYeyQ&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=4) |
+| 05 | How a CPU works and Introduction to Assembler - bin 0x04 | 11:52 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/05-how-a-cpu-works-and-introduction-to-assembler-bin-0x04.md) | [直达](https://www.youtube.com/watch?v=6jSKldt7Eqs&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=5) |
+| 06 | Reversing and Cracking first simple Program - bin 0x05 | 9:03 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/06-reversing-and-cracking-first-simple-program-bin-0x05.md) | [直达](https://www.youtube.com/watch?v=VroEiMOJPm8&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=6) |
+| 07 | Simple Tools and Techniques for Reversing a binary - bin 0x06 | 12:09 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/07-simple-tools-and-techniques-for-reversing-a-binary-bin-0x0.md) | [直达](https://www.youtube.com/watch?v=3NTXFUxcKPc&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=7) |
+| 08 | Uncrackable Programs? Key validation with Algorithm and creating a Keygen - Part 1/2 - bin 0x07 | 13:15 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/08-uncrackable-programs-key-validation-with-algorithm-and-cre.md) | [直达](https://www.youtube.com/watch?v=qS4VWL5R_OM&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=8) |
+| 09 | Uncrackable Program? Finding a Parser Differential in loading ELF - Part 2/2 - bin 0x08 | 8:04 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/09-uncrackable-program-finding-a-parser-differential-in-loadi.md) | [直达](https://www.youtube.com/watch?v=OZvc-c1OLnM&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=9) |
+| 10 | Syscalls, Kernel vs. User Mode and Linux Kernel Source Code - bin 0x09 | 13:24 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/10-syscalls-kernel-vs-user-mode-and-linux-kernel-source-code.md) | [直达](https://www.youtube.com/watch?v=fLS99zJDHOc&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=10) |
+| 11 | The deal with numbers: hexadecimal, binary and decimals - bin 0x0A | 8:26 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/11-the-deal-with-numbers-hexadecimal-binary-and-decimals-bin.md) | [直达](https://www.youtube.com/watch?v=mT1V7IL2FHY&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=11) |
+| 12 | Smashing the Stack for Fun and Profit - setuid, ssh and exploit.education - bin 0x0B | 9:41 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/12-smashing-the-stack-for-fun-and-profit-setuid-ssh-and-explo.md) | [直达](https://www.youtube.com/watch?v=Y-4WHf0of6Y&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=12) |
+| 13 | First Stack Buffer Overflow to modify Variable - bin 0x0C | 11:21 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/13-first-stack-buffer-overflow-to-modify-variable-bin-0x0c.md) | [直达](https://www.youtube.com/watch?v=T03idxny9jE&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=13) |
+| 14 | Buffer Overflows can Redirect Program Execution - bin 0x0D | 7:23 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/14-buffer-overflows-can-redirect-program-execution-bin-0x0d.md) | [直达](https://www.youtube.com/watch?v=8QzOC8HfOqU&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=14) |
+| 15 | First Exploit! Buffer Overflow with Shellcode - bin 0x0E | 12:23 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/15-first-exploit-buffer-overflow-with-shellcode-bin-0x0e.md) | [直达](https://www.youtube.com/watch?v=HSlhY4Uy8SA&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=15) |
+| 16 | Doing ret2libc with a Buffer Overflow because of restricted return pointer - bin 0x0F | 10:38 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/16-doing-ret2libc-with-a-buffer-overflow-because-of-restricte.md) | [直达](https://www.youtube.com/watch?v=m17mV24TgwY&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=16) |
+| 17 | Exploit Fails? Debug Your Shellcode - bin 0x2B | 10:01 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/17-exploit-fails-debug-your-shellcode-bin-0x2b.md) | [直达](https://www.youtube.com/watch?v=re4teYmSoXA&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=17) |
+| 18 | Reverse engineering C programs (64bit vs 32bit) - bin 0x10 | 9:53 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/18-reverse-engineering-c-programs-64bit-vs-32bit-bin-0x10.md) | [直达](https://www.youtube.com/watch?v=vXWHmucgZW0&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=18) |
+| 19 | Finding main() in Stripped Binary - bin 0x2C | 6:33 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/19-finding-main-in-stripped-binary-bin-0x2c.md) | [直达](https://www.youtube.com/watch?v=N1US3c6CpSw&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=19) |
+| 20 | Reversing Statically-Linked Binaries with Function Signatures - bin 0x2D | 13:35 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/20-reversing-statically-linked-binaries-with-function-signatu.md) | [直达](https://www.youtube.com/watch?v=CgGha_zLqlo&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=20) |
+| 21 | A simple Format String exploit example - bin 0x11 | 10:01 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/21-a-simple-format-string-exploit-example-bin-0x11.md) | [直达](https://www.youtube.com/watch?v=0WvrSfcdq1I&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=21) |
+| 22 | Global Offset Table (GOT) and Procedure Linkage Table (PLT) - bin 0x12 | 6:58 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/22-global-offset-table-got-and-procedure-linkage-table-plt-bi.md) | [直达](https://www.youtube.com/watch?v=kUk5pw4w0h4&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=22) |
+| 23 | Format String Exploit and overwrite the Global Offset Table - bin 0x13 | 11:58 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/23-format-string-exploit-and-overwrite-the-global-offset-tabl.md) | [直达](https://www.youtube.com/watch?v=t1LH9D5cuK4&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=23) |
+| 24 | Exploit Dev Pitfall Corrupted Shellcode | 16:36 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/24-exploit-dev-pitfall-corrupted-shellcode.md) | [直达](https://www.youtube.com/watch?v=Xvh8FkczNUc&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=24) |
+| 25 | Writing a Simple Buffer Overflow Exploit | 19:41 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/25-writing-a-simple-buffer-overflow-exploit.md) | [直达](https://www.youtube.com/watch?v=oS2O75H57qU&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=25) |
+| 26 | The Heap: what does malloc() do? - bin 0x14 | 9:52 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/26-the-heap-what-does-malloc-do-bin-0x14.md) | [直达](https://www.youtube.com/watch?v=HPDBOhiKaD8&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=26) |
+| 27 | The Heap: How to exploit a Heap Overflow - bin 0x15 | 12:11 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/27-the-heap-how-to-exploit-a-heap-overflow-bin-0x15.md) | [直达](https://www.youtube.com/watch?v=TfJrU95q1J4&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=27) |
+| 28 | Explaining Dirty COW local root exploit - CVE-2016-5195 | 12:17 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/28-explaining-dirty-cow-local-root-exploit-cve-2016-5195.md) | [直达](https://www.youtube.com/watch?v=kEsshExn7aE&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=28) |
+| 29 | The Heap: How do use-after-free exploits work? - bin 0x16 | 8:42 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/29-the-heap-how-do-use-after-free-exploits-work-bin-0x16.md) | [直达](https://www.youtube.com/watch?v=ZHghwsTRyzQ&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=29) |
+| 30 | The Heap: Once upon a free() - bin 0x17 | 15:12 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/30-the-heap-once-upon-a-free-bin-0x17.md) | [直达](https://www.youtube.com/watch?v=gL45bjQvZSU&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=30) |
+| 31 | The Heap: dlmalloc unlink() exploit - bin 0x18 | 10:33 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/31-the-heap-dlmalloc-unlink-exploit-bin-0x18.md) | [直达](https://www.youtube.com/watch?v=HWhzH--89UQ&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=31) |
+| 32 | First steps into networking with net0 from exploit.education protostar - bin 0x19 | 9:53 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/32-first-steps-into-networking-with-net0-from-exploit-educati.md) | [直达](https://www.youtube.com/watch?v=2CL-AAcgyuo&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=32) |
+| 33 | TCP Protocol introduction - bin 0x1A | 9:23 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/33-tcp-protocol-introduction-bin-0x1a.md) | [直达](https://www.youtube.com/watch?v=0EHo0HsTKJw&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=33) |
+| 34 | Socket programming in python and Integer Overflow - bin 0x1B | 8:01 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/34-socket-programming-in-python-and-integer-overflow-bin-0x1b.md) | [直达](https://www.youtube.com/watch?v=d6BU8DWxb3c&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=34) |
+| 35 | Linux signals and core dumps - bin 0x1C | 9:31 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/35-linux-signals-and-core-dumps-bin-0x1c.md) | [直达](https://www.youtube.com/watch?v=_shKdU7mGxs&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=35) |
+| 36 | First remote root exploit - bin 0x1D | 7:23 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/36-first-remote-root-exploit-bin-0x1d.md) | [直达](https://www.youtube.com/watch?v=HAN8Qun26cQ&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=36) |
+| 37 | Remote format string exploit in syslog() - bin 0x1E | 13:45 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/37-remote-format-string-exploit-in-syslog-bin-0x1e.md) | [直达](https://www.youtube.com/watch?v=MBz5C9Wa6KM&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=37) |
+| 38 | [Live] Remote oldschool dlmalloc Heap exploit - bin 0x1F | 2:33:15 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/38-live-remote-oldschool-dlmalloc-heap-exploit-bin-0x1f.md) | [直达](https://www.youtube.com/watch?v=2GVi8_9u5TY&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=38) |
+| 39 | Rooting a CTF server to get all the flags with Dirty COW - CVE-2016-5195 | 4:06 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/39-rooting-a-ctf-server-to-get-all-the-flags-with-dirty-cow-c.md) | [直达](https://www.youtube.com/watch?v=Lj2YRCXCBv8&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=39) |
+| 40 | Developing an intuition for binary exploitation - bin 0x20 | 11:43 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/40-developing-an-intuition-for-binary-exploitation-bin-0x20.md) | [直达](https://www.youtube.com/watch?v=akCce7vSSfw&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=40) |
+| 41 | Buffer overflow on a modern system impossible? stack0: part 1 - bin 0x21 | 12:17 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/41-buffer-overflow-on-a-modern-system-impossible-stack0-part.md) | [直达](https://www.youtube.com/watch?v=4HxUmbOcN6Y&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=41) |
+| 42 | Identifying another exploit mitigation and find bypass. stack0: part 2 - bin 0x22 | 9:36 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/42-identifying-another-exploit-mitigation-and-find-bypass-sta.md) | [直达](https://www.youtube.com/watch?v=MMm0I2Dj51A&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=42) |
+| 43 | Bruteforce 32bit Stack Cookie. stack0: part 3 - bin 0x23 | 12:53 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/43-bruteforce-32bit-stack-cookie-stack0-part-3-bin-0x23.md) | [直达](https://www.youtube.com/watch?v=KGzHcqJV-QM&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=43) |
+| 44 | Playing around with a Format String vulnerability and ASLR. format0 - bin 0x24 | 11:11 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/44-playing-around-with-a-format-string-vulnerability-and-aslr.md) | [直达](https://www.youtube.com/watch?v=CyazDp-Kkr0&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=44) |
+| 45 | Stack grooming and 100% reliable exploit for format0 - bin 0x25 | 10:44 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/45-stack-grooming-and-100-reliable-exploit-for-format0-bin-0x.md) | [直达](https://www.youtube.com/watch?v=AahpiYxKR2c&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=45) |
+| 46 | format2 on a modern Ubuntu - bin 0x26 | 9:32 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/46-format2-on-a-modern-ubuntu-bin-0x26.md) | [直达](https://www.youtube.com/watch?v=Kc6_PpdbcCw&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=46) |
+| 47 | Adapting the 32bit exploit to 64bit for format4 - bin 0x27 | 9:46 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/47-adapting-the-32bit-exploit-to-64bit-for-format4-bin-0x27.md) | [直达](https://www.youtube.com/watch?v=_lO_rwaK_pY&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=47) |
+| 48 | heap0 exploit speedrun & weird ASCII string on the Heap - bin 0x28 | 11:47 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/48-heap0-exploit-speedrun-and-weird-ascii-string-on-the-heap.md) | [直达](https://www.youtube.com/watch?v=fJMnH0kCAak&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=48) |
+| 49 | Introducing Weird Machines: ROP Differently Explaining part 1 - bin 0x29 | 11:59 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/49-introducing-weird-machines-rop-differently-explaining-part.md) | [直达](https://www.youtube.com/watch?v=8Dcj19KGKWM&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=49) |
+| 50 | Weird Return-Oriented Programming Tutorial - bin 0x2A | 15:12 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/50-weird-return-oriented-programming-tutorial-bin-0x2a.md) | [直达](https://www.youtube.com/watch?v=zaQVNM3or7k&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=50) |
+| 51 | Mindmapping a Pwnable Challenge - intro_pwn/pwn1 CSCG 2020 | 17:28 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/51-mindmapping-a-pwnable-challenge-intro-pwn-pwn1-cscg-2020.md) | [直达](https://www.youtube.com/watch?v=hhu7vhmuISY&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=51) |
+| 52 | Cannot access memory at address // Debugging PIE Binaries affected by ASLR - bin 0x2E | 13:22 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/52-cannot-access-memory-at-address-debugging-pie-binaries-aff.md) | [直达](https://www.youtube.com/watch?v=pphfcaGnWSA&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=52) |
+| 53 | Patching Binaries (with vim, Binary Ninja, Ghidra and radare2) | 21:00 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/53-patching-binaries-with-vim-binary-ninja-ghidra-and-radare2.md) | [直达](https://www.youtube.com/watch?v=LyNyf3UM9Yc&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=53) |
+| 54 | File Path Race Condition & How To Prevent It - bin 0x31 | 7:55 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/54-file-path-race-condition-and-how-to-prevent-it-bin-0x31.md) | [直达](https://www.youtube.com/watch?v=5g137gsB9Wk&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=54) |
+| 55 | Race Condition Trick /proc/self/fd | 8:40 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/55-race-condition-trick-proc-self-fd.md) | [直达](https://www.youtube.com/watch?v=1hScemFvnzw&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=55) |
+| 56 | Introduction to Docker for CTFs | 11:30 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/56-introduction-to-docker-for-ctfs.md) | [直达](https://www.youtube.com/watch?v=cPGZMt4cJ0I&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=56) |
+| 57 | Solving Pwnable CTF Challenge With Docker Workflow | 20:42 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/57-solving-pwnable-ctf-challenge-with-docker-workflow.md) | [直达](https://www.youtube.com/watch?v=OqTpc_ljPYk&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=57) |
+| 58 | Finding iOS Kernel Exploit // SockPuppet Jailbreak - CVE-2019-8605 | 23:45 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/58-finding-ios-kernel-exploit-sockpuppet-jailbreak-cve-2019-8.md) | [直达](https://www.youtube.com/watch?v=YV3jewkUJ54&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=58) |
+| 59 | Self-Learning Reverse Engineering in 2022 | 9:09 | ✅ [阅读](./stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/59-self-learning-reverse-engineering-in-2022.md) | [直达](https://www.youtube.com/watch?v=gPsYkV7-yJk&list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN&index=59) |
 
 ### 3.2 Ghidra 第一战 — stacksmashing Crackme 快速上手（1 / 1）
 
@@ -240,38 +240,38 @@
 | :---: | :--- | :---: | :--- | :---: |
 | 01 | Ghidra 快速上手：手把手破解你的第一个 Crackme | 11:30 | ✅ [阅读](./stage-03-re-mindset-and-tools/02-stacksmashing-ghidra-quickstart/01-ghidra-quickstart-solving-simple-crackme.md) | [直达](https://www.youtube.com/watch?v=fTGTnrgjuGA) |
 
-### 3.3 逆向方法论与 Ghidra 精选实战 — LaurieWired（0 / 4）
+### 3.3 逆向方法论与 Ghidra 精选实战 — LaurieWired（4 / 4）
 
 | # | 课节 | 时长/范围 | 文档 | 原链接 |
 | :---: | :--- | :---: | :--- | :---: |
-| 01 | 逆向工程 101：如何拆解并掌握任意平台程序 | 18:21 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=RnL5HQfq4Ik) |
-| 02 | Ghidra 自动化脚本编写：成倍加速逆向分析 | 17:24 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=z7SO6CF3guE) |
-| 03 | 使用 Ghidra 分析 Android Native（JNI / .so）代码 | 13:56 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=ODWBEtZHB6Q) |
-| 04 | 在 Ghidra 中定位 iOS 应用的程序入口点 | 8:57 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=mLDsIMXafP4) |
+| 01 | 逆向工程 101：如何拆解并掌握任意平台程序 | 18:21 | ✅ [阅读](./stage-03-re-mindset-and-tools/03-lauriewired-re-and-ghidra/01-reverse-engineering-101.md) | [直达](https://www.youtube.com/watch?v=RnL5HQfq4Ik) |
+| 02 | Ghidra 自动化脚本编写：成倍加速逆向分析 | 17:24 | ✅ [阅读](./stage-03-re-mindset-and-tools/03-lauriewired-re-and-ghidra/02-ghidra-scripting.md) | [直达](https://www.youtube.com/watch?v=z7SO6CF3guE) |
+| 03 | 使用 Ghidra 分析 Android Native（JNI / .so）代码 | 13:56 | ✅ [阅读](./stage-03-re-mindset-and-tools/03-lauriewired-re-and-ghidra/03-ghidra-android-native.md) | [直达](https://www.youtube.com/watch?v=ODWBEtZHB6Q) |
+| 04 | 在 Ghidra 中定位 iOS 应用的程序入口点 | 8:57 | ✅ [阅读](./stage-03-re-mindset-and-tools/03-lauriewired-re-and-ghidra/04-ghidra-ios-entrypoint.md) | [直达](https://www.youtube.com/watch?v=mLDsIMXafP4) |
 
-### 3.4 OST2 系统课 — Debuggers 1102: Introductory Ghidra（0 / 5）
-
-| # | 课节 | 时长/范围 | 文档 | 原链接 |
-| :---: | :--- | :---: | :--- | :---: |
-| 01 | 模块 1：Ghidra 安装、JDK 配置与项目创建 | OST2 官网课程模块 | ⏳ 待撰写 | [直达](https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2+Dbg1102_IntroGhidra+2024_v2/about) |
-| 02 | 模块 2：CodeBrowser 静态分析界面、符号树与反编译器导览 | OST2 官网课程模块 | ⏳ 待撰写 | [直达](https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2+Dbg1102_IntroGhidra+2024_v2/about) |
-| 03 | 模块 3：Ghidra 调试器架构与 GDB / WinDbg 后端集成 | OST2 官网课程模块 | ⏳ 待撰写 | [直达](https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2+Dbg1102_IntroGhidra+2024_v2/about) |
-| 04 | 模块 4：编译测试程序（fibber / echo）、启动调试与断点控制 | OST2 官网课程模块 | ⏳ 待撰写 | [直达](https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2+Dbg1102_IntroGhidra+2024_v2/about) |
-| 05 | 模块 5：单步执行、寄存器/内存读写与反编译视图联动调试实战 | OST2 官网课程模块 | ⏳ 待撰写 | [直达](https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2+Dbg1102_IntroGhidra+2024_v2/about) |
-
-### 3.5 OST2 系统课 — Debuggers 1012: Introductory GDB（0 / 9）
+### 3.4 OST2 系统课 — Debuggers 1102: Introductory Ghidra（5 / 5）
 
 | # | 课节 | 时长/范围 | 文档 | 原链接 |
 | :---: | :--- | :---: | :--- | :---: |
-| 01 | 模块 1：编译带调试符号与无符号测试可执行文件 | OST2 官网课程模块 | ⏳ 待撰写 | [直达](https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2+Dbg1012_IntroGDB+2024_v1/about) |
-| 02 | 模块 2：将二进制文件加载进 GDB 与基础启动参数 | OST2 官网课程模块 | ⏳ 待撰写 | [直达](https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2+Dbg1012_IntroGDB+2024_v1/about) |
-| 03 | 模块 3：启动（run/start）、暂停、继续与重启调试会话 | OST2 官网课程模块 | ⏳ 待撰写 | [直达](https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2+Dbg1012_IntroGDB+2024_v1/about) |
-| 04 | 模块 4：软件断点、条件断点、硬件监视点（watchpoint）与断点管理 | OST2 官网课程模块 | ⏳ 待撰写 | [直达](https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2+Dbg1012_IntroGDB+2024_v1/about) |
-| 05 | 模块 5：检查与修改寄存器（info reg / set）及内存（x 命令全解） | OST2 官网课程模块 | ⏳ 待撰写 | [直达](https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2+Dbg1012_IntroGDB+2024_v1/about) |
-| 06 | 模块 6：汇编级单步调试（si / ni / finish）、反汇编视图与栈回溯 | OST2 官网课程模块 | ⏳ 待撰写 | [直达](https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2+Dbg1012_IntroGDB+2024_v1/about) |
-| 07 | 模块 7：附加（attach）正在运行的用户态进程与权限配置 | OST2 官网课程模块 | ⏳ 待撰写 | [直达](https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2+Dbg1012_IntroGDB+2024_v1/about) |
-| 08 | 模块 8：GDB 实用技巧、.gdbinit 配置与 pwndbg 逆向插件上手 | OST2 官网课程模块 | ⏳ 待撰写 | [直达](https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2+Dbg1012_IntroGDB+2024_v1/about) |
-| 09 | 模块 9：综合自测与用 GDB 改寄存器/跳转绕过密码校验实战 | OST2 官网课程模块 | ⏳ 待撰写 | [直达](https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2+Dbg1012_IntroGDB+2024_v1/about) |
+| 01 | 模块 1：Ghidra 安装、JDK 配置与项目创建 | OST2 官网课程模块 | ✅ [阅读](./stage-03-re-mindset-and-tools/04-ost2-dbg1102-ghidra/01-installation-and-setup.md) | [直达](https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2+Dbg1102_IntroGhidra+2024_v2/about) |
+| 02 | 模块 2：CodeBrowser 静态分析界面、符号树与反编译器导览 | OST2 官网课程模块 | ✅ [阅读](./stage-03-re-mindset-and-tools/04-ost2-dbg1102-ghidra/02-static-analysis-interface.md) | [直达](https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2+Dbg1102_IntroGhidra+2024_v2/about) |
+| 03 | 模块 3：Ghidra 调试器架构与 GDB / WinDbg 后端集成 | OST2 官网课程模块 | ✅ [阅读](./stage-03-re-mindset-and-tools/04-ost2-dbg1102-ghidra/03-debugger-interface-and-backends.md) | [直达](https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2+Dbg1102_IntroGhidra+2024_v2/about) |
+| 04 | 模块 4：编译测试程序（fibber / echo）、启动调试与断点控制 | OST2 官网课程模块 | ✅ [阅读](./stage-03-re-mindset-and-tools/04-ost2-dbg1102-ghidra/04-compiling-targets-and-breakpoints.md) | [直达](https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2+Dbg1102_IntroGhidra+2024_v2/about) |
+| 05 | 模块 5：单步执行、寄存器/内存读写与反编译视图联动调试实战 | OST2 官网课程模块 | ✅ [阅读](./stage-03-re-mindset-and-tools/04-ost2-dbg1102-ghidra/05-stepping-memory-and-decompiler-sync.md) | [直达](https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2+Dbg1102_IntroGhidra+2024_v2/about) |
+
+### 3.5 OST2 系统课 — Debuggers 1012: Introductory GDB（9 / 9）
+
+| # | 课节 | 时长/范围 | 文档 | 原链接 |
+| :---: | :--- | :---: | :--- | :---: |
+| 01 | 模块 1：编译带调试符号与无符号测试可执行文件 | OST2 官网课程模块 | ✅ [阅读](./stage-03-re-mindset-and-tools/05-ost2-dbg1012-gdb/01-create-test-executable.md) | [直达](https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2+Dbg1012_IntroGDB+2024_v1/about) |
+| 02 | 模块 2：将二进制文件加载进 GDB 与基础启动参数 | OST2 官网课程模块 | ✅ [阅读](./stage-03-re-mindset-and-tools/05-ost2-dbg1012-gdb/02-loading-binaries.md) | [直达](https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2+Dbg1012_IntroGDB+2024_v1/about) |
+| 03 | 模块 3：启动（run/start）、暂停、继续与重启调试会话 | OST2 官网课程模块 | ✅ [阅读](./stage-03-re-mindset-and-tools/05-ost2-dbg1012-gdb/03-starting-stopping-restarting.md) | [直达](https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2+Dbg1012_IntroGDB+2024_v1/about) |
+| 04 | 模块 4：软件断点、条件断点、硬件监视点（watchpoint）与断点管理 | OST2 官网课程模块 | ✅ [阅读](./stage-03-re-mindset-and-tools/05-ost2-dbg1012-gdb/04-working-with-breakpoints.md) | [直达](https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2+Dbg1012_IntroGDB+2024_v1/about) |
+| 05 | 模块 5：检查与修改寄存器（info reg / set）及内存（x 命令全解） | OST2 官网课程模块 | ✅ [阅读](./stage-03-re-mindset-and-tools/05-ost2-dbg1012-gdb/05-examining-modifying-registers-memory.md) | [直达](https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2+Dbg1012_IntroGDB+2024_v1/about) |
+| 06 | 模块 6：汇编级单步调试（si / ni / finish）、反汇编视图与栈回溯 | OST2 官网课程模块 | ✅ [阅读](./stage-03-re-mindset-and-tools/05-ost2-dbg1012-gdb/06-stepping-through-assembly.md) | [直达](https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2+Dbg1012_IntroGDB+2024_v1/about) |
+| 07 | 模块 7：附加（attach）正在运行的用户态进程与权限配置 | OST2 官网课程模块 | ✅ [阅读](./stage-03-re-mindset-and-tools/05-ost2-dbg1012-gdb/07-attaching-running-processes.md) | [直达](https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2+Dbg1012_IntroGDB+2024_v1/about) |
+| 08 | 模块 8：GDB 实用技巧、.gdbinit 配置与 pwndbg 逆向插件上手 | OST2 官网课程模块 | ✅ [阅读](./stage-03-re-mindset-and-tools/05-ost2-dbg1012-gdb/08-gdb-misc-tips-and-pwndbg.md) | [直达](https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2+Dbg1012_IntroGDB+2024_v1/about) |
+| 09 | 模块 9：综合自测与用 GDB 改寄存器/跳转绕过密码校验实战 | OST2 官网课程模块 | ✅ [阅读](./stage-03-re-mindset-and-tools/05-ost2-dbg1012-gdb/09-course-assessment-and-crackme-lab.md) | [直达](https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2+Dbg1012_IntroGDB+2024_v1/about) |
 
 ## 阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关（0 / 55）
 
