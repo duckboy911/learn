@@ -1,6 +1,6 @@
 # 全量课表总索引（SYLLABUS）
 
-> [返回总览](./README.md) ｜ 全库共计 **602 篇**，当前已完成 **208 篇**。可使用浏览器 `Ctrl+F` 快速检索任意课程或知识点。
+> [返回总览](./README.md) ｜ 全库共计 **602 篇**，当前已完成 **263 篇**。可使用浏览器 `Ctrl+F` 快速检索任意课程或知识点。
 
 ## 阶段 0：通用打底——Python、计算机通识与 Linux（35 / 35）
 
@@ -273,92 +273,92 @@
 | 08 | 模块 8：GDB 实用技巧、.gdbinit 配置与 pwndbg 逆向插件上手 | OST2 官网课程模块 | ✅ [阅读](./stage-03-re-mindset-and-tools/05-ost2-dbg1012-gdb/08-gdb-misc-tips-and-pwndbg.md) | [直达](https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2+Dbg1012_IntroGDB+2024_v1/about) |
 | 09 | 模块 9：综合自测与用 GDB 改寄存器/跳转绕过密码校验实战 | OST2 官网课程模块 | ✅ [阅读](./stage-03-re-mindset-and-tools/05-ost2-dbg1012-gdb/09-course-assessment-and-crackme-lab.md) | [直达](https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2+Dbg1012_IntroGDB+2024_v1/about) |
 
-## 阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关（0 / 55）
+## 阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关（55 / 55）
 
-### 4.1 pwn.college — Module 7 Reverse Engineering（0 / 6）
-
-| # | 课节 | 时长/范围 | 文档 | 原链接 |
-| :---: | :--- | :---: | :--- | :---: |
-| 01 | pwn.college - Reverse Engineering - Introduction | 13:03 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=ClVocVk1c5g&list=PL-ymxv0nOtqrGVyPIpJeostmi7zW5JS5l&index=1) |
-| 02 | pwn.college - Reverse Engineering - Functions and Frames | 18:13 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=3IdeyjrMBA4&list=PL-ymxv0nOtqrGVyPIpJeostmi7zW5JS5l&index=2) |
-| 03 | pwn.college - Reverse Engineering - Data Access | 6:56 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=AtVprTb5xBs&list=PL-ymxv0nOtqrGVyPIpJeostmi7zW5JS5l&index=3) |
-| 04 | pwn.college - Reverse Engineering - Static Tools | 14:32 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=ls4Eoew6aSY&list=PL-ymxv0nOtqrGVyPIpJeostmi7zW5JS5l&index=4) |
-| 05 | pwn.college - Reverse Engineering - Dynamic Tools | 19:49 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=HcBordv7aWU&list=PL-ymxv0nOtqrGVyPIpJeostmi7zW5JS5l&index=5) |
-| 06 | pwn.college - Reverse Engineering - Real-world Applications | 13:29 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=2pqvHSy11JE&list=PL-ymxv0nOtqrGVyPIpJeostmi7zW5JS5l&index=6) |
-
-### 4.2 John Hammond — PicoCTF 2022 Reverse Engineering（0 / 10）
+### 4.1 pwn.college — Module 7 Reverse Engineering（6 / 6）
 
 | # | 课节 | 时长/范围 | 文档 | 原链接 |
 | :---: | :--- | :---: | :--- | :---: |
-| 01 | Punctuation on the Command-Line! (PicoCTF 2022 #09 file-run2) | 3:59 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=1OdYAzk5fGE&list=PL1H1sBF1VAKUp9mElvX079qK3UNI2b3ek&index=1) |
-| 02 | WRITE BASH SCRIPTS for CTF Solutions (PicoCTF 08 'file-run1') | 17:51 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=brzMO-Vz5rU&list=PL1H1sBF1VAKUp9mElvX079qK3UNI2b3ek&index=2) |
-| 03 | Intro to Debugging w/ GDB (PicoCTF 2022 #11 'gdb-test-drive') | 11:03 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=Tmdnsre9z7s&list=PL1H1sBF1VAKUp9mElvX079qK3UNI2b3ek&index=3) |
-| 04 | Modifying Python Code (PicoCTF 2022 #18 'patchme.py') | 10:36 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=VwJuyVTLmjE&list=PL1H1sBF1VAKUp9mElvX079qK3UNI2b3ek&index=4) |
-| 05 | Java Code & Base64 Encoding (PicoCTF 2022 #21 'safe-opener') | 9:44 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=zhtc12sZ61U&list=PL1H1sBF1VAKUp9mElvX079qK3UNI2b3ek&index=5) |
-| 06 | Decrypting Packed Python Code (PicoCTF 2022 #28 'unpackme.py') | 6:08 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=dMAVHIt6ITw&list=PL1H1sBF1VAKUp9mElvX079qK3UNI2b3ek&index=6) |
-| 07 | Deobfuscating Python Code (PicoCTF 2022 #30 'bloat.py') | 10:19 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=1Al_Sf3hKHA&list=PL1H1sBF1VAKUp9mElvX079qK3UNI2b3ek&index=7) |
-| 08 | Decompiling Java Bytecode (PicoCTF 2022 #34 'fresh-java') | 9:46 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=TSYFXdrYXdY&list=PL1H1sBF1VAKUp9mElvX079qK3UNI2b3ek&index=8) |
-| 09 | GHIDRA for Reverse Engineering (PicoCTF 2022 #42 'bbbloat') | 17:44 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=oTD_ki86c9I&list=PL1H1sBF1VAKUp9mElvX079qK3UNI2b3ek&index=9) |
-| 10 | Unpacking UPX Binaries (PicoCTF 2022 #51 'unpackme') | 8:36 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=0jVikfySiII&list=PL1H1sBF1VAKUp9mElvX079qK3UNI2b3ek&index=10) |
+| 01 | pwn.college - Reverse Engineering - Introduction | 13:03 | ✅ [阅读](./stage-04-static-dynamic-practice/01-pwncollege-reverse-engineering/01-pwn-college-reverse-engineering-introduction.md) | [直达](https://www.youtube.com/watch?v=ClVocVk1c5g&list=PL-ymxv0nOtqrGVyPIpJeostmi7zW5JS5l&index=1) |
+| 02 | pwn.college - Reverse Engineering - Functions and Frames | 18:13 | ✅ [阅读](./stage-04-static-dynamic-practice/01-pwncollege-reverse-engineering/02-pwn-college-reverse-engineering-functions-and-frames.md) | [直达](https://www.youtube.com/watch?v=3IdeyjrMBA4&list=PL-ymxv0nOtqrGVyPIpJeostmi7zW5JS5l&index=2) |
+| 03 | pwn.college - Reverse Engineering - Data Access | 6:56 | ✅ [阅读](./stage-04-static-dynamic-practice/01-pwncollege-reverse-engineering/03-pwn-college-reverse-engineering-data-access.md) | [直达](https://www.youtube.com/watch?v=AtVprTb5xBs&list=PL-ymxv0nOtqrGVyPIpJeostmi7zW5JS5l&index=3) |
+| 04 | pwn.college - Reverse Engineering - Static Tools | 14:32 | ✅ [阅读](./stage-04-static-dynamic-practice/01-pwncollege-reverse-engineering/04-pwn-college-reverse-engineering-static-tools.md) | [直达](https://www.youtube.com/watch?v=ls4Eoew6aSY&list=PL-ymxv0nOtqrGVyPIpJeostmi7zW5JS5l&index=4) |
+| 05 | pwn.college - Reverse Engineering - Dynamic Tools | 19:49 | ✅ [阅读](./stage-04-static-dynamic-practice/01-pwncollege-reverse-engineering/05-pwn-college-reverse-engineering-dynamic-tools.md) | [直达](https://www.youtube.com/watch?v=HcBordv7aWU&list=PL-ymxv0nOtqrGVyPIpJeostmi7zW5JS5l&index=5) |
+| 06 | pwn.college - Reverse Engineering - Real-world Applications | 13:29 | ✅ [阅读](./stage-04-static-dynamic-practice/01-pwncollege-reverse-engineering/06-pwn-college-reverse-engineering-real-world-applications.md) | [直达](https://www.youtube.com/watch?v=2pqvHSy11JE&list=PL-ymxv0nOtqrGVyPIpJeostmi7zW5JS5l&index=6) |
 
-### 4.3 John Hammond — PicoCTF 2022 Binary Exploitation（0 / 10）
+### 4.2 John Hammond — PicoCTF 2022 Reverse Engineering（10 / 10）
 
 | # | 课节 | 时长/范围 | 文档 | 原链接 |
 | :---: | :--- | :---: | :--- | :---: |
-| 01 | PicoCTF 2022 #01 - WELCOME & Basic File Exploit | 27:23 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=-iRG9_zFRC4&list=PL1H1sBF1VAKUBfdObXv_MeS4s3n8qwgeU&index=1) |
-| 02 | DANGEROUS C Functions gets & strcpy (PicoCTF 2022 #04 buffer-overflow0) | 13:21 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=x19LMDmvh6U&list=PL1H1sBF1VAKUBfdObXv_MeS4s3n8qwgeU&index=2) |
-| 03 | PrintNightmare CVE (PicoCTF 2022 #06) | 6:27 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=SbgFXOEKqkg&list=PL1H1sBF1VAKUBfdObXv_MeS4s3n8qwgeU&index=3) |
-| 04 | 32-bit x86 LINUX  BUFFER OVERFLOW (PicoCTF 2022 #31 'buffer-overflow1') | 44:26 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=k4hqdVo3cqk&list=PL1H1sBF1VAKUBfdObXv_MeS4s3n8qwgeU&index=4) |
-| 05 | Exploiting C strstr Function (PicoCTF 2022 #37 'rps') | 14:53 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=FEXykilA5uA&list=PL1H1sBF1VAKUBfdObXv_MeS4s3n8qwgeU&index=5) |
-| 06 | x64 ret2win - LINUX Buffer Overflow (PicoCTF 2022 #41 'x-sixty-what') | 48:28 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=eg0gULifHFI&list=PL1H1sBF1VAKUBfdObXv_MeS4s3n8qwgeU&index=6) |
-| 07 | Pwntools & GDB for Buffer Overflow w/ Arguments (PicoCTF 2022 #43 'buffer-overflow2') | 50:19 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=26mEa1Ojux8&list=PL1H1sBF1VAKUBfdObXv_MeS4s3n8qwgeU&index=7) |
-| 08 | PWN - Bruteforcing Stack Canaries (PicoCTF 2022 #44 'buffer-overflow3') | 56:25 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=fGgafrmx1fA&list=PL1H1sBF1VAKUBfdObXv_MeS4s3n8qwgeU&index=8) |
-| 09 | Format String printf Vulnerabilities (PicoCTF 2022 #46 'flag-leak') | 19:44 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=DhVRI33s-D0&list=PL1H1sBF1VAKUBfdObXv_MeS4s3n8qwgeU&index=9) |
-| 10 | Return Oriented Programming (PicoCTF 2022 #48 'ropfu') | 35:09 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=c7wNN8qgxAA&list=PL1H1sBF1VAKUBfdObXv_MeS4s3n8qwgeU&index=10) |
+| 01 | Punctuation on the Command-Line! (PicoCTF 2022 #09 file-run2) | 3:59 | ✅ [阅读](./stage-04-static-dynamic-practice/02-john-hammond-picoctf-re/01-punctuation-on-the-command-line-picoctf-2022-09-file-run2.md) | [直达](https://www.youtube.com/watch?v=1OdYAzk5fGE&list=PL1H1sBF1VAKUp9mElvX079qK3UNI2b3ek&index=1) |
+| 02 | WRITE BASH SCRIPTS for CTF Solutions (PicoCTF 08 'file-run1') | 17:51 | ✅ [阅读](./stage-04-static-dynamic-practice/02-john-hammond-picoctf-re/02-write-bash-scripts-for-ctf-solutions-picoctf-08-file-run1.md) | [直达](https://www.youtube.com/watch?v=brzMO-Vz5rU&list=PL1H1sBF1VAKUp9mElvX079qK3UNI2b3ek&index=2) |
+| 03 | Intro to Debugging w/ GDB (PicoCTF 2022 #11 'gdb-test-drive') | 11:03 | ✅ [阅读](./stage-04-static-dynamic-practice/02-john-hammond-picoctf-re/03-intro-to-debugging-w-gdb-picoctf-2022-11-gdb-test-drive.md) | [直达](https://www.youtube.com/watch?v=Tmdnsre9z7s&list=PL1H1sBF1VAKUp9mElvX079qK3UNI2b3ek&index=3) |
+| 04 | Modifying Python Code (PicoCTF 2022 #18 'patchme.py') | 10:36 | ✅ [阅读](./stage-04-static-dynamic-practice/02-john-hammond-picoctf-re/04-modifying-python-code-picoctf-2022-18-patchme-py.md) | [直达](https://www.youtube.com/watch?v=VwJuyVTLmjE&list=PL1H1sBF1VAKUp9mElvX079qK3UNI2b3ek&index=4) |
+| 05 | Java Code & Base64 Encoding (PicoCTF 2022 #21 'safe-opener') | 9:44 | ✅ [阅读](./stage-04-static-dynamic-practice/02-john-hammond-picoctf-re/05-java-code-and-base64-encoding-picoctf-2022-21-safe-opener.md) | [直达](https://www.youtube.com/watch?v=zhtc12sZ61U&list=PL1H1sBF1VAKUp9mElvX079qK3UNI2b3ek&index=5) |
+| 06 | Decrypting Packed Python Code (PicoCTF 2022 #28 'unpackme.py') | 6:08 | ✅ [阅读](./stage-04-static-dynamic-practice/02-john-hammond-picoctf-re/06-decrypting-packed-python-code-picoctf-2022-28-unpackme-py.md) | [直达](https://www.youtube.com/watch?v=dMAVHIt6ITw&list=PL1H1sBF1VAKUp9mElvX079qK3UNI2b3ek&index=6) |
+| 07 | Deobfuscating Python Code (PicoCTF 2022 #30 'bloat.py') | 10:19 | ✅ [阅读](./stage-04-static-dynamic-practice/02-john-hammond-picoctf-re/07-deobfuscating-python-code-picoctf-2022-30-bloat-py.md) | [直达](https://www.youtube.com/watch?v=1Al_Sf3hKHA&list=PL1H1sBF1VAKUp9mElvX079qK3UNI2b3ek&index=7) |
+| 08 | Decompiling Java Bytecode (PicoCTF 2022 #34 'fresh-java') | 9:46 | ✅ [阅读](./stage-04-static-dynamic-practice/02-john-hammond-picoctf-re/08-decompiling-java-bytecode-picoctf-2022-34-fresh-java.md) | [直达](https://www.youtube.com/watch?v=TSYFXdrYXdY&list=PL1H1sBF1VAKUp9mElvX079qK3UNI2b3ek&index=8) |
+| 09 | GHIDRA for Reverse Engineering (PicoCTF 2022 #42 'bbbloat') | 17:44 | ✅ [阅读](./stage-04-static-dynamic-practice/02-john-hammond-picoctf-re/09-ghidra-for-reverse-engineering-picoctf-2022-42-bbbloat.md) | [直达](https://www.youtube.com/watch?v=oTD_ki86c9I&list=PL1H1sBF1VAKUp9mElvX079qK3UNI2b3ek&index=9) |
+| 10 | Unpacking UPX Binaries (PicoCTF 2022 #51 'unpackme') | 8:36 | ✅ [阅读](./stage-04-static-dynamic-practice/02-john-hammond-picoctf-re/10-unpacking-upx-binaries-picoctf-2022-51-unpackme.md) | [直达](https://www.youtube.com/watch?v=0jVikfySiII&list=PL1H1sBF1VAKUp9mElvX079qK3UNI2b3ek&index=10) |
 
-### 4.4 OST — Intro Reverse Engineering Software（0 / 24）
-
-| # | 课节 | 时长/范围 | 文档 | 原链接 |
-| :---: | :--- | :---: | :--- | :---: |
-| 01 | 2013 Day1 P1: Intro to REing Software - What is reverse engineering and what can it tell me? | 5:25 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=cNbrU10-WB4&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=1) |
-| 02 | 2013 Day1 P2: Intro to REing Software - Refresher | 30:03 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=Q4RPqBh_lfg&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=2) |
-| 03 | 2013 Day1 P3: Intro to REing Software - Know Your Tools | 34:57 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=hqQZ6RR8cB4&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=3) |
-| 04 | 2013 Day1 P4: Intro to REing Software - A Basic RE Algorithm | 2:23 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=FDq_ZmFXfgk&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=4) |
-| 05 | 2013 Day1 P5: Intro to REing Software - Applying the RE Algorithm to the Bomb Lab | 7:14 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=kgQrVBcRhts&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=5) |
-| 06 | 2013 Day1 P6: Intro to REing Software - Lab Outline | 22:29 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=wW09Jq3lzAY&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=6) |
-| 07 | 2013 Day1 P7: Intro to REing Software - Creating the Bomb Lab Answers File | 6:33 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=5PDh6Hclkho&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=7) |
-| 08 | 2013 Day1 P8: Intro to REing Software - Phase 2 Introduction | 6:41 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=PnrhTbUAKjc&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=8) |
-| 09 | 2013 Day1 P9: Intro to REing Software - Phase 2 Walkthrough | 28:23 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=FMQyPKP-_AI&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=9) |
-| 10 | 2013 Day1 P10: Intro to REing Software - Phase 3 Introduction | 6:54 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=P17fR0oVvRI&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=10) |
-| 11 | 2013 Day1 P11: Intro to REing Software - Phase 3 Walkthrough | 22:21 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=mfITPEp4Xew&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=11) |
-| 12 | 2013 Day1 P12: Intro to REing Software - Phase 4 Introduction | 8:57 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=k90bw7DPtIY&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=12) |
-| 13 | 2013 Day1 P13: Intro to REing Software - Phase 4 Walkthrough | 14:08 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=vWPkcu8H-UI&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=13) |
-| 14 | 2013 Day1 P14: Intro to REing Software - Debugging | 32:40 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=p3C8m9I_mDc&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=14) |
-| 15 | 2013 Day1 P15: Intro to REing Software - Day 1 Review | 3:32 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=0xyEhgkV9P4&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=15) |
-| 16 | 2013 Day2 P1: Intro to REing Software - Day 1 Review 2 | 15:12 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=Y09mpKKxklY&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=16) |
-| 17 | 2013 Day2 P2: Intro to REing Software - Phase 5 Introduction | 11:21 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=ob6ZC64JIE4&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=17) |
-| 18 | 2013 Day2 P3: Intro to REing Software - Phase 5 Walkthrough | 22:14 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=rCEDMvWI8Wk&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=18) |
-| 19 | 2013 Day2 P4: Intro to REing Software - Phase 6 Introduction | 20:50 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=4D9Key2Txuc&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=19) |
-| 20 | 2013 Day2 P5: Intro to REing Software - Phase 6 Introduction 2 | 27:47 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=iRbUmgGE44Y&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=20) |
-| 21 | 2013 Day2 P6: Intro to REing Software - Phase 6 Walkthrough | 19:25 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=CJw050gEdbk&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=21) |
-| 22 | 2013 Day2 P7: Intro to REing Software - Phase 6 Walkthrough 2 | 38:30 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=Nu8nX3bDlE8&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=22) |
-| 23 | 2013 Day2 P8: Intro to REing Software - Analyzing C++ | 12:15 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=cVFq7U6lBls&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=23) |
-| 24 | 2013 Day2 P9: Intro to REing Software - Next Class, Other Languages, & Day 2 Review | 7:39 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=WpmfYcPrmIw&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=24) |
-
-### 4.5 Windows PE 格式、WinAPI 与 x64dbg 动态调试过渡（衔接阶段 5）（0 / 4）
+### 4.3 John Hammond — PicoCTF 2022 Binary Exploitation（10 / 10）
 
 | # | 课节 | 时长/范围 | 文档 | 原链接 |
 | :---: | :--- | :---: | :--- | :---: |
-| 01 | 第 1 课：Windows PE 文件格式精讲——DOS/NT 头、节表、RVA 换算与导入地址表（IAT） | 衔接专题 | ⏳ 待撰写 | [直达](https://learn.microsoft.com/en-us/windows/win32/debug/pe-format) |
-| 02 | 第 2 课：Windows API 核心机制、句柄、PEB/TEB 与 Windows x64 调用约定（RCX/RDX/R8/R9） | 衔接专题 | ⏳ 待撰写 | [直达](https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention) |
-| 03 | 第 3 课：x64dbg 实战入门——界面布局、API 断点、内存补丁与 Scylla 脱壳转储 | 衔接专题 | ⏳ 待撰写 | [直达](https://x64dbg.com) |
-| 04 | 第 4 课：从 Linux（ELF / GDB）到 Windows（PE / x64dbg）逆向分析心智迁移实战 | 衔接专题 | ⏳ 待撰写 | [直达](https://x64dbg.com) |
+| 01 | PicoCTF 2022 #01 - WELCOME & Basic File Exploit | 27:23 | ✅ [阅读](./stage-04-static-dynamic-practice/03-john-hammond-picoctf-binexp/01-picoctf-2022-01-welcome-and-basic-file-exploit.md) | [直达](https://www.youtube.com/watch?v=-iRG9_zFRC4&list=PL1H1sBF1VAKUBfdObXv_MeS4s3n8qwgeU&index=1) |
+| 02 | DANGEROUS C Functions gets & strcpy (PicoCTF 2022 #04 buffer-overflow0) | 13:21 | ✅ [阅读](./stage-04-static-dynamic-practice/03-john-hammond-picoctf-binexp/02-dangerous-c-functions-gets-and-strcpy-picoctf-2022-04-buff.md) | [直达](https://www.youtube.com/watch?v=x19LMDmvh6U&list=PL1H1sBF1VAKUBfdObXv_MeS4s3n8qwgeU&index=2) |
+| 03 | PrintNightmare CVE (PicoCTF 2022 #06) | 6:27 | ✅ [阅读](./stage-04-static-dynamic-practice/03-john-hammond-picoctf-binexp/03-printnightmare-cve-picoctf-2022-06.md) | [直达](https://www.youtube.com/watch?v=SbgFXOEKqkg&list=PL1H1sBF1VAKUBfdObXv_MeS4s3n8qwgeU&index=3) |
+| 04 | 32-bit x86 LINUX  BUFFER OVERFLOW (PicoCTF 2022 #31 'buffer-overflow1') | 44:26 | ✅ [阅读](./stage-04-static-dynamic-practice/03-john-hammond-picoctf-binexp/04-32-bit-x86-linux-buffer-overflow-picoctf-2022-31-buffer-ov.md) | [直达](https://www.youtube.com/watch?v=k4hqdVo3cqk&list=PL1H1sBF1VAKUBfdObXv_MeS4s3n8qwgeU&index=4) |
+| 05 | Exploiting C strstr Function (PicoCTF 2022 #37 'rps') | 14:53 | ✅ [阅读](./stage-04-static-dynamic-practice/03-john-hammond-picoctf-binexp/05-exploiting-c-strstr-function-picoctf-2022-37-rps.md) | [直达](https://www.youtube.com/watch?v=FEXykilA5uA&list=PL1H1sBF1VAKUBfdObXv_MeS4s3n8qwgeU&index=5) |
+| 06 | x64 ret2win - LINUX Buffer Overflow (PicoCTF 2022 #41 'x-sixty-what') | 48:28 | ✅ [阅读](./stage-04-static-dynamic-practice/03-john-hammond-picoctf-binexp/06-x64-ret2win-linux-buffer-overflow-picoctf-2022-41-x-sixty.md) | [直达](https://www.youtube.com/watch?v=eg0gULifHFI&list=PL1H1sBF1VAKUBfdObXv_MeS4s3n8qwgeU&index=6) |
+| 07 | Pwntools & GDB for Buffer Overflow w/ Arguments (PicoCTF 2022 #43 'buffer-overflow2') | 50:19 | ✅ [阅读](./stage-04-static-dynamic-practice/03-john-hammond-picoctf-binexp/07-pwntools-and-gdb-for-buffer-overflow-w-arguments-picoctf-2.md) | [直达](https://www.youtube.com/watch?v=26mEa1Ojux8&list=PL1H1sBF1VAKUBfdObXv_MeS4s3n8qwgeU&index=7) |
+| 08 | PWN - Bruteforcing Stack Canaries (PicoCTF 2022 #44 'buffer-overflow3') | 56:25 | ✅ [阅读](./stage-04-static-dynamic-practice/03-john-hammond-picoctf-binexp/08-pwn-bruteforcing-stack-canaries-picoctf-2022-44-buffer-ove.md) | [直达](https://www.youtube.com/watch?v=fGgafrmx1fA&list=PL1H1sBF1VAKUBfdObXv_MeS4s3n8qwgeU&index=8) |
+| 09 | Format String printf Vulnerabilities (PicoCTF 2022 #46 'flag-leak') | 19:44 | ✅ [阅读](./stage-04-static-dynamic-practice/03-john-hammond-picoctf-binexp/09-format-string-printf-vulnerabilities-picoctf-2022-46-flag.md) | [直达](https://www.youtube.com/watch?v=DhVRI33s-D0&list=PL1H1sBF1VAKUBfdObXv_MeS4s3n8qwgeU&index=9) |
+| 10 | Return Oriented Programming (PicoCTF 2022 #48 'ropfu') | 35:09 | ✅ [阅读](./stage-04-static-dynamic-practice/03-john-hammond-picoctf-binexp/10-return-oriented-programming-picoctf-2022-48-ropfu.md) | [直达](https://www.youtube.com/watch?v=c7wNN8qgxAA&list=PL1H1sBF1VAKUBfdObXv_MeS4s3n8qwgeU&index=10) |
 
-### 4.6 合法公开靶场刷题指南（picoCTF / pwn.college / crackmes.one）（0 / 1）
+### 4.4 OST — Intro Reverse Engineering Software（24 / 24）
 
 | # | 课节 | 时长/范围 | 文档 | 原链接 |
 | :---: | :--- | :---: | :--- | :---: |
-| 01 | 合法靶场通关手册：picoCTF、pwn.college 与 crackmes.one 刷题路线 | 实战导学 | ⏳ 待撰写 | [直达](https://picoctf.org) |
+| 01 | 2013 Day1 P1: Intro to REing Software - What is reverse engineering and what can it tell me? | 5:25 | ✅ [阅读](./stage-04-static-dynamic-practice/04-ost-intro-re-software/01-2013-day1-p1-intro-to-reing-software-what-is-reverse-engin.md) | [直达](https://www.youtube.com/watch?v=cNbrU10-WB4&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=1) |
+| 02 | 2013 Day1 P2: Intro to REing Software - Refresher | 30:03 | ✅ [阅读](./stage-04-static-dynamic-practice/04-ost-intro-re-software/02-2013-day1-p2-intro-to-reing-software-refresher.md) | [直达](https://www.youtube.com/watch?v=Q4RPqBh_lfg&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=2) |
+| 03 | 2013 Day1 P3: Intro to REing Software - Know Your Tools | 34:57 | ✅ [阅读](./stage-04-static-dynamic-practice/04-ost-intro-re-software/03-2013-day1-p3-intro-to-reing-software-know-your-tools.md) | [直达](https://www.youtube.com/watch?v=hqQZ6RR8cB4&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=3) |
+| 04 | 2013 Day1 P4: Intro to REing Software - A Basic RE Algorithm | 2:23 | ✅ [阅读](./stage-04-static-dynamic-practice/04-ost-intro-re-software/04-2013-day1-p4-intro-to-reing-software-a-basic-re-algorithm.md) | [直达](https://www.youtube.com/watch?v=FDq_ZmFXfgk&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=4) |
+| 05 | 2013 Day1 P5: Intro to REing Software - Applying the RE Algorithm to the Bomb Lab | 7:14 | ✅ [阅读](./stage-04-static-dynamic-practice/04-ost-intro-re-software/05-2013-day1-p5-intro-to-reing-software-applying-the-re-algor.md) | [直达](https://www.youtube.com/watch?v=kgQrVBcRhts&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=5) |
+| 06 | 2013 Day1 P6: Intro to REing Software - Lab Outline | 22:29 | ✅ [阅读](./stage-04-static-dynamic-practice/04-ost-intro-re-software/06-2013-day1-p6-intro-to-reing-software-lab-outline.md) | [直达](https://www.youtube.com/watch?v=wW09Jq3lzAY&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=6) |
+| 07 | 2013 Day1 P7: Intro to REing Software - Creating the Bomb Lab Answers File | 6:33 | ✅ [阅读](./stage-04-static-dynamic-practice/04-ost-intro-re-software/07-2013-day1-p7-intro-to-reing-software-creating-the-bomb-lab.md) | [直达](https://www.youtube.com/watch?v=5PDh6Hclkho&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=7) |
+| 08 | 2013 Day1 P8: Intro to REing Software - Phase 2 Introduction | 6:41 | ✅ [阅读](./stage-04-static-dynamic-practice/04-ost-intro-re-software/08-2013-day1-p8-intro-to-reing-software-phase-2-introduction.md) | [直达](https://www.youtube.com/watch?v=PnrhTbUAKjc&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=8) |
+| 09 | 2013 Day1 P9: Intro to REing Software - Phase 2 Walkthrough | 28:23 | ✅ [阅读](./stage-04-static-dynamic-practice/04-ost-intro-re-software/09-2013-day1-p9-intro-to-reing-software-phase-2-walkthrough.md) | [直达](https://www.youtube.com/watch?v=FMQyPKP-_AI&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=9) |
+| 10 | 2013 Day1 P10: Intro to REing Software - Phase 3 Introduction | 6:54 | ✅ [阅读](./stage-04-static-dynamic-practice/04-ost-intro-re-software/10-2013-day1-p10-intro-to-reing-software-phase-3-introduction.md) | [直达](https://www.youtube.com/watch?v=P17fR0oVvRI&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=10) |
+| 11 | 2013 Day1 P11: Intro to REing Software - Phase 3 Walkthrough | 22:21 | ✅ [阅读](./stage-04-static-dynamic-practice/04-ost-intro-re-software/11-2013-day1-p11-intro-to-reing-software-phase-3-walkthrough.md) | [直达](https://www.youtube.com/watch?v=mfITPEp4Xew&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=11) |
+| 12 | 2013 Day1 P12: Intro to REing Software - Phase 4 Introduction | 8:57 | ✅ [阅读](./stage-04-static-dynamic-practice/04-ost-intro-re-software/12-2013-day1-p12-intro-to-reing-software-phase-4-introduction.md) | [直达](https://www.youtube.com/watch?v=k90bw7DPtIY&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=12) |
+| 13 | 2013 Day1 P13: Intro to REing Software - Phase 4 Walkthrough | 14:08 | ✅ [阅读](./stage-04-static-dynamic-practice/04-ost-intro-re-software/13-2013-day1-p13-intro-to-reing-software-phase-4-walkthrough.md) | [直达](https://www.youtube.com/watch?v=vWPkcu8H-UI&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=13) |
+| 14 | 2013 Day1 P14: Intro to REing Software - Debugging | 32:40 | ✅ [阅读](./stage-04-static-dynamic-practice/04-ost-intro-re-software/14-2013-day1-p14-intro-to-reing-software-debugging.md) | [直达](https://www.youtube.com/watch?v=p3C8m9I_mDc&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=14) |
+| 15 | 2013 Day1 P15: Intro to REing Software - Day 1 Review | 3:32 | ✅ [阅读](./stage-04-static-dynamic-practice/04-ost-intro-re-software/15-2013-day1-p15-intro-to-reing-software-day-1-review.md) | [直达](https://www.youtube.com/watch?v=0xyEhgkV9P4&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=15) |
+| 16 | 2013 Day2 P1: Intro to REing Software - Day 1 Review 2 | 15:12 | ✅ [阅读](./stage-04-static-dynamic-practice/04-ost-intro-re-software/16-2013-day2-p1-intro-to-reing-software-day-1-review-2.md) | [直达](https://www.youtube.com/watch?v=Y09mpKKxklY&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=16) |
+| 17 | 2013 Day2 P2: Intro to REing Software - Phase 5 Introduction | 11:21 | ✅ [阅读](./stage-04-static-dynamic-practice/04-ost-intro-re-software/17-2013-day2-p2-intro-to-reing-software-phase-5-introduction.md) | [直达](https://www.youtube.com/watch?v=ob6ZC64JIE4&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=17) |
+| 18 | 2013 Day2 P3: Intro to REing Software - Phase 5 Walkthrough | 22:14 | ✅ [阅读](./stage-04-static-dynamic-practice/04-ost-intro-re-software/18-2013-day2-p3-intro-to-reing-software-phase-5-walkthrough.md) | [直达](https://www.youtube.com/watch?v=rCEDMvWI8Wk&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=18) |
+| 19 | 2013 Day2 P4: Intro to REing Software - Phase 6 Introduction | 20:50 | ✅ [阅读](./stage-04-static-dynamic-practice/04-ost-intro-re-software/19-2013-day2-p4-intro-to-reing-software-phase-6-introduction.md) | [直达](https://www.youtube.com/watch?v=4D9Key2Txuc&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=19) |
+| 20 | 2013 Day2 P5: Intro to REing Software - Phase 6 Introduction 2 | 27:47 | ✅ [阅读](./stage-04-static-dynamic-practice/04-ost-intro-re-software/20-2013-day2-p5-intro-to-reing-software-phase-6-introduction.md) | [直达](https://www.youtube.com/watch?v=iRbUmgGE44Y&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=20) |
+| 21 | 2013 Day2 P6: Intro to REing Software - Phase 6 Walkthrough | 19:25 | ✅ [阅读](./stage-04-static-dynamic-practice/04-ost-intro-re-software/21-2013-day2-p6-intro-to-reing-software-phase-6-walkthrough.md) | [直达](https://www.youtube.com/watch?v=CJw050gEdbk&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=21) |
+| 22 | 2013 Day2 P7: Intro to REing Software - Phase 6 Walkthrough 2 | 38:30 | ✅ [阅读](./stage-04-static-dynamic-practice/04-ost-intro-re-software/22-2013-day2-p7-intro-to-reing-software-phase-6-walkthrough-2.md) | [直达](https://www.youtube.com/watch?v=Nu8nX3bDlE8&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=22) |
+| 23 | 2013 Day2 P8: Intro to REing Software - Analyzing C++ | 12:15 | ✅ [阅读](./stage-04-static-dynamic-practice/04-ost-intro-re-software/23-2013-day2-p8-intro-to-reing-software-analyzing-ccpp.md) | [直达](https://www.youtube.com/watch?v=cVFq7U6lBls&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=23) |
+| 24 | 2013 Day2 P9: Intro to REing Software - Next Class, Other Languages, & Day 2 Review | 7:39 | ✅ [阅读](./stage-04-static-dynamic-practice/04-ost-intro-re-software/24-2013-day2-p9-intro-to-reing-software-next-class-other-lang.md) | [直达](https://www.youtube.com/watch?v=WpmfYcPrmIw&list=PLUFkSN0XLZ-nXcDG89jS9iqKBnNHmz7Qw&index=24) |
+
+### 4.5 Windows PE 格式、WinAPI 与 x64dbg 动态调试过渡（衔接阶段 5）（4 / 4）
+
+| # | 课节 | 时长/范围 | 文档 | 原链接 |
+| :---: | :--- | :---: | :--- | :---: |
+| 01 | 第 1 课：Windows PE 文件格式精讲——DOS/NT 头、节表、RVA 换算与导入地址表（IAT） | 衔接专题 | ✅ [阅读](./stage-04-static-dynamic-practice/05-windows-pe-and-x64dbg-bridge/01-pe-file-format-headers-sections-iat.md) | [直达](https://learn.microsoft.com/en-us/windows/win32/debug/pe-format) |
+| 02 | 第 2 课：Windows API 核心机制、句柄、PEB/TEB 与 Windows x64 调用约定（RCX/RDX/R8/R9） | 衔接专题 | ✅ [阅读](./stage-04-static-dynamic-practice/05-windows-pe-and-x64dbg-bridge/02-winapi-and-windows-x64-calling-convention.md) | [直达](https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention) |
+| 03 | 第 3 课：x64dbg 实战入门——界面布局、API 断点、内存补丁与 Scylla 脱壳转储 | 衔接专题 | ✅ [阅读](./stage-04-static-dynamic-practice/05-windows-pe-and-x64dbg-bridge/03-x64dbg-quickstart-breakpoints-and-dumping.md) | [直达](https://x64dbg.com) |
+| 04 | 第 4 课：从 Linux（ELF / GDB）到 Windows（PE / x64dbg）逆向分析心智迁移实战 | 衔接专题 | ✅ [阅读](./stage-04-static-dynamic-practice/05-windows-pe-and-x64dbg-bridge/04-from-linux-elf-to-windows-pe-mindset.md) | [直达](https://x64dbg.com) |
+
+### 4.6 合法公开靶场刷题指南（picoCTF / pwn.college / crackmes.one）（1 / 1）
+
+| # | 课节 | 时长/范围 | 文档 | 原链接 |
+| :---: | :--- | :---: | :--- | :---: |
+| 01 | 合法靶场通关手册：picoCTF、pwn.college 与 crackmes.one 刷题路线 | 实战导学 | ✅ [阅读](./stage-04-static-dynamic-practice/06-practice-platforms-guide/01-practice-platforms-playbook.md) | [直达](https://picoctf.org) |
 
 ## 阶段 5：细分方向进阶（6 大方向全深度展开）（0 / 278）
 
