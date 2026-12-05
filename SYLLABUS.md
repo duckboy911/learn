@@ -1,6 +1,6 @@
 # 全量课表总索引（SYLLABUS）
 
-> [返回总览](./README.md) ｜ 全库共计 **602 篇**，当前已完成 **541 篇**。可使用浏览器 `Ctrl+F` 快速检索任意课程或知识点。
+> [返回总览](./README.md) ｜ 全库共计 **602 篇**，当前已完成 **602 篇**。可使用浏览器 `Ctrl+F` 快速检索任意课程或知识点。
 
 ## 阶段 0：通用打底——Python、计算机通识与 Linux（35 / 35）
 
@@ -750,90 +750,90 @@
 | 10 | WTF is Egg Hunter Shellcode? - Exploit Dev 11 | 8:54 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/05-gh-binary-exploit-dev/10-wtf-is-egg-hunter-shellcode-exploit-dev-11.md) | [直达](https://www.youtube.com/watch?v=rekguOw9_kc&list=PLt9cUwGw6CYEmxx_3z1d-uT9zdEd58yOq&index=10) |
 | 11 | Master Linux Fuzzing with AFL Fuzzer | 9:07 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/05-gh-binary-exploit-dev/11-master-linux-fuzzing-with-afl-fuzzer.md) | [直达](https://www.youtube.com/watch?v=g6BQ-Ae_E4Q&list=PLt9cUwGw6CYEmxx_3z1d-uT9zdEd58yOq&index=11) |
 
-## 补充支线：Web / JavaScript 逆向方向（0 / 61）
+## 补充支线：Web / JavaScript 逆向方向（61 / 61）
 
-### W.1 JavaScript 核心基础（语法 / DOM / 异步）— Bro Code JS（0 / 16）
-
-| # | 课节 | 时长/范围 | 文档 | 原链接 |
-| :---: | :--- | :---: | :--- | :---: |
-| 01 | 第 1 课：JavaScript 入门、变量、运算符、类型转换与常量 | 00:00:00–00:52:30 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=0s) |
-| 02 | 第 2 课：Math 对象、随机数与条件分支（if / ternary / switch） | 00:52:30–01:55:33 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=3150s) |
-| 03 | 第 3 课：字符串处理、方法链、逻辑运算符与严格相等（===） | 01:55:33–02:26:41 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=6933s) |
-| 04 | 第 4 课：循环结构（while / for）与猜数字实战 | 02:26:41–02:49:31 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=8801s) |
-| 05 | 第 5 课：函数定义、变量作用域与温度转换实战 | 02:49:31–03:23:28 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=10171s) |
-| 06 | 第 6 课：数组、展开运算符（Spread）与剩余参数（Rest） | 03:23:28–04:10:49 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=12208s) |
-| 07 | 第 7 课：回调函数与高阶数组方法（forEach / map / filter / reduce） | 04:10:49–04:45:07 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=15049s) |
-| 08 | 第 8 课：函数表达式与箭头函数（Arrow Functions） | 04:45:07–05:00:40 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=17107s) |
-| 09 | 第 9 课：JavaScript 对象、this 绑定与构造函数 | 05:00:40–05:17:38 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=18040s) |
-| 10 | 第 10 课：ES6 类、static、继承（super）与 Getter/Setter | 05:17:38–06:01:28 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=19058s) |
-| 11 | 第 11 课：解构赋值、嵌套对象、对象数组排序与 Date | 06:01:28–06:48:09 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=21688s) |
-| 12 | 第 12 课：闭包（Closures）、setTimeout 与 ES6 模块化 | 06:48:09–07:40:17 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=24489s) |
-| 13 | 第 13 课：异步编程初探与异常处理（try / catch / finally） | 07:40:17–08:09:26 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=27617s) |
-| 14 | 第 14 课：DOM 树、元素选择器、节点遍历与动态修改 HTML | 08:09:26–09:03:03 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=29366s) |
-| 15 | 第 15 课：鼠标/键盘事件、NodeList、classList 与交互实战 | 09:03:03–10:34:03 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=32583s) |
-| 16 | 第 16 课：回调地狱、Promise、async/await、JSON 与 Fetch API 请求 | 10:34:03–12:00:00 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=38043s) |
-
-### W.2 Chrome DevTools (F12) 抓包与断点调试实战（0 / 2）
+### W.1 JavaScript 核心基础（语法 / DOM / 异步）— Bro Code JS（16 / 16）
 
 | # | 课节 | 时长/范围 | 文档 | 原链接 |
 | :---: | :--- | :---: | :--- | :---: |
-| 01 | 第 1 课：Network 面板精讲——抓包分析、请求参数、Initiator 调用源与重放 | 工具专题 | ⏳ 待撰写 | [直达](https://developer.chrome.com/docs/devtools/network) |
-| 02 | 第 2 课：Sources 面板精讲——XHR 断点、条件断点、Call Stack 追参、Hook 与本地替换 | 工具专题 | ⏳ 待撰写 | [直达](https://developer.chrome.com/docs/devtools/javascript) |
+| 01 | 第 1 课：JavaScript 入门、变量、运算符、类型转换与常量 | 00:00:00–00:52:30 | ✅ [阅读](./branch-web-js-re/01-brocode-javascript/01-js-basics-variables-and-types.md) | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=0s) |
+| 02 | 第 2 课：Math 对象、随机数与条件分支（if / ternary / switch） | 00:52:30–01:55:33 | ✅ [阅读](./branch-web-js-re/01-brocode-javascript/02-math-random-and-conditionals.md) | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=3150s) |
+| 03 | 第 3 课：字符串处理、方法链、逻辑运算符与严格相等（===） | 01:55:33–02:26:41 | ✅ [阅读](./branch-web-js-re/01-brocode-javascript/03-strings-logic-and-strict-equality.md) | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=6933s) |
+| 04 | 第 4 课：循环结构（while / for）与猜数字实战 | 02:26:41–02:49:31 | ✅ [阅读](./branch-web-js-re/01-brocode-javascript/04-loops-and-control-flow.md) | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=8801s) |
+| 05 | 第 5 课：函数定义、变量作用域与温度转换实战 | 02:49:31–03:23:28 | ✅ [阅读](./branch-web-js-re/01-brocode-javascript/05-functions-and-variable-scope.md) | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=10171s) |
+| 06 | 第 6 课：数组、展开运算符（Spread）与剩余参数（Rest） | 03:23:28–04:10:49 | ✅ [阅读](./branch-web-js-re/01-brocode-javascript/06-arrays-spread-and-rest.md) | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=12208s) |
+| 07 | 第 7 课：回调函数与高阶数组方法（forEach / map / filter / reduce） | 04:10:49–04:45:07 | ✅ [阅读](./branch-web-js-re/01-brocode-javascript/07-callbacks-and-higher-order-methods.md) | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=15049s) |
+| 08 | 第 8 课：函数表达式与箭头函数（Arrow Functions） | 04:45:07–05:00:40 | ✅ [阅读](./branch-web-js-re/01-brocode-javascript/08-function-expressions-and-arrow-functions.md) | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=17107s) |
+| 09 | 第 9 课：JavaScript 对象、this 绑定与构造函数 | 05:00:40–05:17:38 | ✅ [阅读](./branch-web-js-re/01-brocode-javascript/09-objects-this-and-constructors.md) | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=18040s) |
+| 10 | 第 10 课：ES6 类、static、继承（super）与 Getter/Setter | 05:17:38–06:01:28 | ✅ [阅读](./branch-web-js-re/01-brocode-javascript/10-classes-inheritance-and-getters.md) | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=19058s) |
+| 11 | 第 11 课：解构赋值、嵌套对象、对象数组排序与 Date | 06:01:28–06:48:09 | ✅ [阅读](./branch-web-js-re/01-brocode-javascript/11-destructuring-nested-objects-and-sorting.md) | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=21688s) |
+| 12 | 第 12 课：闭包（Closures）、setTimeout 与 ES6 模块化 | 06:48:09–07:40:17 | ✅ [阅读](./branch-web-js-re/01-brocode-javascript/12-closures-timers-and-modules.md) | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=24489s) |
+| 13 | 第 13 课：异步编程初探与异常处理（try / catch / finally） | 07:40:17–08:09:26 | ✅ [阅读](./branch-web-js-re/01-brocode-javascript/13-async-basics-and-error-handling.md) | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=27617s) |
+| 14 | 第 14 课：DOM 树、元素选择器、节点遍历与动态修改 HTML | 08:09:26–09:03:03 | ✅ [阅读](./branch-web-js-re/01-brocode-javascript/14-dom-tree-selectors-and-manipulation.md) | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=29366s) |
+| 15 | 第 15 课：鼠标/键盘事件、NodeList、classList 与交互实战 | 09:03:03–10:34:03 | ✅ [阅读](./branch-web-js-re/01-brocode-javascript/15-dom-events-nodelists-and-classlist.md) | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=32583s) |
+| 16 | 第 16 课：回调地狱、Promise、async/await、JSON 与 Fetch API 请求 | 10:34:03–12:00:00 | ✅ [阅读](./branch-web-js-re/01-brocode-javascript/16-promises-async-await-json-and-fetch.md) | [直达](https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=38043s) |
 
-### W.3 PortSwigger Web Security Academy（全 32 个官网专题）（0 / 32）
-
-| # | 课节 | 时长/范围 | 文档 | 原链接 |
-| :---: | :--- | :---: | :--- | :---: |
-| 01 | Essential skills | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/essential-skills) |
-| 02 | SQL injection | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/sql-injection) |
-| 03 | NoSQL injection | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/nosql-injection) |
-| 04 | OS command injection | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/os-command-injection) |
-| 05 | Path traversal | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/file-path-traversal) |
-| 06 | Authentication vulnerabilities | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/authentication) |
-| 07 | Access control vulnerabilities and privilege escalation | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/access-control) |
-| 08 | Information disclosure vulnerabilities | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/information-disclosure) |
-| 09 | Business logic vulnerabilities | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/logic-flaws) |
-| 10 | File upload vulnerabilities | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/file-upload) |
-| 11 | API testing | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/api-testing) |
-| 12 | GraphQL API vulnerabilities | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/graphql) |
-| 13 | Cross-site scripting | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/cross-site-scripting) |
-| 14 | DOM-based vulnerabilities | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/dom-based) |
-| 15 | Cross-site request forgery (CSRF) | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/csrf) |
-| 16 | Cross-origin resource sharing (CORS) | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/cors) |
-| 17 | Clickjacking (UI redressing) | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/clickjacking) |
-| 18 | Testing for WebSockets security vulnerabilities | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/websockets) |
-| 19 | Server-side request forgery (SSRF) | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/ssrf) |
-| 20 | XML external entity (XXE) injection | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/xxe) |
-| 21 | Server-side template injection | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/server-side-template-injection) |
-| 22 | Insecure deserialization | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/deserialization) |
-| 23 | OAuth 2.0 authentication vulnerabilities | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/oauth) |
-| 24 | JWT attacks | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/jwt) |
-| 25 | HTTP Host header attacks | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/host-header) |
-| 26 | Web cache poisoning | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/web-cache-poisoning) |
-| 27 | Web cache deception | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/web-cache-deception) |
-| 28 | Request smuggling | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/request-smuggling) |
-| 29 | Race conditions | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/race-conditions) |
-| 30 | What is prototype pollution? | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/prototype-pollution) |
-| 31 | Web LLM attacks | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/llm-attacks) |
-| 32 | MCP server vulnerabilities | PortSwigger 官网专题 | ⏳ 待撰写 | [直达](https://portswigger.net/web-security/mcp) |
-
-### W.4 混淆 JavaScript 样本拆解实战 — LaurieWired（0 / 1）
+### W.2 Chrome DevTools (F12) 抓包与断点调试实战（2 / 2）
 
 | # | 课节 | 时长/范围 | 文档 | 原链接 |
 | :---: | :--- | :---: | :--- | :---: |
-| 01 | 拆解混淆 JavaScript 恶意脚本全流程实战 | 31:11 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=2iBqqPmUYfE) |
+| 01 | 第 1 课：Network 面板精讲——抓包分析、请求参数、Initiator 调用源与重放 | 工具专题 | ✅ [阅读](./branch-web-js-re/02-chrome-devtools-debugging/01-network-panel-traffic-analysis.md) | [直达](https://developer.chrome.com/docs/devtools/network) |
+| 02 | 第 2 课：Sources 面板精讲——XHR 断点、条件断点、Call Stack 追参、Hook 与本地替换 | 工具专题 | ✅ [阅读](./branch-web-js-re/02-chrome-devtools-debugging/02-sources-panel-breakpoints-and-callstack.md) | [直达](https://developer.chrome.com/docs/devtools/javascript) |
 
-### W.5 Web 安全与逆向题解入门 — John Hammond PicoCTF 2022 Web（0 / 10）
+### W.3 PortSwigger Web Security Academy（全 32 个官网专题）（32 / 32）
 
 | # | 课节 | 时长/范围 | 文档 | 原链接 |
 | :---: | :--- | :---: | :--- | :---: |
-| 01 | HTML, CSS & JavaScript (PicoCTF 2022 #12 'includes') | 7:10 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=GMCn-XB1k0M&list=PL1H1sBF1VAKXlstTqPdp9L-CfyGoAu80J&index=1) |
-| 02 | HIDDEN SOURCE CODE (PicoCTF 2022 #13 'inspect-html') | 3:51 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=fLUyyhE1rFk&list=PL1H1sBF1VAKXlstTqPdp9L-CfyGoAu80J&index=2) |
-| 03 | Passwords in Client-Side JavaScript (PicoCTF 2022 #14 'local-authority') | 18:34 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=QM6pkuR-pSA&list=PL1H1sBF1VAKXlstTqPdp9L-CfyGoAu80J&index=3) |
-| 04 | Search Across Web Elements (PicoCTF #22 'search-source') | 8:25 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=7PqL1g_25QQ&list=PL1H1sBF1VAKXlstTqPdp9L-CfyGoAu80J&index=4) |
-| 05 | Local File Inclusion (PicoCTF 2022 #33 'forbidden-paths') | 5:52 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=dwuC2TpzJ7k&list=PL1H1sBF1VAKXlstTqPdp9L-CfyGoAu80J&index=5) |
-| 06 | HTTP Cookies (PicoCTF 2022 #35 'power-cookie') | 7:54 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=XxmyvKCEG48&list=PL1H1sBF1VAKXlstTqPdp9L-CfyGoAu80J&index=6) |
-| 07 | Secrets in robots.txt (PicoCTF 2022 #36 'roboto-sans') | 9:41 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=TohdZdwNsbQ&list=PL1H1sBF1VAKXlstTqPdp9L-CfyGoAu80J&index=7) |
-| 08 | Hidden Website Directories (PicoCTF 2022 #38 'secrets') | 7:45 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=9EQV-dKy2A4&list=PL1H1sBF1VAKXlstTqPdp9L-CfyGoAu80J&index=8) |
-| 09 | PostgresSQL Command-line (PIcoCTF 2022 #40 'sql-direct') | 11:02 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=MgKd0yKTMI8&list=PL1H1sBF1VAKXlstTqPdp9L-CfyGoAu80J&index=9) |
-| 10 | BEGINNER SQL INJECTION (PicoCTF 2022 #49 'sqlilite') | 10:36 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=3tIXN9X7-6E&list=PL1H1sBF1VAKXlstTqPdp9L-CfyGoAu80J&index=10) |
+| 01 | Essential skills | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/01-essential-skills.md) | [直达](https://portswigger.net/web-security/essential-skills) |
+| 02 | SQL injection | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/02-sql-injection.md) | [直达](https://portswigger.net/web-security/sql-injection) |
+| 03 | NoSQL injection | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/03-nosql-injection.md) | [直达](https://portswigger.net/web-security/nosql-injection) |
+| 04 | OS command injection | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/04-os-command-injection.md) | [直达](https://portswigger.net/web-security/os-command-injection) |
+| 05 | Path traversal | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/05-file-path-traversal.md) | [直达](https://portswigger.net/web-security/file-path-traversal) |
+| 06 | Authentication vulnerabilities | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/06-authentication.md) | [直达](https://portswigger.net/web-security/authentication) |
+| 07 | Access control vulnerabilities and privilege escalation | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/07-access-control.md) | [直达](https://portswigger.net/web-security/access-control) |
+| 08 | Information disclosure vulnerabilities | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/08-information-disclosure.md) | [直达](https://portswigger.net/web-security/information-disclosure) |
+| 09 | Business logic vulnerabilities | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/09-logic-flaws.md) | [直达](https://portswigger.net/web-security/logic-flaws) |
+| 10 | File upload vulnerabilities | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/10-file-upload.md) | [直达](https://portswigger.net/web-security/file-upload) |
+| 11 | API testing | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/11-api-testing.md) | [直达](https://portswigger.net/web-security/api-testing) |
+| 12 | GraphQL API vulnerabilities | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/12-graphql.md) | [直达](https://portswigger.net/web-security/graphql) |
+| 13 | Cross-site scripting | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/13-cross-site-scripting.md) | [直达](https://portswigger.net/web-security/cross-site-scripting) |
+| 14 | DOM-based vulnerabilities | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/14-dom-based.md) | [直达](https://portswigger.net/web-security/dom-based) |
+| 15 | Cross-site request forgery (CSRF) | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/15-csrf.md) | [直达](https://portswigger.net/web-security/csrf) |
+| 16 | Cross-origin resource sharing (CORS) | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/16-cors.md) | [直达](https://portswigger.net/web-security/cors) |
+| 17 | Clickjacking (UI redressing) | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/17-clickjacking.md) | [直达](https://portswigger.net/web-security/clickjacking) |
+| 18 | Testing for WebSockets security vulnerabilities | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/18-websockets.md) | [直达](https://portswigger.net/web-security/websockets) |
+| 19 | Server-side request forgery (SSRF) | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/19-ssrf.md) | [直达](https://portswigger.net/web-security/ssrf) |
+| 20 | XML external entity (XXE) injection | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/20-xxe.md) | [直达](https://portswigger.net/web-security/xxe) |
+| 21 | Server-side template injection | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/21-server-side-template-injection.md) | [直达](https://portswigger.net/web-security/server-side-template-injection) |
+| 22 | Insecure deserialization | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/22-deserialization.md) | [直达](https://portswigger.net/web-security/deserialization) |
+| 23 | OAuth 2.0 authentication vulnerabilities | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/23-oauth.md) | [直达](https://portswigger.net/web-security/oauth) |
+| 24 | JWT attacks | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/24-jwt.md) | [直达](https://portswigger.net/web-security/jwt) |
+| 25 | HTTP Host header attacks | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/25-host-header.md) | [直达](https://portswigger.net/web-security/host-header) |
+| 26 | Web cache poisoning | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/26-web-cache-poisoning.md) | [直达](https://portswigger.net/web-security/web-cache-poisoning) |
+| 27 | Web cache deception | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/27-web-cache-deception.md) | [直达](https://portswigger.net/web-security/web-cache-deception) |
+| 28 | Request smuggling | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/28-request-smuggling.md) | [直达](https://portswigger.net/web-security/request-smuggling) |
+| 29 | Race conditions | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/29-race-conditions.md) | [直达](https://portswigger.net/web-security/race-conditions) |
+| 30 | What is prototype pollution? | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/30-prototype-pollution.md) | [直达](https://portswigger.net/web-security/prototype-pollution) |
+| 31 | Web LLM attacks | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/31-llm-attacks.md) | [直达](https://portswigger.net/web-security/llm-attacks) |
+| 32 | MCP server vulnerabilities | PortSwigger 官网专题 | ✅ [阅读](./branch-web-js-re/03-portswigger-web-security/32-mcp.md) | [直达](https://portswigger.net/web-security/mcp) |
+
+### W.4 混淆 JavaScript 样本拆解实战 — LaurieWired（1 / 1）
+
+| # | 课节 | 时长/范围 | 文档 | 原链接 |
+| :---: | :--- | :---: | :--- | :---: |
+| 01 | 拆解混淆 JavaScript 恶意脚本全流程实战 | 31:11 | ✅ [阅读](./branch-web-js-re/04-lauriewired-obfuscated-js/01-deciphering-obfuscated-javascript-malware.md) | [直达](https://www.youtube.com/watch?v=2iBqqPmUYfE) |
+
+### W.5 Web 安全与逆向题解入门 — John Hammond PicoCTF 2022 Web（10 / 10）
+
+| # | 课节 | 时长/范围 | 文档 | 原链接 |
+| :---: | :--- | :---: | :--- | :---: |
+| 01 | HTML, CSS & JavaScript (PicoCTF 2022 #12 'includes') | 7:10 | ✅ [阅读](./branch-web-js-re/05-john-hammond-picoctf-web/01-html-css-and-javascript-picoctf-2022-12-includes.md) | [直达](https://www.youtube.com/watch?v=GMCn-XB1k0M&list=PL1H1sBF1VAKXlstTqPdp9L-CfyGoAu80J&index=1) |
+| 02 | HIDDEN SOURCE CODE (PicoCTF 2022 #13 'inspect-html') | 3:51 | ✅ [阅读](./branch-web-js-re/05-john-hammond-picoctf-web/02-hidden-source-code-picoctf-2022-13-inspect-html.md) | [直达](https://www.youtube.com/watch?v=fLUyyhE1rFk&list=PL1H1sBF1VAKXlstTqPdp9L-CfyGoAu80J&index=2) |
+| 03 | Passwords in Client-Side JavaScript (PicoCTF 2022 #14 'local-authority') | 18:34 | ✅ [阅读](./branch-web-js-re/05-john-hammond-picoctf-web/03-passwords-in-client-side-javascript-picoctf-2022-14-local.md) | [直达](https://www.youtube.com/watch?v=QM6pkuR-pSA&list=PL1H1sBF1VAKXlstTqPdp9L-CfyGoAu80J&index=3) |
+| 04 | Search Across Web Elements (PicoCTF #22 'search-source') | 8:25 | ✅ [阅读](./branch-web-js-re/05-john-hammond-picoctf-web/04-search-across-web-elements-picoctf-22-search-source.md) | [直达](https://www.youtube.com/watch?v=7PqL1g_25QQ&list=PL1H1sBF1VAKXlstTqPdp9L-CfyGoAu80J&index=4) |
+| 05 | Local File Inclusion (PicoCTF 2022 #33 'forbidden-paths') | 5:52 | ✅ [阅读](./branch-web-js-re/05-john-hammond-picoctf-web/05-local-file-inclusion-picoctf-2022-33-forbidden-paths.md) | [直达](https://www.youtube.com/watch?v=dwuC2TpzJ7k&list=PL1H1sBF1VAKXlstTqPdp9L-CfyGoAu80J&index=5) |
+| 06 | HTTP Cookies (PicoCTF 2022 #35 'power-cookie') | 7:54 | ✅ [阅读](./branch-web-js-re/05-john-hammond-picoctf-web/06-http-cookies-picoctf-2022-35-power-cookie.md) | [直达](https://www.youtube.com/watch?v=XxmyvKCEG48&list=PL1H1sBF1VAKXlstTqPdp9L-CfyGoAu80J&index=6) |
+| 07 | Secrets in robots.txt (PicoCTF 2022 #36 'roboto-sans') | 9:41 | ✅ [阅读](./branch-web-js-re/05-john-hammond-picoctf-web/07-secrets-in-robots-txt-picoctf-2022-36-roboto-sans.md) | [直达](https://www.youtube.com/watch?v=TohdZdwNsbQ&list=PL1H1sBF1VAKXlstTqPdp9L-CfyGoAu80J&index=7) |
+| 08 | Hidden Website Directories (PicoCTF 2022 #38 'secrets') | 7:45 | ✅ [阅读](./branch-web-js-re/05-john-hammond-picoctf-web/08-hidden-website-directories-picoctf-2022-38-secrets.md) | [直达](https://www.youtube.com/watch?v=9EQV-dKy2A4&list=PL1H1sBF1VAKXlstTqPdp9L-CfyGoAu80J&index=8) |
+| 09 | PostgresSQL Command-line (PIcoCTF 2022 #40 'sql-direct') | 11:02 | ✅ [阅读](./branch-web-js-re/05-john-hammond-picoctf-web/09-postgressql-command-line-picoctf-2022-40-sql-direct.md) | [直达](https://www.youtube.com/watch?v=MgKd0yKTMI8&list=PL1H1sBF1VAKXlstTqPdp9L-CfyGoAu80J&index=9) |
+| 10 | BEGINNER SQL INJECTION (PicoCTF 2022 #49 'sqlilite') | 10:36 | ✅ [阅读](./branch-web-js-re/05-john-hammond-picoctf-web/10-beginner-sql-injection-picoctf-2022-49-sqlilite.md) | [直达](https://www.youtube.com/watch?v=3tIXN9X7-6E&list=PL1H1sBF1VAKXlstTqPdp9L-CfyGoAu80J&index=10) |

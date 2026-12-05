@@ -4,11 +4,13 @@
 > 覆盖 **阶段 0 – 阶段 5 全主线**（含 ARM 汇编选修与阶段 5 全部 6 个细分方向）以及 **Web / JavaScript 逆向补充支线**，共计 **602 篇** 独立教材课节。
 
 > [!TIP]
-> **当前全库编写进度**：**541 / 602** 篇已完成（点击下方任意阶段进入课表；完整逐课检索请查看 [全量课表总索引 `SYLLABUS.md`](./SYLLABUS.md)）。
+> **全库编写进度**：**602 / 602** 篇已完成（点击下方任意阶段进入课表；完整逐课检索请查看 [全量课表总索引 `SYLLABUS.md`](./SYLLABUS.md)）。
 >
-> **样板教材试读**：
-> - 基础编程课样板：[阶段 0 · CS50P Lecture 0：函数与变量](./stage-00-foundations/01-cs50p/02-cs50p-lecture-0-functions-variables.md)
-> - 逆向实战课样板：[阶段 3 · stacksmashing Ghidra 快速上手：破解第一个 Crackme](./stage-03-re-mindset-and-tools/02-stacksmashing-ghidra-quickstart/01-ghidra-quickstart-solving-simple-crackme.md)
+> **精选代表课快速直达**：
+> - 阶段 0（Python / 内存基础）：[CS50P Lecture 0：函数与变量](./stage-00-foundations/01-cs50p/02-cs50p-lecture-0-functions-variables.md) ｜ [CS50x Lecture 4：内存与指针](./stage-00-foundations/02-cs50x-core/04-lecture-4-memory-and-pointers.md)
+> - 阶段 1–2（C 与汇编核心）：[C 指针、堆内存与大小端](./stage-01-c-language/01-brocode-c/12-memory-addresses-and-pointers.md) ｜ [OST2 x86-64 寄存器约定](./stage-02-assembly/01-ost2-arch1001-x86-64/04-register-conventions-architecture-1001-x86-64-assembly.md)
+> - 阶段 3–4（工具闭环与 Windows 过渡）：[Ghidra 破解第一个 Crackme](./stage-03-re-mindset-and-tools/02-stacksmashing-ghidra-quickstart/01-ghidra-quickstart-solving-simple-crackme.md) ｜ [Windows PE 文件格式与 IAT](./stage-04-static-dynamic-practice/05-windows-pe-and-x64dbg-bridge/01-pe-file-format-headers-sections-iat.md)
+> - 阶段 5 & Web 支线：[IDA Free EXE 逐步分析](./stage-05-specializations/01-malware-analysis/01-oalabs-setup-and-ida/02-ida-free-step-by-step-exe-analysis.md) ｜ [Chrome DevTools Sources 断点与追参](./branch-web-js-re/02-chrome-devtools-debugging/02-sources-panel-breakpoints-and-callstack.md)
 
 ---
 
@@ -40,8 +42,8 @@ flowchart TD
 | ✅ | [阶段 3：建立逆向思维 + 核心免费工具（Ghidra / GDB）](./stage-03-re-mindset-and-tools/README.md) | 第 19–24 周 | 5 门 | **78 / 78** |
 | ✅ | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](./stage-04-static-dynamic-practice/README.md) | 第 7–9 个月 | 6 门 | **55 / 55** |
 | ✅ | [阶段 5：细分方向进阶（6 大方向全深度展开）](./stage-05-specializations/README.md) | 第 9 个月以后 | 22 门 | **278 / 278** |
-| ⏳ | [补充支线：Web / JavaScript 逆向方向](./branch-web-js-re/README.md) | 完成阶段 0 后随时切入 | 5 门 | **0 / 61** |
-| **合计** | **[查看全量 602 篇逐课索引 (`SYLLABUS.md`)](./SYLLABUS.md)** | — | **44 门** | **541 / 602** |
+| ✅ | [补充支线：Web / JavaScript 逆向方向](./branch-web-js-re/README.md) | 完成阶段 0 后随时切入 | 5 门 | **61 / 61** |
+| **合计** | **[查看全量 602 篇逐课索引 (`SYLLABUS.md`)](./SYLLABUS.md)** | — | **44 门** | **602 / 602** |
 
 ---
 
