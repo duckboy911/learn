@@ -1,6 +1,6 @@
 # 全量课表总索引（SYLLABUS）
 
-> [返回总览](./README.md) ｜ 全库共计 **602 篇**，当前已完成 **418 篇**。可使用浏览器 `Ctrl+F` 快速检索任意课程或知识点。
+> [返回总览](./README.md) ｜ 全库共计 **602 篇**，当前已完成 **490 篇**。可使用浏览器 `Ctrl+F` 快速检索任意课程或知识点。
 
 ## 阶段 0：通用打底——Python、计算机通识与 Linux（35 / 35）
 
@@ -360,7 +360,7 @@
 | :---: | :--- | :---: | :--- | :---: |
 | 01 | 合法靶场通关手册：picoCTF、pwn.college 与 crackmes.one 刷题路线 | 实战导学 | ✅ [阅读](./stage-04-static-dynamic-practice/06-practice-platforms-guide/01-practice-platforms-playbook.md) | [直达](https://picoctf.org) |
 
-## 阶段 5：细分方向进阶（6 大方向全深度展开）（155 / 278）
+## 阶段 5：细分方向进阶（6 大方向全深度展开）（227 / 278）
 
 ### 5.1.1 OALabs — 安全分析实验室搭建 & IDA Free 入门（2 / 2）
 
@@ -552,127 +552,127 @@
 | 44 | Is THIS a VIRUS? Finding a Remcos RAT - Malware Analysis | 1:12:12 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/44-is-this-a-virus-finding-a-remcos-rat-malware-analysis.md) | [直达](https://www.youtube.com/watch?v=mhOWdH2zwMk&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=44) |
 | 45 | MALWARE ANALYSIS - VBScript Decoding & Deobfuscating | 42:23 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/45-malware-analysis-vbscript-decoding-and-deobfuscating.md) | [直达](https://www.youtube.com/watch?v=3Q9-X_NRlJc&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=45) |
 
-### 5.2.1 LaurieWired — Linux 恶意样本分析（[RE]lax Linux）（0 / 4）
+### 5.2.1 LaurieWired — Linux 恶意样本分析（[RE]lax Linux）（4 / 4）
 
 | # | 课节 | 时长/范围 | 文档 | 原链接 |
 | :---: | :--- | :---: | :--- | :---: |
-| 01 | Linux Backdoor Deep Dive (Part 1) | 33:28 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=p8zckJ8Tg9Y&list=PLn_It163He32y0-CvO4s-Tg6yNhbO1PMF&index=1) |
-| 02 | Linux Backdoor Deep Dive (Part 2) | 27:37 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=vO5ledTsPhk&list=PLn_It163He32y0-CvO4s-Tg6yNhbO1PMF&index=2) |
-| 03 | Linux Backdoor Deep Dive (Part 3) | 21:12 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=HKAgsjTx-bs&list=PLn_It163He32y0-CvO4s-Tg6yNhbO1PMF&index=3) |
-| 04 | Linux Backdoor Deep Dive (Part 4) | 23:19 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=QaiIW_BbZGc&list=PLn_It163He32y0-CvO4s-Tg6yNhbO1PMF&index=4) |
+| 01 | Linux Backdoor Deep Dive (Part 1) | 33:28 | ✅ [阅读](./stage-05-specializations/02-multiplatform-malware/01-lauriewired-linux-malware/01-linux-backdoor-deep-dive-part-1.md) | [直达](https://www.youtube.com/watch?v=p8zckJ8Tg9Y&list=PLn_It163He32y0-CvO4s-Tg6yNhbO1PMF&index=1) |
+| 02 | Linux Backdoor Deep Dive (Part 2) | 27:37 | ✅ [阅读](./stage-05-specializations/02-multiplatform-malware/01-lauriewired-linux-malware/02-linux-backdoor-deep-dive-part-2.md) | [直达](https://www.youtube.com/watch?v=vO5ledTsPhk&list=PLn_It163He32y0-CvO4s-Tg6yNhbO1PMF&index=2) |
+| 03 | Linux Backdoor Deep Dive (Part 3) | 21:12 | ✅ [阅读](./stage-05-specializations/02-multiplatform-malware/01-lauriewired-linux-malware/03-linux-backdoor-deep-dive-part-3.md) | [直达](https://www.youtube.com/watch?v=HKAgsjTx-bs&list=PLn_It163He32y0-CvO4s-Tg6yNhbO1PMF&index=3) |
+| 04 | Linux Backdoor Deep Dive (Part 4) | 23:19 | ✅ [阅读](./stage-05-specializations/02-multiplatform-malware/01-lauriewired-linux-malware/04-linux-backdoor-deep-dive-part-4.md) | [直达](https://www.youtube.com/watch?v=QaiIW_BbZGc&list=PLn_It163He32y0-CvO4s-Tg6yNhbO1PMF&index=4) |
 
-### 5.2.2 LaurieWired — Android 恶意样本分析（[RE]lax Android）（0 / 6）
-
-| # | 课节 | 时长/范围 | 文档 | 原链接 |
-| :---: | :--- | :---: | :--- | :---: |
-| 01 | Android Banker Deep Dive (Part 1) | 39:10 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=Vs9Z3NDnVT8&list=PLn_It163He3168Q21sPfiyb0j5K6_riG7&index=1) |
-| 02 | Android Banker Deep Dive (Part 2) | 35:48 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=cGxQ3WIv9nI&list=PLn_It163He3168Q21sPfiyb0j5K6_riG7&index=2) |
-| 03 | Android Banker Deep Dive (Part 3) | 37:08 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=cQWwYR3QgR4&list=PLn_It163He3168Q21sPfiyb0j5K6_riG7&index=3) |
-| 04 | Android Banker Deep Dive (Part 4) | 36:37 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=Vovjur16nJ4&list=PLn_It163He3168Q21sPfiyb0j5K6_riG7&index=4) |
-| 05 | Android Banker Deep Dive (Part 5) | 28:33 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=13yOin9aLAs&list=PLn_It163He3168Q21sPfiyb0j5K6_riG7&index=5) |
-| 06 | Android Banker Deep Dive (Part 6) | 27:54 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=QHQG9V7CBLE&list=PLn_It163He3168Q21sPfiyb0j5K6_riG7&index=6) |
-
-### 5.2.3 LaurieWired — Frida 动态 Hook 实战（0 / 1）
+### 5.2.2 LaurieWired — Android 恶意样本分析（[RE]lax Android）（6 / 6）
 
 | # | 课节 | 时长/范围 | 文档 | 原链接 |
 | :---: | :--- | :---: | :--- | :---: |
-| 01 | 使用 Frida 动态 Hook Java 方法实战 | 29:04 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=RJXsvAjZl9U) |
+| 01 | Android Banker Deep Dive (Part 1) | 39:10 | ✅ [阅读](./stage-05-specializations/02-multiplatform-malware/02-lauriewired-android-malware/01-android-banker-deep-dive-part-1.md) | [直达](https://www.youtube.com/watch?v=Vs9Z3NDnVT8&list=PLn_It163He3168Q21sPfiyb0j5K6_riG7&index=1) |
+| 02 | Android Banker Deep Dive (Part 2) | 35:48 | ✅ [阅读](./stage-05-specializations/02-multiplatform-malware/02-lauriewired-android-malware/02-android-banker-deep-dive-part-2.md) | [直达](https://www.youtube.com/watch?v=cGxQ3WIv9nI&list=PLn_It163He3168Q21sPfiyb0j5K6_riG7&index=2) |
+| 03 | Android Banker Deep Dive (Part 3) | 37:08 | ✅ [阅读](./stage-05-specializations/02-multiplatform-malware/02-lauriewired-android-malware/03-android-banker-deep-dive-part-3.md) | [直达](https://www.youtube.com/watch?v=cQWwYR3QgR4&list=PLn_It163He3168Q21sPfiyb0j5K6_riG7&index=3) |
+| 04 | Android Banker Deep Dive (Part 4) | 36:37 | ✅ [阅读](./stage-05-specializations/02-multiplatform-malware/02-lauriewired-android-malware/04-android-banker-deep-dive-part-4.md) | [直达](https://www.youtube.com/watch?v=Vovjur16nJ4&list=PLn_It163He3168Q21sPfiyb0j5K6_riG7&index=4) |
+| 05 | Android Banker Deep Dive (Part 5) | 28:33 | ✅ [阅读](./stage-05-specializations/02-multiplatform-malware/02-lauriewired-android-malware/05-android-banker-deep-dive-part-5.md) | [直达](https://www.youtube.com/watch?v=13yOin9aLAs&list=PLn_It163He3168Q21sPfiyb0j5K6_riG7&index=5) |
+| 06 | Android Banker Deep Dive (Part 6) | 27:54 | ✅ [阅读](./stage-05-specializations/02-multiplatform-malware/02-lauriewired-android-malware/06-android-banker-deep-dive-part-6.md) | [直达](https://www.youtube.com/watch?v=QHQG9V7CBLE&list=PLn_It163He3168Q21sPfiyb0j5K6_riG7&index=6) |
 
-### 5.3.1 OST2 — RE3011: 现代 C++ 二进制逆向（0 / 9）
-
-| # | 课节 | 时长/范围 | 文档 | 原链接 |
-| :---: | :--- | :---: | :--- | :---: |
-| 01 | RE3011 00 01 About The Class | 8:35 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=I96uyb_cmCo&list=PLUFkSN0XLZ-nHQqoXhGE2IJ0ldDSxOpz3&index=1) |
-| 02 | RE3011 01 01 Objects Creation | 13:13 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=4AC_sG0YBR0&list=PLUFkSN0XLZ-nHQqoXhGE2IJ0ldDSxOpz3&index=2) |
-| 03 | RE3011 02 01 Defining Objects in IDA | 13:36 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=oySXcunubl0&list=PLUFkSN0XLZ-nHQqoXhGE2IJ0ldDSxOpz3&index=3) |
-| 04 | RE3011 03 01 Basic Inheritance | 12:10 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=85vGoUkYIeY&list=PLUFkSN0XLZ-nHQqoXhGE2IJ0ldDSxOpz3&index=4) |
-| 05 | RE3011 03 02 VirtualFunctionCalls | 16:33 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=dPdlOp1RgPg&list=PLUFkSN0XLZ-nHQqoXhGE2IJ0ldDSxOpz3&index=5) |
-| 06 | RE3011 04 01 Multiple Inheritance | 10:56 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=9gApF1fmDzY&list=PLUFkSN0XLZ-nHQqoXhGE2IJ0ldDSxOpz3&index=6) |
-| 07 | RE3011 04 02 Multiple Inheritance Virtual Call 1 | 6:01 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=2rXPez_1E9w&list=PLUFkSN0XLZ-nHQqoXhGE2IJ0ldDSxOpz3&index=7) |
-| 08 | RE3011 04 02 Multiple Inheritance Virtual Call 2 | 6:59 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=qMPVb-3ZhJ8&list=PLUFkSN0XLZ-nHQqoXhGE2IJ0ldDSxOpz3&index=8) |
-| 09 | RE3011 05 01 BasicTemplates | 15:51 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=mPMYutijVTU&list=PLUFkSN0XLZ-nHQqoXhGE2IJ0ldDSxOpz3&index=9) |
-
-### 5.3.2 OST2 — RE3201: 符号执行与自动化逆向（Z3 / angr）（0 / 22）
+### 5.2.3 LaurieWired — Frida 动态 Hook 实战（1 / 1）
 
 | # | 课节 | 时长/范围 | 文档 | 原链接 |
 | :---: | :--- | :---: | :--- | :---: |
-| 01 | RE3201 01 Intro | 2:43 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=yeRJ1WLHrd0&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=1) |
-| 02 | RE3201 02 SAT 01 Constraint | 9:58 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=oG8UsTAVq7g&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=2) |
-| 03 | RE3201 02 SAT 02 Theory | 2:08 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=9r7riSwG2sA&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=3) |
-| 04 | RE3201 02 SAT 03 SMT2 | 18:33 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=YRTaoX4a53o&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=4) |
-| 05 | RE3201 02 SAT 04 z3Py | 17:31 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=89yjbwSkWbk&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=5) |
-| 06 | RE3201 02 SAT 05 Distinct | 2:10 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=n9CZJkvNamQ&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=6) |
-| 07 | RE3201 03 angr 01 AST | 4:56 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=jQ_s1CIh8ik&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=7) |
-| 08 | RE3201 03 angr 02 intro | 2:31 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=VNvBC4WKsNY&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=8) |
-| 09 | RE3201 03 angr 03 EX07 | 14:30 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=2u_vECnPZzk&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=9) |
-| 10 | RE3201 03 angr 04 EX08 | 3:54 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=e-3cCnKuio0&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=10) |
-| 11 | RE3201 03 angr 05 CFG | 10:02 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=gYjmtJQLxjs&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=11) |
-| 12 | RE3201 03 angr 06 No Rev | 5:52 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=3SvhT1LeLBo&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=12) |
-| 13 | RE3201 04 SymMem 01 intro | 5:52 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=5QANDbEAeCk&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=13) |
-| 14 | RE3201 04 SymMem 02 moon | 24:22 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=hmrAnKyvicg&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=14) |
-| 15 | RE3201 04 SymMem 03 hooks | 3:17 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=NTusnaYx0iM&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=15) |
-| 16 | RE3201 05 bomb 01 phase01 | 9:06 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=3_qft_DeNFM&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=16) |
-| 17 | RE3201 05 bomb 02 phase02 | 13:56 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=YgAHYLy6GS8&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=17) |
-| 18 | RE3201 05 bomb 03 phase03 | 8:12 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=-zpsmss4NhU&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=18) |
-| 19 | RE3201 05 bomb 04 phase04 | 8:20 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=aPO-24jSCZk&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=19) |
-| 20 | RE3201 05 bomb 05 phase05 | 9:15 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=_y5bAAse71o&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=20) |
-| 21 | RE3201 05 bomb 06 phase06 | 11:45 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=HMymv3fnsTo&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=21) |
-| 22 | RE3201 06 Congratz | 1:55 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=iAFUCDJrxp4&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=22) |
+| 01 | 使用 Frida 动态 Hook Java 方法实战 | 29:04 | ✅ [阅读](./stage-05-specializations/02-multiplatform-malware/03-lauriewired-frida-hooking/01-hooking-java-methods-with-frida.md) | [直达](https://www.youtube.com/watch?v=RJXsvAjZl9U) |
 
-### 5.4 pwn.college 2024 — Program Security 二进制漏洞挖掘（0 / 8）
+### 5.3.1 OST2 — RE3011: 现代 C++ 二进制逆向（9 / 9）
 
 | # | 课节 | 时长/范围 | 文档 | 原链接 |
 | :---: | :--- | :---: | :--- | :---: |
-| 01 | Program Security - Memory Corruption Tips | 39:03 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=4R5xYA2WEJI&list=PL-ymxv0nOtqqhKlspuPMwJn5PO3bUAjD7&index=1) |
-| 02 | Program Security -  Shellcoding Tips | 40:05 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=7TW0fvz_cQk&list=PL-ymxv0nOtqqhKlspuPMwJn5PO3bUAjD7&index=2) |
-| 03 | Memory Corruption - Dynamic Linking | 26:36 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=0Tn290EUZxY&list=PL-ymxv0nOtqqhKlspuPMwJn5PO3bUAjD7&index=3) |
-| 04 | 靶场核心模块 1：Program Security | 在线靶场模块 | ⏳ 待撰写 | [直达](https://pwn.college/program-security/) |
-| 05 | 靶场核心模块 2：Reverse Engineering | 在线靶场模块 | ⏳ 待撰写 | [直达](https://pwn.college/program-security/) |
-| 06 | 靶场核心模块 3：Return Oriented Programming | 在线靶场模块 | ⏳ 待撰写 | [直达](https://pwn.college/program-security/) |
-| 07 | 靶场核心模块 4：Dynamic Allocator Misuse | 在线靶场模块 | ⏳ 待撰写 | [直达](https://pwn.college/program-security/) |
-| 08 | 靶场核心模块 5：Program Exploitation | 在线靶场模块 | ⏳ 待撰写 | [直达](https://pwn.college/program-security/) |
+| 01 | RE3011 00 01 About The Class | 8:35 | ✅ [阅读](./stage-05-specializations/03-cpp-and-symbolic/01-ost2-re3011-cpp/01-re3011-00-01-about-the-class.md) | [直达](https://www.youtube.com/watch?v=I96uyb_cmCo&list=PLUFkSN0XLZ-nHQqoXhGE2IJ0ldDSxOpz3&index=1) |
+| 02 | RE3011 01 01 Objects Creation | 13:13 | ✅ [阅读](./stage-05-specializations/03-cpp-and-symbolic/01-ost2-re3011-cpp/02-re3011-01-01-objects-creation.md) | [直达](https://www.youtube.com/watch?v=4AC_sG0YBR0&list=PLUFkSN0XLZ-nHQqoXhGE2IJ0ldDSxOpz3&index=2) |
+| 03 | RE3011 02 01 Defining Objects in IDA | 13:36 | ✅ [阅读](./stage-05-specializations/03-cpp-and-symbolic/01-ost2-re3011-cpp/03-re3011-02-01-defining-objects-in-ida.md) | [直达](https://www.youtube.com/watch?v=oySXcunubl0&list=PLUFkSN0XLZ-nHQqoXhGE2IJ0ldDSxOpz3&index=3) |
+| 04 | RE3011 03 01 Basic Inheritance | 12:10 | ✅ [阅读](./stage-05-specializations/03-cpp-and-symbolic/01-ost2-re3011-cpp/04-re3011-03-01-basic-inheritance.md) | [直达](https://www.youtube.com/watch?v=85vGoUkYIeY&list=PLUFkSN0XLZ-nHQqoXhGE2IJ0ldDSxOpz3&index=4) |
+| 05 | RE3011 03 02 VirtualFunctionCalls | 16:33 | ✅ [阅读](./stage-05-specializations/03-cpp-and-symbolic/01-ost2-re3011-cpp/05-re3011-03-02-virtualfunctioncalls.md) | [直达](https://www.youtube.com/watch?v=dPdlOp1RgPg&list=PLUFkSN0XLZ-nHQqoXhGE2IJ0ldDSxOpz3&index=5) |
+| 06 | RE3011 04 01 Multiple Inheritance | 10:56 | ✅ [阅读](./stage-05-specializations/03-cpp-and-symbolic/01-ost2-re3011-cpp/06-re3011-04-01-multiple-inheritance.md) | [直达](https://www.youtube.com/watch?v=9gApF1fmDzY&list=PLUFkSN0XLZ-nHQqoXhGE2IJ0ldDSxOpz3&index=6) |
+| 07 | RE3011 04 02 Multiple Inheritance Virtual Call 1 | 6:01 | ✅ [阅读](./stage-05-specializations/03-cpp-and-symbolic/01-ost2-re3011-cpp/07-re3011-04-02-multiple-inheritance-virtual-call-1.md) | [直达](https://www.youtube.com/watch?v=2rXPez_1E9w&list=PLUFkSN0XLZ-nHQqoXhGE2IJ0ldDSxOpz3&index=7) |
+| 08 | RE3011 04 02 Multiple Inheritance Virtual Call 2 | 6:59 | ✅ [阅读](./stage-05-specializations/03-cpp-and-symbolic/01-ost2-re3011-cpp/08-re3011-04-02-multiple-inheritance-virtual-call-2.md) | [直达](https://www.youtube.com/watch?v=qMPVb-3ZhJ8&list=PLUFkSN0XLZ-nHQqoXhGE2IJ0ldDSxOpz3&index=8) |
+| 09 | RE3011 05 01 BasicTemplates | 15:51 | ✅ [阅读](./stage-05-specializations/03-cpp-and-symbolic/01-ost2-re3011-cpp/09-re3011-05-01-basictemplates.md) | [直达](https://www.youtube.com/watch?v=mPMYutijVTU&list=PLUFkSN0XLZ-nHQqoXhGE2IJ0ldDSxOpz3&index=9) |
 
-### 5.5.1 stacksmashing — Embedded & IoT Hacking（已去重）（0 / 6）
-
-| # | 课节 | 时长/范围 | 文档 | 原链接 |
-| :---: | :--- | :---: | :--- | :---: |
-| 01 | IoT Security: Backdooring a smart camera by creating a malicious firmware upgrade | 13:08 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=hV8W4o-Mu2o&list=PLniOzp3l9V80YBUmIEOG4HYxEbkixOB7T&index=1) |
-| 02 | Bare-metal ARM firmware reverse engineering with Ghidra and SVD-Loader | 14:40 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=q4CxE5P6RUE&list=PLniOzp3l9V80YBUmIEOG4HYxEbkixOB7T&index=2) |
-| 03 | Reverse engineering with #Ghidra: Breaking an embedded firmware encryption scheme | 13:29 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=4urMITJKQQs&list=PLniOzp3l9V80YBUmIEOG4HYxEbkixOB7T&index=4) |
-| 04 | How the Apple AirTags were hacked | 8:38 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=_E0PWQvW-14&list=PLniOzp3l9V80YBUmIEOG4HYxEbkixOB7T&index=5) |
-| 05 | How the Game Boy Advance knew it was running a Game Boy Game | MVG | 12:27 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=_Qqg4VCZ0k8&list=PLniOzp3l9V80YBUmIEOG4HYxEbkixOB7T&index=6) |
-| 06 | Breaking Bitlocker - Bypassing the Windows Disk Encryption | 9:11 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=wTl4vEednkQ&list=PLniOzp3l9V80YBUmIEOG4HYxEbkixOB7T&index=7) |
-
-### 5.5.2 stacksmashing — Game Boy Hacking（0 / 8）
+### 5.3.2 OST2 — RE3201: 符号执行与自动化逆向（Z3 / angr）（22 / 22）
 
 | # | 课节 | 时长/范围 | 文档 | 原链接 |
 | :---: | :--- | :---: | :--- | :---: |
-| 01 | Hacking the Game Boy cartridge protection | 10:01 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=ix5yZm4fwFQ&list=PLniOzp3l9V82onKsktyyKlIenAAUj45Mk&index=1) |
-| 02 | Dissecting Pokemon Red Savegame | 12:56 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=VVbRe7wr3G4&list=PLniOzp3l9V82onKsktyyKlIenAAUj45Mk&index=2) |
-| 03 | How to reverse engineer & patch a Game Boy ROM | 12:35 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=dQLp5i8oS3Y&list=PLniOzp3l9V82onKsktyyKlIenAAUj45Mk&index=3) |
-| 04 | Researching MissingNo Glitch in Pokemon | 17:56 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=p8OBktd42GI&list=PLniOzp3l9V82onKsktyyKlIenAAUj45Mk&index=4) |
-| 05 | Exploring the Mew Glitch | 10:31 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=U8fWTDUdWGA&list=PLniOzp3l9V82onKsktyyKlIenAAUj45Mk&index=5) |
-| 06 | Why MissingNo Multiplies Items! | 21:36 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=bxzrtU7VtPU&list=PLniOzp3l9V82onKsktyyKlIenAAUj45Mk&index=6) |
-| 07 | Online Multiplayer on the Game Boy | 8:12 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=KtHu693wE9o&list=PLniOzp3l9V82onKsktyyKlIenAAUj45Mk&index=7) |
-| 08 | Hacking the Game Boy with a Silver Play Button | 4:41 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=64FgfhfvJ4s&list=PLniOzp3l9V82onKsktyyKlIenAAUj45Mk&index=8) |
+| 01 | RE3201 01 Intro | 2:43 | ✅ [阅读](./stage-05-specializations/03-cpp-and-symbolic/02-ost2-re3201-symbolic/01-re3201-01-intro.md) | [直达](https://www.youtube.com/watch?v=yeRJ1WLHrd0&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=1) |
+| 02 | RE3201 02 SAT 01 Constraint | 9:58 | ✅ [阅读](./stage-05-specializations/03-cpp-and-symbolic/02-ost2-re3201-symbolic/02-re3201-02-sat-01-constraint.md) | [直达](https://www.youtube.com/watch?v=oG8UsTAVq7g&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=2) |
+| 03 | RE3201 02 SAT 02 Theory | 2:08 | ✅ [阅读](./stage-05-specializations/03-cpp-and-symbolic/02-ost2-re3201-symbolic/03-re3201-02-sat-02-theory.md) | [直达](https://www.youtube.com/watch?v=9r7riSwG2sA&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=3) |
+| 04 | RE3201 02 SAT 03 SMT2 | 18:33 | ✅ [阅读](./stage-05-specializations/03-cpp-and-symbolic/02-ost2-re3201-symbolic/04-re3201-02-sat-03-smt2.md) | [直达](https://www.youtube.com/watch?v=YRTaoX4a53o&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=4) |
+| 05 | RE3201 02 SAT 04 z3Py | 17:31 | ✅ [阅读](./stage-05-specializations/03-cpp-and-symbolic/02-ost2-re3201-symbolic/05-re3201-02-sat-04-z3py.md) | [直达](https://www.youtube.com/watch?v=89yjbwSkWbk&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=5) |
+| 06 | RE3201 02 SAT 05 Distinct | 2:10 | ✅ [阅读](./stage-05-specializations/03-cpp-and-symbolic/02-ost2-re3201-symbolic/06-re3201-02-sat-05-distinct.md) | [直达](https://www.youtube.com/watch?v=n9CZJkvNamQ&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=6) |
+| 07 | RE3201 03 angr 01 AST | 4:56 | ✅ [阅读](./stage-05-specializations/03-cpp-and-symbolic/02-ost2-re3201-symbolic/07-re3201-03-angr-01-ast.md) | [直达](https://www.youtube.com/watch?v=jQ_s1CIh8ik&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=7) |
+| 08 | RE3201 03 angr 02 intro | 2:31 | ✅ [阅读](./stage-05-specializations/03-cpp-and-symbolic/02-ost2-re3201-symbolic/08-re3201-03-angr-02-intro.md) | [直达](https://www.youtube.com/watch?v=VNvBC4WKsNY&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=8) |
+| 09 | RE3201 03 angr 03 EX07 | 14:30 | ✅ [阅读](./stage-05-specializations/03-cpp-and-symbolic/02-ost2-re3201-symbolic/09-re3201-03-angr-03-ex07.md) | [直达](https://www.youtube.com/watch?v=2u_vECnPZzk&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=9) |
+| 10 | RE3201 03 angr 04 EX08 | 3:54 | ✅ [阅读](./stage-05-specializations/03-cpp-and-symbolic/02-ost2-re3201-symbolic/10-re3201-03-angr-04-ex08.md) | [直达](https://www.youtube.com/watch?v=e-3cCnKuio0&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=10) |
+| 11 | RE3201 03 angr 05 CFG | 10:02 | ✅ [阅读](./stage-05-specializations/03-cpp-and-symbolic/02-ost2-re3201-symbolic/11-re3201-03-angr-05-cfg.md) | [直达](https://www.youtube.com/watch?v=gYjmtJQLxjs&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=11) |
+| 12 | RE3201 03 angr 06 No Rev | 5:52 | ✅ [阅读](./stage-05-specializations/03-cpp-and-symbolic/02-ost2-re3201-symbolic/12-re3201-03-angr-06-no-rev.md) | [直达](https://www.youtube.com/watch?v=3SvhT1LeLBo&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=12) |
+| 13 | RE3201 04 SymMem 01 intro | 5:52 | ✅ [阅读](./stage-05-specializations/03-cpp-and-symbolic/02-ost2-re3201-symbolic/13-re3201-04-symmem-01-intro.md) | [直达](https://www.youtube.com/watch?v=5QANDbEAeCk&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=13) |
+| 14 | RE3201 04 SymMem 02 moon | 24:22 | ✅ [阅读](./stage-05-specializations/03-cpp-and-symbolic/02-ost2-re3201-symbolic/14-re3201-04-symmem-02-moon.md) | [直达](https://www.youtube.com/watch?v=hmrAnKyvicg&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=14) |
+| 15 | RE3201 04 SymMem 03 hooks | 3:17 | ✅ [阅读](./stage-05-specializations/03-cpp-and-symbolic/02-ost2-re3201-symbolic/15-re3201-04-symmem-03-hooks.md) | [直达](https://www.youtube.com/watch?v=NTusnaYx0iM&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=15) |
+| 16 | RE3201 05 bomb 01 phase01 | 9:06 | ✅ [阅读](./stage-05-specializations/03-cpp-and-symbolic/02-ost2-re3201-symbolic/16-re3201-05-bomb-01-phase01.md) | [直达](https://www.youtube.com/watch?v=3_qft_DeNFM&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=16) |
+| 17 | RE3201 05 bomb 02 phase02 | 13:56 | ✅ [阅读](./stage-05-specializations/03-cpp-and-symbolic/02-ost2-re3201-symbolic/17-re3201-05-bomb-02-phase02.md) | [直达](https://www.youtube.com/watch?v=YgAHYLy6GS8&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=17) |
+| 18 | RE3201 05 bomb 03 phase03 | 8:12 | ✅ [阅读](./stage-05-specializations/03-cpp-and-symbolic/02-ost2-re3201-symbolic/18-re3201-05-bomb-03-phase03.md) | [直达](https://www.youtube.com/watch?v=-zpsmss4NhU&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=18) |
+| 19 | RE3201 05 bomb 04 phase04 | 8:20 | ✅ [阅读](./stage-05-specializations/03-cpp-and-symbolic/02-ost2-re3201-symbolic/19-re3201-05-bomb-04-phase04.md) | [直达](https://www.youtube.com/watch?v=aPO-24jSCZk&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=19) |
+| 20 | RE3201 05 bomb 05 phase05 | 9:15 | ✅ [阅读](./stage-05-specializations/03-cpp-and-symbolic/02-ost2-re3201-symbolic/20-re3201-05-bomb-05-phase05.md) | [直达](https://www.youtube.com/watch?v=_y5bAAse71o&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=20) |
+| 21 | RE3201 05 bomb 06 phase06 | 11:45 | ✅ [阅读](./stage-05-specializations/03-cpp-and-symbolic/02-ost2-re3201-symbolic/21-re3201-05-bomb-06-phase06.md) | [直达](https://www.youtube.com/watch?v=HMymv3fnsTo&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=21) |
+| 22 | RE3201 06 Congratz | 1:55 | ✅ [阅读](./stage-05-specializations/03-cpp-and-symbolic/02-ost2-re3201-symbolic/22-re3201-06-congratz.md) | [直达](https://www.youtube.com/watch?v=iAFUCDJrxp4&list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK&index=22) |
 
-### 5.5.3 stacksmashing — Game & Watch Hacking（0 / 5）
+### 5.4 pwn.college 2024 — Program Security 二进制漏洞挖掘（8 / 8）
 
 | # | 课节 | 时长/范围 | 文档 | 原链接 |
 | :---: | :--- | :---: | :--- | :---: |
-| 01 | Hacking the Nintendo Game and Watch | 9:57 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=Rsi8p5gbaps&list=PLniOzp3l9V83WFWeg_FJHy-_tKdDhnUX8&index=1) |
-| 02 | DOOM on the Game and Watch | 6:00 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=sNg_S9UM5ps&list=PLniOzp3l9V83WFWeg_FJHy-_tKdDhnUX8&index=2) |
-| 03 | Bringing homebrew to the Game & Watch | 6:13 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=-MzmoEFs0bQ&list=PLniOzp3l9V83WFWeg_FJHy-_tKdDhnUX8&index=3) |
-| 04 | Game & Watch: How we dumped the firmware & community-updates | 8:06 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=9M2QogUE-R8&list=PLniOzp3l9V83WFWeg_FJHy-_tKdDhnUX8&index=4) |
-| 05 | Hacking the ████████® ████ & █████™ | 2:08 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=sVkFGajsnW8&list=PLniOzp3l9V83WFWeg_FJHy-_tKdDhnUX8&index=5) |
+| 01 | Program Security - Memory Corruption Tips | 39:03 | ✅ [阅读](./stage-05-specializations/04-binary-exploitation-pwn/01-pwncollege-program-security/01-video-program-security-memory-corruption-tips.md) | [直达](https://www.youtube.com/watch?v=4R5xYA2WEJI&list=PL-ymxv0nOtqqhKlspuPMwJn5PO3bUAjD7&index=1) |
+| 02 | Program Security -  Shellcoding Tips | 40:05 | ✅ [阅读](./stage-05-specializations/04-binary-exploitation-pwn/01-pwncollege-program-security/02-video-program-security-shellcoding-tips.md) | [直达](https://www.youtube.com/watch?v=7TW0fvz_cQk&list=PL-ymxv0nOtqqhKlspuPMwJn5PO3bUAjD7&index=2) |
+| 03 | Memory Corruption - Dynamic Linking | 26:36 | ✅ [阅读](./stage-05-specializations/04-binary-exploitation-pwn/01-pwncollege-program-security/03-video-memory-corruption-dynamic-linking.md) | [直达](https://www.youtube.com/watch?v=0Tn290EUZxY&list=PL-ymxv0nOtqqhKlspuPMwJn5PO3bUAjD7&index=3) |
+| 04 | 靶场核心模块 1：Program Security | 在线靶场模块 | ✅ [阅读](./stage-05-specializations/04-binary-exploitation-pwn/01-pwncollege-program-security/04-dojo-program-security.md) | [直达](https://pwn.college/program-security/) |
+| 05 | 靶场核心模块 2：Reverse Engineering | 在线靶场模块 | ✅ [阅读](./stage-05-specializations/04-binary-exploitation-pwn/01-pwncollege-program-security/05-dojo-reverse-engineering.md) | [直达](https://pwn.college/program-security/) |
+| 06 | 靶场核心模块 3：Return Oriented Programming | 在线靶场模块 | ✅ [阅读](./stage-05-specializations/04-binary-exploitation-pwn/01-pwncollege-program-security/06-dojo-return-oriented-programming.md) | [直达](https://pwn.college/program-security/) |
+| 07 | 靶场核心模块 4：Dynamic Allocator Misuse | 在线靶场模块 | ✅ [阅读](./stage-05-specializations/04-binary-exploitation-pwn/01-pwncollege-program-security/07-dojo-dynamic-allocator-misuse.md) | [直达](https://pwn.college/program-security/) |
+| 08 | 靶场核心模块 5：Program Exploitation | 在线靶场模块 | ✅ [阅读](./stage-05-specializations/04-binary-exploitation-pwn/01-pwncollege-program-security/08-dojo-program-exploitation.md) | [直达](https://pwn.college/program-security/) |
 
-### 5.5.4 stacksmashing — Reversing WannaCry（0 / 3）
+### 5.5.1 stacksmashing — Embedded & IoT Hacking（已去重）（6 / 6）
 
 | # | 课节 | 时长/范围 | 文档 | 原链接 |
 | :---: | :--- | :---: | :--- | :---: |
-| 01 | Reversing WannaCry Part 1 - Finding the killswitch and unpacking the malware in #Ghidra | 22:31 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=Sv8yu12y5zM&list=PLniOzp3l9V83Yf52IXJTvW9rjstdqkduP&index=1) |
-| 02 | Reversing WannaCry Part 2 - Diving into the malware with #Ghidra | 15:48 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=Q90uZS3taG0&list=PLniOzp3l9V83Yf52IXJTvW9rjstdqkduP&index=2) |
-| 03 | Reversing WannaCry Part 3 - The encryption component | 14:11 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=ru5VzUigKqw&list=PLniOzp3l9V83Yf52IXJTvW9rjstdqkduP&index=3) |
+| 01 | IoT Security: Backdooring a smart camera by creating a malicious firmware upgrade | 13:08 | ✅ [阅读](./stage-05-specializations/05-hardware-and-firmware/01-stacksmashing-embedded-iot/01-iot-security-backdooring-a-smart-camera-by-creating-a-mali.md) | [直达](https://www.youtube.com/watch?v=hV8W4o-Mu2o&list=PLniOzp3l9V80YBUmIEOG4HYxEbkixOB7T&index=1) |
+| 02 | Bare-metal ARM firmware reverse engineering with Ghidra and SVD-Loader | 14:40 | ✅ [阅读](./stage-05-specializations/05-hardware-and-firmware/01-stacksmashing-embedded-iot/02-bare-metal-arm-firmware-reverse-engineering-with-ghidra-an.md) | [直达](https://www.youtube.com/watch?v=q4CxE5P6RUE&list=PLniOzp3l9V80YBUmIEOG4HYxEbkixOB7T&index=2) |
+| 03 | Reverse engineering with #Ghidra: Breaking an embedded firmware encryption scheme | 13:29 | ✅ [阅读](./stage-05-specializations/05-hardware-and-firmware/01-stacksmashing-embedded-iot/03-reverse-engineering-with-ghidra-breaking-an-embedded-firmw.md) | [直达](https://www.youtube.com/watch?v=4urMITJKQQs&list=PLniOzp3l9V80YBUmIEOG4HYxEbkixOB7T&index=4) |
+| 04 | How the Apple AirTags were hacked | 8:38 | ✅ [阅读](./stage-05-specializations/05-hardware-and-firmware/01-stacksmashing-embedded-iot/04-how-the-apple-airtags-were-hacked.md) | [直达](https://www.youtube.com/watch?v=_E0PWQvW-14&list=PLniOzp3l9V80YBUmIEOG4HYxEbkixOB7T&index=5) |
+| 05 | How the Game Boy Advance knew it was running a Game Boy Game | MVG | 12:27 | ✅ [阅读](./stage-05-specializations/05-hardware-and-firmware/01-stacksmashing-embedded-iot/05-how-the-game-boy-advance-knew-it-was-running-a-game-boy-ga.md) | [直达](https://www.youtube.com/watch?v=_Qqg4VCZ0k8&list=PLniOzp3l9V80YBUmIEOG4HYxEbkixOB7T&index=6) |
+| 06 | Breaking Bitlocker - Bypassing the Windows Disk Encryption | 9:11 | ✅ [阅读](./stage-05-specializations/05-hardware-and-firmware/01-stacksmashing-embedded-iot/06-breaking-bitlocker-bypassing-the-windows-disk-encryption.md) | [直达](https://www.youtube.com/watch?v=wTl4vEednkQ&list=PLniOzp3l9V80YBUmIEOG4HYxEbkixOB7T&index=7) |
+
+### 5.5.2 stacksmashing — Game Boy Hacking（8 / 8）
+
+| # | 课节 | 时长/范围 | 文档 | 原链接 |
+| :---: | :--- | :---: | :--- | :---: |
+| 01 | Hacking the Game Boy cartridge protection | 10:01 | ✅ [阅读](./stage-05-specializations/05-hardware-and-firmware/02-stacksmashing-gameboy/01-hacking-the-game-boy-cartridge-protection.md) | [直达](https://www.youtube.com/watch?v=ix5yZm4fwFQ&list=PLniOzp3l9V82onKsktyyKlIenAAUj45Mk&index=1) |
+| 02 | Dissecting Pokemon Red Savegame | 12:56 | ✅ [阅读](./stage-05-specializations/05-hardware-and-firmware/02-stacksmashing-gameboy/02-dissecting-pokemon-red-savegame.md) | [直达](https://www.youtube.com/watch?v=VVbRe7wr3G4&list=PLniOzp3l9V82onKsktyyKlIenAAUj45Mk&index=2) |
+| 03 | How to reverse engineer & patch a Game Boy ROM | 12:35 | ✅ [阅读](./stage-05-specializations/05-hardware-and-firmware/02-stacksmashing-gameboy/03-how-to-reverse-engineer-and-patch-a-game-boy-rom.md) | [直达](https://www.youtube.com/watch?v=dQLp5i8oS3Y&list=PLniOzp3l9V82onKsktyyKlIenAAUj45Mk&index=3) |
+| 04 | Researching MissingNo Glitch in Pokemon | 17:56 | ✅ [阅读](./stage-05-specializations/05-hardware-and-firmware/02-stacksmashing-gameboy/04-researching-missingno-glitch-in-pokemon.md) | [直达](https://www.youtube.com/watch?v=p8OBktd42GI&list=PLniOzp3l9V82onKsktyyKlIenAAUj45Mk&index=4) |
+| 05 | Exploring the Mew Glitch | 10:31 | ✅ [阅读](./stage-05-specializations/05-hardware-and-firmware/02-stacksmashing-gameboy/05-exploring-the-mew-glitch.md) | [直达](https://www.youtube.com/watch?v=U8fWTDUdWGA&list=PLniOzp3l9V82onKsktyyKlIenAAUj45Mk&index=5) |
+| 06 | Why MissingNo Multiplies Items! | 21:36 | ✅ [阅读](./stage-05-specializations/05-hardware-and-firmware/02-stacksmashing-gameboy/06-why-missingno-multiplies-items.md) | [直达](https://www.youtube.com/watch?v=bxzrtU7VtPU&list=PLniOzp3l9V82onKsktyyKlIenAAUj45Mk&index=6) |
+| 07 | Online Multiplayer on the Game Boy | 8:12 | ✅ [阅读](./stage-05-specializations/05-hardware-and-firmware/02-stacksmashing-gameboy/07-online-multiplayer-on-the-game-boy.md) | [直达](https://www.youtube.com/watch?v=KtHu693wE9o&list=PLniOzp3l9V82onKsktyyKlIenAAUj45Mk&index=7) |
+| 08 | Hacking the Game Boy with a Silver Play Button | 4:41 | ✅ [阅读](./stage-05-specializations/05-hardware-and-firmware/02-stacksmashing-gameboy/08-hacking-the-game-boy-with-a-silver-play-button.md) | [直达](https://www.youtube.com/watch?v=64FgfhfvJ4s&list=PLniOzp3l9V82onKsktyyKlIenAAUj45Mk&index=8) |
+
+### 5.5.3 stacksmashing — Game & Watch Hacking（5 / 5）
+
+| # | 课节 | 时长/范围 | 文档 | 原链接 |
+| :---: | :--- | :---: | :--- | :---: |
+| 01 | Hacking the Nintendo Game and Watch | 9:57 | ✅ [阅读](./stage-05-specializations/05-hardware-and-firmware/03-stacksmashing-gamewatch/01-hacking-the-nintendo-game-and-watch.md) | [直达](https://www.youtube.com/watch?v=Rsi8p5gbaps&list=PLniOzp3l9V83WFWeg_FJHy-_tKdDhnUX8&index=1) |
+| 02 | DOOM on the Game and Watch | 6:00 | ✅ [阅读](./stage-05-specializations/05-hardware-and-firmware/03-stacksmashing-gamewatch/02-doom-on-the-game-and-watch.md) | [直达](https://www.youtube.com/watch?v=sNg_S9UM5ps&list=PLniOzp3l9V83WFWeg_FJHy-_tKdDhnUX8&index=2) |
+| 03 | Bringing homebrew to the Game & Watch | 6:13 | ✅ [阅读](./stage-05-specializations/05-hardware-and-firmware/03-stacksmashing-gamewatch/03-bringing-homebrew-to-the-game-and-watch.md) | [直达](https://www.youtube.com/watch?v=-MzmoEFs0bQ&list=PLniOzp3l9V83WFWeg_FJHy-_tKdDhnUX8&index=3) |
+| 04 | Game & Watch: How we dumped the firmware & community-updates | 8:06 | ✅ [阅读](./stage-05-specializations/05-hardware-and-firmware/03-stacksmashing-gamewatch/04-game-and-watch-how-we-dumped-the-firmware-and-community-up.md) | [直达](https://www.youtube.com/watch?v=9M2QogUE-R8&list=PLniOzp3l9V83WFWeg_FJHy-_tKdDhnUX8&index=4) |
+| 05 | Hacking the ████████® ████ & █████™ | 2:08 | ✅ [阅读](./stage-05-specializations/05-hardware-and-firmware/03-stacksmashing-gamewatch/05-hacking-the-and.md) | [直达](https://www.youtube.com/watch?v=sVkFGajsnW8&list=PLniOzp3l9V83WFWeg_FJHy-_tKdDhnUX8&index=5) |
+
+### 5.5.4 stacksmashing — Reversing WannaCry（3 / 3）
+
+| # | 课节 | 时长/范围 | 文档 | 原链接 |
+| :---: | :--- | :---: | :--- | :---: |
+| 01 | Reversing WannaCry Part 1 - Finding the killswitch and unpacking the malware in #Ghidra | 22:31 | ✅ [阅读](./stage-05-specializations/05-hardware-and-firmware/04-stacksmashing-wannacry/01-reversing-wannacry-part-1-finding-the-killswitch-and-unpac.md) | [直达](https://www.youtube.com/watch?v=Sv8yu12y5zM&list=PLniOzp3l9V83Yf52IXJTvW9rjstdqkduP&index=1) |
+| 02 | Reversing WannaCry Part 2 - Diving into the malware with #Ghidra | 15:48 | ✅ [阅读](./stage-05-specializations/05-hardware-and-firmware/04-stacksmashing-wannacry/02-reversing-wannacry-part-2-diving-into-the-malware-with-ghi.md) | [直达](https://www.youtube.com/watch?v=Q90uZS3taG0&list=PLniOzp3l9V83Yf52IXJTvW9rjstdqkduP&index=2) |
+| 03 | Reversing WannaCry Part 3 - The encryption component | 14:11 | ✅ [阅读](./stage-05-specializations/05-hardware-and-firmware/04-stacksmashing-wannacry/03-reversing-wannacry-part-3-the-encryption-component.md) | [直达](https://www.youtube.com/watch?v=ru5VzUigKqw&list=PLniOzp3l9V83Yf52IXJTvW9rjstdqkduP&index=3) |
 
 ### 5.6.1 Guided Hacking — Game Hacking 100 入门主线（0 / 9）
 
