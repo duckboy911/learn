@@ -1,6 +1,6 @@
 # 全量课表总索引（SYLLABUS）
 
-> [返回总览](./README.md) ｜ 全库共计 **602 篇**，当前已完成 **490 篇**。可使用浏览器 `Ctrl+F` 快速检索任意课程或知识点。
+> [返回总览](./README.md) ｜ 全库共计 **602 篇**，当前已完成 **541 篇**。可使用浏览器 `Ctrl+F` 快速检索任意课程或知识点。
 
 ## 阶段 0：通用打底——Python、计算机通识与 Linux（35 / 35）
 
@@ -360,7 +360,7 @@
 | :---: | :--- | :---: | :--- | :---: |
 | 01 | 合法靶场通关手册：picoCTF、pwn.college 与 crackmes.one 刷题路线 | 实战导学 | ✅ [阅读](./stage-04-static-dynamic-practice/06-practice-platforms-guide/01-practice-platforms-playbook.md) | [直达](https://picoctf.org) |
 
-## 阶段 5：细分方向进阶（6 大方向全深度展开）（227 / 278）
+## 阶段 5：细分方向进阶（6 大方向全深度展开）（278 / 278）
 
 ### 5.1.1 OALabs — 安全分析实验室搭建 & IDA Free 入门（2 / 2）
 
@@ -674,81 +674,81 @@
 | 02 | Reversing WannaCry Part 2 - Diving into the malware with #Ghidra | 15:48 | ✅ [阅读](./stage-05-specializations/05-hardware-and-firmware/04-stacksmashing-wannacry/02-reversing-wannacry-part-2-diving-into-the-malware-with-ghi.md) | [直达](https://www.youtube.com/watch?v=Q90uZS3taG0&list=PLniOzp3l9V83Yf52IXJTvW9rjstdqkduP&index=2) |
 | 03 | Reversing WannaCry Part 3 - The encryption component | 14:11 | ✅ [阅读](./stage-05-specializations/05-hardware-and-firmware/04-stacksmashing-wannacry/03-reversing-wannacry-part-3-the-encryption-component.md) | [直达](https://www.youtube.com/watch?v=ru5VzUigKqw&list=PLniOzp3l9V83Yf52IXJTvW9rjstdqkduP&index=3) |
 
-### 5.6.1 Guided Hacking — Game Hacking 100 入门主线（0 / 9）
+### 5.6.1 Guided Hacking — Game Hacking 100 入门主线（9 / 9）
 
 | # | 课节 | 时长/范围 | 文档 | 原链接 |
 | :---: | :--- | :---: | :--- | :---: |
-| 01 | Game Hacking 100 Tutorial Series Introduction | 2:42 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=tiiQBPgSQBI&list=PLt9cUwGw6CYHfDY-vj1AFxfWCd5r9bPd4&index=1) |
-| 02 | Install Cheat Engine - Avoid Viruses and Adware! | GH101 | 4:30 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=bj7kmxyCPp8&list=PLt9cUwGw6CYHfDY-vj1AFxfWCd5r9bPd4&index=2) |
-| 03 | Cheat Engine 101: Hack Your First Game in Minutes | 7:07 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=_THZIUELKrw&list=PLt9cUwGw6CYHfDY-vj1AFxfWCd5r9bPd4&index=3) |
-| 04 | Ultimate Cheat Engine Beginner Tutorial Part 2 - Value Types | GH103 | 6:19 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=cJLbFh_74wg&list=PLt9cUwGw6CYHfDY-vj1AFxfWCd5r9bPd4&index=4) |
-| 05 | Ultimate Cheat Engine Tutorial – Scanning for Elusive Values Part 1 | GH104 | 6:07 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=NaGJXChkwGc&list=PLt9cUwGw6CYHfDY-vj1AFxfWCd5r9bPd4&index=5) |
-| 06 | Cheat Engine Pointer Scanning Tutorial | GH105 | 11:56 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=rBe8Atevd-4&list=PLt9cUwGw6CYHfDY-vj1AFxfWCd5r9bPd4&index=6) |
-| 07 | How to Create Hotkeys & Cheat Tables In Cheat Engine | GH106 | 6:07 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=XPcpUweh5Es&list=PLt9cUwGw6CYHfDY-vj1AFxfWCd5r9bPd4&index=7) |
-| 08 | How To Find Cheat Engine Coordinates 🔥 GHS107 | 1:31 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=Ym921qmVJ4s&list=PLt9cUwGw6CYHfDY-vj1AFxfWCd5r9bPd4&index=8) |
-| 09 | How to Find Velocity Address in Cheat Engine - GHS108 | 3:02 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=jDjXB7atDDM&list=PLt9cUwGw6CYHfDY-vj1AFxfWCd5r9bPd4&index=9) |
+| 01 | Game Hacking 100 Tutorial Series Introduction | 2:42 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/01-gh-game-hacking-100/01-game-hacking-100-tutorial-series-introduction.md) | [直达](https://www.youtube.com/watch?v=tiiQBPgSQBI&list=PLt9cUwGw6CYHfDY-vj1AFxfWCd5r9bPd4&index=1) |
+| 02 | Install Cheat Engine - Avoid Viruses and Adware! | GH101 | 4:30 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/01-gh-game-hacking-100/02-install-cheat-engine-avoid-viruses-and-adware-gh101.md) | [直达](https://www.youtube.com/watch?v=bj7kmxyCPp8&list=PLt9cUwGw6CYHfDY-vj1AFxfWCd5r9bPd4&index=2) |
+| 03 | Cheat Engine 101: Hack Your First Game in Minutes | 7:07 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/01-gh-game-hacking-100/03-cheat-engine-101-hack-your-first-game-in-minutes.md) | [直达](https://www.youtube.com/watch?v=_THZIUELKrw&list=PLt9cUwGw6CYHfDY-vj1AFxfWCd5r9bPd4&index=3) |
+| 04 | Ultimate Cheat Engine Beginner Tutorial Part 2 - Value Types | GH103 | 6:19 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/01-gh-game-hacking-100/04-ultimate-cheat-engine-beginner-tutorial-part-2-value-types.md) | [直达](https://www.youtube.com/watch?v=cJLbFh_74wg&list=PLt9cUwGw6CYHfDY-vj1AFxfWCd5r9bPd4&index=4) |
+| 05 | Ultimate Cheat Engine Tutorial – Scanning for Elusive Values Part 1 | GH104 | 6:07 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/01-gh-game-hacking-100/05-ultimate-cheat-engine-tutorial-scanning-for-elusive-values.md) | [直达](https://www.youtube.com/watch?v=NaGJXChkwGc&list=PLt9cUwGw6CYHfDY-vj1AFxfWCd5r9bPd4&index=5) |
+| 06 | Cheat Engine Pointer Scanning Tutorial | GH105 | 11:56 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/01-gh-game-hacking-100/06-cheat-engine-pointer-scanning-tutorial-gh105.md) | [直达](https://www.youtube.com/watch?v=rBe8Atevd-4&list=PLt9cUwGw6CYHfDY-vj1AFxfWCd5r9bPd4&index=6) |
+| 07 | How to Create Hotkeys & Cheat Tables In Cheat Engine | GH106 | 6:07 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/01-gh-game-hacking-100/07-how-to-create-hotkeys-and-cheat-tables-in-cheat-engine-gh1.md) | [直达](https://www.youtube.com/watch?v=XPcpUweh5Es&list=PLt9cUwGw6CYHfDY-vj1AFxfWCd5r9bPd4&index=7) |
+| 08 | How To Find Cheat Engine Coordinates 🔥 GHS107 | 1:31 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/01-gh-game-hacking-100/08-how-to-find-cheat-engine-coordinates-ghs107.md) | [直达](https://www.youtube.com/watch?v=Ym921qmVJ4s&list=PLt9cUwGw6CYHfDY-vj1AFxfWCd5r9bPd4&index=8) |
+| 09 | How to Find Velocity Address in Cheat Engine - GHS108 | 3:02 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/01-gh-game-hacking-100/09-how-to-find-velocity-address-in-cheat-engine-ghs108.md) | [直达](https://www.youtube.com/watch?v=jDjXB7atDDM&list=PLt9cUwGw6CYHfDY-vj1AFxfWCd5r9bPd4&index=9) |
 
-### 5.6.2 Guided Hacking — Reverse Engineering 核心专题（已去重）（0 / 10）
-
-| # | 课节 | 时长/范围 | 文档 | 原链接 |
-| :---: | :--- | :---: | :--- | :---: |
-| 01 | IDA Pro & ReClass Tutorial - Reverse Engineering No Recoil | 25:11 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=wEkwCW4oJrY&list=PLGEEAO6lKluw&index=1) |
-| 02 | Tibia Packet Reverse Engineering Tutorial 1/3 | 20:20 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=zldW5gBc-JE&list=PLGEEAO6lKluw&index=2) |
-| 03 | Reverse Engineering Tibia Packet Function - x64dbg Tutorial 2/3 | 17:18 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=wVhuhYiA8-8&list=PLGEEAO6lKluw&index=3) |
-| 04 | How to Find Traceline Reverse Engineering IDA Pro Tutorial | 22:35 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=paWftS5yhKU&list=PLGEEAO6lKluw&index=4) |
-| 05 | Ziggy's KeyGenMe #0 Reverse Engineering Tutorial | 18:46 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=S6XSzosRk6A&list=PLGEEAO6lKluw&index=5) |
-| 06 | How To Find Offsets, Entity Addresses & Pointers | 22:46 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=YaFlh2pIKAg&list=PLGEEAO6lKluw&index=6) |
-| 07 | ClassInformer Tutorial - IDA Pro Plugin for RTTI in C++ | 4:33 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=-eEmJqtDCag&list=PLGEEAO6lKluw&index=7) |
-| 08 | Practical Reverse Engineering Walkthrough with x64dbg | 22:07 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=5_LHA3sl7-4&list=PLGEEAO6lKluw&index=8) |
-| 09 | Reverse Engineering Skid Malware | 11:51 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=0BASO4I7XhU&list=PLGEEAO6lKluw&index=10) |
-| 10 | Reverse Engineering Mallox Ransomware - Malware Analysis | 9:32 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=dvz678XITKc&list=PLGEEAO6lKluw&index=11) |
-
-### 5.6.3 Guided Hacking — Rexir's Windows Internals（0 / 11）
+### 5.6.2 Guided Hacking — Reverse Engineering 核心专题（已去重）（10 / 10）
 
 | # | 课节 | 时长/范围 | 文档 | 原链接 |
 | :---: | :--- | :---: | :--- | :---: |
-| 01 | Windows Internals - Processes and Threads Explained | 8:45 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=1t9PrSOlNPk&list=PLt9cUwGw6CYF6Kj19mBZpfhQPsRIC5vGl&index=1) |
-| 02 | Windows Internals - Special Process Types Explained | 4:23 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=GhG6Fc__HEE&list=PLt9cUwGw6CYF6Kj19mBZpfhQPsRIC5vGl&index=2) |
-| 03 | 🛠️ Windows Virtual Memory Explained 📚 Windows Internals 💻 | 7:02 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=CdQ2EYKfB8g&list=PLt9cUwGw6CYF6Kj19mBZpfhQPsRIC5vGl&index=3) |
-| 04 | x64 Virtual Address Translation For God Tier Programmers | 6:58 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=W3o5jYHMh8s&list=PLt9cUwGw6CYF6Kj19mBZpfhQPsRIC5vGl&index=4) |
-| 05 | Z3 Explained - Satisfiability Modulo Theories & SMT Solvers | 8:46 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=EacYNe7moSs&list=PLt9cUwGw6CYF6Kj19mBZpfhQPsRIC5vGl&index=5) |
-| 06 | Windows PE File Format: A Peek Behind the Curtain | 11:28 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=OkX2lIf9YEM&list=PLt9cUwGw6CYF6Kj19mBZpfhQPsRIC5vGl&index=6) |
-| 07 | Calling Conventions For Reverse Engineering GODS | 9:26 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=VKp4FvLWjbk&list=PLt9cUwGw6CYF6Kj19mBZpfhQPsRIC5vGl&index=7) |
-| 08 | ELF File Format Explained | 7:42 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=9uWMr3wdadM&list=PLt9cUwGw6CYF6Kj19mBZpfhQPsRIC5vGl&index=8) |
-| 09 | Low Level C Data Types - Structs, Floats & Doubles | 10:19 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=C9DxoTGVzGg&list=PLt9cUwGw6CYF6Kj19mBZpfhQPsRIC5vGl&index=9) |
-| 10 | Arrays in C - Low Level C Programming | 8:29 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=FN5_By9vQfM&list=PLt9cUwGw6CYF6Kj19mBZpfhQPsRIC5vGl&index=10) |
-| 11 | Integer Data Types in C - Low Level Programming | 8:47 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=LnCkTJJ8PdE&list=PLt9cUwGw6CYF6Kj19mBZpfhQPsRIC5vGl&index=11) |
+| 01 | IDA Pro & ReClass Tutorial - Reverse Engineering No Recoil | 25:11 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/02-gh-reverse-engineering/01-ida-pro-and-reclass-tutorial-reverse-engineering-no-recoil.md) | [直达](https://www.youtube.com/watch?v=wEkwCW4oJrY&list=PLGEEAO6lKluw&index=1) |
+| 02 | Tibia Packet Reverse Engineering Tutorial 1/3 | 20:20 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/02-gh-reverse-engineering/02-tibia-packet-reverse-engineering-tutorial-1-3.md) | [直达](https://www.youtube.com/watch?v=zldW5gBc-JE&list=PLGEEAO6lKluw&index=2) |
+| 03 | Reverse Engineering Tibia Packet Function - x64dbg Tutorial 2/3 | 17:18 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/02-gh-reverse-engineering/03-reverse-engineering-tibia-packet-function-x64dbg-tutorial.md) | [直达](https://www.youtube.com/watch?v=wVhuhYiA8-8&list=PLGEEAO6lKluw&index=3) |
+| 04 | How to Find Traceline Reverse Engineering IDA Pro Tutorial | 22:35 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/02-gh-reverse-engineering/04-how-to-find-traceline-reverse-engineering-ida-pro-tutorial.md) | [直达](https://www.youtube.com/watch?v=paWftS5yhKU&list=PLGEEAO6lKluw&index=4) |
+| 05 | Ziggy's KeyGenMe #0 Reverse Engineering Tutorial | 18:46 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/02-gh-reverse-engineering/05-ziggy-s-keygenme-0-reverse-engineering-tutorial.md) | [直达](https://www.youtube.com/watch?v=S6XSzosRk6A&list=PLGEEAO6lKluw&index=5) |
+| 06 | How To Find Offsets, Entity Addresses & Pointers | 22:46 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/02-gh-reverse-engineering/06-how-to-find-offsets-entity-addresses-and-pointers.md) | [直达](https://www.youtube.com/watch?v=YaFlh2pIKAg&list=PLGEEAO6lKluw&index=6) |
+| 07 | ClassInformer Tutorial - IDA Pro Plugin for RTTI in C++ | 4:33 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/02-gh-reverse-engineering/07-classinformer-tutorial-ida-pro-plugin-for-rtti-in-ccpp.md) | [直达](https://www.youtube.com/watch?v=-eEmJqtDCag&list=PLGEEAO6lKluw&index=7) |
+| 08 | Practical Reverse Engineering Walkthrough with x64dbg | 22:07 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/02-gh-reverse-engineering/08-practical-reverse-engineering-walkthrough-with-x64dbg.md) | [直达](https://www.youtube.com/watch?v=5_LHA3sl7-4&list=PLGEEAO6lKluw&index=8) |
+| 09 | Reverse Engineering Skid Malware | 11:51 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/02-gh-reverse-engineering/09-reverse-engineering-skid-malware.md) | [直达](https://www.youtube.com/watch?v=0BASO4I7XhU&list=PLGEEAO6lKluw&index=10) |
+| 10 | Reverse Engineering Mallox Ransomware - Malware Analysis | 9:32 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/02-gh-reverse-engineering/10-reverse-engineering-mallox-ransomware-malware-analysis.md) | [直达](https://www.youtube.com/watch?v=dvz678XITKc&list=PLGEEAO6lKluw&index=11) |
 
-### 5.6.4 Guided Hacking — DLL Injection 进程注入与内存操作（0 / 10）
-
-| # | 课节 | 时长/范围 | 文档 | 原链接 |
-| :---: | :--- | :---: | :--- | :---: |
-| 01 | DLL Injection Methods Explained | 6:20 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=jf1al_tCxyA&list=PLImnJ48zGs7M&index=1) |
-| 02 | Simple C++ DLL Injector Source Code Tutorial | 12:29 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=PZLhlWUmMs0&list=PLImnJ48zGs7M&index=2) |
-| 03 | Manual Mapping DLL Injection Tutorial - How to Manual Map 1of4 | 17:44 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=qzZTXcBu3cE&list=PLImnJ48zGs7M&index=3) |
-| 04 | C# DLL Injector Tutorial   C# How To Inject a DLL | 18:49 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=CAkRsmhO2FI&list=PLImnJ48zGs7M&index=4) |
-| 05 | DLL Sideloading Your Aimbot into ANY Game | 5:05 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=OcDc_gMALX0&list=PLImnJ48zGs7M&index=5) |
-| 06 | Manual Mapping DLL Injection Tutorial 2of4 | 21:54 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=EXRm7tCOwGg&list=PLImnJ48zGs7M&index=6) |
-| 07 | C++ Shellcode Tutorial Part 3: Thread Hijacking | 27:28 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=PEMkcbY8U9o&list=PLImnJ48zGs7M&index=7) |
-| 08 | C++ Shellcode Tutorial Part 2: NCreateThreadEx & CreateRemoteThread | 22:00 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=8Pc-pPeHAoo&list=PLImnJ48zGs7M&index=8) |
-| 09 | C++ Shellcode Tutorial Part 4: SetWindowsHookEx | 27:09 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=onT3ziiz-30&list=PLImnJ48zGs7M&index=9) |
-| 10 | C++ Shellcode Tutorial Part 5: QueueUserAPC | 18:22 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=RQgNtmEPQTo&list=PLImnJ48zGs7M&index=10) |
-
-### 5.6.5 Guided Hacking — Binary Exploit Development（0 / 11）
+### 5.6.3 Guided Hacking — Rexir's Windows Internals（11 / 11）
 
 | # | 课节 | 时长/范围 | 文档 | 原链接 |
 | :---: | :--- | :---: | :--- | :---: |
-| 01 | Binary Exploit Development Tutorial - Simple Buffer Overflow | 13:15 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=hdlHPv48gNY&list=PLt9cUwGw6CYEmxx_3z1d-uT9zdEd58yOq&index=1) |
-| 02 | Binary Exploit Development - SEH Based Overflow | 10:17 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=LzK9dM_K-FI&list=PLt9cUwGw6CYEmxx_3z1d-uT9zdEd58yOq&index=2) |
-| 03 | Exploit Development 3 - Writing an Exploit Stager | 11:46 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=bH_T8GJuYbY&list=PLt9cUwGw6CYEmxx_3z1d-uT9zdEd58yOq&index=3) |
-| 04 | Binary Exploit Development 4 - DEP Bypass with VirtualAlloc | 12:49 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=phVz8CqEng8&list=PLt9cUwGw6CYEmxx_3z1d-uT9zdEd58yOq&index=4) |
-| 05 | Exploit Development 5 - DEP Bypass with WriteProcessMemory | 19:40 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=8kYTDK9oKV8&list=PLt9cUwGw6CYEmxx_3z1d-uT9zdEd58yOq&index=5) |
-| 06 | 👨‍💻 Exploit Development Part 6 - Writing A ROP Decoder | 12:36 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=muhqy8tm2nc&list=PLt9cUwGw6CYEmxx_3z1d-uT9zdEd58yOq&index=6) |
-| 07 | How to Bypass ASLR - Exploit Development 8 - Ekoparty 2019 Challenge | 6:31 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=nyQ8qFYxvsk&list=PLt9cUwGw6CYEmxx_3z1d-uT9zdEd58yOq&index=7) |
-| 08 | Linux Buffer Overflow - Exploit Development 9 | 5:53 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=d8EQLjKq9Jc&list=PLt9cUwGw6CYEmxx_3z1d-uT9zdEd58yOq&index=8) |
-| 09 | Exploiting a Partial Return Address Overwrite - Exploit Dev 10 | 10:41 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=fqsSAqbNFfo&list=PLt9cUwGw6CYEmxx_3z1d-uT9zdEd58yOq&index=9) |
-| 10 | WTF is Egg Hunter Shellcode? - Exploit Dev 11 | 8:54 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=rekguOw9_kc&list=PLt9cUwGw6CYEmxx_3z1d-uT9zdEd58yOq&index=10) |
-| 11 | Master Linux Fuzzing with AFL Fuzzer | 9:07 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=g6BQ-Ae_E4Q&list=PLt9cUwGw6CYEmxx_3z1d-uT9zdEd58yOq&index=11) |
+| 01 | Windows Internals - Processes and Threads Explained | 8:45 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/03-gh-windows-internals/01-windows-internals-processes-and-threads-explained.md) | [直达](https://www.youtube.com/watch?v=1t9PrSOlNPk&list=PLt9cUwGw6CYF6Kj19mBZpfhQPsRIC5vGl&index=1) |
+| 02 | Windows Internals - Special Process Types Explained | 4:23 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/03-gh-windows-internals/02-windows-internals-special-process-types-explained.md) | [直达](https://www.youtube.com/watch?v=GhG6Fc__HEE&list=PLt9cUwGw6CYF6Kj19mBZpfhQPsRIC5vGl&index=2) |
+| 03 | 🛠️ Windows Virtual Memory Explained 📚 Windows Internals 💻 | 7:02 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/03-gh-windows-internals/03-windows-virtual-memory-explained-windows-internals.md) | [直达](https://www.youtube.com/watch?v=CdQ2EYKfB8g&list=PLt9cUwGw6CYF6Kj19mBZpfhQPsRIC5vGl&index=3) |
+| 04 | x64 Virtual Address Translation For God Tier Programmers | 6:58 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/03-gh-windows-internals/04-x64-virtual-address-translation-for-god-tier-programmers.md) | [直达](https://www.youtube.com/watch?v=W3o5jYHMh8s&list=PLt9cUwGw6CYF6Kj19mBZpfhQPsRIC5vGl&index=4) |
+| 05 | Z3 Explained - Satisfiability Modulo Theories & SMT Solvers | 8:46 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/03-gh-windows-internals/05-z3-explained-satisfiability-modulo-theories-and-smt-solver.md) | [直达](https://www.youtube.com/watch?v=EacYNe7moSs&list=PLt9cUwGw6CYF6Kj19mBZpfhQPsRIC5vGl&index=5) |
+| 06 | Windows PE File Format: A Peek Behind the Curtain | 11:28 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/03-gh-windows-internals/06-windows-pe-file-format-a-peek-behind-the-curtain.md) | [直达](https://www.youtube.com/watch?v=OkX2lIf9YEM&list=PLt9cUwGw6CYF6Kj19mBZpfhQPsRIC5vGl&index=6) |
+| 07 | Calling Conventions For Reverse Engineering GODS | 9:26 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/03-gh-windows-internals/07-calling-conventions-for-reverse-engineering-gods.md) | [直达](https://www.youtube.com/watch?v=VKp4FvLWjbk&list=PLt9cUwGw6CYF6Kj19mBZpfhQPsRIC5vGl&index=7) |
+| 08 | ELF File Format Explained | 7:42 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/03-gh-windows-internals/08-elf-file-format-explained.md) | [直达](https://www.youtube.com/watch?v=9uWMr3wdadM&list=PLt9cUwGw6CYF6Kj19mBZpfhQPsRIC5vGl&index=8) |
+| 09 | Low Level C Data Types - Structs, Floats & Doubles | 10:19 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/03-gh-windows-internals/09-low-level-c-data-types-structs-floats-and-doubles.md) | [直达](https://www.youtube.com/watch?v=C9DxoTGVzGg&list=PLt9cUwGw6CYF6Kj19mBZpfhQPsRIC5vGl&index=9) |
+| 10 | Arrays in C - Low Level C Programming | 8:29 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/03-gh-windows-internals/10-arrays-in-c-low-level-c-programming.md) | [直达](https://www.youtube.com/watch?v=FN5_By9vQfM&list=PLt9cUwGw6CYF6Kj19mBZpfhQPsRIC5vGl&index=10) |
+| 11 | Integer Data Types in C - Low Level Programming | 8:47 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/03-gh-windows-internals/11-integer-data-types-in-c-low-level-programming.md) | [直达](https://www.youtube.com/watch?v=LnCkTJJ8PdE&list=PLt9cUwGw6CYF6Kj19mBZpfhQPsRIC5vGl&index=11) |
+
+### 5.6.4 Guided Hacking — DLL Injection 进程注入与内存操作（10 / 10）
+
+| # | 课节 | 时长/范围 | 文档 | 原链接 |
+| :---: | :--- | :---: | :--- | :---: |
+| 01 | DLL Injection Methods Explained | 6:20 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/04-gh-dll-injection/01-dll-injection-methods-explained.md) | [直达](https://www.youtube.com/watch?v=jf1al_tCxyA&list=PLImnJ48zGs7M&index=1) |
+| 02 | Simple C++ DLL Injector Source Code Tutorial | 12:29 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/04-gh-dll-injection/02-simple-ccpp-dll-injector-source-code-tutorial.md) | [直达](https://www.youtube.com/watch?v=PZLhlWUmMs0&list=PLImnJ48zGs7M&index=2) |
+| 03 | Manual Mapping DLL Injection Tutorial - How to Manual Map 1of4 | 17:44 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/04-gh-dll-injection/03-manual-mapping-dll-injection-tutorial-how-to-manual-map-1o.md) | [直达](https://www.youtube.com/watch?v=qzZTXcBu3cE&list=PLImnJ48zGs7M&index=3) |
+| 04 | C# DLL Injector Tutorial   C# How To Inject a DLL | 18:49 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/04-gh-dll-injection/04-c-dll-injector-tutorial-c-how-to-inject-a-dll.md) | [直达](https://www.youtube.com/watch?v=CAkRsmhO2FI&list=PLImnJ48zGs7M&index=4) |
+| 05 | DLL Sideloading Your Aimbot into ANY Game | 5:05 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/04-gh-dll-injection/05-dll-sideloading-your-aimbot-into-any-game.md) | [直达](https://www.youtube.com/watch?v=OcDc_gMALX0&list=PLImnJ48zGs7M&index=5) |
+| 06 | Manual Mapping DLL Injection Tutorial 2of4 | 21:54 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/04-gh-dll-injection/06-manual-mapping-dll-injection-tutorial-2of4.md) | [直达](https://www.youtube.com/watch?v=EXRm7tCOwGg&list=PLImnJ48zGs7M&index=6) |
+| 07 | C++ Shellcode Tutorial Part 3: Thread Hijacking | 27:28 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/04-gh-dll-injection/07-ccpp-shellcode-tutorial-part-3-thread-hijacking.md) | [直达](https://www.youtube.com/watch?v=PEMkcbY8U9o&list=PLImnJ48zGs7M&index=7) |
+| 08 | C++ Shellcode Tutorial Part 2: NCreateThreadEx & CreateRemoteThread | 22:00 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/04-gh-dll-injection/08-ccpp-shellcode-tutorial-part-2-ncreatethreadex-and-creater.md) | [直达](https://www.youtube.com/watch?v=8Pc-pPeHAoo&list=PLImnJ48zGs7M&index=8) |
+| 09 | C++ Shellcode Tutorial Part 4: SetWindowsHookEx | 27:09 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/04-gh-dll-injection/09-ccpp-shellcode-tutorial-part-4-setwindowshookex.md) | [直达](https://www.youtube.com/watch?v=onT3ziiz-30&list=PLImnJ48zGs7M&index=9) |
+| 10 | C++ Shellcode Tutorial Part 5: QueueUserAPC | 18:22 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/04-gh-dll-injection/10-ccpp-shellcode-tutorial-part-5-queueuserapc.md) | [直达](https://www.youtube.com/watch?v=RQgNtmEPQTo&list=PLImnJ48zGs7M&index=10) |
+
+### 5.6.5 Guided Hacking — Binary Exploit Development（11 / 11）
+
+| # | 课节 | 时长/范围 | 文档 | 原链接 |
+| :---: | :--- | :---: | :--- | :---: |
+| 01 | Binary Exploit Development Tutorial - Simple Buffer Overflow | 13:15 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/05-gh-binary-exploit-dev/01-binary-exploit-development-tutorial-simple-buffer-overflow.md) | [直达](https://www.youtube.com/watch?v=hdlHPv48gNY&list=PLt9cUwGw6CYEmxx_3z1d-uT9zdEd58yOq&index=1) |
+| 02 | Binary Exploit Development - SEH Based Overflow | 10:17 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/05-gh-binary-exploit-dev/02-binary-exploit-development-seh-based-overflow.md) | [直达](https://www.youtube.com/watch?v=LzK9dM_K-FI&list=PLt9cUwGw6CYEmxx_3z1d-uT9zdEd58yOq&index=2) |
+| 03 | Exploit Development 3 - Writing an Exploit Stager | 11:46 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/05-gh-binary-exploit-dev/03-exploit-development-3-writing-an-exploit-stager.md) | [直达](https://www.youtube.com/watch?v=bH_T8GJuYbY&list=PLt9cUwGw6CYEmxx_3z1d-uT9zdEd58yOq&index=3) |
+| 04 | Binary Exploit Development 4 - DEP Bypass with VirtualAlloc | 12:49 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/05-gh-binary-exploit-dev/04-binary-exploit-development-4-dep-bypass-with-virtualalloc.md) | [直达](https://www.youtube.com/watch?v=phVz8CqEng8&list=PLt9cUwGw6CYEmxx_3z1d-uT9zdEd58yOq&index=4) |
+| 05 | Exploit Development 5 - DEP Bypass with WriteProcessMemory | 19:40 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/05-gh-binary-exploit-dev/05-exploit-development-5-dep-bypass-with-writeprocessmemory.md) | [直达](https://www.youtube.com/watch?v=8kYTDK9oKV8&list=PLt9cUwGw6CYEmxx_3z1d-uT9zdEd58yOq&index=5) |
+| 06 | 👨‍💻 Exploit Development Part 6 - Writing A ROP Decoder | 12:36 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/05-gh-binary-exploit-dev/06-exploit-development-part-6-writing-a-rop-decoder.md) | [直达](https://www.youtube.com/watch?v=muhqy8tm2nc&list=PLt9cUwGw6CYEmxx_3z1d-uT9zdEd58yOq&index=6) |
+| 07 | How to Bypass ASLR - Exploit Development 8 - Ekoparty 2019 Challenge | 6:31 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/05-gh-binary-exploit-dev/07-how-to-bypass-aslr-exploit-development-8-ekoparty-2019-cha.md) | [直达](https://www.youtube.com/watch?v=nyQ8qFYxvsk&list=PLt9cUwGw6CYEmxx_3z1d-uT9zdEd58yOq&index=7) |
+| 08 | Linux Buffer Overflow - Exploit Development 9 | 5:53 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/05-gh-binary-exploit-dev/08-linux-buffer-overflow-exploit-development-9.md) | [直达](https://www.youtube.com/watch?v=d8EQLjKq9Jc&list=PLt9cUwGw6CYEmxx_3z1d-uT9zdEd58yOq&index=8) |
+| 09 | Exploiting a Partial Return Address Overwrite - Exploit Dev 10 | 10:41 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/05-gh-binary-exploit-dev/09-exploiting-a-partial-return-address-overwrite-exploit-dev.md) | [直达](https://www.youtube.com/watch?v=fqsSAqbNFfo&list=PLt9cUwGw6CYEmxx_3z1d-uT9zdEd58yOq&index=9) |
+| 10 | WTF is Egg Hunter Shellcode? - Exploit Dev 11 | 8:54 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/05-gh-binary-exploit-dev/10-wtf-is-egg-hunter-shellcode-exploit-dev-11.md) | [直达](https://www.youtube.com/watch?v=rekguOw9_kc&list=PLt9cUwGw6CYEmxx_3z1d-uT9zdEd58yOq&index=10) |
+| 11 | Master Linux Fuzzing with AFL Fuzzer | 9:07 | ✅ [阅读](./stage-05-specializations/06-windows-and-game-hacking/05-gh-binary-exploit-dev/11-master-linux-fuzzing-with-afl-fuzzer.md) | [直达](https://www.youtube.com/watch?v=g6BQ-Ae_E4Q&list=PLt9cUwGw6CYEmxx_3z1d-uT9zdEd58yOq&index=11) |
 
 ## 补充支线：Web / JavaScript 逆向方向（0 / 61）
 

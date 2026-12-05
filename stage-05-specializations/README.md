@@ -1,6 +1,6 @@
 # 阶段 5：细分方向进阶（6 大方向全深度展开）
 
-> **建议周期**：第 9 个月以后 ｜ **当前进度**：**227 / 278** 篇已完成 ｜ [返回总览](../README.md)
+> **建议周期**：第 9 个月以后 ｜ **当前进度**：**278 / 278** 篇已完成 ｜ [返回总览](../README.md)
 
 > [!NOTE]
 > **本阶段目标**：在扎实的逆向基本功之上，系统深入恶意软件脱壳、多平台样本、C++/符号执行、Pwn、硬件固件及 Windows/游戏底层六大专精方向。
@@ -26,8 +26,8 @@
 | ✅ | [5.5.2 stacksmashing — Game Boy Hacking](./05-hardware-and-firmware/02-stacksmashing-gameboy/README.md) | 8 / 8 | [原链接](https://www.youtube.com/playlist?list=PLniOzp3l9V82onKsktyyKlIenAAUj45Mk) |
 | ✅ | [5.5.3 stacksmashing — Game & Watch Hacking](./05-hardware-and-firmware/03-stacksmashing-gamewatch/README.md) | 5 / 5 | [原链接](https://www.youtube.com/playlist?list=PLniOzp3l9V83WFWeg_FJHy-_tKdDhnUX8) |
 | ✅ | [5.5.4 stacksmashing — Reversing WannaCry](./05-hardware-and-firmware/04-stacksmashing-wannacry/README.md) | 3 / 3 | [原链接](https://www.youtube.com/playlist?list=PLniOzp3l9V83Yf52IXJTvW9rjstdqkduP) |
-| ⏳ | [5.6.1 Guided Hacking — Game Hacking 100 入门主线](./06-windows-and-game-hacking/01-gh-game-hacking-100/README.md) | 0 / 9 | [原链接](https://www.youtube.com/playlist?list=PLt9cUwGw6CYHfDY-vj1AFxfWCd5r9bPd4) |
-| ⏳ | [5.6.2 Guided Hacking — Reverse Engineering 核心专题（已去重）](./06-windows-and-game-hacking/02-gh-reverse-engineering/README.md) | 0 / 10 | [原链接](https://www.youtube.com/playlist?list=PLGEEAO6lKluw) |
-| ⏳ | [5.6.3 Guided Hacking — Rexir's Windows Internals](./06-windows-and-game-hacking/03-gh-windows-internals/README.md) | 0 / 11 | [原链接](https://www.youtube.com/playlist?list=PLt9cUwGw6CYF6Kj19mBZpfhQPsRIC5vGl) |
-| ⏳ | [5.6.4 Guided Hacking — DLL Injection 进程注入与内存操作](./06-windows-and-game-hacking/04-gh-dll-injection/README.md) | 0 / 10 | [原链接](https://www.youtube.com/playlist?list=PLImnJ48zGs7M) |
-| ⏳ | [5.6.5 Guided Hacking — Binary Exploit Development](./06-windows-and-game-hacking/05-gh-binary-exploit-dev/README.md) | 0 / 11 | [原链接](https://www.youtube.com/playlist?list=PLt9cUwGw6CYEmxx_3z1d-uT9zdEd58yOq) |
+| ✅ | [5.6.1 Guided Hacking — Game Hacking 100 入门主线](./06-windows-and-game-hacking/01-gh-game-hacking-100/README.md) | 9 / 9 | [原链接](https://www.youtube.com/playlist?list=PLt9cUwGw6CYHfDY-vj1AFxfWCd5r9bPd4) |
+| ✅ | [5.6.2 Guided Hacking — Reverse Engineering 核心专题（已去重）](./06-windows-and-game-hacking/02-gh-reverse-engineering/README.md) | 10 / 10 | [原链接](https://www.youtube.com/playlist?list=PLGEEAO6lKluw) |
+| ✅ | [5.6.3 Guided Hacking — Rexir's Windows Internals](./06-windows-and-game-hacking/03-gh-windows-internals/README.md) | 11 / 11 | [原链接](https://www.youtube.com/playlist?list=PLt9cUwGw6CYF6Kj19mBZpfhQPsRIC5vGl) |
+| ✅ | [5.6.4 Guided Hacking — DLL Injection 进程注入与内存操作](./06-windows-and-game-hacking/04-gh-dll-injection/README.md) | 10 / 10 | [原链接](https://www.youtube.com/playlist?list=PLImnJ48zGs7M) |
+| ✅ | [5.6.5 Guided Hacking — Binary Exploit Development](./06-windows-and-game-hacking/05-gh-binary-exploit-dev/README.md) | 11 / 11 | [原链接](https://www.youtube.com/playlist?list=PLt9cUwGw6CYEmxx_3z1d-uT9zdEd58yOq) |
