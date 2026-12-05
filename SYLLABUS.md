@@ -1,6 +1,6 @@
 # 全量课表总索引（SYLLABUS）
 
-> [返回总览](./README.md) ｜ 全库共计 **602 篇**，当前已完成 **373 篇**。可使用浏览器 `Ctrl+F` 快速检索任意课程或知识点。
+> [返回总览](./README.md) ｜ 全库共计 **602 篇**，当前已完成 **418 篇**。可使用浏览器 `Ctrl+F` 快速检索任意课程或知识点。
 
 ## 阶段 0：通用打底——Python、计算机通识与 Linux（35 / 35）
 
@@ -360,7 +360,7 @@
 | :---: | :--- | :---: | :--- | :---: |
 | 01 | 合法靶场通关手册：picoCTF、pwn.college 与 crackmes.one 刷题路线 | 实战导学 | ✅ [阅读](./stage-04-static-dynamic-practice/06-practice-platforms-guide/01-practice-platforms-playbook.md) | [直达](https://picoctf.org) |
 
-## 阶段 5：细分方向进阶（6 大方向全深度展开）（110 / 278）
+## 阶段 5：细分方向进阶（6 大方向全深度展开）（155 / 278）
 
 ### 5.1.1 OALabs — 安全分析实验室搭建 & IDA Free 入门（2 / 2）
 
@@ -502,55 +502,55 @@
 | 01 | 利用 CryptDecrypt 与 RtlDecompressBuffer 快速脱壳 | 11:39 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/06-oalabs-unpacking-highlights/01-fast-unpacking-cryptdecrypt-rtldecompressbuffer.md) | [直达](https://www.youtube.com/watch?v=2zYokTkzIC8) |
 | 02 | 单断点快速脱壳进程注入类恶意样本 | 3:29 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/06-oalabs-unpacking-highlights/02-unpacking-process-injection-single-breakpoint.md) | [直达](https://www.youtube.com/watch?v=Min6DWTHDBw) |
 
-### 5.1.7 John Hammond — Malware 恶意软件分析专题合集（0 / 45）
+### 5.1.7 John Hammond — Malware 恶意软件分析专题合集（45 / 45）
 
 | # | 课节 | 时长/范围 | 文档 | 原链接 |
 | :---: | :--- | :---: | :--- | :---: |
-| 01 | Godot Game Used As Malware | 20:13 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=fV-pTu5T59M&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=1) |
-| 02 | Hackers Use Github For Malware | 20:44 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=0wduZ3nO848&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=2) |
-| 03 | Government Unveils Malware Analysis Tool, But... | 5:18 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=m9uHDNVmqSk&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=3) |
-| 04 | How Hackers Can Hide PowerShell in Environment Variables | 25:26 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=8CiNx4nNqQ0&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=4) |
-| 05 | Hackers Hide with Clever Alternate Data Streams | 38:39 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=5Bxl6mVSLEk&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=5) |
-| 06 | Malware Analysis & Threat Intel: UAC Bypasses | 33:00 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=LKR8cdfKeGw&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=6) |
-| 07 | Hackers Can Phish with PLAINTEXT QR Codes | 25:27 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=cG8Uq2VESfM&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=7) |
-| 08 | Don't Use CyberChef. Use This Instead. | 35:28 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=e_3mVy1hP-U&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=8) |
-| 09 | Can a PDF File be Malware? | 22:26 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=TP4n8fBl6DA&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=9) |
-| 10 | I Made Malware In Under 20 Minutes | 19:44 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=YdfEOUJ12uM&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=10) |
-| 11 | Free Coding Tool Distributes Malware | 42:12 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=xoOfxz5w-p0&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=11) |
-| 12 | Notepad.exe Will Snitch On You (full coding project) | 53:30 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=zSSBbv2fc2s&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=12) |
-| 13 | Malware Analysis Made Easy: Cloud Investigations | 13:48 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=ddwhVIGjp4Q&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=13) |
-| 14 | PikaBot Malware Analysis: Debugging in Visual Studio | 38:08 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=k2rH0ISuMwE&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=14) |
-| 15 | Make Malware Analysis FASTER with Binary Emulation | 58:05 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=b5-oTMcBJQ0&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=15) |
-| 16 | i BACKDOORED a Desktop Shortcut (to run malware) | 13:58 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=RLtMxN5q_cQ&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=16) |
-| 17 | Writing Custom Malware: Import Address Table Hooking | 48:52 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=g4RaCFXUqhQ&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=17) |
-| 18 | How Hackers Hide From Memory Scanners | 21:11 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=WYuhJzngfVc&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=18) |
-| 19 | Detect Hackers & Malware on your Computer (literally for free) | 16:38 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=R3fFzYXKn3c&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=19) |
-| 20 | How Hackers Exploit Vulnerable Drivers | 23:58 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=ELVdDwvELKY&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=20) |
-| 21 | Hackers Are Exploiting Critical Vulnerabilities in File Transfer Software | 21:29 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=fw2Om51CsNc&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=21) |
-| 22 | Is this Spyware? Telegram Data Exfiltration - DELETE | 26:34 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=QpCuOxSpnt4&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=22) |
-| 23 | Fake OnlyFans MALWARE: Remcos Infostealer VBScript Stager | 17:22 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=YAaTed3FyZI&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=23) |
-| 24 | Raspberry Pi Malware uses IRC Remote Access Trojan (RAT) | 22:59 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=DmJSLGaJBiw&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=24) |
-| 25 | Unraveling Discord Token Stealer (python MALWARE) | 19:04 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=XZj87tKIlik&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=25) |
-| 26 | Strange File in Downloads Folder? Gootloader Malware Analysis | 30:20 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=zBt6uEuMOd4&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=26) |
-| 27 | Internet Explorer Forced to Run Malware | 16:30 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=PuNgf29Gn8o&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=27) |
-| 28 | Fake OBS Studio Hack Targeting YouTubers | 31:19 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=jXrSSq1D0e8&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=28) |
-| 29 | Unraveling the IcedID Malware Stager & Phishing Email | 33:34 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=btHQYWoG3nU&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=29) |
-| 30 | Unraveling a REMOTE ACCESS TROJAN (VBScript Deobfuscation) | 31:20 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=4NpkkhWRm_0&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=30) |
-| 31 | Uncovering NETWIRE Malware - Discovery & Deobfuscation | 59:46 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=TeQdZxP0RYY&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=31) |
-| 32 | KOVTER Malware Analysis - Fileless Persistence in Registry | 1:28:14 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=DXlqAH1IV6A&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=32) |
-| 33 | TARGETED Phishing - Fake Outlook Password Harvester | 47:09 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=YWarpd4G5YM&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=33) |
-| 34 | Information Stealer - Malware Analysis (PowerShell to .NET) | 47:56 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=MJBKxs8UnFE&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=34) |
-| 35 | HTA JScript to PowerShell - Novter Malware Analysis | 1:24:19 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=bKRNH8vO67g&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=35) |
-| 36 | $2 MILLION DOLLARS STOLEN in Bitcoin/Ethereum - JScript Malware Analysis | 59:28 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=k-nFdF5FEwA&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=36) |
-| 37 | Rick & Morty MALWARE!? - sLoad - PowerShell & VBScript | 30:31 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=SRfmBaZeVSQ&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=37) |
-| 38 | VBScript & ILSpy Analysis of a RAT | 1:05:19 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=44Yr_E_xAwg&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=38) |
-| 39 | Cryptocoin Miner - Unpeeling Lemon Duck Malware | 1:01:02 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=D3ynyQV0LLY&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=39) |
-| 40 | Discord Malware - "i hacked MYSELF??" | 58:21 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=s3wS1Dd3FFs&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=40) |
-| 41 | HAFNIUM - Post-Exploitation Analysis from Microsoft Exchange | 1:18:33 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=rn-6t7OygGk&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=41) |
-| 42 | Mozi Malware - Finding Breadcrumbs... | 50:16 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=cDFO_MRlg3M&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=42) |
-| 43 | FAKE Antivirus? Malware Analysis of Decoy 'kaspersky.exe' | 1:28:19 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=Suh_7YXlWpE&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=43) |
-| 44 | Is THIS a VIRUS? Finding a Remcos RAT - Malware Analysis | 1:12:12 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=mhOWdH2zwMk&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=44) |
-| 45 | MALWARE ANALYSIS - VBScript Decoding & Deobfuscating | 42:23 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=3Q9-X_NRlJc&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=45) |
+| 01 | Godot Game Used As Malware | 20:13 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/01-godot-game-used-as-malware.md) | [直达](https://www.youtube.com/watch?v=fV-pTu5T59M&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=1) |
+| 02 | Hackers Use Github For Malware | 20:44 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/02-hackers-use-github-for-malware.md) | [直达](https://www.youtube.com/watch?v=0wduZ3nO848&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=2) |
+| 03 | Government Unveils Malware Analysis Tool, But... | 5:18 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/03-government-unveils-malware-analysis-tool-but.md) | [直达](https://www.youtube.com/watch?v=m9uHDNVmqSk&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=3) |
+| 04 | How Hackers Can Hide PowerShell in Environment Variables | 25:26 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/04-how-hackers-can-hide-powershell-in-environment-variables.md) | [直达](https://www.youtube.com/watch?v=8CiNx4nNqQ0&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=4) |
+| 05 | Hackers Hide with Clever Alternate Data Streams | 38:39 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/05-hackers-hide-with-clever-alternate-data-streams.md) | [直达](https://www.youtube.com/watch?v=5Bxl6mVSLEk&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=5) |
+| 06 | Malware Analysis & Threat Intel: UAC Bypasses | 33:00 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/06-malware-analysis-and-threat-intel-uac-bypasses.md) | [直达](https://www.youtube.com/watch?v=LKR8cdfKeGw&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=6) |
+| 07 | Hackers Can Phish with PLAINTEXT QR Codes | 25:27 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/07-hackers-can-phish-with-plaintext-qr-codes.md) | [直达](https://www.youtube.com/watch?v=cG8Uq2VESfM&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=7) |
+| 08 | Don't Use CyberChef. Use This Instead. | 35:28 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/08-don-t-use-cyberchef-use-this-instead.md) | [直达](https://www.youtube.com/watch?v=e_3mVy1hP-U&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=8) |
+| 09 | Can a PDF File be Malware? | 22:26 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/09-can-a-pdf-file-be-malware.md) | [直达](https://www.youtube.com/watch?v=TP4n8fBl6DA&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=9) |
+| 10 | I Made Malware In Under 20 Minutes | 19:44 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/10-i-made-malware-in-under-20-minutes.md) | [直达](https://www.youtube.com/watch?v=YdfEOUJ12uM&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=10) |
+| 11 | Free Coding Tool Distributes Malware | 42:12 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/11-free-coding-tool-distributes-malware.md) | [直达](https://www.youtube.com/watch?v=xoOfxz5w-p0&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=11) |
+| 12 | Notepad.exe Will Snitch On You (full coding project) | 53:30 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/12-notepad-exe-will-snitch-on-you-full-coding-project.md) | [直达](https://www.youtube.com/watch?v=zSSBbv2fc2s&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=12) |
+| 13 | Malware Analysis Made Easy: Cloud Investigations | 13:48 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/13-malware-analysis-made-easy-cloud-investigations.md) | [直达](https://www.youtube.com/watch?v=ddwhVIGjp4Q&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=13) |
+| 14 | PikaBot Malware Analysis: Debugging in Visual Studio | 38:08 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/14-pikabot-malware-analysis-debugging-in-visual-studio.md) | [直达](https://www.youtube.com/watch?v=k2rH0ISuMwE&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=14) |
+| 15 | Make Malware Analysis FASTER with Binary Emulation | 58:05 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/15-make-malware-analysis-faster-with-binary-emulation.md) | [直达](https://www.youtube.com/watch?v=b5-oTMcBJQ0&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=15) |
+| 16 | i BACKDOORED a Desktop Shortcut (to run malware) | 13:58 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/16-i-backdoored-a-desktop-shortcut-to-run-malware.md) | [直达](https://www.youtube.com/watch?v=RLtMxN5q_cQ&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=16) |
+| 17 | Writing Custom Malware: Import Address Table Hooking | 48:52 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/17-writing-custom-malware-import-address-table-hooking.md) | [直达](https://www.youtube.com/watch?v=g4RaCFXUqhQ&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=17) |
+| 18 | How Hackers Hide From Memory Scanners | 21:11 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/18-how-hackers-hide-from-memory-scanners.md) | [直达](https://www.youtube.com/watch?v=WYuhJzngfVc&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=18) |
+| 19 | Detect Hackers & Malware on your Computer (literally for free) | 16:38 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/19-detect-hackers-and-malware-on-your-computer-literally-for.md) | [直达](https://www.youtube.com/watch?v=R3fFzYXKn3c&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=19) |
+| 20 | How Hackers Exploit Vulnerable Drivers | 23:58 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/20-how-hackers-exploit-vulnerable-drivers.md) | [直达](https://www.youtube.com/watch?v=ELVdDwvELKY&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=20) |
+| 21 | Hackers Are Exploiting Critical Vulnerabilities in File Transfer Software | 21:29 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/21-hackers-are-exploiting-critical-vulnerabilities-in-file-tr.md) | [直达](https://www.youtube.com/watch?v=fw2Om51CsNc&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=21) |
+| 22 | Is this Spyware? Telegram Data Exfiltration - DELETE | 26:34 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/22-is-this-spyware-telegram-data-exfiltration-delete.md) | [直达](https://www.youtube.com/watch?v=QpCuOxSpnt4&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=22) |
+| 23 | Fake OnlyFans MALWARE: Remcos Infostealer VBScript Stager | 17:22 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/23-fake-onlyfans-malware-remcos-infostealer-vbscript-stager.md) | [直达](https://www.youtube.com/watch?v=YAaTed3FyZI&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=23) |
+| 24 | Raspberry Pi Malware uses IRC Remote Access Trojan (RAT) | 22:59 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/24-raspberry-pi-malware-uses-irc-remote-access-trojan-rat.md) | [直达](https://www.youtube.com/watch?v=DmJSLGaJBiw&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=24) |
+| 25 | Unraveling Discord Token Stealer (python MALWARE) | 19:04 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/25-unraveling-discord-token-stealer-python-malware.md) | [直达](https://www.youtube.com/watch?v=XZj87tKIlik&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=25) |
+| 26 | Strange File in Downloads Folder? Gootloader Malware Analysis | 30:20 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/26-strange-file-in-downloads-folder-gootloader-malware-analys.md) | [直达](https://www.youtube.com/watch?v=zBt6uEuMOd4&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=26) |
+| 27 | Internet Explorer Forced to Run Malware | 16:30 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/27-internet-explorer-forced-to-run-malware.md) | [直达](https://www.youtube.com/watch?v=PuNgf29Gn8o&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=27) |
+| 28 | Fake OBS Studio Hack Targeting YouTubers | 31:19 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/28-fake-obs-studio-hack-targeting-youtubers.md) | [直达](https://www.youtube.com/watch?v=jXrSSq1D0e8&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=28) |
+| 29 | Unraveling the IcedID Malware Stager & Phishing Email | 33:34 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/29-unraveling-the-icedid-malware-stager-and-phishing-email.md) | [直达](https://www.youtube.com/watch?v=btHQYWoG3nU&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=29) |
+| 30 | Unraveling a REMOTE ACCESS TROJAN (VBScript Deobfuscation) | 31:20 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/30-unraveling-a-remote-access-trojan-vbscript-deobfuscation.md) | [直达](https://www.youtube.com/watch?v=4NpkkhWRm_0&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=30) |
+| 31 | Uncovering NETWIRE Malware - Discovery & Deobfuscation | 59:46 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/31-uncovering-netwire-malware-discovery-and-deobfuscation.md) | [直达](https://www.youtube.com/watch?v=TeQdZxP0RYY&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=31) |
+| 32 | KOVTER Malware Analysis - Fileless Persistence in Registry | 1:28:14 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/32-kovter-malware-analysis-fileless-persistence-in-registry.md) | [直达](https://www.youtube.com/watch?v=DXlqAH1IV6A&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=32) |
+| 33 | TARGETED Phishing - Fake Outlook Password Harvester | 47:09 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/33-targeted-phishing-fake-outlook-password-harvester.md) | [直达](https://www.youtube.com/watch?v=YWarpd4G5YM&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=33) |
+| 34 | Information Stealer - Malware Analysis (PowerShell to .NET) | 47:56 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/34-information-stealer-malware-analysis-powershell-to-net.md) | [直达](https://www.youtube.com/watch?v=MJBKxs8UnFE&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=34) |
+| 35 | HTA JScript to PowerShell - Novter Malware Analysis | 1:24:19 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/35-hta-jscript-to-powershell-novter-malware-analysis.md) | [直达](https://www.youtube.com/watch?v=bKRNH8vO67g&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=35) |
+| 36 | $2 MILLION DOLLARS STOLEN in Bitcoin/Ethereum - JScript Malware Analysis | 59:28 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/36-2-million-dollars-stolen-in-bitcoin-ethereum-jscript-malwa.md) | [直达](https://www.youtube.com/watch?v=k-nFdF5FEwA&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=36) |
+| 37 | Rick & Morty MALWARE!? - sLoad - PowerShell & VBScript | 30:31 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/37-rick-and-morty-malware-sload-powershell-and-vbscript.md) | [直达](https://www.youtube.com/watch?v=SRfmBaZeVSQ&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=37) |
+| 38 | VBScript & ILSpy Analysis of a RAT | 1:05:19 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/38-vbscript-and-ilspy-analysis-of-a-rat.md) | [直达](https://www.youtube.com/watch?v=44Yr_E_xAwg&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=38) |
+| 39 | Cryptocoin Miner - Unpeeling Lemon Duck Malware | 1:01:02 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/39-cryptocoin-miner-unpeeling-lemon-duck-malware.md) | [直达](https://www.youtube.com/watch?v=D3ynyQV0LLY&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=39) |
+| 40 | Discord Malware - "i hacked MYSELF??" | 58:21 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/40-discord-malware-i-hacked-myself.md) | [直达](https://www.youtube.com/watch?v=s3wS1Dd3FFs&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=40) |
+| 41 | HAFNIUM - Post-Exploitation Analysis from Microsoft Exchange | 1:18:33 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/41-hafnium-post-exploitation-analysis-from-microsoft-exchange.md) | [直达](https://www.youtube.com/watch?v=rn-6t7OygGk&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=41) |
+| 42 | Mozi Malware - Finding Breadcrumbs... | 50:16 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/42-mozi-malware-finding-breadcrumbs.md) | [直达](https://www.youtube.com/watch?v=cDFO_MRlg3M&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=42) |
+| 43 | FAKE Antivirus? Malware Analysis of Decoy 'kaspersky.exe' | 1:28:19 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/43-fake-antivirus-malware-analysis-of-decoy-kaspersky-exe.md) | [直达](https://www.youtube.com/watch?v=Suh_7YXlWpE&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=43) |
+| 44 | Is THIS a VIRUS? Finding a Remcos RAT - Malware Analysis | 1:12:12 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/44-is-this-a-virus-finding-a-remcos-rat-malware-analysis.md) | [直达](https://www.youtube.com/watch?v=mhOWdH2zwMk&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=44) |
+| 45 | MALWARE ANALYSIS - VBScript Decoding & Deobfuscating | 42:23 | ✅ [阅读](./stage-05-specializations/01-malware-analysis/07-john-hammond-malware/45-malware-analysis-vbscript-decoding-and-deobfuscating.md) | [直达](https://www.youtube.com/watch?v=3Q9-X_NRlJc&list=PL1H1sBF1VAKWMn_3QPddayIypbbITTGZv&index=45) |
 
 ### 5.2.1 LaurieWired — Linux 恶意样本分析（[RE]lax Linux）（0 / 4）
 
