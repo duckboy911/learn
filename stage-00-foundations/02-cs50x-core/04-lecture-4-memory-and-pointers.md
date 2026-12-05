@@ -1,8 +1,10 @@
 # Lecture 4：十六进制、内存地址、指针、malloc/free 与栈堆布局
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.2 计算机底层通识（CS50x 核心 4 讲）](./README.md) › 第 4 / 4 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.2 计算机底层通识 — Harvard CS50x（核心前 4 讲）](./README.md)（第 4 / 4 课） |
 > | **原视频 / 课程链接** | [Lecture 4 - Memory（08:37:55–11:03:17）](https://www.youtube.com/watch?v=8mAITcNt710&t=31075s) |
 > | **官方参考资料** | [CS50x 2021 Lecture 4 Notes](https://cs50.harvard.edu/x/2021/notes/4/) ｜ [CS50x 官网](https://cs50.harvard.edu/x/) |
@@ -1234,6 +1236,12 @@ Type : Linux ELF Executable
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[03 Lecture 2：编译四阶段、调试、数组、字符串与命令行参数](./03-lecture-2-arrays-and-compiling.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：无（已学完本课程，[返回阶段 0 目录](../README.md)）
+> ⬅️ 上一课：[编译四阶段、调试、数组、字符串与命令行参数](./03-lecture-2-arrays-and-compiling.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一站：[主线推荐下一站](../03-linux-luminarium/01-video-linux-luminarium-1-the-command-line.md)
+
+> [!TIP]
+> **🧭 恭喜通关 0.2 计算机底层通识（CS50x 核心 4 讲）！**
+>
+> - **主线推荐下一站**：[进入 **0.3 Linux 命令行实操（Linux Luminarium）**，练熟终端与权限操作](../03-linux-luminarium/01-video-linux-luminarium-1-the-command-line.md)

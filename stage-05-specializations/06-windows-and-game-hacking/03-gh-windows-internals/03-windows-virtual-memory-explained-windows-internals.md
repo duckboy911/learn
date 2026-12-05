@@ -1,5 +1,7 @@
 # Windows 虚拟内存原理解析（Windows Virtual Memory Explained - Windows Internals）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.2 Windows 系统底层机制（Windows Internals）](./README.md) › 第 3 / 11 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -543,4 +545,7 @@ $ python3 paging_sim.py
 
 </details>
 
-> ⬅️ 上一课：[02 Windows Internals - Special Process Types Explained](./02-windows-internals-special-process-types-explained.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[04 x64 Virtual Address Translation For God Tier Programmers](./04-x64-virtual-address-translation-for-god-tier-programmers.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[Windows 特殊进程类型深度解析：PP/PPL、Minimal、Pico 与 T…](./02-windows-internals-special-process-types-explained.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[x64 虚拟地址转换深度剖析：多级页表与硬件寻址机制](./04-x64-virtual-address-translation-for-god-tier-programmers.md)

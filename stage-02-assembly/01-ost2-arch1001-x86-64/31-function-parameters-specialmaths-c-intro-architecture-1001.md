@@ -1,5 +1,7 @@
 # 第 31 课：函数参数实战与 `LEA` “特殊算术”导入（Function Parameters: SpecialMaths.c Intro）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 31 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -493,6 +495,7 @@ lea eax, [rsi + rdx*2 + 0x3]
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[30 Function Parameters: Mystery Listery 1 Solved - Architecture 1001: x86-64 Assembly](./30-function-parameters-mystery-listery-1-solved-architecture.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[32 Function Parameters: SpecialMaths.c Explanation - Architecture 1001: x86-64 Assembly](./32-function-parameters-specialmaths-c-explanation-architectur.md)
+> ⬅️ 上一课：[悬疑清单 #1 终极揭秘：为什么空 `main()` 也要 `sub rsp, 28…](./30-function-parameters-mystery-listery-1-solved-architecture.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[`SpecialMaths.c` 逐行汇编拆解与 `LEA` 硬件行为实证](./32-function-parameters-specialmaths-c-explanation-architectur.md)

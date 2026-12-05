@@ -1,5 +1,7 @@
 # 第 4 课：从 Linux（ELF / GDB）到 Windows（PE / x64dbg）逆向分析心智迁移实战（Bridging Linux ELF/GDB to Windows PE/x64dbg Analysis Workflow）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.5 Windows PE / WinAPI / x64dbg 过渡](./README.md) › 第 4 / 4 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -514,4 +516,12 @@ if __name__ == "__main__":
 
 </details>
 
-> ⬅️ 上一课：[03 第 3 课：x64dbg 实战入门——界面布局、API 断点、内存补丁与 Scylla 脱壳转储](./03-x64dbg-quickstart-breakpoints-and-dumping.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：无（已学完本课程，[返回阶段目录](../README.md)）
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[x64dbg 实战入门——界面布局、API 断点、内存补丁与 Scylla 脱壳转储](./03-x64dbg-quickstart-breakpoints-and-dumping.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一站：[主线推荐下一站](../06-practice-platforms-guide/01-practice-platforms-playbook.md)
+
+> [!TIP]
+> **🧭 本模块已完成！**
+>
+> - **主线推荐下一站**：[查看 **4.6 合法公开靶场刷题手册**，规划实战刷题节奏](../06-practice-platforms-guide/01-practice-platforms-playbook.md)

@@ -1,5 +1,7 @@
 # 第 54 课：ThereWillBe0xb100d.c 导入——编译器“隐式刷栈”、0xCCCCCCCC 栈投毒与 REP STOS 全宽度精讲（Cool Instructions: REP STOS: ThereWillBe0xb100d.c Intro）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 54 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -489,6 +491,7 @@ gcc -Os -fno-stack-protector -mno-red-zone -ftrivial-auto-var-init=zero /tmp/the
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[53 Cool Instructions: REP STOS: ArrayLocalVariable2.c Explanation - Architecture 1001: x86-64 Assembly](./53-cool-instructions-rep-stos-arraylocalvariable2-c-explanati.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[55 Cool Instructions: REP STOS: ThereWillBe0xb100d.c Explanation 1 - Architecture 1001: x86-64 Assembly](./55-cool-instructions-rep-stos-therewillbe0xb100d-c-explanatio.md)
+> ⬅️ 上一课：[ArrayLocalVariable2.c 逐行反汇编详解](./53-cool-instructions-rep-stos-arraylocalvariable2-c-explanati.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[ThereWillBe0xb100d.c 拆解（一）—— REP STOS 栈初始化…](./55-cool-instructions-rep-stos-therewillbe0xb100d-c-explanatio.md)

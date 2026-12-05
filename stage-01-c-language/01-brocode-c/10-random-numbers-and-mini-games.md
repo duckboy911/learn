@@ -1,5 +1,7 @@
 # 第 10 课：伪随机数机制与控制台交互小程序（Random Numbers, Number Guessing Game & Quiz Game）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 1](../README.md) › [1.1 C 语言指针、堆内存与过关实战](./README.md) › 第 10 / 15 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 1：C 语言基础（指针与内存）](../README.md) |
@@ -939,4 +941,7 @@ gcc -std=c11 -Wall -Wextra -Werror ex3_re_verify.c -o ex3_re_verify && ./ex3_re_
 
 </details>
 
-> ⬅️ 上一课：[09 第 9 课：结构体（struct）、typedef、结构体数组与枚举（enum）](./09-structs-typedef-and-enums.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[11 第 11 课：位运算（AND / OR / XOR / 位移）——逆向加密基础](./11-bitwise-operators.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[结构体（struct）、typedef、结构体数组与枚举（enum）](./09-structs-typedef-and-enums.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[位运算（AND / OR / XOR / 位移）——逆向加密基础](./11-bitwise-operators.md)

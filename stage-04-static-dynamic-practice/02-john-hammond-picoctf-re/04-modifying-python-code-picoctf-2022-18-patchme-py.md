@@ -1,5 +1,7 @@
 # Python 源码逆向与打补丁实战：拆解 XOR 解密与跳过验证逻辑（Modifying Python Code — PicoCTF 2022 #18 'patchme.py'）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.2 CTF 逆向实战入门（PicoCTF RE）](./README.md) › 第 4 / 10 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -561,6 +563,7 @@ With real key                     : 'LAB_OK{key_derived_cannot_simply_patch}\n'
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[03 Intro to Debugging w/ GDB (PicoCTF 2022 #11 'gdb-test-drive')](./03-intro-to-debugging-w-gdb-picoctf-2022-11-gdb-test-drive.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[05 Java Code & Base64 Encoding (PicoCTF 2022 #21 'safe-opener')](./05-java-code-and-base64-encoding-picoctf-2022-21-safe-opener.md)
+> ⬅️ 上一课：[GDB 动态调试实战入门：用断点与跳转改写程序控制流](./03-intro-to-debugging-w-gdb-picoctf-2022-11-gdb-test-drive.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Java 源码静态阅读与 Base64 编码原理](./05-java-code-and-base64-encoding-picoctf-2022-21-safe-opener.md)

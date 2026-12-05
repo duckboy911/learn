@@ -1,5 +1,7 @@
 # angr Hook 机制与 SimProcedure 深度解析：拦截、跳过与自定义函数建模（OST2 RE3201 — 04 SymMem 03 hooks）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.3.2 符号执行与自动化逆向（Z3 / angr）](./README.md) › 第 15 / 22 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -453,4 +455,7 @@ assert bytes(t ^ (0x41 + i) for i, t in enumerate(target)) == b"HOOK2026"
 
 </details>
 
-> ⬅️ 上一课：[14 RE3201 04 SymMem 02 moon](./14-re3201-04-symmem-02-moon.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[16 RE3201 05 bomb 01 phase01](./16-re3201-05-bomb-01-phase01.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[符号内存实战拆解：复杂二进制校验与状态注入全流程](./14-re3201-04-symmem-02-moon.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Binary Bomb 实战（一）：用 angr blank_state 自动化拆解…](./16-re3201-05-bomb-01-phase01.md)

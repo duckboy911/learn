@@ -1,5 +1,7 @@
 # 拆解与逆向任天堂 Game & Watch：STM32H7B0 架构、SPI Flash 与 AES-CTR 剖析（Hacking the Nintendo Game and Watch）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.5.3 Game & Watch 芯片固件提取（5 集）](./README.md) › 第 1 / 5 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -478,4 +480,7 @@ print("密钥流重用导致直接恢复分区 B 明文:", recovered_p_b)
 
 </details>
 
-> ⬅️ 上一课：无（本课为第一课，[返回阶段目录](../../README.md)） ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[02 DOOM on the Game and Watch](./02-doom-on-the-game-and-watch.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：本课起点（[查看通关向导](../../../LEARNING-PATH.md)） ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[在 Game & Watch 上移植 DOOM：STM32H7B0 裸机内存工程与…](./02-doom-on-the-game-and-watch.md)

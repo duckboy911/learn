@@ -1,5 +1,7 @@
 # 合法靶场通关手册：picoCTF、pwn.college 与 crackmes.one 刷题路线（Hands-On Practice Playbook: picoCTF, pwn.college & crackmes.one）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.6 合法公开靶场刷题手册](./README.md) › 第 1 / 1 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -767,6 +769,17 @@ int check_serial(const char *input) {
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：无（本课为第一课，[返回阶段目录](../README.md)） ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：无（已学完本课程，[返回阶段目录](../README.md)）
+> ⬅️ 上一课：本课起点（[查看通关向导](../../LEARNING-PATH.md)） ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一站：[5.1 恶意软件分析 & 脱壳](../../stage-05-specializations/01-malware-analysis/01-oalabs-setup-and-ida/01-reverse-engineering-lab-setup.md)
+
+> [!TIP]
+> **🧭 🏆 恭喜完成前 4 阶段全部主线！现在请按兴趣从【阶段 5 六大细分方向】中择一深挖（切忌贪多全开）：**
+>
+> - **5.1 恶意软件分析 & 脱壳**：[从搭建隔离分析室与 IDA Free 入门开始](../../stage-05-specializations/01-malware-analysis/01-oalabs-setup-and-ida/01-reverse-engineering-lab-setup.md)
+> - **5.2 多平台现代样本（Linux/Android/Frida）**：[从 BPFDoor Linux 样本与 Android Banker 起步](../../stage-05-specializations/02-multiplatform-malware/01-lauriewired-linux-malware/01-linux-backdoor-deep-dive-part-1.md)
+> - **5.3 现代 C++ 逆向与 Z3/angr 符号执行**：[从 C++ 对象布局与虚表识别起步](../../stage-05-specializations/03-cpp-and-symbolic/01-ost2-re3011-cpp/01-re3011-00-01-about-the-class.md)
+> - **5.4 二进制漏洞挖掘（Pwn）**：[从 pwn.college Program Security 起步（可搭配回看 LiveOverflow #21–#59）](../../stage-05-specializations/04-binary-exploitation-pwn/01-pwncollege-program-security/01-video-program-security-memory-corruption-tips.md)
+> - **5.5 硬件与嵌入式固件逆向**：[从嵌入式串口/固件提取与 Game Boy 起步](../../stage-05-specializations/05-hardware-and-firmware/01-stacksmashing-embedded-iot/01-iot-security-backdooring-a-smart-camera-by-creating-a-mali.md)
+> - **5.6 Windows 底层与游戏逆向**：[从内存扫描入门与 Windows Internals 起步](../../stage-05-specializations/06-windows-and-game-hacking/01-gh-game-hacking-100/01-game-hacking-100-tutorial-series-introduction.md)

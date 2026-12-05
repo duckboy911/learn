@@ -1,5 +1,7 @@
 # 为什么 MissingNo. 会让第 6 格物品翻倍？动态观察点、GhidraBoy 与越界写入全链路逆向（Why MissingNo Multiplies Items!）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.5.2 Game Boy 底层 ROM 与硬件机制（8 集）](./README.md) › 第 6 / 8 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -588,6 +590,7 @@ for dex, mask_desc in slot6_id_triggers:
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[05 Exploring the Mew Glitch](./05-exploring-the-mew-glitch.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[07 Online Multiplayer on the Game Boy](./07-online-multiplayer-on-the-game-boy.md)
+> ⬅️ 上一课：[深入拆解《宝可梦》梦幻 Bug：状态机竞态、WRAM 复用与类型混淆逆向](./05-exploring-the-mew-glitch.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[将 1989 年 Game Boy 俄罗斯方块接入互联网：串行联机协议逆向与 Web…](./07-online-multiplayer-on-the-game-boy.md)

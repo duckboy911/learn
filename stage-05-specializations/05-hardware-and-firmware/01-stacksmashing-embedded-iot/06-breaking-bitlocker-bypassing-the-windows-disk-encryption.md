@@ -1,5 +1,7 @@
 # TPM 总线信任边界与 BitLocker 磁盘加密防御原理（Breaking Bitlocker - Bypassing the Windows Disk Encryption）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.5.1 嵌入式与 IoT 固件逆向（6 集）](./README.md) › 第 6 / 6 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -302,4 +304,12 @@ if __name__ == "__main__":
 
 </details>
 
-> ⬅️ 上一课：[05 How the Game Boy Advance knew it was running a Game Boy Game | MVG](./05-how-the-game-boy-advance-knew-it-was-running-a-game-boy-ga.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：无（已学完本课程，[返回阶段目录](../../README.md)）
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[GBA 如何识别自己正在运行 Game Boy 游戏：双架构向下兼容逆向剖析](./05-how-the-game-boy-advance-knew-it-was-running-a-game-boy-ga.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一站：[推荐下一站](../02-stacksmashing-gameboy/01-hacking-the-game-boy-cartridge-protection.md)
+
+> [!TIP]
+> **🧭 嵌入式与 IoT 固件基础完成！**
+>
+> - **推荐下一站**：[进入 **5.5.2 Game Boy 底层 ROM 与硬件机制（8 课）**](../02-stacksmashing-gameboy/01-hacking-the-game-boy-cartridge-protection.md)

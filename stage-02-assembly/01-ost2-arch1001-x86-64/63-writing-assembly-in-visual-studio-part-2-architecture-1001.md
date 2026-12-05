@@ -1,5 +1,7 @@
 # 第 63 课：在 Visual Studio 中手写 x86-64 汇编（中）——MASM 外部函数、ABI 传参、双向互调与调试器实操（Writing Assembly: In Visual Studio Part 2 - Architecture 1001: x86-64 Assembly）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 63 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -628,4 +630,7 @@ swap_and_sum:
 
 </details>
 
-> ⬅️ 上一课：[62 Writing Assembly: In Visual Studio Part 1 - Architecture 1001: x86-64 Assembly](./62-writing-assembly-in-visual-studio-part-1-architecture-1001.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[64 Writing Assembly: In Visual Studio Part 3 - Architecture 1001: x86-64 Assembly](./64-writing-assembly-in-visual-studio-part-3-architecture-1001.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[在 Visual Studio 中编写 x64 汇编（上）](./62-writing-assembly-in-visual-studio-part-1-architecture-1001.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[在 Visual Studio 中手写 x86-64 汇编（下）](./64-writing-assembly-in-visual-studio-part-3-architecture-1001.md)

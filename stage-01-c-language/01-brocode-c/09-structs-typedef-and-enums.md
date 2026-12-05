@@ -1,5 +1,7 @@
 # 第 9 课：结构体（struct）、typedef、结构体数组与枚举（enum）（Structs, Typedef, Array of Structs & Enums）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 1](../README.md) › [1.1 C 语言指针、堆内存与过关实战](./README.md) › 第 9 / 15 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 1：C 语言基础（指针与内存）](../README.md) |
@@ -881,4 +883,7 @@ typedef struct {
 
 </details>
 
-> ⬅️ 上一课：[08 第 8 课：变量交换与数组排序实战](./08-swapping-and-sorting-arrays.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[10 第 10 课：伪随机数机制与控制台交互小程序](./10-random-numbers-and-mini-games.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[变量交换与数组排序实战](./08-swapping-and-sorting-arrays.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[伪随机数机制与控制台交互小程序](./10-random-numbers-and-mini-games.md)

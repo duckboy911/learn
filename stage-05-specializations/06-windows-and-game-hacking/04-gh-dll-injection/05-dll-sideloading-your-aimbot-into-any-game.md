@@ -1,5 +1,7 @@
 # Windows DLL 侧载与搜索顺序劫持原理解析（DLL Sideloading Your Aimbot into ANY Game）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.4 Windows 模块加载、注入与检测机制](./README.md) › 第 5 / 10 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -495,4 +497,7 @@ void HardenDllSearchPolicy() {
 
 </details>
 
-> ⬅️ 上一课：[04 C# DLL Injector Tutorial   C# How To Inject a DLL](./04-c-dll-injector-tutorial-c-how-to-inject-a-dll.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[06 Manual Mapping DLL Injection Tutorial 2of4](./06-manual-mapping-dll-injection-tutorial-2of4.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[C# 托管代码与 Win32 P/Invoke 互操作机理](./04-c-dll-injector-tutorial-c-how-to-inject-a-dll.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[手动映射 DLL 核心机制：基址重定位、导入表解析与内存取证](./06-manual-mapping-dll-injection-tutorial-2of4.md)

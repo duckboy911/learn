@@ -1,5 +1,7 @@
 # 工欲善其事：逆向核心工具链与 IDA / Ghidra 交互式导览（2013 Day1 P3: Intro to REing Software - Know Your Tools）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.4 经典软件逆向方法论（OST 2013）](./README.md) › 第 3 / 24 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -579,6 +581,7 @@ rm -f /tmp/tool_tour_demo.c /tmp/tool_tour_debug /tmp/tool_tour_stripped /tmp/to
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[02 2013 Day1 P2: Intro to REing Software - Refresher](./02-2013-day1-p2-intro-to-reing-software-refresher.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[04 2013 Day1 P4: Intro to REing Software - A Basic RE Algorithm](./04-2013-day1-p4-intro-to-reing-software-a-basic-re-algorithm.md)
+> ⬅️ 上一课：[逆向必备 x86 底层核心回炉复习](./02-2013-day1-p2-intro-to-reing-software-refresher.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[从盲人摸象到按图索骥：基础逆向工程算法](./04-2013-day1-p4-intro-to-reing-software-a-basic-re-algorithm.md)

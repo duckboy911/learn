@@ -1,5 +1,7 @@
 # 深入理解内存偏移、实体地址与多级指针链（How To Find Offsets, Entity Addresses & Pointers）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.3 引擎与网络封包逆向（GH RE）](./README.md) › 第 6 / 10 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -553,4 +555,7 @@ mov     ecx, DWORD PTR [rbx + rax + 0x50]
 
 </details>
 
-> ⬅️ 上一课：[05 Ziggy's KeyGenMe #0 Reverse Engineering Tutorial](./05-ziggy-s-keygenme-0-reverse-engineering-tutorial.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[07 ClassInformer Tutorial - IDA Pro Plugin for RTTI in C++](./07-classinformer-tutorial-ida-pro-plugin-for-rtti-in-ccpp.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[逆向 KeyGenMe 算法并编写 Python 算号器](./05-ziggy-s-keygenme-0-reverse-engineering-tutorial.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[ClassInformer 插件实战：用 IDA Pro 解析 C++ RTTI 还…](./07-classinformer-tutorial-ida-pro-plugin-for-rtti-in-ccpp.md)

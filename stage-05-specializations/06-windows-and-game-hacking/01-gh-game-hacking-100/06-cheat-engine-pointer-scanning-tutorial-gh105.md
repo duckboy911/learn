@@ -1,5 +1,7 @@
 # 指针扫描与多级指针链定位实战（Cheat Engine Pointer Scanning Tutorial | GH105）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.1 游戏内存分析入门（GH 100）](./README.md) › 第 6 / 9 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -555,4 +557,7 @@ uintptr_t target_addr = p3 + 0x24;                   /* 末级偏移 +0x24（不
 
 </details>
 
-> ⬅️ 上一课：[05 Ultimate Cheat Engine Tutorial – Scanning for Elusive Values Part 1 | GH104](./05-ultimate-cheat-engine-tutorial-scanning-for-elusive-values.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[07 How to Create Hotkeys & Cheat Tables In Cheat Engine | GH106](./07-how-to-create-hotkeys-and-cheat-tables-in-cheat-engine-gh1.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[扫描“不可见”与难以捉摸的数值](./05-ultimate-cheat-engine-tutorial-scanning-for-elusive-values.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[在 Cheat Engine 中构建热键与修改表：持久化调试工作流](./07-how-to-create-hotkeys-and-cheat-tables-in-cheat-engine-gh1.md)

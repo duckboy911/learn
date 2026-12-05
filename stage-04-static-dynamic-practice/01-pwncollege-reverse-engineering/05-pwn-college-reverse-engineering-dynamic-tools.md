@@ -1,5 +1,7 @@
 # pwn.college 逆向工程（五）：动态分析工具箱（pwn.college - Reverse Engineering - Dynamic Tools）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.1 系统化逆向分析（pwn.college RE）](./README.md) › 第 5 / 6 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -509,4 +511,7 @@ Enter access key: [LD_PRELOAD Hook] strcmp("test_input", "lab_dynamic_2026") -> 
 
 </details>
 
-> ⬅️ 上一课：[04 pwn.college - Reverse Engineering - Static Tools](./04-pwn-college-reverse-engineering-static-tools.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[06 pwn.college - Reverse Engineering - Real-world Applications](./06-pwn-college-reverse-engineering-real-world-applications.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[静态逆向工具链全景与实战](./04-pwn-college-reverse-engineering-static-tools.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[pwn.college 逆向工程（六）：真实世界应用场景与综合实战方法论](./06-pwn-college-reverse-engineering-real-world-applications.md)

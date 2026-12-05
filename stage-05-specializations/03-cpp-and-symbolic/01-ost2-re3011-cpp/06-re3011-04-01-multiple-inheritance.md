@@ -1,5 +1,7 @@
 # 多重继承的对象内存布局与构造函数逆向（RE3011 04 01: Multiple Inheritance）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.3.1 现代 C++ 二进制逆向（OST2 RE3011）](./README.md) › 第 6 / 9 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -595,4 +597,7 @@ sub_402100:
 
 </details>
 
-> ⬅️ 上一课：[05 RE3011 03 02 VirtualFunctionCalls](./05-re3011-03-02-virtualfunctioncalls.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[07 RE3011 04 02 Multiple Inheritance Virtual Call 1](./07-re3011-04-02-multiple-inheritance-virtual-call-1.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[虚函数调用与动态派发逆向分析](./05-re3011-03-02-virtualfunctioncalls.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[多继承虚函数调用（上）：多 vptr 布局、次级基类指针转型与虚表派发路径](./07-re3011-04-02-multiple-inheritance-virtual-call-1.md)

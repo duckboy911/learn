@@ -1,5 +1,7 @@
 # 第 2 课：变量、数据类型、格式化输出与常量（Variables, Data Types, Format Specifiers & Constants）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 1](../README.md) › [1.1 C 语言指针、堆内存与过关实战](./README.md) › 第 2 / 15 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 1：C 语言基础（指针与内存）](../README.md) |
@@ -667,4 +669,7 @@ STAGE1_CONST_OK
 
 </details>
 
-> ⬅️ 上一课：[01 第 1 课：C 语言环境搭建、编译流程与第一个程序](./01-env-setup-and-compilation.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[03 第 3 课：算术/复合赋值运算符、用户输入与数学函数](./03-operators-and-user-input.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[C 语言环境搭建、编译流程与第一个程序](./01-env-setup-and-compilation.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[算术/复合赋值运算符、用户输入与数学函数](./03-operators-and-user-input.md)

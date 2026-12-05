@@ -1,5 +1,7 @@
 # 第 6 课：字符串处理函数与循环控制（for / while / do-while / break — string functions & loops）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 1](../README.md) › [1.1 C 语言指针、堆内存与过关实战](./README.md) › 第 6 / 15 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 1：C 语言基础（指针与内存）](../README.md) |
@@ -692,4 +694,7 @@ int main(void) {
 
 </details>
 
-> ⬅️ 上一课：[05 第 5 课：函数、参数传递、返回值、三元运算符与函数原型](./05-functions-arguments-and-prototypes.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[07 第 7 课：一维数组、二维数组与字符串数组](./07-arrays-and-2d-arrays.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[函数、参数传递、返回值、三元运算符与函数原型](./05-functions-arguments-and-prototypes.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[一维数组、二维数组与字符串数组](./07-arrays-and-2d-arrays.md)

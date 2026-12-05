@@ -1,5 +1,7 @@
 # 逆向 KeyGenMe 算法并编写 Python 算号器（Ziggy's KeyGenMe #0 Reverse Engineering Tutorial）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.3 引擎与网络封包逆向（GH RE）](./README.md) › 第 5 / 10 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -435,4 +437,7 @@ Serial   : ZG-3402-F9E1
 
 </details>
 
-> ⬅️ 上一课：[04 How to Find Traceline Reverse Engineering IDA Pro Tutorial](./04-how-to-find-traceline-reverse-engineering-ida-pro-tutorial.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[06 How To Find Offsets, Entity Addresses & Pointers](./06-how-to-find-offsets-entity-addresses-and-pointers.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[3D 引擎射线检测函数的静态逆向定位：IDA Pro 逆推 TraceLine 实战](./04-how-to-find-traceline-reverse-engineering-ida-pro-tutorial.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[深入理解内存偏移、实体地址与多级指针链](./06-how-to-find-offsets-entity-addresses-and-pointers.md)

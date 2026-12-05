@@ -1,5 +1,7 @@
 # 第 51 课：MulDivExample1.c 逐行反汇编详解与乘除优化揭秘（Multiplication & Division: MulDivExample1.c Explanation）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 51 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -582,6 +584,7 @@ rm -f /tmp/test_de.c /tmp/test_de
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[50 Multiplication & Division: MulDivExample1.c Intro - Architecture 1001: x86-64 Assembly](./50-multiplication-and-division-muldivexample1-c-intro-archite.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[52 Cool Instructions: REP STOS: ArrayLocalVariable2.c Intro - Architecture 1001: x86-64 Assembly](./52-cool-instructions-rep-stos-arraylocalvariable2-c-intro-arc.md)
+> ⬅️ 上一课：[乘除法模块导入与 IMUL/MUL/IDIV/DIV 指令全景](./50-multiplication-and-division-muldivexample1-c-intro-archite.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[CISC 特色指令之 REP STOS 与 ArrayLocalVariable2.…](./52-cool-instructions-rep-stos-arraylocalvariable2-c-intro-arc.md)

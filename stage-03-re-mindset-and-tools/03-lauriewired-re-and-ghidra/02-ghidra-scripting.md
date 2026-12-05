@@ -1,5 +1,7 @@
 # Ghidra 自动化脚本编写：成倍加速逆向分析（Ghidra Scripting to Speed Up Reverse Engineering）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 3](../README.md) › [3.3 逆向方法论与 Ghidra 脚本（LaurieWired）](./README.md) › 第 2 / 4 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 3：建立逆向思维 + 核心免费工具（Ghidra / GDB）](../README.md) |
@@ -580,6 +582,7 @@ for f in fm.getFunctions(True):
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[01 逆向工程 101：如何拆解并掌握任意平台程序](./01-reverse-engineering-101.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[03 使用 Ghidra 分析 Android Native（JNI / .so）代码](./03-ghidra-android-native.md)
+> ⬅️ 上一课：[逆向工程 101：如何拆解并掌握任意平台程序](./01-reverse-engineering-101.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[使用 Ghidra 分析 Android Native（JNI / .so）代码](./03-ghidra-android-native.md)

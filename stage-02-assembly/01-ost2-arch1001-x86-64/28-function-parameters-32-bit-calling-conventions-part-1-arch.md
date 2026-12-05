@@ -1,5 +1,7 @@
 # 第 28 课：32 位 x86 调用约定（上）——栈传参机制、`cdecl` 与 `stdcall` 深度拆解（Function Parameters: 32-Bit Calling Conventions Part 1 - Architecture 1001: x86-64 Assembly）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 28 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -468,4 +470,7 @@ rm -f /tmp/stdcall_var_test.c /tmp/stdcall_var_test.o
 
 </details>
 
-> ⬅️ 上一课：[27 Function Parameters: CallingConventions - Architecture 1001: x86-64 Assembly](./27-function-parameters-callingconventions-architecture-1001-x.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[29 Function Parameters: 32-Bit Calling Conventions Part 2 - Architecture 1001: x86-64 Assembly](./29-function-parameters-32-bit-calling-conventions-part-2-arch.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[函数调用约定全景剖析](./27-function-parameters-callingconventions-architecture-1001-x.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[32 位调用约定深度解析（下）：`stdcall`、`fastcall`、`this…](./29-function-parameters-32-bit-calling-conventions-part-2-arch.md)

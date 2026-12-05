@@ -1,8 +1,10 @@
 # 靶场模块 14：Pondering PATH（深入剖析环境变量 PATH 与命令劫持）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.3 Linux 命令行实操（Linux Luminarium）](./README.md) › 第 17 / 20 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.3 Linux 命令行实操 — pwn.college Linux Luminarium](./README.md)（第 17 / 20 课） |
 > | **原视频 / 课程链接** | [Linux Luminarium Dojo Module 14: Pondering PATH（在线靶场模块）](https://pwn.college/linux-luminarium/path/) |
 > | **官方参考资料** | [pwn.college Pondering PATH 模块页](https://pwn.college/linux-luminarium/path/) ｜ [GNU Bash Reference Manual: Command Search and Execution](https://www.gnu.org/software/bash/manual/html_node/Command-Search-and-Execution.html) ｜ Linux 手册页 `man 1 which`、`man 3 execvp`、`man 7 environ` |
@@ -780,6 +782,7 @@ rm -f /tmp/my_which.py
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[16 靶场模块 13：Terminal Multiplexing](./16-dojo-terminal-multiplexing.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[18 靶场模块 15：Silly Shenanigans](./18-dojo-silly-shenanigans.md)
+> ⬅️ 上一课：[Terminal Multiplexing（终端复用：`screen` 与 `tmu…](./16-dojo-terminal-multiplexing.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Silly Shenanigans（Linux 多用户配置陷阱与安全机制演练）](./18-dojo-silly-shenanigans.md)

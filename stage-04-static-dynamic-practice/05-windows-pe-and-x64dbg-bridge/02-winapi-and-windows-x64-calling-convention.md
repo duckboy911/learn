@@ -1,5 +1,7 @@
 # 第 2 课：Windows API 核心机制、句柄、PEB/TEB 与 Windows x64 调用约定（RCX/RDX/R8/R9）（WinAPI Essentials, Handles, TEB/PEB & Windows x64 Calling Convention）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.5 Windows PE / WinAPI / x64dbg 过渡](./README.md) › 第 2 / 4 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -649,6 +651,7 @@ FUN_140001200:
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[01 第 1 课：Windows PE 文件格式精讲——DOS/NT 头、节表、RVA 换算与导入地址表（IAT）](./01-pe-file-format-headers-sections-iat.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[03 第 3 课：x64dbg 实战入门——界面布局、API 断点、内存补丁与 Scylla 脱壳转储](./03-x64dbg-quickstart-breakpoints-and-dumping.md)
+> ⬅️ 上一课：[Windows PE 文件格式精讲](./01-pe-file-format-headers-sections-iat.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[x64dbg 实战入门——界面布局、API 断点、内存补丁与 Scylla 脱壳转储](./03-x64dbg-quickstart-breakpoints-and-dumping.md)

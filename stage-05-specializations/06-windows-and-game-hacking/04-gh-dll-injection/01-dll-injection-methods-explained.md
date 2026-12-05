@@ -1,5 +1,7 @@
 # Windows 动态链接库注入原理解析与方法全景（DLL Injection Methods Explained）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.4 Windows 模块加载、注入与检测机制](./README.md) › 第 1 / 10 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -324,4 +326,7 @@ loader_observer.exe
 
 </details>
 
-> ⬅️ 上一课：无（本课为第一课，[返回阶段目录](../../README.md)） ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[02 Simple C++ DLL Injector Source Code Tutorial](./02-simple-ccpp-dll-injector-source-code-tutorial.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：本课起点（[查看通关向导](../../../LEARNING-PATH.md)） ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[LoadLibrary 进程加载架构与 Win32 API 底层剖析](./02-simple-ccpp-dll-injector-source-code-tutorial.md)

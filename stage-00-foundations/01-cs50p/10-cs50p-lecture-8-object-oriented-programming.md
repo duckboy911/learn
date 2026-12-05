@@ -1,8 +1,10 @@
 # CS50P - Lecture 8 - Object-Oriented Programming（面向对象编程）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.1 Python 基础（CS50P）](./README.md) › 第 10 / 11 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.1 Python 基础 — Harvard CS50P](./README.md)（第 10 / 11 课） |
 > | **原视频/课程链接** | [CS50P - Lecture 8 - Object-Oriented Programming（2:47:42）](https://www.youtube.com/watch?v=e4fwY9ZsxPw&list=PLhQjrBD2T3817j24-GogXmWqO5Q5vYy0V&index=10) |
 > | **官方参考资料** | [CS50P Lecture 8 Notes](https://cs50.harvard.edu/python/2022/notes/8/) ｜ [Problem Set 8](https://cs50.harvard.edu/python/2022/psets/8/) ｜ [Python Data Model 官方文档](https://docs.python.org/3/reference/datamodel.html) |
@@ -1159,6 +1161,7 @@ Contains 0x402000? False
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[09 CS50P - Lecture 7 - Regular Expressions](./09-cs50p-lecture-7-regular-expressions.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[11 CS50P - Lecture 9 - Et Cetera](./11-cs50p-lecture-9-et-cetera.md)
+> ⬅️ 上一课：[正则表达式（Regular Expressions）](./09-cs50p-lecture-7-regular-expressions.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Python 进阶特性与工程技巧（Et Cetera）](./11-cs50p-lecture-9-et-cetera.md)

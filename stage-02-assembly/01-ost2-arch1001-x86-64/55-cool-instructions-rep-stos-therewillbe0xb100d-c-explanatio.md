@@ -1,5 +1,7 @@
 # 第 55 课：ThereWillBe0xb100d.c 拆解（一）—— REP STOS 栈初始化与 0xCC 内存“涂色”原理解析（Cool Instructions: REP STOS: ThereWillBe0xb100d.c Explanation 1）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 55 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -542,4 +544,7 @@ cld
 
 </details>
 
-> ⬅️ 上一课：[54 Cool Instructions: REP STOS: ThereWillBe0xb100d.c Intro - Architecture 1001: x86-64 Assembly](./54-cool-instructions-rep-stos-therewillbe0xb100d-c-intro-arch.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[56 Cool Instructions: REP STOS: ThereWillBe0xb100d.c Explanation 2 - Architecture 1001: x86-64 Assembly](./56-cool-instructions-rep-stos-therewillbe0xb100d-c-explanatio.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[ThereWillBe0xb100d.c 导入——编译器“隐式刷栈”、0xCCCCC…](./54-cool-instructions-rep-stos-therewillbe0xb100d-c-intro-arch.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[ThereWillBe0xb100d.c 拆解（二）—— 栈帧布局、跨 ABI 寄存…](./56-cool-instructions-rep-stos-therewillbe0xb100d-c-explanatio.md)

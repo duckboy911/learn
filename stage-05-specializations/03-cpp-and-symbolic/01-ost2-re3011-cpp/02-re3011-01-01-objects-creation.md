@@ -1,5 +1,7 @@
 # 对象创建深度拆解：栈、堆与全局对象的内存布局与构造机理（OST2 RE3011 — 01 01 Objects Creation）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.3.1 现代 C++ 二进制逆向（OST2 RE3011）](./README.md) › 第 2 / 9 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -560,4 +562,7 @@ objdump -d -M intel --start-address=0x<填你读出的地址> obj_O2_stripped | 
 
 </details>
 
-> ⬅️ 上一课：[01 RE3011 00 01 About The Class](./01-re3011-00-01-about-the-class.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[03 RE3011 02 01 Defining Objects in IDA](./03-re3011-02-01-defining-objects-in-ida.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[课程导论：为什么现代 C++ 逆向与纯 C 截然不同](./01-re3011-00-01-about-the-class.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[在 IDA 中定义与重建 C++ 对象结构体](./03-re3011-02-01-defining-objects-in-ida.md)

@@ -1,5 +1,7 @@
 # 硬件故障注入原理与防御：剖析 Apple AirTag 固件安全研究（How the Apple AirTags were hacked）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.5.1 嵌入式与 IoT 固件逆向（6 集）](./README.md) › 第 4 / 6 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -433,4 +435,7 @@ nRF52 APPROTECT 硬件安全研究在业内产生了极其积极的推动作用�
 
 </details>
 
-> ⬅️ 上一课：[03 Reverse engineering with #Ghidra: Breaking an embedded firmware encryption scheme](./03-reverse-engineering-with-ghidra-breaking-an-embedded-firmw.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[05 How the Game Boy Advance knew it was running a Game Boy Game | MVG](./05-how-the-game-boy-advance-knew-it-was-running-a-game-boy-ga.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[使用 Ghidra 逆向分析嵌入式固件加密方案](./03-reverse-engineering-with-ghidra-breaking-an-embedded-firmw.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[GBA 如何识别自己正在运行 Game Boy 游戏：双架构向下兼容逆向剖析](./05-how-the-game-boy-advance-knew-it-was-running-a-game-boy-ga.md)

@@ -1,5 +1,7 @@
 # 定位三维空间坐标：未知初始值扫描与浮点数内存结构（How To Find Cheat Engine Coordinates | GHS107）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.1 游戏内存分析入门（GH 100）](./README.md) › 第 8 / 9 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -525,4 +527,7 @@ print(validate_movement((10.0, 5.0, 2.0), (10.2, 5.1, 8.0), dt=0.1))  # 垂直�
 
 </details>
 
-> ⬅️ 上一课：[07 How to Create Hotkeys & Cheat Tables In Cheat Engine | GH106](./07-how-to-create-hotkeys-and-cheat-tables-in-cheat-engine-gh1.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[09 How to Find Velocity Address in Cheat Engine - GHS108](./09-how-to-find-velocity-address-in-cheat-engine-ghs108.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[在 Cheat Engine 中构建热键与修改表：持久化调试工作流](./07-how-to-create-hotkeys-and-cheat-tables-in-cheat-engine-gh1.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[在 Cheat Engine 中定位角色速度向量地址](./09-how-to-find-velocity-address-in-cheat-engine-ghs108.md)

@@ -1,5 +1,7 @@
 # Bomb Lab Phase 3 导学：Switch 分支与跳转表逆向识别（2013 Day1 P10: Intro to REing Software - Phase 3 Introduction）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.4 经典软件逆向方法论（OST 2013）](./README.md) › 第 10 / 24 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -471,4 +473,7 @@ BOOM!!! The bomb has blown up.   # idx = -1 (0xFFFFFFFF > 7) 同样被 ja 拦截
 
 </details>
 
-> ⬅️ 上一课：[09 2013 Day1 P9: Intro to REing Software - Phase 2 Walkthrough](./09-2013-day1-p9-intro-to-reing-software-phase-2-walkthrough.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[11 2013 Day1 P11: Intro to REing Software - Phase 3 Walkthrough](./11-2013-day1-p11-intro-to-reing-software-phase-3-walkthrough.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[Bomb Lab Phase 2 全流程静态逆向实战：循环与栈数组还原](./09-2013-day1-p9-intro-to-reing-software-phase-2-walkthrough.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Bomb Lab 第三关全流程实战拆解：Switch 语句与跳转表](./11-2013-day1-p11-intro-to-reing-software-phase-3-walkthrough.md)

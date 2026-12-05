@@ -1,8 +1,10 @@
 # 靶场模块 6：Practicing Piping（精通管道、重定向与进程数据流）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.3 Linux 命令行实操（Linux Luminarium）](./README.md) › 第 9 / 20 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.3 Linux 命令行实操 — pwn.college Linux Luminarium](./README.md)（第 9 / 20 课） |
 > | **原视频 / 课程链接** | [Linux Luminarium Dojo Module 6: Practicing Piping（在线靶场模块）](https://pwn.college/linux-luminarium/piping/) |
 > | **官方参考资料** | [pwn.college Linux Luminarium 总入口](https://pwn.college/linux-luminarium/) ｜ [GNU Bash Reference Manual: Redirections](https://www.gnu.org/software/bash/manual/html_node/Redirections.html) |
@@ -782,6 +784,7 @@ diff -u <(ls --help | head -n 15) <(cat --help | head -n 15)
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[08 靶场模块 5：File Globbing](./08-dojo-file-globbing.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[10 靶场模块 7：Shell Variables](./10-dojo-shell-variables.md)
+> ⬅️ 上一课：[File Globbing（文件名通配展开与 Tab 补全）](./08-dojo-file-globbing.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Shell Variables（Shell 变量与环境变量）](./10-dojo-shell-variables.md)

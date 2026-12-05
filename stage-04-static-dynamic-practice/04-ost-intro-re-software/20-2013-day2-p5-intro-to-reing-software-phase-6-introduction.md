@@ -1,5 +1,7 @@
 # Bomb Lab 第六关前导（下）：链表指针追逐、节点重排与多阶段分析路线（2013 Day2 P5: Intro to REing Software - Phase 6 Introduction 2）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.4 经典软件逆向方法论（OST 2013）](./README.md) › 第 20 / 24 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -285,4 +287,7 @@ flowchart TD
 
 </details>
 
-> ⬅️ 上一课：[19 2013 Day2 P4: Intro to REing Software - Phase 6 Introduction](./19-2013-day2-p4-intro-to-reing-software-phase-6-introduction.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[21 2013 Day2 P6: Intro to REing Software - Phase 6 Walkthrough](./21-2013-day2-p6-intro-to-reing-software-phase-6-walkthrough.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[Bomb Lab 第六关前导（上）：结构体内存布局、对齐填充与字段逆向重构](./19-2013-day2-p4-intro-to-reing-software-phase-6-introduction.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Bomb Lab 第六关上半场复盘：复杂函数分块拆解、嵌套循环校验与结构体布局识别](./21-2013-day2-p6-intro-to-reing-software-phase-6-walkthrough.md)

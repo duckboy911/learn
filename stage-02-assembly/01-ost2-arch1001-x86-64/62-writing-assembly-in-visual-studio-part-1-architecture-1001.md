@@ -1,5 +1,7 @@
 # 第 62 课：在 Visual Studio 中编写 x64 汇编（上）——配置 MASM (`ml64`) 工程与首个混合程序实战（Writing Assembly: In Visual Studio Part 1 - Architecture 1001: x86-64 Assembly）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 62 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -536,4 +538,7 @@ uint64_t mix_four(uint64_t a, uint64_t b, uint64_t c, uint64_t d);
 
 </details>
 
-> ⬅️ 上一课：[61 Writing Assembly Intro - Architecture 1001: x86-64 Assembly](./61-writing-assembly-intro-architecture-1001-x86-64-assembly.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[63 Writing Assembly: In Visual Studio Part 2 - Architecture 1001: x86-64 Assembly](./63-writing-assembly-in-visual-studio-part-2-architecture-1001.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[从“读汇编”迈向“写汇编”——手写 x86-64 汇编导论与工具链全景](./61-writing-assembly-intro-architecture-1001-x86-64-assembly.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[在 Visual Studio 中手写 x86-64 汇编（中）](./63-writing-assembly-in-visual-studio-part-2-architecture-1001.md)

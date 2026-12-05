@@ -1,5 +1,7 @@
 # 深入理解 Z3 求解器、SMT 理论与符号执行（Z3 Explained - Satisfiability Modulo Theories & SMT Solvers）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.2 Windows 系统底层机制（Windows Internals）](./README.md) › 第 5 / 11 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -545,4 +547,7 @@ print("[+] 形式化验证通过：补丁条件下完全杜绝 32 位整数溢�
 
 </details>
 
-> ⬅️ 上一课：[04 x64 Virtual Address Translation For God Tier Programmers](./04-x64-virtual-address-translation-for-god-tier-programmers.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[06 Windows PE File Format: A Peek Behind the Curtain](./06-windows-pe-file-format-a-peek-behind-the-curtain.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[x64 虚拟地址转换深度剖析：多级页表与硬件寻址机制](./04-x64-virtual-address-translation-for-god-tier-programmers.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Windows PE 文件格式深度剖析：揭开可执行文件与加载器的面纱](./06-windows-pe-file-format-a-peek-behind-the-curtain.md)

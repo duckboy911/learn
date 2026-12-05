@@ -1,5 +1,7 @@
 # 第 18 课：ArrayLocalVariable.c 逐行反汇编详解——栈重排、内存对齐、截断与 GDB 实测追踪（Local Variables: ArrayLocalVariable.c Explanation）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 18 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -467,6 +469,7 @@ mov    DWORD PTR [rbp+rax*4-0x24], 0x41   ; arr[i] = 0x41
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[17 Local Variables: ArrayLocalVariable.c Intro - Architecture 1001: x86-64 Assembly](./17-local-variables-arraylocalvariable-c-intro-architecture-10.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[19 Local Variables: StructLocalVariable.c Intro - Architecture 1001: x86-64 Assembly](./19-local-variables-structlocalvariable-c-intro-architecture-1.md)
+> ⬅️ 上一课：[局部数组导学与核心指令群——SIB 寻址、IMUL、MOVSX/MOVZX 与宽度扩展](./17-local-variables-arraylocalvariable-c-intro-architecture-10.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[结构体局部变量导入与内存布局预测](./19-local-variables-structlocalvariable-c-intro-architecture-1.md)

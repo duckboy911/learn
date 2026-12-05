@@ -1,8 +1,10 @@
 # CS50P - Lecture 5 - Unit Tests（单元测试）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.1 Python 基础（CS50P）](./README.md) › 第 7 / 11 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.1 Python 基础 — Harvard CS50P](./README.md)（第 7 / 11 课） |
 > | **原视频/课程链接** | [CS50P - Lecture 5 - Unit Tests（50:54）](https://www.youtube.com/watch?v=tIrcxwLqzjQ&list=PLhQjrBD2T3817j24-GogXmWqO5Q5vYy0V&index=7) |
 > | **官方参考资料** | [CS50P Lecture 5 Notes](https://cs50.harvard.edu/python/2022/notes/5/) ｜ [Problem Set 5](https://cs50.harvard.edu/python/2022/psets/5/) ｜ [pytest 官方文档](https://docs.pytest.org/) |
@@ -1037,6 +1039,7 @@ python3 -m pytest test
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[06 CS50P - Lecture 4 - Libraries](./06-cs50p-lecture-4-libraries.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[08 CS50P - Lecture 6 - File I/O](./08-cs50p-lecture-6-file-i-o.md)
+> ⬅️ 上一课：[Libraries（库与模块）](./06-cs50p-lecture-4-libraries.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[File I/O（文件输入与输出）](./08-cs50p-lecture-6-file-i-o.md)

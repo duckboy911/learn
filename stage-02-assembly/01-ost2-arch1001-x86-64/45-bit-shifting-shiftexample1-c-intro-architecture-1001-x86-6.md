@@ -1,5 +1,7 @@
 # 第 45 课：位移模块导入与 SHL/SHR 逻辑位移核心指令（Bit Shifting: ShiftExample1.c Intro）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 45 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -538,4 +540,7 @@ Bits 31..24   Bits 23..16   Bits 15..8    Bits 7..0
 
 </details>
 
-> ⬅️ 上一课：[44 Boolean Logic: BitmaskExample.c Explanation - Architecture 1001: x86-64 Assembly](./44-boolean-logic-bitmaskexample-c-explanation-architecture-10.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[46 Bit Shifting: ShiftExample1.c Explanation - Architecture 1001: x86-64 Assembly](./46-bit-shifting-shiftexample1-c-explanation-architecture-1001.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[BitmaskExample.c 逐行反汇编拆解与 TEST 实战惯用法](./44-boolean-logic-bitmaskexample-c-explanation-architecture-10.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[ShiftExample1.c 逐行反汇编拆解与位移编译器惯用法](./46-bit-shifting-shiftexample1-c-explanation-architecture-1001.md)

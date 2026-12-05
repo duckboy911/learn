@@ -1,5 +1,7 @@
 # 第 20 课：结构体局部变量的汇编逐行拆解与栈帧演变（Local Variables: StructLocalVariable.c Explanation）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 20 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -575,4 +577,7 @@ add    rsp, 0x20          ; 回收 Shadow Space
 
 </details>
 
-> ⬅️ 上一课：[19 Local Variables: StructLocalVariable.c Intro - Architecture 1001: x86-64 Assembly](./19-local-variables-structlocalvariable-c-intro-architecture-1.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[21 Local Variables: StructLocalVariable.c Explanation 2 - Architecture 1001: x86-64 Assembly](./21-local-variables-structlocalvariable-c-explanation-2-archit.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[结构体局部变量导入与内存布局预测](./19-local-variables-structlocalvariable-c-intro-architecture-1.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[结构体局部变量的进阶拆解——栈重排禁忌、编译器优化差异与按值返回](./21-local-variables-structlocalvariable-c-explanation-2-archit.md)

@@ -1,8 +1,10 @@
 # CS50P Lecture 7：正则表达式（Regular Expressions）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.1 Python 基础（CS50P）](./README.md) › 第 9 / 11 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.1 Python 基础 — Harvard CS50P](./README.md)（第 9 / 11 课） |
 > | **原视频 / 课程链接** | [CS50P - Lecture 7 - Regular Expressions（02:05:00）](https://www.youtube.com/watch?v=hy3sd9MOAcc&list=PLhQjrBD2T3817j24-GogXmWqO5Q5vYy0V&index=9) |
 > | **官方参考资料** | [CS50P Lecture 7 Notes](https://cs50.harvard.edu/python/2022/notes/7/) ｜ [Problem Set 7](https://cs50.harvard.edu/python/2022/psets/7/) ｜ [Python `re` 模块官方文档](https://docs.python.org/3/library/re.html) |
@@ -810,6 +812,7 @@ for src_addr, dst_addr, func_name in calls:
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[08 CS50P - Lecture 6 - File I/O](./08-cs50p-lecture-6-file-i-o.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[10 CS50P - Lecture 8 - Object-Oriented Programming](./10-cs50p-lecture-8-object-oriented-programming.md)
+> ⬅️ 上一课：[File I/O（文件输入与输出）](./08-cs50p-lecture-6-file-i-o.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Object-Oriented Programming（面向对象编程）](./10-cs50p-lecture-8-object-oriented-programming.md)

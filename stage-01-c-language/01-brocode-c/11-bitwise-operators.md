@@ -1,5 +1,7 @@
 # 第 11 课：位运算（AND / OR / XOR / 位移）——逆向加密基础（Bitwise Operators）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 1](../README.md) › [1.1 C 语言指针、堆内存与过关实战](./README.md) › 第 11 / 15 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 1：C 语言基础（指针与内存）](../README.md) |
@@ -918,4 +920,7 @@ int main(void) {
 
 </details>
 
-> ⬅️ 上一课：[10 第 10 课：伪随机数机制与控制台交互小程序](./10-random-numbers-and-mini-games.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[12 第 12 课：内存地址、指针、动态堆内存（malloc/free）与大小端（逆向重中之重）](./12-memory-addresses-and-pointers.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[伪随机数机制与控制台交互小程序](./10-random-numbers-and-mini-games.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[内存地址、指针、动态堆内存（malloc/free）与大小端](./12-memory-addresses-and-pointers.md)

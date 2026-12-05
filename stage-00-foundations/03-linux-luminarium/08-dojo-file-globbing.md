@@ -1,8 +1,10 @@
 # 靶场模块 5：File Globbing（文件名通配展开与 Tab 补全）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.3 Linux 命令行实操（Linux Luminarium）](./README.md) › 第 8 / 20 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.3 Linux 命令行实操 — pwn.college Linux Luminarium](./README.md)（第 8 / 20 课） |
 > | **原视频 / 课程链接** | [Linux Luminarium Dojo Module 5: File Globbing（在线靶场模块）](https://pwn.college/linux-luminarium/globbing/) |
 > | **官方参考资料** | [pwn.college Linux Luminarium 总入口](https://pwn.college/linux-luminarium/) ｜ [GNU Bash Reference Manual: Shell Expansions](https://www.gnu.org/software/bash/manual/html_node/Shell-Expansions.html) ｜ [GNU Bash Reference Manual: Filename Expansion](https://www.gnu.org/software/bash/manual/html_node/Filename-Expansion.html) |
@@ -702,6 +704,7 @@ cd /tmp && rm -rf /tmp/argv_lab
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[07 靶场模块 4：Digesting Documentation](./07-dojo-digesting-documentation.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[09 靶场模块 6：Practicing Piping](./09-dojo-practicing-piping.md)
+> ⬅️ 上一课：[Digesting Documentation（研读文档与查阅手册）](./07-dojo-digesting-documentation.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Practicing Piping（精通管道、重定向与进程数据流）](./09-dojo-practicing-piping.md)

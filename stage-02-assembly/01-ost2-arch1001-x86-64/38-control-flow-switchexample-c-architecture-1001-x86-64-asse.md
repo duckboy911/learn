@@ -1,5 +1,7 @@
 # 第 38 课：Switch 多路分支、命令行传参与编译器跳转表机制（Control Flow: SwitchExample.c）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 38 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -654,6 +656,7 @@ objdump -d -M intel --no-show-raw-insn /tmp/test_switch | sed -n '/<main>:/,/^$/
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[37 Control Flow: IfExample2.c - Architecture 1001: x86-64 Assembly](./37-control-flow-ifexample2-c-architecture-1001-x86-64-assembl.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[39 Boolean Logic: BooleanBecause.c Intro - Architecture 1001: x86-64 Assembly](./39-boolean-logic-booleanbecause-c-intro-architecture-1001-x86.md)
+> ⬅️ 上一课：[无符号条件分支与有符号/无符号跳转指令辨析](./37-control-flow-ifexample2-c-architecture-1001-x86-64-assembl.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[布尔逻辑模块导入与 AND/OR/XOR/NOT 核心指令](./39-boolean-logic-booleanbecause-c-intro-architecture-1001-x86.md)

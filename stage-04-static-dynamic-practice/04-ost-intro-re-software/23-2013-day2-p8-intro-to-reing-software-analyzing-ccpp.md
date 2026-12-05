@@ -1,5 +1,7 @@
 # 逆向分析 C++ 二进制程序入门（2013 Day2 P8: Intro to REing Software - Analyzing C++）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.4 经典软件逆向方法论（OST 2013）](./README.md) › 第 23 / 24 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -440,4 +442,7 @@ call QWORD PTR [rax+0x18]
 
 </details>
 
-> ⬅️ 上一课：[22 2013 Day2 P7: Intro to REing Software - Phase 6 Walkthrough 2](./22-2013-day2-p7-intro-to-reing-software-phase-6-walkthrough-2.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[24 2013 Day2 P9: Intro to REing Software - Next Class, Other Languages, & Day 2 Review](./24-2013-day2-p9-intro-to-reing-software-next-class-other-lang.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[Bomb Lab 第六关下半场深度复盘：指针数组、单向链表原地重排与动静协同验证](./22-2013-day2-p7-intro-to-reing-software-phase-6-walkthrough-2.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[全课复盘、多语言逆向全景与进阶路线](./24-2013-day2-p9-intro-to-reing-software-next-class-other-lang.md)

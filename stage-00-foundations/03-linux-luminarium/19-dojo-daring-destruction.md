@@ -1,8 +1,10 @@
 # 靶场模块 16：Daring Destruction（高危破坏命令、资源耗尽与“删根”后求生）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.3 Linux 命令行实操（Linux Luminarium）](./README.md) › 第 19 / 20 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.3 Linux 命令行实操 — pwn.college Linux Luminarium](./README.md)（第 19 / 20 课） |
 > | **原视频 / 课程链接** | [Linux Luminarium Dojo Module 16: Daring Destruction（在线靶场模块）](https://pwn.college/linux-luminarium/destruction/) |
 > | **官方参考资料** | [pwn.college Linux Luminarium 总入口](https://pwn.college/linux-luminarium/) ｜ [GNU Coreutils: `rm` invocation](https://www.gnu.org/software/coreutils/manual/html_node/rm-invocation.html) ｜ [GNU Bash Manual: Shell Builtin Commands](https://www.gnu.org/software/bash/manual/html_node/Shell-Builtin-Commands.html) ｜ Linux 手册页 `man 1 rm`、`man 1 yes`、`man 2 fork`、`man 2 unlink` |
@@ -968,6 +970,7 @@ SECRET_MARKER_FROM_DELETED_ELF
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[18 靶场模块 15：Silly Shenanigans](./18-dojo-silly-shenanigans.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[20 靶场模块 17：Further Learning](./20-dojo-further-learning.md)
+> ⬅️ 上一课：[Silly Shenanigans（Linux 多用户配置陷阱与安全机制演练）](./18-dojo-silly-shenanigans.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Further Learning（Linux 进阶拓展资源、综合自检与逆向衔接指南）](./20-dojo-further-learning.md)

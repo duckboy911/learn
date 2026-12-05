@@ -1,5 +1,7 @@
 # 逆向工程师必通的调用约定（Calling Conventions For Reverse Engineering GODS）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.2 Windows 系统底层机制（Windows Internals）](./README.md) › 第 7 / 11 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -484,4 +486,7 @@ mov  rbp, rsp
 
 </details>
 
-> ⬅️ 上一课：[06 Windows PE File Format: A Peek Behind the Curtain](./06-windows-pe-file-format-a-peek-behind-the-curtain.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[08 ELF File Format Explained](./08-elf-file-format-explained.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[Windows PE 文件格式深度剖析：揭开可执行文件与加载器的面纱](./06-windows-pe-file-format-a-peek-behind-the-curtain.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Linux 可执行文件的解剖图：ELF 文件格式详解](./08-elf-file-format-explained.md)

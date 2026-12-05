@@ -1,5 +1,7 @@
 # 第 61 课：从“读汇编”迈向“写汇编”——手写 x86-64 汇编导论与工具链全景（Writing Assembly Intro - Architecture 1001: x86-64 Assembly）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 61 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -508,4 +510,7 @@ END
 
 </details>
 
-> ⬅️ 上一课：[60 Read The Fun (Intel Software Development) Manual! - Architecture 1001: x86-64 Assembly](./60-read-the-fun-intel-software-development-manual-architectur.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[62 Writing Assembly: In Visual Studio Part 1 - Architecture 1001: x86-64 Assembly](./62-writing-assembly-in-visual-studio-part-1-architecture-1001.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[授人以渔——手把手精读 Intel 软件开发者手册（Read The Fun (In…](./60-read-the-fun-intel-software-development-manual-architectur.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[在 Visual Studio 中编写 x64 汇编（上）](./62-writing-assembly-in-visual-studio-part-1-architecture-1001.md)

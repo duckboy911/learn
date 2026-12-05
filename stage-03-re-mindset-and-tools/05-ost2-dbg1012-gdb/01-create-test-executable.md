@@ -1,5 +1,7 @@
 # 模块 1：编译带调试符号与无符号测试可执行文件（OST2 Dbg1012 — Module 1: Create Test Executable）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 3](../README.md) › [3.5 GDB 动态调试系统课（OST2 Dbg1012）](./README.md) › 第 1 / 9 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 3：建立逆向思维 + 核心免费工具（Ghidra / GDB）](../README.md) |
@@ -542,6 +544,7 @@ void print_banner(const char *user, int tag) {
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：无（本课为第一课，[返回阶段目录](../README.md)） ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[02 模块 2：将二进制文件加载进 GDB 与基础启动参数](./02-loading-binaries.md)
+> ⬅️ 上一课：本课起点（[查看通关向导](../../LEARNING-PATH.md)） ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[将二进制文件加载进 GDB 与基础启动参数](./02-loading-binaries.md)

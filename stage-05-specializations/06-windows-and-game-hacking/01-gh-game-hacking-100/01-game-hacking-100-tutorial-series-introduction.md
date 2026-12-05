@@ -1,5 +1,7 @@
 # 游戏内存逆向入门导论：GH100 与 GH200 体系全景与安全实验框架（Game Hacking 100 Tutorial Series Introduction）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.1 游戏内存分析入门（GH 100）](./README.md) › 第 1 / 9 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -442,4 +444,7 @@ float: 00 00 7A 43
 
 </details>
 
-> ⬅️ 上一课：无（本课为第一课，[返回阶段目录](../../README.md)） ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[02 Install Cheat Engine - Avoid Viruses and Adware! | GH101](./02-install-cheat-engine-avoid-viruses-and-adware-gh101.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：本课起点（[查看通关向导](../../../LEARNING-PATH.md)） ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[安全安装与工程化配置 Cheat Engine：规避捆绑软件、权限原理与工作流调优](./02-install-cheat-engine-avoid-viruses-and-adware-gh101.md)

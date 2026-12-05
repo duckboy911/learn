@@ -1,8 +1,10 @@
 # 靶场模块 8：Data Manipulation（命令行数据清洗与流水线处理）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.3 Linux 命令行实操（Linux Luminarium）](./README.md) › 第 11 / 20 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.3 Linux 命令行实操 — pwn.college Linux Luminarium](./README.md)（第 11 / 20 课） |
 > | **原视频 / 课程链接** | [Linux Luminarium Dojo Module 8: Data Manipulation（在线靶场模块）](https://pwn.college/linux-luminarium/data/) |
 > | **官方参考资料** | [pwn.college Linux Luminarium 总入口](https://pwn.college/linux-luminarium/) ｜ [模块 6：Practicing Piping](./09-dojo-practicing-piping.md) ｜ [模块 7：Shell Variables](./10-dojo-shell-variables.md) ｜ [GNU Coreutils 官方手册](https://www.gnu.org/software/coreutils/manual/) |
@@ -890,6 +892,7 @@ cd /tmp && rm -rf /tmp/ex_mod8
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[10 靶场模块 7：Shell Variables](./10-dojo-shell-variables.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[12 靶场模块 9：Processes and Jobs](./12-dojo-processes-and-jobs.md)
+> ⬅️ 上一课：[Shell Variables（Shell 变量与环境变量）](./10-dojo-shell-variables.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Processes and Jobs（进程管理、信号与作业控制）](./12-dojo-processes-and-jobs.md)

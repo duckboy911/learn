@@ -1,8 +1,10 @@
 # 靶场模块 17：Further Learning（Linux 进阶拓展资源、综合自检与逆向衔接指南）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.3 Linux 命令行实操（Linux Luminarium）](./README.md) › 第 20 / 20 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.3 Linux 命令行实操 — pwn.college Linux Luminarium](./README.md)（第 20 / 20 课） |
 > | **原视频 / 课程链接** | [Linux Luminarium Dojo Module 17: Further Learning（在线靶场模块）](https://pwn.college/linux-luminarium/further-learning/) |
 > | **官方参考资料** | [pwn.college Linux Luminarium 总入口](https://pwn.college/linux-luminarium/) ｜ [cmdchallenge.com](https://cmdchallenge.com/) ｜ [LinuxZoo](https://linuxzoo.net/) ｜ Linux 内置文档 `man` / `help` |
@@ -674,6 +676,13 @@ cd /tmp && rm -rf /tmp/ex_vault
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[19 靶场模块 16：Daring Destruction](./19-dojo-daring-destruction.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：无（已学完本课程，[返回阶段 0 目录](../README.md)）
+> ⬅️ 上一课：[Daring Destruction（高危破坏命令、资源耗尽与“删根”后求生）](./19-dojo-daring-destruction.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一站：[底层逆向主线（推荐）](../../stage-01-c-language/01-brocode-c/01-env-setup-and-compilation.md)
+
+> [!TIP]
+> **🧭 🎉 恭喜完成【阶段 0：通用打底】全部 35 课！现在迎来第一个分流路口：**
+>
+> - **底层逆向主线（推荐）**：[进入 **阶段 1：C 语言基础（指针与堆内存）**，直通二进制/恶意软件/Pwn/游戏逆向](../../stage-01-c-language/01-brocode-c/01-env-setup-and-compilation.md)
+> - **Web / JS 逆向支线**：[如果目标偏向网页接口、数据采集与 Web 安全，现在即可直接切入 **Web / JS 支线**](../../track-web-js-re/01-brocode-javascript/01-js-basics-variables-and-types.md)

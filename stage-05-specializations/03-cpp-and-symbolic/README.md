@@ -1,8 +1,13 @@
-# 5.3 现代 C++ 逆向与符号执行（OST2 RE3011 / RE3201）
+# 5.3 现代 C++ 逆向与符号执行
 
-> 所属阶段：[阶段 5：细分方向进阶](../README.md) ｜ [返回总览](../../README.md) ｜ 进度：**31 / 31**
+> 📍 [返回首页](../../README.md) ｜ [🧭 通关向导](../../LEARNING-PATH.md) ｜ [阶段 5 六大方向](../README.md) ｜ **共 31 篇**
 
-| 状态 | 专题课程 | 完成进度 | 原课程链接 |
-| :---: | :--- | :---: | :---: |
-| ✅ | [5.3.1 OST2 — RE3011: 现代 C++ 二进制逆向](./01-ost2-re3011-cpp/README.md) | 9 / 9 | [原链接](https://www.youtube.com/playlist?list=PLUFkSN0XLZ-nHQqoXhGE2IJ0ldDSxOpz3) |
-| ✅ | [5.3.2 OST2 — RE3201: 符号执行与自动化逆向（Z3 / angr）](./02-ost2-re3201-symbolic/README.md) | 22 / 22 | [原链接](https://www.youtube.com/playlist?list=PLUFkSN0XLZ-mNJiNoZJfw2_-83lhwi5rK) |
+> [!NOTE]
+> **本方向聚焦**：C++ 虚表/多继承/模板还原 + Z3/angr 自动化约束求解
+
+## 推荐学习顺序（按编号由浅入深）
+
+| 顺序 | 标签 | 专题课程 | 篇数 | 核心收获 | 看完去哪？ | 入口 |
+| :---: | :---: | :--- | :---: | :--- | :--- | :---: |
+| 1 | `5.3 必修` | [5.3.1 现代 C++ 二进制逆向（OST2 RE3011）](./01-ost2-re3011-cpp/README.md) | 9 课 | 对象布局、vtable 多继承与模板识别 | → 进入 5.3.2 Z3/angr 符号执行 | [开读](./01-ost2-re3011-cpp/01-re3011-00-01-about-the-class.md) |
+| 2 | `5.3 必修` | [5.3.2 符号执行与自动化逆向（Z3 / angr）](./02-ost2-re3201-symbolic/README.md) | 22 课 | 用 SAT/SMT 与符号执行自动解复杂约束 | → 方向通关！ | [开读](./02-ost2-re3201-symbolic/01-re3201-01-intro.md) |

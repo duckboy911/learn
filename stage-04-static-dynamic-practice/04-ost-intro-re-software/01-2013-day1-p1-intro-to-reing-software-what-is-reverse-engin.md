@@ -1,5 +1,7 @@
 # 什么是软件逆向工程？它能告诉我们什么？（2013 Day1 P1: Intro to REing Software - What is reverse engineering and what can it tell me?）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.4 经典软件逆向方法论（OST 2013）](./README.md) › 第 1 / 24 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -390,6 +392,7 @@ Enter raw_temp and sensor_id: [OK] Sensor calibration frame accepted.
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：无（本课为第一课，[返回阶段目录](../README.md)） ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[02 2013 Day1 P2: Intro to REing Software - Refresher](./02-2013-day1-p2-intro-to-reing-software-refresher.md)
+> ⬅️ 上一课：本课起点（[查看通关向导](../../LEARNING-PATH.md)） ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[逆向必备 x86 底层核心回炉复习](./02-2013-day1-p2-intro-to-reing-software-refresher.md)

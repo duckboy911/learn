@@ -1,5 +1,7 @@
 # 硬件逆向的法律边界、Content ID 机制与洁净室合规发布（Hacking the ████████® ████ & █████™）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.5.3 Game & Watch 芯片固件提取（5 集）](./README.md) › 第 5 / 5 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -536,6 +538,13 @@ with tempfile.TemporaryDirectory() as tmpdir:
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[04 Game & Watch: How we dumped the firmware & community-updates](./04-game-and-watch-how-we-dumped-the-firmware-and-community-up.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：无（已学完本课程，[返回阶段目录](../../README.md)）
+> ⬅️ 上一课：[深入剖析 Game & Watch 固件转储原理与社区硬件演进](./04-game-and-watch-how-we-dumped-the-firmware-and-community-up.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一站：[拓展案例](../04-stacksmashing-wannacry/01-reversing-wannacry-part-1-finding-the-killswitch-and-unpac.md)
+
+> [!TIP]
+> **🧭 芯片与固件提取实战完成！**
+>
+> - **拓展案例**：[可选看 **5.5.4 Ghidra 完整拆解 WannaCry（3 课）**](../04-stacksmashing-wannacry/01-reversing-wannacry-part-1-finding-the-killswitch-and-unpac.md)
+> - **返回阶段 5 方向总览**：[探索其他细分方向](../../README.md)

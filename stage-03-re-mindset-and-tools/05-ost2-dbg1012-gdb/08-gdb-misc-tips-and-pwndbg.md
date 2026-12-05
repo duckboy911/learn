@@ -1,5 +1,7 @@
 # 模块 8：GDB 实用技巧、.gdbinit 配置与 pwndbg 逆向插件上手（OST2 Dbg1012 — Module 8: GDB Misc, .gdbinit & pwndbg Enhancement）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 3](../README.md) › [3.5 GDB 动态调试系统课（OST2 Dbg1012）](./README.md) › 第 8 / 9 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 3：建立逆向思维 + 核心免费工具（Ghidra / GDB）](../README.md) |
@@ -517,4 +519,7 @@ $2 = 41
 
 </details>
 
-> ⬅️ 上一课：[07 模块 7：附加（attach）正在运行的用户态进程与权限配置](./07-attaching-running-processes.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[09 模块 9：综合自测与用 GDB 改寄存器/跳转绕过密码校验实战](./09-course-assessment-and-crackme-lab.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[附加（attach）正在运行的用户态进程与权限配置](./07-attaching-running-processes.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[综合自测与用 GDB 改寄存器/跳转绕过密码校验实战](./09-course-assessment-and-crackme-lab.md)

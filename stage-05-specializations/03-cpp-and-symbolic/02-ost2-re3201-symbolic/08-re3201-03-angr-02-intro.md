@@ -1,5 +1,7 @@
 # 初识 angr 二进制分析框架：架构全景与首次符号执行实战（RE3201 03 angr 02 intro）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.3.2 符号执行与自动化逆向（Z3 / angr）](./README.md) › 第 8 / 22 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -433,4 +435,7 @@ for dead in simgr.deadended:
 
 </details>
 
-> ⬅️ 上一课：[07 RE3201 03 angr 01 AST](./07-re3201-03-angr-01-ast.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[09 RE3201 03 angr 03 EX07](./09-re3201-03-angr-03-ex07.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[从抽象语法树到符号表达式：理解 angr 与 Claripy 的 AST 机制](./07-re3201-03-angr-01-ast.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[angr 首次实战：端到端二进制符号执行求解全流程](./09-re3201-03-angr-03-ex07.md)

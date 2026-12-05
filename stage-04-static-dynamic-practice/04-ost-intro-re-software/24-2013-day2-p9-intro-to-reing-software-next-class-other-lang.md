@@ -1,5 +1,7 @@
 # 全课复盘、多语言逆向全景与进阶路线（2013 Day2 P9: Intro to REing Software - Next Class, Other Languages, & Day 2 Review）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.4 经典软件逆向方法论（OST 2013）](./README.md) › 第 24 / 24 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -238,7 +240,7 @@ verify(0x7A29) = True
 | **第 3 站（按兴趣分叉）** | [阶段 5.2 多平台与移动端逆向](../../stage-05-specializations/02-multiplatform-malware/01-lauriewired-linux-malware/README.md) | Linux / Android / Frida 动态 Hook | 分析 ELF、APK/DEX 字节码，并使用 Frida 进行运行时插桩观测 |
 | **第 3 站（按兴趣分叉）** | [阶段 5.3 C++ 进阶与符号执行](../../stage-05-specializations/03-cpp-and-symbolic/01-ost2-re3011-cpp/README.md) | OST2 *RE3011* + *RE3201* | 复杂 C++ 继承/STL 逆向，以及使用 Z3 / angr 自动求解复杂路径约束 |
 | **第 3 站（按兴趣分叉）** | [阶段 5.4 / 5.5 / 5.6 漏洞、固件与 Windows 底层](../../stage-05-specializations/README.md) | 漏洞原理、嵌入式硬件与系统内核 | 内存安全机理与防护、固件逆向、Windows Internals 与内存机制剖析 |
-| **并行补充支线** | [Web / JavaScript 逆向方向](../../branch-web-js-re/README.md) | 浏览器与前端脚本逆向 | Chrome DevTools 调试、协议分析与混淆 JS 还原 |
+| **并行补充支线** | [Web / JavaScript 逆向方向](../../track-web-js-re/README.md) | 浏览器与前端脚本逆向 | Chrome DevTools 调试、协议分析与混淆 JS 还原 |
 
 ### 阶段 4.4 结课自检清单
 
@@ -361,4 +363,12 @@ verify(0x7A29) = True
 
 </details>
 
-> ⬅️ 上一课：[23 2013 Day2 P8: Intro to REing Software - Analyzing C++](./23-2013-day2-p8-intro-to-reing-software-analyzing-ccpp.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：无（已学完本课程，[返回阶段目录](../README.md)）
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[逆向分析 C++ 二进制程序入门](./23-2013-day2-p8-intro-to-reing-software-analyzing-ccpp.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一站：[主线推荐下一站](../05-windows-pe-and-x64dbg-bridge/01-pe-file-format-headers-sections-iat.md)
+
+> [!TIP]
+> **🧭 本模块已完成！**
+>
+> - **主线推荐下一站**：[进入 **4.5 Windows PE / WinAPI / x64dbg 过渡（4 课）**](../05-windows-pe-and-x64dbg-bridge/01-pe-file-format-headers-sections-iat.md)

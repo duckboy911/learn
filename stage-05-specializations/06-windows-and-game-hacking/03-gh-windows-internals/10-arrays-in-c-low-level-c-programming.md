@@ -1,5 +1,7 @@
 # 底层 C 数据类型（下）：数组连续内存、退化机制与汇编寻址模式（Arrays in C - Low Level C Programming）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.2 Windows 系统底层机制（Windows Internals）](./README.md) › 第 10 / 11 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -581,4 +583,7 @@ bool read_score_safe(const int32_t *scores, size_t count, size_t index, int32_t 
 
 </details>
 
-> ⬅️ 上一课：[09 Low Level C Data Types - Structs, Floats & Doubles](./09-low-level-c-data-types-structs-floats-and-doubles.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[11 Integer Data Types in C - Low Level Programming](./11-integer-data-types-in-c-low-level-programming.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[底层 C 数据类型（中）：结构体内存布局与浮点数的二进制及汇编本质](./09-low-level-c-data-types-structs-floats-and-doubles.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[C 语言整数类型的底层表示与汇编映射](./11-integer-data-types-in-c-low-level-programming.md)

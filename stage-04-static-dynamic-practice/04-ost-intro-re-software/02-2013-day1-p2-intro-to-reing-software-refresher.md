@@ -1,5 +1,7 @@
 # 逆向必备 x86 底层核心回炉复习（2013 Day1 P2: Intro to REing Software - Refresher）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.4 经典软件逆向方法论（OST 2013）](./README.md) › 第 2 / 24 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -556,6 +558,7 @@ mov    edx, DWORD PTR [ebx + ecx*4]
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[01 2013 Day1 P1: Intro to REing Software - What is reverse engineering and what can it tell me?](./01-2013-day1-p1-intro-to-reing-software-what-is-reverse-engin.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[03 2013 Day1 P3: Intro to REing Software - Know Your Tools](./03-2013-day1-p3-intro-to-reing-software-know-your-tools.md)
+> ⬅️ 上一课：[什么是软件逆向工程？它能告诉我们什么？](./01-2013-day1-p1-intro-to-reing-software-what-is-reverse-engin.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[工欲善其事：逆向核心工具链与 IDA / Ghidra 交互式导览](./03-2013-day1-p3-intro-to-reing-software-know-your-tools.md)

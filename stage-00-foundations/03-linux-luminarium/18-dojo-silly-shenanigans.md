@@ -1,8 +1,10 @@
 # 靶场模块 15：Silly Shenanigans（Linux 多用户配置陷阱与安全机制演练）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.3 Linux 命令行实操（Linux Luminarium）](./README.md) › 第 18 / 20 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.3 Linux 命令行实操 — pwn.college Linux Luminarium](./README.md)（第 18 / 20 课） |
 > | **原视频 / 课程链接** | [Linux Luminarium Dojo Module 15: Silly Shenanigans（在线靶场模块）](https://pwn.college/linux-luminarium/shenanigans/) |
 > | **官方参考资料** | [pwn.college Linux Luminarium 总入口](https://pwn.college/linux-luminarium/) ｜ Linux 手册页 `man 1 bash`、`man 1 ln`、`man 1 ps`、`man 5 proc`、`man 1 chmod` |
@@ -636,6 +638,7 @@ rm -f /tmp/proc_demo.py
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[17 靶场模块 14：Pondering PATH](./17-dojo-pondering-path.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[19 靶场模块 16：Daring Destruction](./19-dojo-daring-destruction.md)
+> ⬅️ 上一课：[Pondering PATH（深入剖析环境变量 PATH 与命令劫持）](./17-dojo-pondering-path.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Daring Destruction（高危破坏命令、资源耗尽与“删根”后求生）](./19-dojo-daring-destruction.md)

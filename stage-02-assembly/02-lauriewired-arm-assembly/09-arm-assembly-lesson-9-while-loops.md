@@ -1,5 +1,7 @@
 # 第 9 课：While 循环的汇编实现（ARM Assembly: Lesson 9 - While Loops）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.2 ARM 汇编入门（移动端/嵌入式选修）](./README.md) › 第 9 / 11 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -523,6 +525,7 @@ sum_done:
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[08 ARM Assembly: Lesson 8 (Branching)](./08-arm-assembly-lesson-8-branching.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[10 ARM Assembly: Lesson 10 (Function Calls)](./10-arm-assembly-lesson-10-function-calls.md)
+> ⬅️ 上一课：[无条件与条件分支跳转（ARM Assembly: Lesson 8 (Branchi…](./08-arm-assembly-lesson-8-branching.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[函数调用、调用约定与寄存器现场保护](./10-arm-assembly-lesson-10-function-calls.md)

@@ -1,5 +1,7 @@
 # Windows 异步过程调用（APC）机制与队列执行原理剖析（C++ Shellcode Tutorial Part 5: QueueUserAPC）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.4 Windows 模块加载、注入与检测机制](./README.md) › 第 10 / 10 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -532,4 +534,12 @@ for (caller_pid, target_pid), tids in cross_proc_tids.items():
 
 </details>
 
-> ⬅️ 上一课：[09 C++ Shellcode Tutorial Part 4: SetWindowsHookEx](./09-ccpp-shellcode-tutorial-part-4-setwindowshookex.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：无（已学完本课程，[返回阶段目录](../../README.md)）
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[Windows 消息钩子机制与回调注入原理剖析](./09-ccpp-shellcode-tutorial-part-4-setwindowshookex.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一站：[推荐下一站](../05-gh-binary-exploit-dev/01-binary-exploit-development-tutorial-simple-buffer-overflow.md)
+
+> [!TIP]
+> **🧭 Windows 加载器与注入检测原理完成！**
+>
+> - **推荐下一站**：[进入 **5.6.5 Windows 二进制漏洞与缓解机制（11 课）**](../05-gh-binary-exploit-dev/01-binary-exploit-development-tutorial-simple-buffer-overflow.md)

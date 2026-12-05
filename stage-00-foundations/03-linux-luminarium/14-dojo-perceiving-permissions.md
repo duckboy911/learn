@@ -1,8 +1,10 @@
 # 靶场模块 11：Perceiving Permissions（洞察 Linux 文件权限、归属与 SUID 机制）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.3 Linux 命令行实操（Linux Luminarium）](./README.md) › 第 14 / 20 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.3 Linux 命令行实操 — pwn.college Linux Luminarium](./README.md)（第 14 / 20 课） |
 > | **原视频 / 课程链接** | [Linux Luminarium Dojo Module 11: Perceiving Permissions（在线靶场模块）](https://pwn.college/linux-luminarium/permissions/) |
 > | **官方参考资料** | [pwn.college Linux Luminarium 总入口](https://pwn.college/linux-luminarium/) ｜ 官方配套讲义 *Access Control: Introduction / Modeling / Implementing / POSIX Access Control* ｜ [Chmod Calculator](https://chmod-calculator.com/) ｜ Linux 手册页 `man 1 ls`、`man 1 chown`、`man 1 chgrp`、`man 1 chmod`、`man 2 stat` |
@@ -861,6 +863,7 @@ for entry in sorted(os.scandir(target_dir), key=lambda e: e.name):
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[13 靶场模块 10：Untangling Users](./13-dojo-untangling-users.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[15 靶场模块 12：Chaining Commands](./15-dojo-chaining-commands.md)
+> ⬅️ 上一课：[Untangling Users（理清 Linux 多用户体系与提权基础）](./13-dojo-untangling-users.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Chaining Commands（命令链式组合与 Shell 脚本编程入门）](./15-dojo-chaining-commands.md)

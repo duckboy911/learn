@@ -1,5 +1,7 @@
 # 第 17 课：局部数组导学与核心指令群——SIB 寻址、IMUL、MOVSX/MOVZX 与宽度扩展（Local Variables: ArrayLocalVariable.c Intro）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 17 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -527,6 +529,7 @@ lea    rax, [rax*2 + 0x7]
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[16 Local Variables: Mystery Listery 3 Solved Part 4 - Architecture 1001: x86-64 Assembly](./16-local-variables-mystery-listery-3-solved-part-4-architectu.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[18 Local Variables: ArrayLocalVariable.c Explanation - Architecture 1001: x86-64 Assembly](./18-local-variables-arraylocalvariable-c-explanation-architect.md)
+> ⬅️ 上一课：[局部变量谜团终极收官：栈帧拆解公式、栈残留机制、优化与栈保护](./16-local-variables-mystery-listery-3-solved-part-4-architectu.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[ArrayLocalVariable.c 逐行反汇编详解](./18-local-variables-arraylocalvariable-c-explanation-architect.md)

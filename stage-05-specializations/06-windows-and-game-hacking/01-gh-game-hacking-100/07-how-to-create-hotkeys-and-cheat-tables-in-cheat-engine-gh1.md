@@ -1,5 +1,7 @@
 # 在 Cheat Engine 中构建热键与修改表：持久化调试工作流（How to Create Hotkeys & Cheat Tables In Cheat Engine | GH106）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.1 游戏内存分析入门（GH 100）](./README.md) › 第 7 / 9 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -588,4 +590,7 @@ class ProtectedInt:
 
 </details>
 
-> ⬅️ 上一课：[06 Cheat Engine Pointer Scanning Tutorial | GH105](./06-cheat-engine-pointer-scanning-tutorial-gh105.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[08 How To Find Cheat Engine Coordinates 🔥 GHS107](./08-how-to-find-cheat-engine-coordinates-ghs107.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[指针扫描与多级指针链定位实战](./06-cheat-engine-pointer-scanning-tutorial-gh105.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[定位三维空间坐标：未知初始值扫描与浮点数内存结构](./08-how-to-find-cheat-engine-coordinates-ghs107.md)

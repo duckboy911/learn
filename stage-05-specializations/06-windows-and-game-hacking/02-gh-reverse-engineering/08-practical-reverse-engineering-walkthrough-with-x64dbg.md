@@ -1,5 +1,7 @@
 # 动静结合逆向实战：用 IDA Pro 与 x64dbg 逐步拆解进程枚举样本（Practical Reverse Engineering Walkthrough with x64dbg）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.3 引擎与网络封包逆向（GH RE）](./README.md) › 第 8 / 10 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -466,4 +468,7 @@ call    ds:_wcsicmp
 
 </details>
 
-> ⬅️ 上一课：[07 ClassInformer Tutorial - IDA Pro Plugin for RTTI in C++](./07-classinformer-tutorial-ida-pro-plugin-for-rtti-in-ccpp.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[09 Reverse Engineering Skid Malware](./09-reverse-engineering-skid-malware.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[ClassInformer 插件实战：用 IDA Pro 解析 C++ RTTI 还…](./07-classinformer-tutorial-ida-pro-plugin-for-rtti-in-ccpp.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[自动化沙箱初筛与 .NET 加载器逆向实战](./09-reverse-engineering-skid-malware.md)

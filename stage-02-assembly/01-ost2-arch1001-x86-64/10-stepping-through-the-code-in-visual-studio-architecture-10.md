@@ -1,5 +1,7 @@
 # 第 10 课：在 Visual Studio 中单步调试汇编代码（Stepping Through the Code in Visual Studio - Architecture 1001: x86-64 Assembly）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 10 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -461,6 +463,7 @@ rax            0xf00d              61453                 # main 返回值就位!
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[09 Single Stepping Through the Code in Slides - Architecture 1001: x86-64 Assembly](./09-single-stepping-through-the-code-in-slides-architecture-10.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[11 Local Variables: SingleLocalVariable.c Intro - Architecture 1001: x86-64 Assembly](./11-local-variables-singlelocalvariable-c-intro-architecture-1.md)
+> ⬅️ 上一课：[在幻灯片中逐指令单步推演代码](./09-single-stepping-through-the-code-in-slides-architecture-10.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[局部变量导学与 `SingleLocalVariable.c` 实操任务](./11-local-variables-singlelocalvariable-c-intro-architecture-1.md)

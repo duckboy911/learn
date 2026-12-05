@@ -1,5 +1,7 @@
 # 第 49 课：ShiftExample3Signed.c 逐行反汇编拆解与有符号 2 的幂除法偏置修正（Bit Shifting: ShiftExample3Signed.c Explanation）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 49 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -612,4 +614,7 @@ sub_140001820:
 
 </details>
 
-> ⬅️ 上一课：[48 Bit Shifting: ShiftExample3Signed.c Intro - Architecture 1001: x86-64 Assembly](./48-bit-shifting-shiftexample3signed-c-intro-architecture-1001.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[50 Multiplication & Division: MulDivExample1.c Intro - Architecture 1001: x86-64 Assembly](./50-multiplication-and-division-muldivexample1-c-intro-archite.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[有符号算术右移 SAR、符号扩展 CDQ 与负数除法偏置原理](./48-bit-shifting-shiftexample3signed-c-intro-architecture-1001.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[乘除法模块导入与 IMUL/MUL/IDIV/DIV 指令全景](./50-multiplication-and-division-muldivexample1-c-intro-archite.md)

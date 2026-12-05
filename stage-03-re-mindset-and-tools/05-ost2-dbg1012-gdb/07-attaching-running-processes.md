@@ -1,5 +1,7 @@
 # 模块 7：附加（attach）正在运行的用户态进程与权限配置（OST2 Dbg1012 — Module 7: Attaching to Running Userspace Processes）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 3](../README.md) › [3.5 GDB 动态调试系统课（OST2 Dbg1012）](./README.md) › 第 7 / 9 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 3：建立逆向思维 + 核心免费工具（Ghidra / GDB）](../README.md) |
@@ -496,4 +498,7 @@ $1 = 55
 
 </details>
 
-> ⬅️ 上一课：[06 模块 6：汇编级单步调试（si / ni / finish）、反汇编视图与栈回溯](./06-stepping-through-assembly.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[08 模块 8：GDB 实用技巧、.gdbinit 配置与 pwndbg 逆向插件上手](./08-gdb-misc-tips-and-pwndbg.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[汇编级单步调试（si / ni / finish）、反汇编视图与栈回溯（OST2 D…](./06-stepping-through-assembly.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[GDB 实用技巧、.gdbinit 配置与 pwndbg 逆向插件上手](./08-gdb-misc-tips-and-pwndbg.md)

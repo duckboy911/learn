@@ -1,8 +1,10 @@
 # 视频课 1：Linux Luminarium - 1  The Command Line
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.3 Linux 命令行实操（Linux Luminarium）](./README.md) › 第 1 / 20 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.3 Linux 命令行实操 — pwn.college Linux Luminarium](./README.md)（第 1 / 20 课） |
 > | **原视频/课程链接** | [Linux Luminarium - 1  The Command Line（7:35）](https://www.youtube.com/watch?v=g_85EVO3IC0&list=PL-ymxv0nOtqqRAz1x90vxNbhmSkeYxHVC&index=3) |
 > | **官方参考资料** | [pwn.college Linux Luminarium 靶场主页](https://pwn.college/linux-luminarium/) ｜ [Hello Hackers 模块](https://pwn.college/linux-luminarium/hello/) ｜ [Comprehending Commands 模块](https://pwn.college/linux-luminarium/commands/) |
@@ -570,6 +572,7 @@ pwn.college{cli_basics_hacker@dojo:~$
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：无（本课为第一课） ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[02 视频课 2：Linux Luminarium - 2  The File System](./02-video-linux-luminarium-2-the-file-system.md)
+> ⬅️ 上一课：本课起点（[查看通关向导](../../LEARNING-PATH.md)） ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[视频导学 2：Linux 树状文件系统](./02-video-linux-luminarium-2-the-file-system.md)

@@ -1,8 +1,10 @@
 # CS50P - Lecture 6 - File I/O（文件输入与输出）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.1 Python 基础（CS50P）](./README.md) › 第 8 / 11 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.1 Python 基础 — Harvard CS50P](./README.md)（第 8 / 11 课） |
 > | **原视频 / 课程链接** | [CS50P - Lecture 6 - File I/O（1:32:25）](https://www.youtube.com/watch?v=KD-Yoel6EVQ&list=PLhQjrBD2T3817j24-GogXmWqO5Q5vYy0V&index=8) |
 > | **官方参考资料** | [CS50P Lecture 6 Notes](https://cs50.harvard.edu/python/2022/notes/6/) ｜ [Problem Set 6](https://cs50.harvard.edu/python/2022/psets/6/) |
@@ -822,6 +824,7 @@ Detected Type      : Linux ELF Executable
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[07 CS50P - Lecture 5 - Unit Tests](./07-cs50p-lecture-5-unit-tests.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[09 CS50P - Lecture 7 - Regular Expressions](./09-cs50p-lecture-7-regular-expressions.md)
+> ⬅️ 上一课：[Unit Tests（单元测试）](./07-cs50p-lecture-5-unit-tests.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[正则表达式（Regular Expressions）](./09-cs50p-lecture-7-regular-expressions.md)

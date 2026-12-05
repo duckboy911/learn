@@ -1,5 +1,7 @@
 # 逆向分析 WannaCry（三）：混合加密架构与解密组件原理（Reversing WannaCry Part 3 - The encryption component）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.5.4 Ghidra 完整拆解 WannaCry（3 集）](./README.md) › 第 3 / 3 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -391,4 +393,12 @@ AES 分组固定为 16 字节，$4097 = 16 \times 256 + 1$，向上对齐后密�
 
 </details>
 
-> ⬅️ 上一课：[02 Reversing WannaCry Part 2 - Diving into the malware with #Ghidra](./02-reversing-wannacry-part-2-diving-into-the-malware-with-ghi.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：无（已学完本课程，[返回阶段目录](../../README.md)）
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[逆向分析 WannaCry（中）：深入 Ghidra 剖析与 OOAnalyzer…](./02-reversing-wannacry-part-2-diving-into-the-malware-with-ghi.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一站：[返回阶段 5 方向总览](../../README.md)
+
+> [!TIP]
+> **🧭 🎉 恭喜完成【阶段 5.5 硬件/固件与 Ghidra 专题】全部课程！**
+>
+> - **返回阶段 5 方向总览**：[查看其他细分方向](../../README.md)

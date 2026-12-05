@@ -1,5 +1,7 @@
 # 危险 C 函数 gets 与 strcpy 边界隐患剖析（DANGEROUS C Functions gets & strcpy - PicoCTF 2022 #04 buffer-overflow0）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.3 二进制安全实战（PicoCTF BinExp）](./README.md) › 第 2 / 10 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -183,6 +185,7 @@ Enter a label: [TRUNCATED] Input exceeded 15 bytes; safely stored: "example_long
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[01 PicoCTF 2022 #01 - WELCOME & Basic File Exploit](./01-picoctf-2022-01-welcome-and-basic-file-exploit.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[03 PrintNightmare CVE (PicoCTF 2022 #06)](./03-printnightmare-cve-picoctf-2022-06.md)
+> ⬅️ 上一课：[PicoCTF 2022 启航与基础文件输入校验逻辑剖析](./01-picoctf-2022-01-welcome-and-basic-file-exploit.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[PrintNightmare 漏洞与 CVE 情报检索入门](./03-printnightmare-cve-picoctf-2022-06.md)

@@ -1,5 +1,7 @@
 # Windows 消息钩子机制与回调注入原理剖析（C++ Shellcode Tutorial Part 4: SetWindowsHookEx）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.4 Windows 模块加载、注入与检测机制](./README.md) › 第 9 / 10 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -524,4 +526,7 @@ if __name__ == "__main__":
 
 </details>
 
-> ⬅️ 上一课：[08 C++ Shellcode Tutorial Part 2: NCreateThreadEx & CreateRemoteThread](./08-ccpp-shellcode-tutorial-part-2-ncreatethreadex-and-creater.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[10 C++ Shellcode Tutorial Part 5: QueueUserAPC](./10-ccpp-shellcode-tutorial-part-5-queueuserapc.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[远程线程创建与 Windows Native API 分层解析](./08-ccpp-shellcode-tutorial-part-2-ncreatethreadex-and-creater.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Windows 异步过程调用（APC）机制与队列执行原理剖析](./10-ccpp-shellcode-tutorial-part-5-queueuserapc.md)

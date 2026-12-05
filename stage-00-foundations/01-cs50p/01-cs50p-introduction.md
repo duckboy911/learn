@@ -1,8 +1,10 @@
 # CS50P - Introduction：Python 入门导论与本地开发环境搭建
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.1 Python 基础（CS50P）](./README.md) › 第 1 / 11 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.1 Python 基础 — Harvard CS50P](./README.md)（第 1 / 11 课） |
 > | **原视频/课程链接** | [CS50P - Introduction（04:17）](https://www.youtube.com/watch?v=OvKCESUCWII&list=PLhQjrBD2T3817j24-GogXmWqO5Q5vYy0V&index=1) |
 > | **官方参考资料** | [CS50P 课程官网](https://cs50.harvard.edu/python/2022/) ｜ [CS50P 官方大纲（Syllabus）](https://cs50.harvard.edu/python/2022/syllabus/) ｜ [Python 3 官方下载](https://www.python.org/downloads/) |
@@ -571,6 +573,7 @@ python3 xor_warmup.py
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：无（本课为第一课） ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[02 CS50P - Lecture 0 - Functions, Variables](./02-cs50p-lecture-0-functions-variables.md)
+> ⬅️ 上一课：本课起点（[查看通关向导](../../LEARNING-PATH.md)） ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[函数与变量（Functions & Variables）](./02-cs50p-lecture-0-functions-variables.md)

@@ -1,5 +1,7 @@
 # Windows 特殊进程类型深度解析：PP/PPL、Minimal、Pico 与 Trustlet（Windows Internals - Special Process Types Explained）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.2 Windows 系统底层机制（Windows Internals）](./README.md) › 第 2 / 11 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -554,4 +556,7 @@ kd> dt nt!_EPROCESS <EPROCESS_ADDR> Protection.
 
 </details>
 
-> ⬅️ 上一课：[01 Windows Internals - Processes and Threads Explained](./01-windows-internals-processes-and-threads-explained.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[03 🛠️ Windows Virtual Memory Explained 📚 Windows Internals 💻](./03-windows-virtual-memory-explained-windows-internals.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[Windows 底层进程与线程机制精讲](./01-windows-internals-processes-and-threads-explained.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Windows 虚拟内存原理解析](./03-windows-virtual-memory-explained-windows-internals.md)

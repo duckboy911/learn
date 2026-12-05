@@ -1,5 +1,7 @@
 # 将 1989 年 Game Boy 俄罗斯方块接入互联网：串行联机协议逆向与 WebUSB 架构实战（Online Multiplayer on the Game Boy）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.5.2 Game Boy 底层 ROM 与硬件机制（8 集）](./README.md) › 第 7 / 8 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -645,6 +647,7 @@ def mark_player_eliminated(self, player_id: str) -> None:
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[06 Why MissingNo Multiplies Items!](./06-why-missingno-multiplies-items.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[08 Hacking the Game Boy with a Silver Play Button](./08-hacking-the-game-boy-with-a-silver-play-button.md)
+> ⬅️ 上一课：[为什么 MissingNo. 会让第 6 格物品翻倍？动态观察点、GhidraBoy…](./06-why-missingno-multiplies-items.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[用 YouTube 银牌触发硬件故障注入：Game Boy Boot ROM 提取史…](./08-hacking-the-game-boy-with-a-silver-play-button.md)

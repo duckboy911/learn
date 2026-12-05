@@ -1,12 +1,12 @@
-# 4.6 合法公开靶场刷题指南（picoCTF / pwn.college / crackmes.one）
+# 4.6 合法公开靶场刷题手册
 
-> 所属阶段：[阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) ｜ [返回仓库总览](../../README.md)
+> 📍 [返回首页](../../README.md) ｜ [🧭 通关向导](../../LEARNING-PATH.md) ｜ [所属阶段](../README.md) ｜ 标签：`指南` ｜ **共 1 课**
 
+- **本课定位**：picoCTF / pwn.college / crackmes.one 闯关攻略
 - **原视频/课程入口**：<https://picoctf.org>
-- **当前编写进度**：**1 / 1** 篇已完成
 
-## 课节目录
+## 课节目录（共 1 课，按顺序阅读）
 
-| # | 课节标题 | 时长/范围 | 文档状态 | 原课程直达 |
-| :---: | :--- | :---: | :--- | :---: |
-| 01 | 合法靶场通关手册：picoCTF、pwn.college 与 crackmes.one 刷题路线<br><sub>Hands-On Practice Playbook: picoCTF, pwn.college & crackmes.one</sub> | 实战导学 | ✅ [阅读正文](./01-practice-platforms-playbook.md) | [原课程/视频](https://picoctf.org) |
+| # | 课节（点击直接阅读） | 时长/范围 | 原课程直达 |
+| :---: | :--- | :---: | :---: |
+| 01 | [合法靶场通关手册：picoCTF、pwn.college 与 crackmes.on…](./01-practice-platforms-playbook.md) | 实战导学 | [原课程](https://picoctf.org) |

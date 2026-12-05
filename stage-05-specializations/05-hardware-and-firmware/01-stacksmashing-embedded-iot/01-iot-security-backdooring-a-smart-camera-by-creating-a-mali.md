@@ -1,5 +1,7 @@
 # 物联网固件逆向与未签名升级风险剖析（IoT Security: Backdooring a smart camera by creating a malicious firmware upgrade）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.5.1 嵌入式与 IoT 固件逆向（6 集）](./README.md) › 第 1 / 6 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -576,6 +578,7 @@ def audit_shadow_file(unpacked_dir: str) -> list:
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：无（本课为第一课，[返回阶段目录](../../README.md)） ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[02 Bare-metal ARM firmware reverse engineering with Ghidra and SVD-Loader](./02-bare-metal-arm-firmware-reverse-engineering-with-ghidra-an.md)
+> ⬅️ 上一课：本课起点（[查看通关向导](../../../LEARNING-PATH.md)） ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[裸机 ARM 固件逆向实战：Ghidra 与 SVD-Loader 外设符号恢复](./02-bare-metal-arm-firmware-reverse-engineering-with-ghidra-an.md)

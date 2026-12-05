@@ -1,5 +1,7 @@
 # GDB 动态调试实战入门：用断点与跳转改写程序控制流（Intro to Debugging w/ GDB — PicoCTF 2022 #11 'gdb-test-drive'）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.2 CTF 逆向实战入门（PicoCTF RE）](./README.md) › 第 3 / 10 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -507,6 +509,7 @@ chmod +x solve_gdb_lab.sh
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[02 WRITE BASH SCRIPTS for CTF Solutions (PicoCTF 08 'file-run1')](./02-write-bash-scripts-for-ctf-solutions-picoctf-08-file-run1.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[04 Modifying Python Code (PicoCTF 2022 #18 'patchme.py')](./04-modifying-python-code-picoctf-2022-18-patchme-py.md)
+> ⬅️ 上一课：[为逆向与 CTF 分析编写工程化 Bash 脚本](./02-write-bash-scripts-for-ctf-solutions-picoctf-08-file-run1.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Python 源码逆向与打补丁实战：拆解 XOR 解密与跳过验证逻辑](./04-modifying-python-code-picoctf-2022-18-patchme-py.md)

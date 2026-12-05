@@ -1,8 +1,10 @@
 # CS50P - Lecture 9 - Et Cetera
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.1 Python 基础（CS50P）](./README.md) › 第 11 / 11 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.1 Python 基础 — Harvard CS50P](./README.md)（第 11 / 11 课） |
 > | **原视频 / 课程链接** | [CS50P - Lecture 9 - Et Cetera（02:29:04）](https://www.youtube.com/watch?v=6pgodt1mezg&list=PLhQjrBD2T3817j24-GogXmWqO5Q5vYy0V&index=11) |
 > | **官方参考资料** | [CS50P Lecture 9 官方讲义](https://cs50.harvard.edu/python/2022/notes/9/) ｜ [Python 3 官方文档](https://docs.python.org/3/) |
@@ -1115,6 +1117,12 @@ python3 mini_strings.py /bin/ls -m 8 -u | head -n 15
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[10 CS50P - Lecture 8 - Object-Oriented Programming](./10-cs50p-lecture-8-object-oriented-programming.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：无（已学完本课程，[返回阶段 0 目录](../README.md)）
+> ⬅️ 上一课：[Object-Oriented Programming（面向对象编程）](./10-cs50p-lecture-8-object-oriented-programming.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一站：[主线推荐下一站](../02-cs50x-core/01-lecture-0-binary-and-scratch.md)
+
+> [!TIP]
+> **🧭 恭喜通关 0.1 Python 基础（CS50P）！**
+>
+> - **主线推荐下一站**：[进入 **0.2 计算机底层通识（CS50x 核心 4 讲）**，打通二进制、编译与内存指针概念](../02-cs50x-core/01-lecture-0-binary-and-scratch.md)

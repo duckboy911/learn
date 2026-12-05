@@ -1,5 +1,7 @@
 # 第 3 课：x64dbg 实战入门——界面布局、API 断点、内存补丁与 Scylla 脱壳转储（x64dbg Hands-On: Interface, API Breakpoints, Patching & Scylla Memory Dumping）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.5 Windows PE / WinAPI / x64dbg 过渡](./README.md) › 第 3 / 4 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -513,4 +515,7 @@ HANDLE CreateFileW(
 
 </details>
 
-> ⬅️ 上一课：[02 第 2 课：Windows API 核心机制、句柄、PEB/TEB 与 Windows x64 调用约定（RCX/RDX/R8/R9）](./02-winapi-and-windows-x64-calling-convention.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[04 第 4 课：从 Linux（ELF / GDB）到 Windows（PE / x64dbg）逆向分析心智迁移实战](./04-from-linux-elf-to-windows-pe-mindset.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[Windows API 核心机制、句柄、PEB/TEB 与 Windows x64…](./02-winapi-and-windows-x64-calling-convention.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[从 Linux（ELF / GDB）到 Windows（PE / x64dbg）逆向…](./04-from-linux-elf-to-windows-pe-mindset.md)

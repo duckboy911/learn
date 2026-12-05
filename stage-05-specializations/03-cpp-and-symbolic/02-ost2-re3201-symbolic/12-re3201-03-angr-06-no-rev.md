@@ -1,5 +1,7 @@
 # “零手动逆向”的符号求解范式：无硬编码地址探索、标准输出谓词与黑盒边界（OST2 RE3201 — 03 angr 06 No Rev）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.3.2 符号执行与自动化逆向（Z3 / angr）](./README.md) › 第 12 / 22 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -573,4 +575,7 @@ avoid = lambda s: b"Reject" in s.posix.dumps(1)
 
 </details>
 
-> ⬅️ 上一课：[11 RE3201 03 angr 05 CFG](./11-re3201-03-angr-05-cfg.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[13 RE3201 04 SymMem 01 intro](./13-re3201-04-symmem-01-intro.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[angr 控制流图自动恢复与静态分析实战：CFGFast、CFGEmulated 与…](./11-re3201-03-angr-05-cfg.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[符号内存核心原理导论：从寄存器建模到 SimMemory 与具象化策略](./13-re3201-04-symmem-01-intro.md)

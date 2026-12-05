@@ -1,8 +1,10 @@
 # Lecture 1：从 Scratch 到 C 语言、编译器与整数溢出
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.2 计算机底层通识（CS50x 核心 4 讲）](./README.md) › 第 2 / 4 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.2 计算机底层通识 — Harvard CS50x（核心前 4 讲）](./README.md)（第 2 / 4 课） |
 > | **原视频/课程链接** | [CS50x Lecture 1 - C（01:45:08–04:13:23）](https://www.youtube.com/watch?v=8mAITcNt710&t=6308s) |
 > | **官方参考资料** | [CS50x Lecture 1 Notes](https://cs50.harvard.edu/x/2021/notes/1/) ｜ [CS50x 官网](https://cs50.harvard.edu/x) |
@@ -985,6 +987,7 @@ total (len +16) = 8 (0x8)
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[01 Lecture 0：二进制、ASCII/Unicode、算法思维与 Scratch](./01-lecture-0-binary-and-scratch.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[03 Lecture 2：编译四阶段、调试、数组、字符串与命令行参数](./03-lecture-2-arrays-and-compiling.md)
+> ⬅️ 上一课：[二进制、ASCII/Unicode、算法思维与 Scratch](./01-lecture-0-binary-and-scratch.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[编译四阶段、调试、数组、字符串与命令行参数](./03-lecture-2-arrays-and-compiling.md)

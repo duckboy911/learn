@@ -1,5 +1,7 @@
 # Bomb Lab 实验大纲、程序架构与多阶段解题路线图（2013 Day1 P6: Lab Outline）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.4 经典软件逆向方法论（OST 2013）](./README.md) › 第 6 / 24 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -551,4 +553,7 @@ gdb -q -x lab.gdb --args ./bomb_outline_demo demo_partial.txt
 
 </details>
 
-> ⬅️ 上一课：[05 2013 Day1 P5: Intro to REing Software - Applying the RE Algorithm to the Bomb Lab](./05-2013-day1-p5-intro-to-reing-software-applying-the-re-algor.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[07 2013 Day1 P7: Intro to REing Software - Creating the Bomb Lab Answers File](./07-2013-day1-p7-intro-to-reing-software-creating-the-bomb-lab.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[将基本逆向算法应用于 Bomb Lab 实战](./05-2013-day1-p5-intro-to-reing-software-applying-the-re-algor.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[构建 Bomb Lab 自动化答案文件与命令行输入机制剖析](./07-2013-day1-p7-intro-to-reing-software-creating-the-bomb-lab.md)

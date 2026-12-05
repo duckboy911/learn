@@ -1,5 +1,7 @@
 # 第 24 课：多参数溢出导入与双 ABI 栈传参预测（Function Parameters: TooManyParameters.c Intro）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 24 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -462,4 +464,7 @@ double compute(int a, double b, int c, double d, int e);
 
 </details>
 
-> ⬅️ 上一课：[23 Function Parameters: Pass1Parameter.c Explanation - Architecture 1001: x86-64 Assembly](./23-function-parameters-pass1parameter-c-explanation-architect.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[25 Function Parameters: TooManyParameters.c Explanation - Architecture 1001: x86-64 Assembly](./25-function-parameters-toomanyparameters-c-explanation-archit.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[单参数函数调用的汇编逐行拆解与双 ABI 对照](./23-function-parameters-pass1parameter-c-explanation-architect.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[TooManyParameters.c 逐行反汇编详解](./25-function-parameters-toomanyparameters-c-explanation-archit.md)

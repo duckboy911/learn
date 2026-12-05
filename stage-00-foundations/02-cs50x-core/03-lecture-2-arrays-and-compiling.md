@@ -1,8 +1,10 @@
 # Lecture 2：编译四阶段、调试、数组、字符串与命令行参数
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.2 计算机底层通识（CS50x 核心 4 讲）](./README.md) › 第 3 / 4 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.2 计算机底层通识 — Harvard CS50x（核心前 4 讲）](./README.md)（第 3 / 4 课） |
 > | **原视频/课程链接** | [Lecture 2 - Arrays（04:13:23–06:20:43）](https://www.youtube.com/watch?v=8mAITcNt710&t=15203s) |
 > | **官方参考资料** | [CS50x 2021 Lecture 2 Notes](https://cs50.harvard.edu/x/2021/notes/2/) |
@@ -1172,6 +1174,7 @@ exit=0
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[02 Lecture 1：从 Scratch 到 C 语言、编译器与整数溢出](./02-lecture-1-c-fundamentals.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[04 Lecture 4：十六进制、内存地址、指针、malloc/free 与栈堆布局](./04-lecture-4-memory-and-pointers.md)
+> ⬅️ 上一课：[从 Scratch 到 C 语言、编译器与整数溢出](./02-lecture-1-c-fundamentals.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[十六进制、内存地址、指针、malloc/free 与栈堆布局](./04-lecture-4-memory-and-pointers.md)

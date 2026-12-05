@@ -1,5 +1,7 @@
 # 第 15 课：阶段 1 过关实战——编写 C 语言密码/异或校验程序并初探 GCC 编译产物（Stage 1 Capstone: C Password / XOR Checker + GCC Disassembly Preview）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 1](../README.md) › [1.1 C 语言指针、堆内存与过关实战](./README.md) › 第 15 / 15 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 1：C 语言基础（指针与内存）](../README.md) |
@@ -908,4 +910,12 @@ print("还原明文:", flag)
 
 </details>
 
-> ⬅️ 上一课：[14 第 14 课：综合实战（井字棋）与 C 语言内存视角总结](./14-capstone-tic-tac-toe-and-review.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：无（已学完本课程，[返回阶段目录](../README.md)）
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[综合实战（井字棋）与 C 语言内存视角总结](./14-capstone-tic-tac-toe-and-review.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一站：[主线推荐下一站](../../stage-02-assembly/01-ost2-arch1001-x86-64/01-why-learn-assembly-architecture-1001-x86-64-assembly.md)
+
+> [!TIP]
+> **🧭 🎉 恭喜完成【阶段 1：C 语言基础与 XOR 密码校验实战】！**
+>
+> - **主线推荐下一站**：[进入 **阶段 2：OST2 x86-64 汇编主课**，把你刚写过的 C 代码对应到真实机器指令](../../stage-02-assembly/01-ost2-arch1001-x86-64/01-why-learn-assembly-architecture-1001-x86-64-assembly.md)

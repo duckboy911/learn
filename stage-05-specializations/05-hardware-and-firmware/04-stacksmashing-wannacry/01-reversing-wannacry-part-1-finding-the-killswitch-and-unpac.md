@@ -1,5 +1,7 @@
 # 逆向分析 WannaCry（上）：定位 Kill-Switch 与 Ghidra 静态解包（Reversing WannaCry Part 1 - Finding the killswitch and unpacking the malware in #Ghidra）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.5.4 Ghidra 完整拆解 WannaCry（3 集）](./README.md) › 第 1 / 3 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -239,4 +241,7 @@ if __name__ == "__main__":
 
 </details>
 
-> ⬅️ 上一课：无（本课为第一课，[返回阶段目录](../../README.md)） ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[02 Reversing WannaCry Part 2 - Diving into the malware with #Ghidra](./02-reversing-wannacry-part-2-diving-into-the-malware-with-ghi.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：本课起点（[查看通关向导](../../../LEARNING-PATH.md)） ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[逆向分析 WannaCry（中）：深入 Ghidra 剖析与 OOAnalyzer…](./02-reversing-wannacry-part-2-diving-into-the-malware-with-ghi.md)

@@ -1,5 +1,7 @@
 # C 语言整数类型的底层表示与汇编映射（Integer Data Types in C - Low Level Programming）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.2 Windows 系统底层机制（Windows Internals）](./README.md) › 第 11 / 11 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -593,6 +595,12 @@ void *alloc_packet_buffer(int32_t item_count, uint32_t item_size) {
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[10 Arrays in C - Low Level C Programming](./10-arrays-in-c-low-level-c-programming.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：无（已学完本课程，[返回阶段目录](../../README.md)）
+> ⬅️ 上一课：[底层 C 数据类型（下）：数组连续内存、退化机制与汇编寻址模式](./10-arrays-in-c-low-level-c-programming.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一站：[推荐下一站](../02-gh-reverse-engineering/01-ida-pro-and-reclass-tutorial-reverse-engineering-no-recoil.md)
+
+> [!TIP]
+> **🧭 Windows 底层核心机制已打通！**
+>
+> - **推荐下一站**：[进入 **5.6.3 引擎与封包逆向核心专题（10 课）**](../02-gh-reverse-engineering/01-ida-pro-and-reclass-tutorial-reverse-engineering-no-recoil.md)

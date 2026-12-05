@@ -1,5 +1,7 @@
 # 第 59 课：炫酷指令 `REP MOVS` 深度收束——`Journey2memcpy.c` 进阶解析（下）（Cool Instructions: REP MOVS: Journey2memcpy.c Explanation 2 - Architecture 1001: x86-64 Assembly）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 59 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -703,4 +705,7 @@ gcc -O2 -mstringop-strategy=rep_byte /tmp/lab59.c -o /tmp/lab59_repb
 
 </details>
 
-> ⬅️ 上一课：[58 Cool Instructions: REP MOVS: Journey2memcpy.c Explanation 1 - Architecture 1001: x86-64 Assembly](./58-cool-instructions-rep-movs-journey2memcpy-c-explanation-1.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[60 Read The Fun (Intel Software Development) Manual! - Architecture 1001: x86-64 Assembly](./60-read-the-fun-intel-software-development-manual-architectur.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[Journey2memcpy.c 深度拆解（上）：穿越跳板深入 memcpy 追踪…](./58-cool-instructions-rep-movs-journey2memcpy-c-explanation-1.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[授人以渔——手把手精读 Intel 软件开发者手册（Read The Fun (In…](./60-read-the-fun-intel-software-development-manual-architectur.md)

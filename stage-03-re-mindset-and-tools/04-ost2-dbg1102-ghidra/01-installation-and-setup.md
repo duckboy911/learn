@@ -1,5 +1,7 @@
 # 模块 1：Ghidra 安装、JDK 配置与项目创建（OST2 Dbg1102 — Module 1: Ghidra Installation & Project Setup）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 3](../README.md) › [3.4 Ghidra 系统课（OST2 Dbg1102）](./README.md) › 第 1 / 5 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 3：建立逆向思维 + 核心免费工具（Ghidra / GDB）](../README.md) |
@@ -467,6 +469,7 @@ MAXMEM=4G
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：无（本课为第一课，[返回阶段目录](../README.md)） ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[02 模块 2：CodeBrowser 静态分析界面、符号树与反编译器导览](./02-static-analysis-interface.md)
+> ⬅️ 上一课：本课起点（[查看通关向导](../../LEARNING-PATH.md)） ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[CodeBrowser 静态分析界面、符号树与反编译器导览](./02-static-analysis-interface.md)

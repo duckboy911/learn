@@ -1,5 +1,7 @@
 # Bomb Lab Phase 2 全流程静态逆向实战：循环与栈数组还原（2013 Day1 P9: Intro to REing Software - Phase 2 Walkthrough）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.4 经典软件逆向方法论（OST 2013）](./README.md) › 第 9 / 24 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -576,4 +578,7 @@ rm -f /tmp/p2_o0 /tmp/p2_o2
 
 </details>
 
-> ⬅️ 上一课：[08 2013 Day1 P8: Intro to REing Software - Phase 2 Introduction](./08-2013-day1-p8-intro-to-reing-software-phase-2-introduction.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[10 2013 Day1 P10: Intro to REing Software - Phase 3 Introduction](./10-2013-day1-p10-intro-to-reing-software-phase-3-introduction.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[Phase 2 逆向导论：栈数组、循环控制流图与递推逻辑识别](./08-2013-day1-p8-intro-to-reing-software-phase-2-introduction.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Bomb Lab Phase 3 导学：Switch 分支与跳转表逆向识别](./10-2013-day1-p10-intro-to-reing-software-phase-3-introduction.md)

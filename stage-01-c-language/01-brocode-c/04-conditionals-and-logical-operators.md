@@ -1,5 +1,7 @@
 # 第 4 课：条件分支（if / switch）与逻辑运算符（if statements, switch & logical operators）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 1](../README.md) › [1.1 C 语言指针、堆内存与过关实战](./README.md) › 第 4 / 15 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 1：C 语言基础（指针与内存）](../README.md) |
@@ -686,6 +688,7 @@ if (!(pin >= 1000 && pin <= 9999) || is_locked != 0 || (role != 1 && role != 2))
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[03 第 3 课：算术/复合赋值运算符、用户输入与数学函数](./03-operators-and-user-input.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[05 第 5 课：函数、参数传递、返回值、三元运算符与函数原型](./05-functions-arguments-and-prototypes.md)
+> ⬅️ 上一课：[算术/复合赋值运算符、用户输入与数学函数](./03-operators-and-user-input.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[函数、参数传递、返回值、三元运算符与函数原型](./05-functions-arguments-and-prototypes.md)

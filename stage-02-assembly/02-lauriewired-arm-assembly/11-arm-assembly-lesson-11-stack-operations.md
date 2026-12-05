@@ -1,5 +1,7 @@
 # 第 11 课：栈内存精细操控与多参数传递（ARM Assembly: Lesson 11 - Stack Operations）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.2 ARM 汇编入门（移动端/嵌入式选修）](./README.md) › 第 11 / 11 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -674,6 +676,12 @@ sub_4000:
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[10 ARM Assembly: Lesson 10 (Function Calls)](./10-arm-assembly-lesson-10-function-calls.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：无（已学完本课程，[返回阶段目录](../README.md)）
+> ⬅️ 上一课：[函数调用、调用约定与寄存器现场保护](./10-arm-assembly-lesson-10-function-calls.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一站：[主线推荐下一站](../../stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/01-liveoverflow-channel-introduction-and-backstory-bin-0x00.md)
+
+> [!TIP]
+> **🧭 🎉 恭喜完成【2.2 ARM 汇编选修（11 课）】！**
+>
+> - **主线推荐下一站**：[进入 **阶段 3：建立逆向思维与 Ghidra / GDB 工具闭环**](../../stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/01-liveoverflow-channel-introduction-and-backstory-bin-0x00.md)

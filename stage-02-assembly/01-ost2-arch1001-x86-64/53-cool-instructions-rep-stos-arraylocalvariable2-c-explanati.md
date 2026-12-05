@@ -1,5 +1,7 @@
 # 第 53 课：ArrayLocalVariable2.c 逐行反汇编详解——REP STOS 全零初始化、指令级追踪与双平台 ABI 差异（Cool Instructions: REP STOS: ArrayLocalVariable2.c Explanation）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 53 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -686,6 +688,7 @@ ret
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[52 Cool Instructions: REP STOS: ArrayLocalVariable2.c Intro - Architecture 1001: x86-64 Assembly](./52-cool-instructions-rep-stos-arraylocalvariable2-c-intro-arc.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[54 Cool Instructions: REP STOS: ThereWillBe0xb100d.c Intro - Architecture 1001: x86-64 Assembly](./54-cool-instructions-rep-stos-therewillbe0xb100d-c-intro-arch.md)
+> ⬅️ 上一课：[CISC 特色指令之 REP STOS 与 ArrayLocalVariable2.…](./52-cool-instructions-rep-stos-arraylocalvariable2-c-intro-arc.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[ThereWillBe0xb100d.c 导入——编译器“隐式刷栈”、0xCCCCC…](./54-cool-instructions-rep-stos-therewillbe0xb100d-c-intro-arch.md)

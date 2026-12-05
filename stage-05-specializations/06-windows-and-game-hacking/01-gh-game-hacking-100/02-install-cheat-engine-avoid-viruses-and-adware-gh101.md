@@ -1,5 +1,7 @@
 # 安全安装与工程化配置 Cheat Engine：规避捆绑软件、权限原理与工作流调优（Install Cheat Engine - Avoid Viruses and Adware! | GH101）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.1 游戏内存分析入门（GH 100）](./README.md) › 第 2 / 9 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -442,4 +444,7 @@ if __name__ == "__main__":
 
 </details>
 
-> ⬅️ 上一课：[01 Game Hacking 100 Tutorial Series Introduction](./01-game-hacking-100-tutorial-series-introduction.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[03 Cheat Engine 101: Hack Your First Game in Minutes](./03-cheat-engine-101-hack-your-first-game-in-minutes.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[游戏内存逆向入门导论：GH100 与 GH200 体系全景与安全实验框架](./01-game-hacking-100-tutorial-series-introduction.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Cheat Engine 101：首个进程内存扫描与数值锁定实战](./03-cheat-engine-101-hack-your-first-game-in-minutes.md)

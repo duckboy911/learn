@@ -1,5 +1,7 @@
 # 拆解 Game Boy 卡带防伪启动保护与 FPGA 硬件仿真原理（Hacking the Game Boy Cartridge Protection）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.5.2 Game Boy 底层 ROM 与硬件机制（8 集）](./README.md) › 第 1 / 8 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -510,6 +512,7 @@ if __name__ == "__main__":
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：无（本课为第一课，[返回阶段目录](../../README.md)） ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[02 Dissecting Pokemon Red Savegame](./02-dissecting-pokemon-red-savegame.md)
+> ⬅️ 上一课：本课起点（[查看通关向导](../../../LEARNING-PATH.md)） ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[拆解《宝可梦红》Game Boy 存档：银行切换、自定义编码与校验和逆向](./02-dissecting-pokemon-red-savegame.md)

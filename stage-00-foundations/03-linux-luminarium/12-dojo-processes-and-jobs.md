@@ -1,8 +1,10 @@
 # 靶场模块 9：Processes and Jobs（进程管理、信号与作业控制）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.3 Linux 命令行实操（Linux Luminarium）](./README.md) › 第 12 / 20 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.3 Linux 命令行实操 — pwn.college Linux Luminarium](./README.md)（第 12 / 20 课） |
 > | **原视频 / 课程链接** | [Linux Luminarium Dojo Module 9: Processes and Jobs（在线靶场模块）](https://pwn.college/linux-luminarium/processes/) |
 > | **官方参考资料** | [pwn.college Linux Luminarium 总入口](https://pwn.college/linux-luminarium/) ｜ [Linux man-pages: ps(1) / kill(1) / signal(7)](https://man7.org/linux/man-pages/) ｜ [GNU Bash Manual: Job Control](https://www.gnu.org/software/bash/manual/html_node/Job-Control.html) |
@@ -825,6 +827,7 @@ SEGV
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[11 靶场模块 8：Data Manipulation](./11-dojo-data-manipulation.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[13 靶场模块 10：Untangling Users](./13-dojo-untangling-users.md)
+> ⬅️ 上一课：[Data Manipulation（命令行数据清洗与流水线处理）](./11-dojo-data-manipulation.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Untangling Users（理清 Linux 多用户体系与提权基础）](./13-dojo-untangling-users.md)

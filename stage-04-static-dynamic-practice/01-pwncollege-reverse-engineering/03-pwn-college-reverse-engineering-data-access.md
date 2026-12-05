@@ -1,5 +1,7 @@
 # 内存中的数据寻址与结构还原（pwn.college - Reverse Engineering - Data Access）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.1 系统化逆向分析（pwn.college RE）](./README.md) › 第 3 / 6 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -512,4 +514,7 @@ struct MysteryObj {
 
 </details>
 
-> ⬅️ 上一课：[02 pwn.college - Reverse Engineering - Functions and Frames](./02-pwn-college-reverse-engineering-functions-and-frames.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[04 pwn.college - Reverse Engineering - Static Tools](./04-pwn-college-reverse-engineering-static-tools.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[函数调用约定与栈帧结构深度剖析](./02-pwn-college-reverse-engineering-functions-and-frames.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[静态逆向工具链全景与实战](./04-pwn-college-reverse-engineering-static-tools.md)

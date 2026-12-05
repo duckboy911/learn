@@ -1,5 +1,7 @@
 # Bomb Lab 第四关复盘：递归函数的汇编识别与栈帧分析（2013 Day1 P13: Intro to REing Software - Phase 4 Walkthrough）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.4 经典软件逆向方法论（OST 2013）](./README.md) › 第 13 / 24 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -207,4 +209,7 @@ objdump -d -M intel --disassemble=calc_recur recursive_model
 
 </details>
 
-> ⬅️ 上一课：[12 2013 Day1 P12: Intro to REing Software - Phase 4 Introduction](./12-2013-day1-p12-intro-to-reing-software-phase-4-introduction.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[14 2013 Day1 P14: Intro to REing Software - Debugging](./14-2013-day1-p14-intro-to-reing-software-debugging.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[Bomb Lab 第四关前导：递归函数、嵌套栈帧与逆向拆解策略](./12-2013-day1-p12-intro-to-reing-software-phase-4-introduction.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[动态调试核心原理与逆向协同实践](./14-2013-day1-p14-intro-to-reing-software-debugging.md)

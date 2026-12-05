@@ -1,5 +1,7 @@
 # 模块 5：检查与修改寄存器（info reg / set）及内存（x 命令全解）（OST2 Dbg1012 — Module 5: Examining & Modifying Registers and Memory）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 3](../README.md) › [3.5 GDB 动态调试系统课（OST2 Dbg1012）](./README.md) › 第 5 / 9 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 3：建立逆向思维 + 核心免费工具（Ghidra / GDB）](../README.md) |
@@ -564,6 +566,7 @@ eax            0x1                 1
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[04 模块 4：软件断点、条件断点、硬件监视点（watchpoint）与断点管理](./04-working-with-breakpoints.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[06 模块 6：汇编级单步调试（si / ni / finish）、反汇编视图与栈回溯](./06-stepping-through-assembly.md)
+> ⬅️ 上一课：[软件断点、条件断点、硬件监视点（watchpoint）与断点管理](./04-working-with-breakpoints.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[汇编级单步调试（si / ni / finish）、反汇编视图与栈回溯（OST2 D…](./06-stepping-through-assembly.md)

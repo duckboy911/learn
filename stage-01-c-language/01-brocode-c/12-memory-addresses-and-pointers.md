@@ -1,5 +1,7 @@
 # 第 12 课：内存地址、指针、动态堆内存（malloc/free）与大小端（Memory Addresses, Pointers, Heap & Endianness）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 1](../README.md) › [1.1 C 语言指针、堆内存与过关实战](./README.md) › 第 12 / 15 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 1：C 语言基础（指针与内存）](../README.md) |
@@ -997,6 +999,7 @@ part2 原始字节: 7B 78 38 36 5F 36 34 7D
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[11 第 11 课：位运算（AND / OR / XOR / 位移）——逆向加密基础](./11-bitwise-operators.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[13 第 13 课：C 语言文件读写操作](./13-file-io-in-c.md)
+> ⬅️ 上一课：[位运算（AND / OR / XOR / 位移）——逆向加密基础](./11-bitwise-operators.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[C 语言文件读写操作](./13-file-io-in-c.md)

@@ -1,5 +1,7 @@
 # 为逆向与 CTF 分析编写工程化 Bash 脚本（WRITE BASH SCRIPTS for CTF Solutions — PicoCTF 08 'file-run1'）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.2 CTF 逆向实战入门（PicoCTF RE）](./README.md) › 第 2 / 10 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -310,4 +312,7 @@ STDOUT 捕获结果: DEMO_TOKEN{bash_pipeline_verified}
 
 </details>
 
-> ⬅️ 上一课：[01 Punctuation on the Command-Line! (PicoCTF 2022 #09 file-run2)](./01-punctuation-on-the-command-line-picoctf-2022-09-file-run2.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[03 Intro to Debugging w/ GDB (PicoCTF 2022 #11 'gdb-test-drive')](./03-intro-to-debugging-w-gdb-picoctf-2022-11-gdb-test-drive.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[命令行标点符号与参数传递机制](./01-punctuation-on-the-command-line-picoctf-2022-09-file-run2.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[GDB 动态调试实战入门：用断点与跳转改写程序控制流](./03-intro-to-debugging-w-gdb-picoctf-2022-11-gdb-test-drive.md)

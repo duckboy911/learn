@@ -1,5 +1,7 @@
 # 第 13 课：C 语言文件读写操作（Writing & Reading Files in C）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 1](../README.md) › [1.1 C 语言指针、堆内存与过关实战](./README.md) › 第 13 / 15 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 1：C 语言基础（指针与内存）](../README.md) |
@@ -798,4 +800,7 @@ printf 'KEY!\x00\x00\x00\x00' > key.bin
 
 </details>
 
-> ⬅️ 上一课：[12 第 12 课：内存地址、指针、动态堆内存（malloc/free）与大小端（逆向重中之重）](./12-memory-addresses-and-pointers.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[14 第 14 课：综合实战（井字棋）与 C 语言内存视角总结](./14-capstone-tic-tac-toe-and-review.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[内存地址、指针、动态堆内存（malloc/free）与大小端](./12-memory-addresses-and-pointers.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[综合实战（井字棋）与 C 语言内存视角总结](./14-capstone-tic-tac-toe-and-review.md)

@@ -1,5 +1,7 @@
 # 在 Ghidra 中定位 iOS 应用的程序入口点（Finding the Entrypoint of iOS Apps in Ghidra）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 3](../README.md) › [3.3 逆向方法论与 Ghidra 脚本（LaurieWired）](./README.md) › 第 4 / 4 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 3：建立逆向思维 + 核心免费工具（Ghidra / GDB）](../README.md) |
@@ -461,4 +463,12 @@ undefined8 entry(undefined4 argc, undefined8 argv) {
 
 </details>
 
-> ⬅️ 上一课：[03 使用 Ghidra 分析 Android Native（JNI / .so）代码](./03-ghidra-android-native.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：无（已学完本课程，[返回阶段目录](../README.md)）
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[使用 Ghidra 分析 Android Native（JNI / .so）代码](./03-ghidra-android-native.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一站：[主线推荐下一站](../04-ost2-dbg1102-ghidra/01-installation-and-setup.md)
+
+> [!TIP]
+> **🧭 你已掌握跨平台逆向方法论与 Ghidra 脚本基础！**
+>
+> - **主线推荐下一站**：[进入 **3.4 OST2 Ghidra 调试器系统课（5 课）**](../04-ost2-dbg1102-ghidra/01-installation-and-setup.md)

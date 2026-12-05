@@ -1,5 +1,7 @@
 # 32 位 x86 Linux 栈缓冲区溢出原理与防御（32-bit x86 LINUX BUFFER OVERFLOW - PicoCTF 2022 #31 'buffer-overflow1'）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.3 二进制安全实战（PicoCTF BinExp）](./README.md) › 第 4 / 10 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -335,6 +337,7 @@ AddressSanitizer 侧重于开发与测试阶段的缺陷发现，它通过影子
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[03 PrintNightmare CVE (PicoCTF 2022 #06)](./03-printnightmare-cve-picoctf-2022-06.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[05 Exploiting C strstr Function (PicoCTF 2022 #37 'rps')](./05-exploiting-c-strstr-function-picoctf-2022-37-rps.md)
+> ⬅️ 上一课：[PrintNightmare 漏洞与 CVE 情报检索入门](./03-printnightmare-cve-picoctf-2022-06.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[C 语言 strstr 子串匹配逻辑缺陷与安全校验](./05-exploiting-c-strstr-function-picoctf-2022-37-rps.md)

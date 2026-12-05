@@ -1,5 +1,7 @@
 # 第 52 课：CISC 特色指令之 REP STOS 与 ArrayLocalVariable2.c 导学（Cool Instructions: REP STOS: ArrayLocalVariable2.c Intro）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 52 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -512,6 +514,7 @@ rm -f /tmp/test_std.c /tmp/test_std
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[51 Multiplication & Division: MulDivExample1.c Explanation - Architecture 1001: x86-64 Assembly](./51-multiplication-and-division-muldivexample1-c-explanation-a.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[53 Cool Instructions: REP STOS: ArrayLocalVariable2.c Explanation - Architecture 1001: x86-64 Assembly](./53-cool-instructions-rep-stos-arraylocalvariable2-c-explanati.md)
+> ⬅️ 上一课：[MulDivExample1.c 逐行反汇编详解与乘除优化揭秘](./51-multiplication-and-division-muldivexample1-c-explanation-a.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[ArrayLocalVariable2.c 逐行反汇编详解](./53-cool-instructions-rep-stos-arraylocalvariable2-c-explanati.md)

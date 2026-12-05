@@ -1,5 +1,7 @@
 # 第 3 课：算术/复合赋值运算符、用户输入与数学函数（Operators, User Input & Math Functions）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 1](../README.md) › [1.1 C 语言指针、堆内存与过关实战](./README.md) › 第 3 / 15 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 1：C 语言基础（指针与内存）](../README.md) |
@@ -723,4 +725,7 @@ if ((local_10 / 2 == 20) && (local_10 % 2 == 1)) {
 
 </details>
 
-> ⬅️ 上一课：[02 第 2 课：变量、数据类型、格式化输出与常量](./02-variables-datatypes-format-specifiers.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[04 第 4 课：条件分支（if / switch）与逻辑运算符](./04-conditionals-and-logical-operators.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[变量、数据类型、格式化输出与常量](./02-variables-datatypes-format-specifiers.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[条件分支（if / switch）与逻辑运算符](./04-conditionals-and-logical-operators.md)

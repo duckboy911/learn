@@ -1,5 +1,7 @@
 # Windows 底层进程与线程机制精讲（Windows Internals - Processes and Threads Explained）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.2 Windows 系统底层机制（Windows Internals）](./README.md) › 第 1 / 11 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -569,4 +571,7 @@ if (CreateProcessW(NULL, cmdLine, NULL, NULL, FALSE,
 
 </details>
 
-> ⬅️ 上一课：无（本课为第一课，[返回阶段目录](../../README.md)） ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[02 Windows Internals - Special Process Types Explained](./02-windows-internals-special-process-types-explained.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：本课起点（[查看通关向导](../../../LEARNING-PATH.md)） ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Windows 特殊进程类型深度解析：PP/PPL、Minimal、Pico 与 T…](./02-windows-internals-special-process-types-explained.md)

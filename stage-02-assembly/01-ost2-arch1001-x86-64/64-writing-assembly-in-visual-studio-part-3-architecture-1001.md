@@ -1,5 +1,7 @@
 # 第 64 课：在 Visual Studio 中手写 x86-64 汇编（下）——原始机器码字节注入（DB）、花指令错位解码与控制流编码验证（Writing Assembly: In Visual Studio Part 3 - Architecture 1001: x86-64 Assembly）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 64 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -602,4 +604,7 @@ uint32_t add_one(uint32_t x) {
 
 </details>
 
-> ⬅️ 上一课：[63 Writing Assembly: In Visual Studio Part 2 - Architecture 1001: x86-64 Assembly](./63-writing-assembly-in-visual-studio-part-2-architecture-1001.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[65 CMU Binary Bomb Lab: Intro - Architecture 1001: x86-64 Assembly](./65-cmu-binary-bomb-lab-intro-architecture-1001-x86-64-assembl.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[在 Visual Studio 中手写 x86-64 汇编（中）](./63-writing-assembly-in-visual-studio-part-2-architecture-1001.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[逆向终极试炼场——CMU Binary Bomb Lab 拆弹实验室全览与实战导引](./65-cmu-binary-bomb-lab-intro-architecture-1001-x86-64-assembl.md)

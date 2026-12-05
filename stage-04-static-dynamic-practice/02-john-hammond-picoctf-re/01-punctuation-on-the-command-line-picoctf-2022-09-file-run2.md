@@ -1,5 +1,7 @@
 # 命令行标点符号与参数传递机制（Punctuation on the Command-Line! — PicoCTF 2022 #09 file-run2）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.2 CTF 逆向实战入门（PicoCTF RE）](./README.md) › 第 1 / 10 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -279,4 +281,7 @@ RSI (argv) ──► [ argv[0] 指针 (8B) ] ──► "./cli_punct_demo\0"
 
 </details>
 
-> ⬅️ 上一课：无（本课为第一课，[返回阶段目录](../README.md)） ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[02 WRITE BASH SCRIPTS for CTF Solutions (PicoCTF 08 'file-run1')](./02-write-bash-scripts-for-ctf-solutions-picoctf-08-file-run1.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：本课起点（[查看通关向导](../../LEARNING-PATH.md)） ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[为逆向与 CTF 分析编写工程化 Bash 脚本](./02-write-bash-scripts-for-ctf-solutions-picoctf-08-file-run1.md)

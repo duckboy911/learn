@@ -1,5 +1,7 @@
 # pwn.college 逆向工程（六）：真实世界应用场景与综合实战方法论（pwn.college - Reverse Engineering - Real-world Applications）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.1 系统化逆向分析（pwn.college RE）](./README.md) › 第 6 / 6 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -532,4 +534,12 @@ if __name__ == "__main__":
 
 </details>
 
-> ⬅️ 上一课：[05 pwn.college - Reverse Engineering - Dynamic Tools](./05-pwn-college-reverse-engineering-dynamic-tools.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：无（已学完本课程，[返回阶段目录](../README.md)）
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[pwn.college 逆向工程（五）：动态分析工具箱](./05-pwn-college-reverse-engineering-dynamic-tools.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一站：[主线推荐下一站](../02-john-hammond-picoctf-re/01-punctuation-on-the-command-line-picoctf-2022-09-file-run2.md)
+
+> [!TIP]
+> **🧭 本模块已完成！**
+>
+> - **主线推荐下一站**：[进入 **4.2 PicoCTF 2022 逆向实战（10 题）** 练手感](../02-john-hammond-picoctf-re/01-punctuation-on-the-command-line-picoctf-2022-09-file-run2.md)

@@ -1,8 +1,10 @@
 # 视频课 2：Linux Luminarium - 2  The File System（Linux 文件系统）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.3 Linux 命令行实操（Linux Luminarium）](./README.md) › 第 2 / 20 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.3 Linux 命令行实操 — pwn.college Linux Luminarium](./README.md)（第 2 / 20 课） |
 > | **原视频 / 课程链接** | [Linux Luminarium - 2  The File System（19:10）](https://www.youtube.com/watch?v=b67Jq6IZ3U8&list=PL-ymxv0nOtqqRAz1x90vxNbhmSkeYxHVC&index=2) |
 > | **官方参考资料** | [pwn.college Linux Luminarium](https://pwn.college/linux-luminarium/) ｜ [Pondering Paths](https://pwn.college/linux-luminarium/paths/) ｜ [Comprehending Commands](https://pwn.college/linux-luminarium/commands/) |
@@ -739,6 +741,7 @@ FLAG_HEAD_REVERSE_READY
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[01 视频课 1：Linux Luminarium - 1  The Command Line](./01-video-linux-luminarium-1-the-command-line.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[03 视频课 3：Linux Luminarium - 3  Symbolic Links](./03-video-linux-luminarium-3-symbolic-links.md)
+> ⬅️ 上一课：[视频导学 1：Linux 命令行基础](./01-video-linux-luminarium-1-the-command-line.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[视频导学 3：符号链接与硬链接](./03-video-linux-luminarium-3-symbolic-links.md)

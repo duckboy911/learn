@@ -1,5 +1,7 @@
 # C++ 基础模板逆向：单态化实例化、内存布局、名称修饰与 IDA/Ghidra 重构（RE3011 05 01 BasicTemplates）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.3.1 现代 C++ 二进制逆向（OST2 RE3011）](./README.md) › 第 9 / 9 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -964,6 +966,12 @@ sub_401A20:
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[08 RE3011 04 02 Multiple Inheritance Virtual Call 2](./08-re3011-04-02-multiple-inheritance-virtual-call-2.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：无（已学完本课程，[返回阶段目录](../../README.md)）
+> ⬅️ 上一课：[多继承虚函数调用（下）：this 指针调整 Thunk、虚析构与 IDA/Ghidr…](./08-re3011-04-02-multiple-inheritance-virtual-call-2.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一站：[推荐下一站](../02-ost2-re3201-symbolic/01-re3201-01-intro.md)
+
+> [!TIP]
+> **🧭 现代 C++ 二进制逆向完成！**
+>
+> - **推荐下一站**：[进入 **5.3.2 符号执行与自动化逆向（Z3 / angr 22 课）**](../02-ost2-re3201-symbolic/01-re3201-01-intro.md)

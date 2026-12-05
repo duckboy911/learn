@@ -1,5 +1,7 @@
 # Java 源码静态阅读与 Base64 编码原理（Java Code & Base64 Encoding — PicoCTF 2022 #21 'safe-opener'）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.2 CTF 逆向实战入门（PicoCTF RE）](./README.md) › 第 5 / 10 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -164,4 +166,7 @@ Enter verification phrase: <conceptual_placeholder>
 
 </details>
 
-> ⬅️ 上一课：[04 Modifying Python Code (PicoCTF 2022 #18 'patchme.py')](./04-modifying-python-code-picoctf-2022-18-patchme-py.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[06 Decrypting Packed Python Code (PicoCTF 2022 #28 'unpackme.py')](./06-decrypting-packed-python-code-picoctf-2022-28-unpackme-py.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[Python 源码逆向与打补丁实战：拆解 XOR 解密与跳过验证逻辑](./04-modifying-python-code-picoctf-2022-18-patchme-py.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[解密加壳 Python 脚本与动态执行机制分析](./06-decrypting-packed-python-code-picoctf-2022-28-unpackme-py.md)

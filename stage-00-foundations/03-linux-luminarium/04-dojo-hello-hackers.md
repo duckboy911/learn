@@ -1,8 +1,10 @@
 # 靶场模块 1：Hello Hackers —— 初识 Linux 命令行、参数与历史记录
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.3 Linux 命令行实操（Linux Luminarium）](./README.md) › 第 4 / 20 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.3 Linux 命令行实操 — pwn.college Linux Luminarium](./README.md)（第 4 / 20 课） |
 > | **原视频/课程链接** | [Linux Luminarium Dojo Module 1: Hello Hackers（在线靶场模块）](https://pwn.college/linux-luminarium/hello/) |
 > | **官方参考资料** | [pwn.college Linux Luminarium 主页](https://pwn.college/linux-luminarium/) ｜ [Hello Hackers 官方模块页](https://pwn.college/linux-luminarium/hello/) ｜ [pwn.college 平台官网](https://pwn.college/) |
@@ -642,6 +644,7 @@ $ python3 mini_hello.py Hackers
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[03 视频课 3：Linux Luminarium - 3  Symbolic Links](./03-video-linux-luminarium-3-symbolic-links.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[05 靶场模块 2：Pondering Paths](./05-dojo-pondering-paths.md)
+> ⬅️ 上一课：[视频导学 3：符号链接与硬链接](./03-video-linux-luminarium-3-symbolic-links.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Pondering Paths（深入理解 Linux 文件路径）](./05-dojo-pondering-paths.md)

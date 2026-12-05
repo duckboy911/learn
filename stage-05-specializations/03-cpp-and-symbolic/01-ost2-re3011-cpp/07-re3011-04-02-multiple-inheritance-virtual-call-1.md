@@ -1,5 +1,7 @@
 # 多继承虚函数调用（上）：多 vptr 布局、次级基类指针转型与虚表派发路径（RE3011 04 02 Multiple Inheritance Virtual Call 1）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.3.1 现代 C++ 二进制逆向（OST2 RE3011）](./README.md) › 第 7 / 9 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -487,6 +489,7 @@ sub_401220:
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[06 RE3011 04 01 Multiple Inheritance](./06-re3011-04-01-multiple-inheritance.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[08 RE3011 04 02 Multiple Inheritance Virtual Call 2](./08-re3011-04-02-multiple-inheritance-virtual-call-2.md)
+> ⬅️ 上一课：[多重继承的对象内存布局与构造函数逆向](./06-re3011-04-01-multiple-inheritance.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[多继承虚函数调用（下）：this 指针调整 Thunk、虚析构与 IDA/Ghidr…](./08-re3011-04-02-multiple-inheritance-virtual-call-2.md)

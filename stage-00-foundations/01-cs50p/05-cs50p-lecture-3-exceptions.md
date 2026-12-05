@@ -1,8 +1,10 @@
 # CS50P - Lecture 3 - Exceptions（异常处理）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.1 Python 基础（CS50P）](./README.md) › 第 5 / 11 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.1 Python 基础 — Harvard CS50P](./README.md)（第 5 / 11 课） |
 > | **原视频/课程链接** | [CS50P - Lecture 3 - Exceptions（44:36）](https://www.youtube.com/watch?v=LW7g1169v7w&list=PLhQjrBD2T3817j24-GogXmWqO5Q5vYy0V&index=5) |
 > | **官方参考资料** | [CS50P Lecture 3 Notes](https://cs50.harvard.edu/python/2022/notes/3/) ｜ [Problem Set 3](https://cs50.harvard.edu/python/2022/psets/3/) ｜ [Python Errors and Exceptions](https://docs.python.org/3/tutorial/errors.html) |
@@ -780,6 +782,7 @@ Extracted 4 valid addresses (skipped 4 invalid):
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[04 CS50P - Lecture 2 - Loops](./04-cs50p-lecture-2-loops.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[06 CS50P - Lecture 4 - Libraries](./06-cs50p-lecture-4-libraries.md)
+> ⬅️ 上一课：[Loops（循环、列表与字典）](./04-cs50p-lecture-2-loops.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Libraries（库与模块）](./06-cs50p-lecture-4-libraries.md)

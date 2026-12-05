@@ -1,5 +1,7 @@
 # 第 67 课：CMU 二进制炸弹实验复盘——六阶段拆弹通法与双平台实战总结（CMU Binary Bomb Lab: Outro - Architecture 1001: x86-64 Assembly）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 67 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -641,4 +643,7 @@ loop_check:
 
 </details>
 
-> ⬅️ 上一课：[66 CMU Binary Bomb Lab: Phase 1 Example in WinDbg - Architecture 1001: x86-64 Assembly](./66-cmu-binary-bomb-lab-phase-1-example-in-windbg-architecture.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[68 Class Conclusion - Architecture 1001: x86-64 Assembly](./68-class-conclusion-architecture-1001-x86-64-assembly.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[WinDbg 实战拆解第一关——Phase 1 汇编精读、内存提密与控制流劫持](./66-cmu-binary-bomb-lab-phase-1-example-in-windbg-architecture.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[课程结语与 x86-64 结业总复习手册](./68-class-conclusion-architecture-1001-x86-64-assembly.md)

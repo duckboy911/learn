@@ -1,8 +1,10 @@
 # CS50P - Lecture 2 - Loops（循环、列表与字典）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.1 Python 基础（CS50P）](./README.md) › 第 4 / 11 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.1 Python 基础 — Harvard CS50P](./README.md)（第 4 / 11 课） |
 > | **原视频/课程链接** | [CS50P - Lecture 2 - Loops（01:20:47）](https://www.youtube.com/watch?v=-7xg8pGcP6w&list=PLhQjrBD2T3817j24-GogXmWqO5Q5vYy0V&index=4) |
 > | **官方参考资料** | [CS50P Lecture 2 Notes](https://cs50.harvard.edu/python/2022/notes/2/) ｜ [Problem Set 2](https://cs50.harvard.edu/python/2022/psets/2/) |
@@ -898,6 +900,7 @@ Found key = 0x42 -> flag{loop_master}
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[03 CS50P - Lecture 1 - Conditionals](./03-cs50p-lecture-1-conditionals.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[05 CS50P - Lecture 3 - Exceptions](./05-cs50p-lecture-3-exceptions.md)
+> ⬅️ 上一课：[Conditionals（条件语句）](./03-cs50p-lecture-1-conditionals.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Exceptions（异常处理）](./05-cs50p-lecture-3-exceptions.md)

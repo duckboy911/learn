@@ -1,8 +1,10 @@
 # 靶场模块 12：Chaining Commands（命令链式组合与 Shell 脚本编程入门）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.3 Linux 命令行实操（Linux Luminarium）](./README.md) › 第 15 / 20 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.3 Linux 命令行实操 — pwn.college Linux Luminarium](./README.md)（第 15 / 20 课） |
 > | **原视频 / 课程链接** | [Linux Luminarium Dojo Module 12: Chaining Commands（在线靶场模块）](https://pwn.college/linux-luminarium/chaining/) |
 > | **官方参考资料** | [pwn.college Linux Luminarium 总入口](https://pwn.college/linux-luminarium/) ｜ GNU Bash 手册 `man 1 bash`（`LISTS`、`CONDITIONAL EXPRESSIONS`、`PARAMETERS` 章节）、`man 1 test`、`man 2 execve` |
@@ -1163,6 +1165,7 @@ fi
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[14 靶场模块 11：Perceiving Permissions](./14-dojo-perceiving-permissions.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[16 靶场模块 13：Terminal Multiplexing](./16-dojo-terminal-multiplexing.md)
+> ⬅️ 上一课：[Perceiving Permissions（洞察 Linux 文件权限、归属与 S…](./14-dojo-perceiving-permissions.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Terminal Multiplexing（终端复用：`screen` 与 `tmu…](./16-dojo-terminal-multiplexing.md)

@@ -1,5 +1,7 @@
 # C# 托管代码与 Win32 P/Invoke 互操作机理（C# DLL Injector Tutorial - How To Inject a DLL）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.4 Windows 模块加载、注入与检测机制](./README.md) › 第 4 / 10 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -439,4 +441,7 @@ public static extern IntPtr GetProcAddress(IntPtr hModule, string procName);
 
 </details>
 
-> ⬅️ 上一课：[03 Manual Mapping DLL Injection Tutorial - How to Manual Map 1of4](./03-manual-mapping-dll-injection-tutorial-how-to-manual-map-1o.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[05 DLL Sideloading Your Aimbot into ANY Game](./05-dll-sideloading-your-aimbot-into-any-game.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[手工映射加载原理与 Windows PE 加载器机制](./03-manual-mapping-dll-injection-tutorial-how-to-manual-map-1o.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Windows DLL 侧载与搜索顺序劫持原理解析](./05-dll-sideloading-your-aimbot-into-any-game.md)

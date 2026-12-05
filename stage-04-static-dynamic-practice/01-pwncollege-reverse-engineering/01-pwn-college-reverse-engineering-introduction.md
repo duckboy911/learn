@@ -1,5 +1,7 @@
 # 逆向工程导论与 ELF 二进制全貌（pwn.college - Reverse Engineering - Introduction）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.1 系统化逆向分析（pwn.college RE）](./README.md) › 第 1 / 6 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -471,6 +473,7 @@ objdump -d -M intel --start-address=0x10e0 --stop-address=0x1110 re_intro_stripp
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：无（本课为第一课，[返回阶段目录](../README.md)） ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[02 pwn.college - Reverse Engineering - Functions and Frames](./02-pwn-college-reverse-engineering-functions-and-frames.md)
+> ⬅️ 上一课：本课起点（[查看通关向导](../../LEARNING-PATH.md)） ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[函数调用约定与栈帧结构深度剖析](./02-pwn-college-reverse-engineering-functions-and-frames.md)

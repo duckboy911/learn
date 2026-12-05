@@ -1,5 +1,7 @@
 # 第 60 课：授人以渔——手把手精读 Intel 软件开发者手册（Read The Fun (Intel Software Development) Manual! - Architecture 1001: x86-64 Assembly）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 60 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -576,4 +578,7 @@ xchg   eax, ebx
 
 </details>
 
-> ⬅️ 上一课：[59 Cool Instructions: REP MOVS: Journey2memcpy.c Explanation 2 - Architecture 1001: x86-64 Assembly](./59-cool-instructions-rep-movs-journey2memcpy-c-explanation-2.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[61 Writing Assembly Intro - Architecture 1001: x86-64 Assembly](./61-writing-assembly-intro-architecture-1001-x86-64-assembly.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[炫酷指令 `REP MOVS` 深度收束——`Journey2memcpy.c` 进…](./59-cool-instructions-rep-movs-journey2memcpy-c-explanation-2.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[从“读汇编”迈向“写汇编”——手写 x86-64 汇编导论与工具链全景](./61-writing-assembly-intro-architecture-1001-x86-64-assembly.md)

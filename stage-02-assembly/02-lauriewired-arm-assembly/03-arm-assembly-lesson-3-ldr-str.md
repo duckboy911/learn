@@ -1,5 +1,7 @@
 # 第 03 课：内存加载与存储指令（ARM Assembly: Lesson 3 - LDR, STR）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.2 ARM 汇编入门（移动端/嵌入式选修）](./README.md) › 第 3 / 11 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -535,6 +537,7 @@ LDRB R3, [R0, #2]
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[02 ARM Assembly: Lesson 2 (ADD, SUB, MUL, set CPSR)](./02-arm-assembly-lesson-2-add-sub-mul-set-cpsr.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[04 ARM Assembly: Lesson 4 (Logical Operators)](./04-arm-assembly-lesson-4-logical-operators.md)
+> ⬅️ 上一课：[ARM 汇编第二课：`ADD`、`SUB`、`MUL` 与 `CPSR` 标志位设置](./02-arm-assembly-lesson-2-add-sub-mul-set-cpsr.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[按位逻辑运算指令](./04-arm-assembly-lesson-4-logical-operators.md)

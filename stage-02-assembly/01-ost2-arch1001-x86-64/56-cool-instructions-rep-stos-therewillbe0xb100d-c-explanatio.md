@@ -1,5 +1,7 @@
 # 第 56 课：ThereWillBe0xb100d.c 拆解（二）—— 栈帧布局、跨 ABI 寄存器保护、编译器优化与安全防护全透视（Cool Instructions: REP STOS: ThereWillBe0xb100d.c Explanation 2）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 56 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -588,4 +590,7 @@ sub_140001080:
 
 </details>
 
-> ⬅️ 上一课：[55 Cool Instructions: REP STOS: ThereWillBe0xb100d.c Explanation 1 - Architecture 1001: x86-64 Assembly](./55-cool-instructions-rep-stos-therewillbe0xb100d-c-explanatio.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[57 Cool Instructions: REP MOVS: Journey2memcpy.c Intro - Architecture 1001: x86-64 Assembly](./57-cool-instructions-rep-movs-journey2memcpy-c-intro-architec.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[ThereWillBe0xb100d.c 拆解（一）—— REP STOS 栈初始化…](./55-cool-instructions-rep-stos-therewillbe0xb100d-c-explanatio.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[REP MOVS 串传送指令详解与 Journey2memcpy.c 导学](./57-cool-instructions-rep-movs-journey2memcpy-c-intro-architec.md)

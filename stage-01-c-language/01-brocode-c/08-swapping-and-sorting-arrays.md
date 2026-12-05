@@ -1,5 +1,7 @@
 # 第 8 课：变量交换与数组排序实战（Swap Values of Two Variables & Sort an Array）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 1](../README.md) › [1.1 C 语言指针、堆内存与过关实战](./README.md) › 第 8 / 15 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 1：C 语言基础（指针与内存）](../README.md) |
@@ -729,4 +731,7 @@ void mystery_func(int *param_1, int param_2) {
 
 </details>
 
-> ⬅️ 上一课：[07 第 7 课：一维数组、二维数组与字符串数组](./07-arrays-and-2d-arrays.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[09 第 9 课：结构体（struct）、typedef、结构体数组与枚举（enum）](./09-structs-typedef-and-enums.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[一维数组、二维数组与字符串数组](./07-arrays-and-2d-arrays.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[结构体（struct）、typedef、结构体数组与枚举（enum）](./09-structs-typedef-and-enums.md)

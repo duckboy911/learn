@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>逆向工程中文自学教材库（602 课全栈路线）</title>
+  <meta name="description" content="面向零基础学习者的英文逆向工程系统化中文教材库：阶段 0–5 全主线 + Web/JS 逆向支线，共 602 篇详稿。" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify-sidebar-collapse/dist/sidebar-folder.min.css" />
+  <style>
+    :root {
+      --theme-color: #2563eb;
+      --sidebar-width: 310px;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .sidebar {
+      width: var(--sidebar-width);
+      padding-bottom: 40px;
+    }
+    .content {
+      left: var(--sidebar-width);
+    }
+    body.close .content {
+      left: 0;
+    }
+    .sidebar-nav li > a {
+      font-size: 13.5px;
+      line-height: 1.55;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sidebar-nav > ul > li > a {
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .markdown-section {
+      max-width: 920px;
+      padding: 24px 36px 64px;
+    }
+    .markdown-section table {
+      display: table;
+      width: 100%;
+    }
+    .markdown-section blockquote {
+      border-left-color: var(--theme-color);
+      background: #f8fafc;
+      padding: 10px 16px;
+      border-radius: 0 6px 6px 0;
+    }
+    .markdown-section details {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 16px;
+      margin: 12px 0;
+      background: #f8fafc;
+    }
+    .markdown-section details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: #1e40af;
+    }
+    /* GitHub-style Alerts rendered via custom plugin */
+    .gh-alert {
+      border-left: 4px solid #3b82f6;
+      background: #eff6ff;
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+    }
+    .gh-alert-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .gh-alert-note { border-left-color: #2563eb; background: #eff6ff; }
+    .gh-alert-note .gh-alert-title { color: #1d4ed8; }
+    .gh-alert-tip { border-left-color: #16a34a; background: #f0fdf4; }
+    .gh-alert-tip .gh-alert-title { color: #15803d; }
+    .gh-alert-important { border-left-color: #7c3aed; background: #f5f3ff; }
+    .gh-alert-important .gh-alert-title { color: #6d28d9; }
+    .gh-alert-warning { border-left-color: #d97706; background: #fffbeb; }
+    .gh-alert-warning .gh-alert-title { color: #b45309; }
+    .gh-alert-caution { border-left-color: #dc2626; background: #fef2f2; }
+    .gh-alert-caution .gh-alert-title { color: #b91c1c; }
+    @media screen and (max-width: 768px) {
+      .content { left: 0; }
+      .markdown-section { padding: 16px 18px 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">正在加载逆向工程中文教材库…</div>
+  <script>
+    window.$docsify = {
+      name: '🛡️ 逆向工程自学教材库',
+      repo: 'duckboy911/learn',
+      loadSidebar: true,
+      loadNavbar: true,
+      auto2top: true,
+      subMaxLevel: 2,
+      sidebarDisplayLevel: 0,
+      alias: {
+        '/.*/_sidebar.md': '/_sidebar.md',
+        '/.*/_navbar.md': '/_navbar.md'
+      },
+      search: {
+        maxAge: 86400000,
+        paths: 'auto',
+        placeholder: '🔍 搜索课程、指令、工具或术语…',
+        noData: '未找到匹配内容',
+        depth: 3
+      },
+      pagination: {
+        previousText: '⬅️ 上一课',
+        nextText: '下一课 ➡️',
+        crossChapter: true,
+        crossChapterText: true
+      },
+      plugins: [
+        // Render GitHub [!NOTE] / [!TIP] / [!IMPORTANT] / [!WARNING] / [!CAUTION] alerts cleanly
+        function (hook) {
+          var LABELS = {
+            NOTE: ['📘 提示 (NOTE)', 'gh-alert-note'],
+            TIP: ['💡 建议与向导 (TIP)', 'gh-alert-tip'],
+            IMPORTANT: ['📌 重要 (IMPORTANT)', 'gh-alert-important'],
+            WARNING: ['⚠️ 注意避坑 (WARNING)', 'gh-alert-warning'],
+            CAUTION: ['🚨 警示 (CAUTION)', 'gh-alert-caution']
+          };
+          hook.afterEach(function (html) {
+            return html.replace(
+              /<blockquote>\s*<p>\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\](?:<br\s*\/?>|\s)*([\s\S]*?)<\/blockquote>/g,
+              function (_, kind, body) {
+                var meta = LABELS[kind] || [kind, 'gh-alert-note'];
+                return '<div class="gh-alert ' + meta[1] + '"><span class="gh-alert-title">' + meta[0] + '</span><p>' + body + '</div>';
+              }
+            );
+          });
+        }
+      ]
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-sidebar-collapse/dist/docsify-sidebar-collapse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-copy-code@2/dist/docsify-copy-code.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-pagination/dist/docsify-pagination.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-c.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-cpp.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-python.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-bash.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-nasm.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-armasm.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-javascript.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-http.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-sql.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-java.min.js"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: false, theme: 'default' });
+    window.$docsify.plugins.push(function (hook) {
+      hook.doneEach(function () {
+        var blocks = document.querySelectorAll('pre[data-lang="mermaid"] code');
+        blocks.forEach(function (code, i) {
+          var pre = code.parentElement;
+          var div = document.createElement('div');
+          div.className = 'mermaid';
+          div.textContent = code.textContent;
+          pre.parentElement.replaceChild(div, pre);
+        });
+        if (blocks.length > 0) {
+          mermaid.run({ querySelector: '.mermaid' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

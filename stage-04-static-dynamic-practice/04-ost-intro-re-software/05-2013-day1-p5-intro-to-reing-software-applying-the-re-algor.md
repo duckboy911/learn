@@ -1,5 +1,7 @@
 # 将基本逆向算法应用于 Bomb Lab 实战（2013 Day1 P5: Applying the RE Algorithm to the Bomb Lab）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.4 经典软件逆向方法论（OST 2013）](./README.md) › 第 5 / 24 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -500,4 +502,7 @@ call   0x8048f10
 
 </details>
 
-> ⬅️ 上一课：[04 2013 Day1 P4: Intro to REing Software - A Basic RE Algorithm](./04-2013-day1-p4-intro-to-reing-software-a-basic-re-algorithm.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[06 2013 Day1 P6: Intro to REing Software - Lab Outline](./06-2013-day1-p6-intro-to-reing-software-lab-outline.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[从盲人摸象到按图索骥：基础逆向工程算法](./04-2013-day1-p4-intro-to-reing-software-a-basic-re-algorithm.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Bomb Lab 实验大纲、程序架构与多阶段解题路线图](./06-2013-day1-p6-intro-to-reing-software-lab-outline.md)

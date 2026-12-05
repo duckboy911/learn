@@ -1,5 +1,7 @@
 # UPX 加壳二进制识别与脱壳实战（Unpacking UPX Binaries - PicoCTF 2022 #51 'unpackme'）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.2 CTF 逆向实战入门（PicoCTF RE）](./README.md) › 第 10 / 10 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -299,4 +301,12 @@ strings target_unpacked | head -n 30
 
 </details>
 
-> ⬅️ 上一课：[09 GHIDRA for Reverse Engineering (PicoCTF 2022 #42 'bbbloat')](./09-ghidra-for-reverse-engineering-picoctf-2022-42-bbbloat.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：无（已学完本课程，[返回阶段目录](../README.md)）
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[使用 Ghidra 逆向分析冗余混淆二进制](./09-ghidra-for-reverse-engineering-picoctf-2022-42-bbbloat.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一站：[主线推荐下一站](../03-john-hammond-picoctf-binexp/01-picoctf-2022-01-welcome-and-basic-file-exploit.md)
+
+> [!TIP]
+> **🧭 本模块已完成！**
+>
+> - **主线推荐下一站**：[进入 **4.3 PicoCTF 2022 二进制安全实战（10 题）**](../03-john-hammond-picoctf-binexp/01-picoctf-2022-01-welcome-and-basic-file-exploit.md)

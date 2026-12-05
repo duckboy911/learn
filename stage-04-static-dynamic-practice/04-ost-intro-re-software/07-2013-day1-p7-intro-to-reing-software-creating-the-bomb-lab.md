@@ -1,5 +1,7 @@
 # 构建 Bomb Lab 自动化答案文件与命令行输入机制剖析（2013 Day1 P7: Creating the Bomb Lab Answers File）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.4 经典软件逆向方法论（OST 2013）](./README.md) › 第 7 / 24 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -566,6 +568,7 @@ for lineno, line in enumerate(raw.splitlines(), start=1):
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[06 2013 Day1 P6: Intro to REing Software - Lab Outline](./06-2013-day1-p6-intro-to-reing-software-lab-outline.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[08 2013 Day1 P8: Intro to REing Software - Phase 2 Introduction](./08-2013-day1-p8-intro-to-reing-software-phase-2-introduction.md)
+> ⬅️ 上一课：[Bomb Lab 实验大纲、程序架构与多阶段解题路线图](./06-2013-day1-p6-intro-to-reing-software-lab-outline.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Phase 2 逆向导论：栈数组、循环控制流图与递推逻辑识别](./08-2013-day1-p8-intro-to-reing-software-phase-2-introduction.md)

@@ -1,8 +1,10 @@
 # 靶场模块 13：Terminal Multiplexing（终端复用：`screen` 与 `tmux`）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.3 Linux 命令行实操（Linux Luminarium）](./README.md) › 第 16 / 20 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.3 Linux 命令行实操 — pwn.college Linux Luminarium](./README.md)（第 16 / 20 课） |
 > | **原视频 / 课程链接** | [Linux Luminarium Dojo Module 13: Terminal Multiplexing（在线靶场模块）](https://pwn.college/linux-luminarium/terminal-multiplexing/) |
 > | **官方参考资料** | [pwn.college Linux Luminarium 总入口](https://pwn.college/linux-luminarium/) ｜ [GNU Screen Official Manual](https://www.gnu.org/software/screen/manual/) ｜ [tmux Wiki 与官方手册](https://github.com/tmux/tmux/wiki) ｜ [OpenBSD man: tmux(1)](https://man.openbsd.org/tmux.1) |
@@ -694,6 +696,7 @@ hacker@dojo:~$ cat /tmp/mux_heartbeat.log
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[15 靶场模块 12：Chaining Commands](./15-dojo-chaining-commands.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[17 靶场模块 14：Pondering PATH](./17-dojo-pondering-path.md)
+> ⬅️ 上一课：[Chaining Commands（命令链式组合与 Shell 脚本编程入门）](./15-dojo-chaining-commands.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Pondering PATH（深入剖析环境变量 PATH 与命令劫持）](./17-dojo-pondering-path.md)

@@ -1,5 +1,7 @@
 # 局部变量谜团终极收官：栈帧拆解公式、栈残留机制、优化与栈保护（Local Variables: Mystery Listery 3 Solved Part 4）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 16 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -439,4 +441,7 @@ objdump -d -M intel l16_canary.o | awk '/<local_with_array>:/,/^$/'
 
 </details>
 
-> ⬅️ 上一课：[15 Local Variables: Mystery Listery 3 Solved Part 3 - Architecture 1001: x86-64 Assembly](./15-local-variables-mystery-listery-3-solved-part-3-architectu.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[17 Local Variables: ArrayLocalVariable.c Intro - Architecture 1001: x86-64 Assembly](./17-local-variables-arraylocalvariable-c-intro-architecture-10.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[局部变量谜团破解（三）：多类型栈槽对齐、宽位寄存器与双 ABI 栈帧实测](./15-local-variables-mystery-listery-3-solved-part-3-architectu.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[局部数组导学与核心指令群——SIB 寻址、IMUL、MOVSX/MOVZX 与宽度扩展](./17-local-variables-arraylocalvariable-c-intro-architecture-10.md)

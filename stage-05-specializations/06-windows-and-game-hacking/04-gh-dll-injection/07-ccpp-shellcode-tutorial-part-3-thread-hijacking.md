@@ -1,5 +1,7 @@
 # 线程上下文机制与线程劫持原理解析（C++ Shellcode Tutorial Part 3: Thread Hijacking）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.4 Windows 模块加载、注入与检测机制](./README.md) › 第 7 / 10 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -441,4 +443,7 @@ if __name__ == "__main__":
 
 </details>
 
-> ⬅️ 上一课：[06 Manual Mapping DLL Injection Tutorial 2of4](./06-manual-mapping-dll-injection-tutorial-2of4.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[08 C++ Shellcode Tutorial Part 2: NCreateThreadEx & CreateRemoteThread](./08-ccpp-shellcode-tutorial-part-2-ncreatethreadex-and-creater.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[手动映射 DLL 核心机制：基址重定位、导入表解析与内存取证](./06-manual-mapping-dll-injection-tutorial-2of4.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[远程线程创建与 Windows Native API 分层解析](./08-ccpp-shellcode-tutorial-part-2-ncreatethreadex-and-creater.md)

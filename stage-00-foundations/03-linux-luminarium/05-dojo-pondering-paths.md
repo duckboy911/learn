@@ -1,8 +1,10 @@
 # 靶场模块 2：Pondering Paths（深入理解 Linux 文件路径）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.3 Linux 命令行实操（Linux Luminarium）](./README.md) › 第 5 / 20 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.3 Linux 命令行实操 — pwn.college Linux Luminarium](./README.md)（第 5 / 20 课） |
 > | **原视频 / 课程链接** | [Linux Luminarium Dojo Module 2: Pondering Paths（在线靶场模块）](https://pwn.college/linux-luminarium/paths/) |
 > | **官方参考资料** | [pwn.college Linux Luminarium 总入口](https://pwn.college/linux-luminarium/) ｜ [配套前置视频：The File System](https://www.youtube.com/watch?v=b67Jq6IZ3U8&list=PL-ymxv0nOtqqRAz1x90vxNbhmSkeYxHVC&index=2) |
@@ -816,6 +818,7 @@ python3 /home/hacker/path_inspect.py ../bin/echo
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[04 靶场模块 1：Hello Hackers](./04-dojo-hello-hackers.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[06 靶场模块 3：Comprehending Commands](./06-dojo-comprehending-commands.md)
+> ⬅️ 上一课：[Hello Hackers —— 初识 Linux 命令行、参数与历史记录](./04-dojo-hello-hackers.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Comprehending Commands（掌握常用 Linux 命令）](./06-dojo-comprehending-commands.md)

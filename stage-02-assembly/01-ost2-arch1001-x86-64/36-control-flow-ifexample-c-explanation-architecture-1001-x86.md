@@ -1,5 +1,7 @@
 # 第 36 课：`IfExample.c` 逐行精讲——条件反转、CFG 控制流图与分支劫持实战（Control Flow: IfExample.c Explanation - Architecture 1001: x86-64 Assembly）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 36 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -624,6 +626,7 @@ compare_signed:
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[35 Control Flow: IfExample.c Intro - Architecture 1001: x86-64 Assembly](./35-control-flow-ifexample-c-intro-architecture-1001-x86-64-as.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[37 Control Flow: IfExample2.c - Architecture 1001: x86-64 Assembly](./37-control-flow-ifexample2-c-architecture-1001-x86-64-assembl.md)
+> ⬅️ 上一课：[条件控制流入门——`RFLAGS`、`CMP`、`Jcc` 与 `IfExample…](./35-control-flow-ifexample-c-intro-architecture-1001-x86-64-as.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[无符号条件分支与有符号/无符号跳转指令辨析](./37-control-flow-ifexample2-c-architecture-1001-x86-64-assembl.md)

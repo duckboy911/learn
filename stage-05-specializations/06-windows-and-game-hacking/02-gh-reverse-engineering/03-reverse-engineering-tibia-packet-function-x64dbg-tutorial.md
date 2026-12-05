@@ -1,5 +1,7 @@
 # 封包组包与发送函数的动态逆向分析：x64dbg 调用栈回溯与调用约定还原（Reverse Engineering Tibia Packet Function - x64dbg Tutorial 2/3）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.3 引擎与网络封包逆向（GH RE）](./README.md) › 第 3 / 10 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -616,4 +618,7 @@ gdb -q ./packet_pipeline_demo
 
 </details>
 
-> ⬅️ 上一课：[02 Tibia Packet Reverse Engineering Tutorial 1/3](./02-tibia-packet-reverse-engineering-tutorial-1-3.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[04 How to Find Traceline Reverse Engineering IDA Pro Tutorial](./04-how-to-find-traceline-reverse-engineering-ida-pro-tutorial.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[网络封包与内部函数原型逆向：字符串定位、调用约定与协议序列化分析](./02-tibia-packet-reverse-engineering-tutorial-1-3.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[3D 引擎射线检测函数的静态逆向定位：IDA Pro 逆推 TraceLine 实战](./04-how-to-find-traceline-reverse-engineering-ida-pro-tutorial.md)

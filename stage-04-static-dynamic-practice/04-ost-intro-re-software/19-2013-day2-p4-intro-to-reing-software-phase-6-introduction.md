@@ -1,5 +1,7 @@
 # Bomb Lab 第六关前导（上）：结构体内存布局、对齐填充与字段逆向重构（2013 Day2 P4: Intro to REing Software - Phase 6 Introduction）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.4 经典软件逆向方法论（OST 2013）](./README.md) › 第 19 / 24 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -269,4 +271,7 @@ summarize_record(&n1) = 305
 
 </details>
 
-> ⬅️ 上一课：[18 2013 Day2 P3: Intro to REing Software - Phase 5 Walkthrough](./18-2013-day2-p3-intro-to-reing-software-phase-5-walkthrough.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[20 2013 Day2 P5: Intro to REing Software - Phase 6 Introduction 2](./20-2013-day2-p5-intro-to-reing-software-phase-6-introduction.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[Bomb Lab 第五关完整复盘：查表加密逆推、栈缓冲区剖析与动静联合验证](./18-2013-day2-p3-intro-to-reing-software-phase-5-walkthrough.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Bomb Lab 第六关前导（下）：链表指针追逐、节点重排与多阶段分析路线](./20-2013-day2-p5-intro-to-reing-software-phase-6-introduction.md)

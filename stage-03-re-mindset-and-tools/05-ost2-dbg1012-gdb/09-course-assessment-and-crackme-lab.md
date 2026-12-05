@@ -1,5 +1,7 @@
 # 模块 9：综合自测与用 GDB 改寄存器/跳转绕过密码校验实战（OST2 Dbg1012 — Module 9: Course Assessment & Bypassing Check via GDB）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 3](../README.md) › [3.5 GDB 动态调试系统课（OST2 Dbg1012）](./README.md) › 第 9 / 9 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 3：建立逆向思维 + 核心免费工具（Ghidra / GDB）](../README.md) |
@@ -764,4 +766,12 @@ Breakpoint 3 at 0x555555555290
 
 </details>
 
-> ⬅️ 上一课：[08 模块 8：GDB 实用技巧、.gdbinit 配置与 pwndbg 逆向插件上手](./08-gdb-misc-tips-and-pwndbg.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：无（已学完本课程，[返回阶段目录](../README.md)）
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[GDB 实用技巧、.gdbinit 配置与 pwndbg 逆向插件上手](./08-gdb-misc-tips-and-pwndbg.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一站：[主线推荐下一站](../../stage-04-static-dynamic-practice/01-pwncollege-reverse-engineering/01-pwn-college-reverse-engineering-introduction.md)
+
+> [!TIP]
+> **🧭 🎉 恭喜通关【阶段 3：逆向思维与 Ghidra / GDB 工具闭环】！**
+>
+> - **主线推荐下一站**：[进入 **阶段 4：pwn.college 系统化逆向与 CTF 刷题通关**](../../stage-04-static-dynamic-practice/01-pwncollege-reverse-engineering/01-pwn-college-reverse-engineering-introduction.md)

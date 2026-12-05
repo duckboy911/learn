@@ -1,5 +1,7 @@
 # 新指令解析：MOV、ADD、SUB 与函数调用 CALL、RET（New Instructions: Add/Sub/Call/Ret/Mov）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 8 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -561,6 +563,7 @@ int mystery(int a, int b) {
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[07 New Instructions: Push & Pop - Architecture 1001: x86-64 Assembly](./07-new-instructions-push-and-pop-architecture-1001-x86-64-ass.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[09 Single Stepping Through the Code in Slides - Architecture 1001: x86-64 Assembly](./09-single-stepping-through-the-code-in-slides-architecture-10.md)
+> ⬅️ 上一课：[新指令解析：PUSH 与 POP 入栈出栈机制](./07-new-instructions-push-and-pop-architecture-1001-x86-64-ass.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[在幻灯片中逐指令单步推演代码](./09-single-stepping-through-the-code-in-slides-architecture-10.md)

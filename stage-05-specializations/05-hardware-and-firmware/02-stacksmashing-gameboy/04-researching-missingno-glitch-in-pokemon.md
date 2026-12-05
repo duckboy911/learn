@@ -1,5 +1,7 @@
 # 逆向追踪《宝可梦》MissingNo. 故障：魔改 SameBoy 内存轨迹交集差分法（Researching MissingNo Glitch in Pokémon）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.5.2 Game Boy 底层 ROM 与硬件机制（8 集）](./README.md) › 第 4 / 8 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -531,6 +533,7 @@ def load_map_wild_data_safe(wram, grass_rate, grass_mons, water_rate, water_mons
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[03 How to reverse engineer & patch a Game Boy ROM](./03-how-to-reverse-engineer-and-patch-a-game-boy-rom.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[05 Exploring the Mew Glitch](./05-exploring-the-mew-glitch.md)
+> ⬅️ 上一课：[用 Ghidra 逆向分析并给 Game Boy ROM 打补丁](./03-how-to-reverse-engineer-and-patch-a-game-boy-rom.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[深入拆解《宝可梦》梦幻 Bug：状态机竞态、WRAM 复用与类型混淆逆向](./05-exploring-the-mew-glitch.md)

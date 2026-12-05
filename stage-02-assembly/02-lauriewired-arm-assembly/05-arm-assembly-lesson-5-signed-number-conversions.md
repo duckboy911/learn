@@ -1,5 +1,7 @@
 # ARM 汇编第 5 课：有符号数与二进制补码换算（ARM Assembly: Lesson 5 - Signed Number Conversions）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.2 ARM 汇编入门（移动端/嵌入式选修）](./README.md) › 第 5 / 11 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -597,4 +599,7 @@ _start:
 
 </details>
 
-> ⬅️ 上一课：[04 ARM Assembly: Lesson 4 (Logical Operators)](./04-arm-assembly-lesson-4-logical-operators.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[06 ARM Assembly: Lesson 6 (Shift and Rotate)](./06-arm-assembly-lesson-6-shift-and-rotate.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[按位逻辑运算指令](./04-arm-assembly-lesson-4-logical-operators.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[ARM 汇编第 6 课：移位与循环移位指令](./06-arm-assembly-lesson-6-shift-and-rotate.md)

@@ -1,5 +1,7 @@
 # Day 2 晨间热身与进阶复盘：编译器产物陷阱、优化汇编冷读与数据结构过渡（2013 Day2 P1: Intro to REing Software - Day 1 Review 2）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.4 经典软件逆向方法论（OST 2013）](./README.md) › 第 16 / 24 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -435,4 +437,7 @@ struct MysteryObj {
 
 </details>
 
-> ⬅️ 上一课：[15 2013 Day1 P15: Intro to REing Software - Day 1 Review](./15-2013-day1-p15-intro-to-reing-software-day-1-review.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[17 2013 Day2 P2: Intro to REing Software - Phase 5 Introduction](./17-2013-day2-p2-intro-to-reing-software-phase-5-introduction.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[Day 1 终章知识图谱复盘：方法论、四大控制流模式与动静闭环](./15-2013-day1-p15-intro-to-reing-software-day-1-review.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Bomb Lab 第五关前导：字符数组、位掩码查表与内存寻址模式](./17-2013-day2-p2-intro-to-reing-software-phase-5-introduction.md)

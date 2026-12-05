@@ -1,5 +1,7 @@
 # x86-64 通用寄存器详解（x86-64 General Purpose Registers - Architecture 1001: x86-64 Assembly）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 3 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -569,6 +571,7 @@ objdump -d -M intel sum6.o
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[02 Class Introduction - Architecture 1001: x86-64 Assembly](./02-class-introduction-architecture-1001-x86-64-assembly.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[04 Register Conventions - Architecture 1001: x86-64 Assembly](./04-register-conventions-architecture-1001-x86-64-assembly.md)
+> ⬅️ 上一课：[课程导论——架构基础、字节序、语法流派与双平台学习指南](./02-class-introduction-architecture-1001-x86-64-assembly.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[寄存器使用约定与 ABI 契约](./04-register-conventions-architecture-1001-x86-64-assembly.md)

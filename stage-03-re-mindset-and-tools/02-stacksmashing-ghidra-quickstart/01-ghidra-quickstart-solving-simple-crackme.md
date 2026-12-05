@@ -1,8 +1,10 @@
 # Ghidra 快速上手：手把手破解你的第一个 Crackme
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 3](../README.md) › [3.2 Ghidra 第一战：破解首个 Crackme](./README.md) › 第 1 / 1 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 3：建立逆向思维 + 核心免费工具（Ghidra / GDB）](../../README.md) |
+> | **所属阶段** | [阶段 3：建立逆向思维 + 核心免费工具（Ghidra / GDB）](../README.md) |
 > | **所属课程** | [3.2 Ghidra 第一战 — stacksmashing Crackme 快速上手](./README.md)（第 1 / 1 课） |
 > | **原视频** | [Ghidra quickstart & tutorial: Solving a simple crackme（11:30）](https://www.youtube.com/watch?v=fTGTnrgjuGA) |
 > | **原视频配套链接** | [Ghidra 官网](https://ghidra-sre.org) ｜ [原题 easy_reverse (`crackmes.one`)](https://crackmes.one/crackme/5b8a37a433c5d45fc286ad83)（解压密码 `crackmes.one`） |
@@ -386,6 +388,12 @@ undefined8 main(int argc, char **argv) {
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一模块：[3.1 LiveOverflow 二进制思维启蒙](../01-liveoverflow-binary-exploitation/README.md) ｜ ⬆️ [返回阶段 3 目录](../README.md) ｜ ➡️ 下一模块：[3.3 LaurieWired 逆向方法论与 Ghidra 精选](../03-lauriewired-re-and-ghidra/README.md)
+> ⬅️ 上一课：本课起点（[查看通关向导](../../LEARNING-PATH.md)） ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一站：[主线推荐下一站](../03-lauriewired-re-and-ghidra/01-reverse-engineering-101.md)
+
+> [!TIP]
+> **🧭 你已亲手用 Ghidra 拿下第一个 Crackme！**
+>
+> - **主线推荐下一站**：[进入 **3.3 LaurieWired 逆向工程 101 与 Ghidra 自动化脚本**](../03-lauriewired-re-and-ghidra/01-reverse-engineering-101.md)

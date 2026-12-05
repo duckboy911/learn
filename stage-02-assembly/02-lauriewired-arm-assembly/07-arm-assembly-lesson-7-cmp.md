@@ -1,5 +1,7 @@
 # 第 7 课：比较指令与状态标志位（ARM Assembly: Lesson 7 (CMP)）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.2 ARM 汇编入门（移动端/嵌入式选修）](./README.md) › 第 7 / 11 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -521,4 +523,7 @@ BEQ target_zero
 
 </details>
 
-> ⬅️ 上一课：[06 ARM Assembly: Lesson 6 (Shift and Rotate)](./06-arm-assembly-lesson-6-shift-and-rotate.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[08 ARM Assembly: Lesson 8 (Branching)](./08-arm-assembly-lesson-8-branching.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[ARM 汇编第 6 课：移位与循环移位指令](./06-arm-assembly-lesson-6-shift-and-rotate.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[无条件与条件分支跳转（ARM Assembly: Lesson 8 (Branchi…](./08-arm-assembly-lesson-8-branching.md)

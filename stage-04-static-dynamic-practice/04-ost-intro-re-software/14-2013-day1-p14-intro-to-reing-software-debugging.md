@@ -1,5 +1,7 @@
 # 动态调试核心原理与逆向协同实践（2013 Day1 P14: Intro to REing Software - Debugging）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.4 经典软件逆向方法论（OST 2013）](./README.md) › 第 14 / 24 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -199,4 +201,7 @@ CPU 执行完单字节的 `0xCC` 指令后，指令指针 `EIP`/`RIP` 已经自�
 
 </details>
 
-> ⬅️ 上一课：[13 2013 Day1 P13: Intro to REing Software - Phase 4 Walkthrough](./13-2013-day1-p13-intro-to-reing-software-phase-4-walkthrough.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[15 2013 Day1 P15: Intro to REing Software - Day 1 Review](./15-2013-day1-p15-intro-to-reing-software-day-1-review.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[Bomb Lab 第四关复盘：递归函数的汇编识别与栈帧分析](./13-2013-day1-p13-intro-to-reing-software-phase-4-walkthrough.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Day 1 终章知识图谱复盘：方法论、四大控制流模式与动静闭环](./15-2013-day1-p15-intro-to-reing-software-day-1-review.md)

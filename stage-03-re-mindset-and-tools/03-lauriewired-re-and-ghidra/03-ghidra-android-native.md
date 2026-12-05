@@ -1,5 +1,7 @@
 # 使用 Ghidra 分析 Android Native（JNI / .so）代码（Ghidra Analysis of Android Native Code）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 3](../README.md) › [3.3 逆向方法论与 Ghidra 脚本（LaurieWired）](./README.md) › 第 3 / 4 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 3：建立逆向思维 + 核心免费工具（Ghidra / GDB）](../README.md) |
@@ -570,4 +572,7 @@ const char *s = (*env)->GetStringUTFChars(env, url, NULL);
 
 </details>
 
-> ⬅️ 上一课：[02 Ghidra 自动化脚本编写：成倍加速逆向分析](./02-ghidra-scripting.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[04 在 Ghidra 中定位 iOS 应用的程序入口点](./04-ghidra-ios-entrypoint.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[Ghidra 自动化脚本编写：成倍加速逆向分析](./02-ghidra-scripting.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[在 Ghidra 中定位 iOS 应用的程序入口点](./04-ghidra-ios-entrypoint.md)

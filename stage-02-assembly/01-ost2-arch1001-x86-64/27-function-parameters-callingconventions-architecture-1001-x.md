@@ -1,5 +1,7 @@
 # 第 27 课：函数调用约定全景剖析——Windows x64 与 System V AMD64 ABI 深度对比（Function Parameters: CallingConventions - Architecture 1001: x86-64 Assembly）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 27 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -576,4 +578,7 @@ rm -f /tmp/var_test.c /tmp/var_test /tmp/var_rz /tmp/var_nrz
 
 </details>
 
-> ⬅️ 上一课：[26 Function Parameters: Mystery Listery 2 Solved - Architecture 1001: x86-64 Assembly](./26-function-parameters-mystery-listery-2-solved-architecture.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[28 Function Parameters: 32-Bit Calling Conventions Part 1 - Architecture 1001: x86-64 Assembly](./28-function-parameters-32-bit-calling-conventions-part-1-arch.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[函数参数悬疑清单 #2 终极破案](./26-function-parameters-mystery-listery-2-solved-architecture.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[32 位 x86 调用约定（上）——栈传参机制、`cdecl` 与 `stdcall…](./28-function-parameters-32-bit-calling-conventions-part-1-arch.md)

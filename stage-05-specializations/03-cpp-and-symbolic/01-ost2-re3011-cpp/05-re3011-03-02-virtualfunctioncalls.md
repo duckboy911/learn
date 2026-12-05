@@ -1,5 +1,7 @@
 # 虚函数调用与动态派发逆向分析（RE3011 03 02: VirtualFunctionCalls）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.3.1 现代 C++ 二进制逆向（OST2 RE3011）](./README.md) › 第 5 / 9 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -576,4 +578,7 @@ public:
 
 </details>
 
-> ⬅️ 上一课：[04 RE3011 03 01 Basic Inheritance](./04-re3011-03-01-basic-inheritance.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[06 RE3011 04 01 Multiple Inheritance](./06-re3011-04-01-multiple-inheritance.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[C++ 基本单继承的内存布局与构造析构逆向](./04-re3011-03-01-basic-inheritance.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[多重继承的对象内存布局与构造函数逆向](./06-re3011-04-01-multiple-inheritance.md)

@@ -1,8 +1,10 @@
 # Lecture 0：二进制、ASCII/Unicode、算法思维与 Scratch
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.2 计算机底层通识（CS50x 核心 4 讲）](./README.md) › 第 1 / 4 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.2 计算机底层通识 — Harvard CS50x（核心前 4 讲）](./README.md)（第 1 / 4 课） |
 > | **原视频/课程链接** | [Lecture 0 - Scratch（00:00:00–01:45:08）](https://www.youtube.com/watch?v=8mAITcNt710&t=0s) |
 > | **官方参考资料** | [CS50x Lecture 0 官方讲义](https://cs50.harvard.edu/x/2021/notes/0/) ｜ [Scratch 在线编程平台](https://scratch.mit.edu/) ｜ [CS50x 课程官网](https://cs50.harvard.edu/x) |
@@ -841,6 +843,7 @@ UTF-8 解码: '\x7fELF' (含不可打印控制字符)
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：无（本课为第一课） ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[02 Lecture 1：从 Scratch 到 C 语言、编译器与整数溢出](./02-lecture-1-c-fundamentals.md)
+> ⬅️ 上一课：本课起点（[查看通关向导](../../LEARNING-PATH.md)） ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[从 Scratch 到 C 语言、编译器与整数溢出](./02-lecture-1-c-fundamentals.md)

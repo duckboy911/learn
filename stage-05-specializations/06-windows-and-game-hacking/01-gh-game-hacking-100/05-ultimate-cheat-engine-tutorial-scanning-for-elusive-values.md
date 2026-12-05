@@ -1,5 +1,7 @@
 # 扫描“不可见”与难以捉摸的数值（Ultimate Cheat Engine Tutorial – Scanning for Elusive Values Part 1 | GH104）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.1 游戏内存分析入门（GH 100）](./README.md) › 第 5 / 9 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -411,4 +413,7 @@ python3 /tmp/diff_scanner.py
 
 </details>
 
-> ⬅️ 上一课：[04 Ultimate Cheat Engine Beginner Tutorial Part 2 - Value Types | GH103](./04-ultimate-cheat-engine-beginner-tutorial-part-2-value-types.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[06 Cheat Engine Pointer Scanning Tutorial | GH105](./06-cheat-engine-pointer-scanning-tutorial-gh105.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[Cheat Engine 入门实战（下）：内存数据类型与 Memory Viewer…](./04-ultimate-cheat-engine-beginner-tutorial-part-2-value-types.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[指针扫描与多级指针链定位实战](./06-cheat-engine-pointer-scanning-tutorial-gh105.md)

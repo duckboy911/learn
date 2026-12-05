@@ -1,5 +1,7 @@
 # 第 69 课：CMU Binary Bomb Lab 第一关实战——用 IDA Free 静态与动态拆解 Phase 1（Arch1001 CMU binary bomb lab phase 1 in IDA Free）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 69 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -780,4 +782,13 @@ void phase_1(const char *input) {
 
 </details>
 
-> ⬅️ 上一课：[68 Class Conclusion - Architecture 1001: x86-64 Assembly](./68-class-conclusion-architecture-1001-x86-64-assembly.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：无（已学完本课程，[返回阶段目录](../README.md)）
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[课程结语与 x86-64 结业总复习手册](./68-class-conclusion-architecture-1001-x86-64-assembly.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一站：[主线推荐下一站](../../stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/01-liveoverflow-channel-introduction-and-backstory-bin-0x00.md)
+
+> [!TIP]
+> **🧭 🎉 恭喜完成【2.1 OST2 x86-64 汇编主课（69 课）】！**
+>
+> - **主线推荐下一站**：[直接进入 **阶段 3：LiveOverflow 逆向思维启蒙（先看第 01–20 课）** 与 Ghidra/GDB 实战](../../stage-03-re-mindset-and-tools/01-liveoverflow-binary-exploitation/01-liveoverflow-channel-introduction-and-backstory-bin-0x00.md)
+> - **移动端/嵌入式选修**：[如果你打算专攻 Android Native 或嵌入式固件，可顺手学完 **2.2 ARM 汇编（11 课）** 再进阶段 3](../02-lauriewired-arm-assembly/01-arm-assembly-lesson-1-mov-exit-syscall.md)

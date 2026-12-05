@@ -1,5 +1,7 @@
 # 第 19 课：结构体局部变量导入与内存布局预测（Local Variables: StructLocalVariable.c Intro）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 19 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -475,4 +477,7 @@ foo.b[1] = foo.a;
 
 </details>
 
-> ⬅️ 上一课：[18 Local Variables: ArrayLocalVariable.c Explanation - Architecture 1001: x86-64 Assembly](./18-local-variables-arraylocalvariable-c-explanation-architect.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[20 Local Variables: StructLocalVariable.c Explanation - Architecture 1001: x86-64 Assembly](./20-local-variables-structlocalvariable-c-explanation-architec.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[ArrayLocalVariable.c 逐行反汇编详解](./18-local-variables-arraylocalvariable-c-explanation-architect.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[结构体局部变量的汇编逐行拆解与栈帧演变](./20-local-variables-structlocalvariable-c-explanation-architec.md)

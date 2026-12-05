@@ -1,5 +1,7 @@
 # 第 34 课：无条件跳转汇编逐行拆解与机器码精讲（Control Flow: GotoExample.c Explanation）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 34 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -742,4 +744,7 @@ Patched:  a=0xbeef, b=0xbeef
 
 </details>
 
-> ⬅️ 上一课：[33 Control Flow: GotoExample.c Intro - Architecture 1001: x86-64 Assembly](./33-control-flow-gotoexample-c-intro-architecture-1001-x86-64.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[35 Control Flow: IfExample.c Intro - Architecture 1001: x86-64 Assembly](./35-control-flow-ifexample-c-intro-architecture-1001-x86-64-as.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[控制流与无条件跳转导入](./33-control-flow-gotoexample-c-intro-architecture-1001-x86-64.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[条件控制流入门——`RFLAGS`、`CMP`、`Jcc` 与 `IfExample…](./35-control-flow-ifexample-c-intro-architecture-1001-x86-64-as.md)

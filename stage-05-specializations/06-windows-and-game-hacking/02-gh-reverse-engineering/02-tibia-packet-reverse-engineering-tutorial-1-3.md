@@ -1,5 +1,7 @@
 # 网络封包与内部函数原型逆向：字符串定位、调用约定与协议序列化分析（Tibia Packet Reverse Engineering Tutorial 1/3）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.3 引擎与网络封包逆向（GH RE）](./README.md) › 第 2 / 10 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -318,4 +320,7 @@ typedef int (__stdcall *StatusNotifyFn)(int flag, const char* msg);
 
 </details>
 
-> ⬅️ 上一课：[01 IDA Pro & ReClass Tutorial - Reverse Engineering No Recoil](./01-ida-pro-and-reclass-tutorial-reverse-engineering-no-recoil.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[03 Reverse Engineering Tibia Packet Function - x64dbg Tutorial 2/3](./03-reverse-engineering-tibia-packet-function-x64dbg-tutorial.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[IDA Pro 与 ReClass 联合逆向：C++ 对象布局与后坐力逻辑还原](./01-ida-pro-and-reclass-tutorial-reverse-engineering-no-recoil.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[封包组包与发送函数的动态逆向分析：x64dbg 调用栈回溯与调用约定还原](./03-reverse-engineering-tibia-packet-function-x64dbg-tutorial.md)

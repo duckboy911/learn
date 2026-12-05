@@ -1,8 +1,10 @@
 # 靶场模块 10：Untangling Users（理清 Linux 多用户体系与提权基础）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.3 Linux 命令行实操（Linux Luminarium）](./README.md) › 第 13 / 20 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.3 Linux 命令行实操 — pwn.college Linux Luminarium](./README.md)（第 13 / 20 课） |
 > | **原视频 / 课程链接** | [Linux Luminarium Dojo Module 10: Untangling Users（在线靶场模块）](https://pwn.college/linux-luminarium/users/) |
 > | **官方参考资料** | [pwn.college Linux Luminarium 总入口](https://pwn.college/linux-luminarium/) ｜ Linux 手册页 `man 5 passwd`、`man 5 shadow`、`man 1 su`、`man 8 sudo` |
@@ -836,6 +838,7 @@ student:$6$lab2026$...:19700:0:99999:7:::
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[12 靶场模块 9：Processes and Jobs](./12-dojo-processes-and-jobs.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[14 靶场模块 11：Perceiving Permissions](./14-dojo-perceiving-permissions.md)
+> ⬅️ 上一课：[Processes and Jobs（进程管理、信号与作业控制）](./12-dojo-processes-and-jobs.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Perceiving Permissions（洞察 Linux 文件权限、归属与 S…](./14-dojo-perceiving-permissions.md)

@@ -1,5 +1,7 @@
 # 第 68 课：课程结语与 x86-64 结业总复习手册（Class Conclusion - Architecture 1001: x86-64 Assembly）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 68 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -520,4 +522,7 @@ cmpl   %ebx, %eax
 
 </details>
 
-> ⬅️ 上一课：[67 CMU Binary Bomb Lab: Outro - Architecture 1001: x86-64 Assembly](./67-cmu-binary-bomb-lab-outro-architecture-1001-x86-64-assembl.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[69 Arch1001 CMU binary bomb lab phase 1 in IDA Free](./69-arch1001-cmu-binary-bomb-lab-phase-1-in-ida-free.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[CMU 二进制炸弹实验复盘——六阶段拆弹通法与双平台实战总结](./67-cmu-binary-bomb-lab-outro-architecture-1001-x86-64-assembl.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[CMU Binary Bomb Lab 第一关实战](./69-arch1001-cmu-binary-bomb-lab-phase-1-in-ida-free.md)

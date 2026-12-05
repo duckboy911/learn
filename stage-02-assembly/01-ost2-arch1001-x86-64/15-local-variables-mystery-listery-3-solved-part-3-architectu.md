@@ -1,5 +1,7 @@
 # 局部变量谜团破解（三）：多类型栈槽对齐、宽位寄存器与双 ABI 栈帧实测（Local Variables: Mystery Listery 3 Solved Part 3）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 15 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -463,4 +465,7 @@ eflags         0x202               [ IF ]                            <-- ZF=0, S
 
 </details>
 
-> ⬅️ 上一课：[14 Local Variables: Mystery Listery 3 Solved Part 2 - Architecture 1001: x86-64 Assembly](./14-local-variables-mystery-listery-3-solved-part-2-architectu.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[16 Local Variables: Mystery Listery 3 Solved Part 4 - Architecture 1001: x86-64 Assembly](./16-local-variables-mystery-listery-3-solved-part-4-architectu.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[局部变量悬疑清单 #3 揭秘（下）：混合类型自然对齐、栈空洞与多变量栈帧布局](./14-local-variables-mystery-listery-3-solved-part-2-architectu.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[局部变量谜团终极收官：栈帧拆解公式、栈残留机制、优化与栈保护](./16-local-variables-mystery-listery-3-solved-part-4-architectu.md)

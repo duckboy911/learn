@@ -1,5 +1,7 @@
 # 第 5 课：函数、参数传递、返回值、三元运算符与函数原型（Functions, Arguments, Return, Ternary Operator & Prototypes）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 1](../README.md) › [1.1 C 语言指针、堆内存与过关实战](./README.md) › 第 5 / 15 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 1：C 语言基础（指针与内存）](../README.md) |
@@ -702,4 +704,7 @@ int FUN_2(int param_1, int param_2) {
 
 </details>
 
-> ⬅️ 上一课：[04 第 4 课：条件分支（if / switch）与逻辑运算符](./04-conditionals-and-logical-operators.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[06 第 6 课：字符串处理函数与循环控制（for / while / do-while / break）](./06-strings-and-loops.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[条件分支（if / switch）与逻辑运算符](./04-conditionals-and-logical-operators.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[字符串处理函数与循环控制](./06-strings-and-loops.md)

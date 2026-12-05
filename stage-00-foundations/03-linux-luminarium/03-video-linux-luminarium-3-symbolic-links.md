@@ -1,8 +1,10 @@
 # 视频课 3：Linux Luminarium - 3  Symbolic Links（符号链接与硬链接）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.3 Linux 命令行实操（Linux Luminarium）](./README.md) › 第 3 / 20 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.3 Linux 命令行实操 — pwn.college Linux Luminarium](./README.md)（第 3 / 20 课） |
 > | **原视频 / 课程链接** | [Linux Luminarium - 3  Symbolic Links（7:38）](https://www.youtube.com/watch?v=m55AtwjBXpE&list=PL-ymxv0nOtqqRAz1x90vxNbhmSkeYxHVC&index=1) |
 > | **官方参考资料** | [pwn.college Linux Luminarium](https://pwn.college/linux-luminarium/) ｜ [Pondering Paths](https://pwn.college/linux-luminarium/paths/) ｜ [Comprehending Commands](https://pwn.college/linux-luminarium/commands/) ｜ [Perceiving Permissions](https://pwn.college/linux-luminarium/permissions/) |
@@ -796,6 +798,7 @@ rm -rf /tmp/link_ex3
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[02 视频课 2：Linux Luminarium - 2  The File System](./02-video-linux-luminarium-2-the-file-system.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[04 靶场模块 1：Hello Hackers](./04-dojo-hello-hackers.md)
+> ⬅️ 上一课：[视频导学 2：Linux 树状文件系统](./02-video-linux-luminarium-2-the-file-system.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Hello Hackers —— 初识 Linux 命令行、参数与历史记录](./04-dojo-hello-hackers.md)

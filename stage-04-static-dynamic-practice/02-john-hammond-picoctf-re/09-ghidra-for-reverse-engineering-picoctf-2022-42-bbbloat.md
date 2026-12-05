@@ -1,5 +1,7 @@
 # 使用 Ghidra 逆向分析冗余混淆二进制（GHIDRA for Reverse Engineering - PicoCTF 2022 #42 'bbbloat'）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.2 CTF 逆向实战入门（PicoCTF RE）](./README.md) › 第 9 / 10 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -366,4 +368,7 @@ Enter local demo PIN: [OK] Demo Verified!
 
 </details>
 
-> ⬅️ 上一课：[08 Decompiling Java Bytecode (PicoCTF 2022 #34 'fresh-java')](./08-decompiling-java-bytecode-picoctf-2022-34-fresh-java.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[10 Unpacking UPX Binaries (PicoCTF 2022 #51 'unpackme')](./10-unpacking-upx-binaries-picoctf-2022-51-unpackme.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[Java 字节码反编译原理与分析方法](./08-decompiling-java-bytecode-picoctf-2022-34-fresh-java.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[UPX 加壳二进制识别与脱壳实战](./10-unpacking-upx-binaries-picoctf-2022-51-unpackme.md)

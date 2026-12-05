@@ -1,5 +1,7 @@
 # 符号内存核心原理导论：从寄存器建模到 SimMemory 与具象化策略（OST2 RE3201 — 04 SymMem 01 intro）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.3.2 符号执行与自动化逆向（Z3 / angr）](./README.md) › 第 13 / 22 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -442,4 +444,7 @@ state.memory.store(0x1001000, claripy.BVV(0x4D4F4F4E, 32), endness=proj.arch.mem
 
 </details>
 
-> ⬅️ 上一课：[12 RE3201 03 angr 06 No Rev](./12-re3201-03-angr-06-no-rev.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[14 RE3201 04 SymMem 02 moon](./14-re3201-04-symmem-02-moon.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[“零手动逆向”的符号求解范式：无硬编码地址探索、标准输出谓词与黑盒边界](./12-re3201-03-angr-06-no-rev.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[符号内存实战拆解：复杂二进制校验与状态注入全流程](./14-re3201-04-symmem-02-moon.md)

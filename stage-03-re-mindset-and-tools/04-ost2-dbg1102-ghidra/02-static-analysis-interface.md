@@ -1,5 +1,7 @@
 # 模块 2：CodeBrowser 静态分析界面、符号树与反编译器导览（OST2 Dbg1102 — Module 2: Default Static Analysis Interface & Decompiler）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 3](../README.md) › [3.4 Ghidra 系统课（OST2 Dbg1102）](./README.md) › 第 2 / 5 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 3：建立逆向思维 + 核心免费工具（Ghidra / GDB）](../README.md) |
@@ -442,6 +444,7 @@ if (lVar1 != *(long *)(in_FS_OFFSET + 0x28)) {
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[01 模块 1：Ghidra 安装、JDK 配置与项目创建](./01-installation-and-setup.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[03 模块 3：Ghidra 调试器架构与 GDB / WinDbg 后端集成](./03-debugger-interface-and-backends.md)
+> ⬅️ 上一课：[Ghidra 安装、JDK 配置与项目创建](./01-installation-and-setup.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Ghidra 调试器架构与 GDB / WinDbg 后端集成（OST2 Dbg11…](./03-debugger-interface-and-backends.md)

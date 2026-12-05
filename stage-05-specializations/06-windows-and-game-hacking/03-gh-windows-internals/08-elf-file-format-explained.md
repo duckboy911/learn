@@ -1,5 +1,7 @@
 # Linux 可执行文件的解剖图：ELF 文件格式详解（ELF File Format Explained）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.2 Windows 系统底层机制（Windows Internals）](./README.md) › 第 8 / 11 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -548,4 +550,7 @@ if __name__ == "__main__":
 
 </details>
 
-> ⬅️ 上一课：[07 Calling Conventions For Reverse Engineering GODS](./07-calling-conventions-for-reverse-engineering-gods.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[09 Low Level C Data Types - Structs, Floats & Doubles](./09-low-level-c-data-types-structs-floats-and-doubles.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[逆向工程师必通的调用约定](./07-calling-conventions-for-reverse-engineering-gods.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[底层 C 数据类型（中）：结构体内存布局与浮点数的二进制及汇编本质](./09-low-level-c-data-types-structs-floats-and-doubles.md)

@@ -1,5 +1,7 @@
 # 从 SAT 到 SMT：可满足性模理论与逆向分析中的背景理论（OST2 RE3201 — 02 SAT 02 Theory）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.3.2 符号执行与自动化逆向（Z3 / angr）](./README.md) › 第 3 / 22 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -463,4 +465,7 @@ boundary_len = 4294967288 (0xFFFFFFF8) -> total = 8, unsafe=1, safe=0
 
 </details>
 
-> ⬅️ 上一课：[02 RE3201 02 SAT 01 Constraint](./02-re3201-02-sat-01-constraint.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[04 RE3201 02 SAT 03 SMT2](./04-re3201-02-sat-03-smt2.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[约束编程与布尔可满足性基础：从条件分支到 SAT 建模](./02-re3201-02-sat-01-constraint.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[SMT-LIB 2 语言实战：用 `.smt2` 脚本手写逆向约束并驱动求解器](./04-re3201-02-sat-03-smt2.md)

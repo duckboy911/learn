@@ -1,5 +1,7 @@
 # 模块 5：单步执行、寄存器/内存读写与反编译视图联动调试实战（OST2 Dbg1102 — Module 5: Stepping, Registers, Memory & Decompiler-Sync Debugging）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 3](../README.md) › [3.4 Ghidra 系统课（OST2 Dbg1102）](./README.md) › 第 5 / 5 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 3：建立逆向思维 + 核心免费工具（Ghidra / GDB）](../README.md) |
@@ -571,4 +573,12 @@ set $rip = 0x4011af
 
 </details>
 
-> ⬅️ 上一课：[04 模块 4：编译测试程序（fibber / echo）、启动调试与断点控制](./04-compiling-targets-and-breakpoints.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：无（已学完本课程，[返回阶段目录](../README.md)）
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[编译测试程序（fibber / echo）、启动调试与断点控制（OST2 Dbg11…](./04-compiling-targets-and-breakpoints.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一站：[主线推荐下一站](../05-ost2-dbg1012-gdb/01-create-test-executable.md)
+
+> [!TIP]
+> **🧭 静态反编译工具 Ghidra 已系统上手！**
+>
+> - **主线推荐下一站**：[进入 **3.5 OST2 GDB 动态调试系统课（9 课）**，打通“静 + 动”逆向闭环](../05-ost2-dbg1012-gdb/01-create-test-executable.md)

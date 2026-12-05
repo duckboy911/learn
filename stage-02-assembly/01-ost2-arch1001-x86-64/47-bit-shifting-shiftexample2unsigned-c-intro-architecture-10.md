@@ -1,5 +1,7 @@
 # 第 47 课：无符号位移与 2 的幂次乘除优化（Bit Shifting: ShiftExample2Unsigned.c Intro）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 47 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -552,4 +554,7 @@ uint32_t clear_low_bits(uint32_t val, uint32_t n) {
 
 </details>
 
-> ⬅️ 上一课：[46 Bit Shifting: ShiftExample1.c Explanation - Architecture 1001: x86-64 Assembly](./46-bit-shifting-shiftexample1-c-explanation-architecture-1001.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[48 Bit Shifting: ShiftExample3Signed.c Intro - Architecture 1001: x86-64 Assembly](./48-bit-shifting-shiftexample3signed-c-intro-architecture-1001.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[ShiftExample1.c 逐行反汇编拆解与位移编译器惯用法](./46-bit-shifting-shiftexample1-c-explanation-architecture-1001.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[有符号算术右移 SAR、符号扩展 CDQ 与负数除法偏置原理](./48-bit-shifting-shiftexample3signed-c-intro-architecture-1001.md)

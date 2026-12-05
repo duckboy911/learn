@@ -1,5 +1,7 @@
 # 第 5 课：你的第一条汇编指令——空操作 NOP（Your First Assembly Instruction: No-Operation (NOP)）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 5 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -574,6 +576,7 @@ Patch 前偏移 0x11f9 处字节: 74 16
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[04 Register Conventions - Architecture 1001: x86-64 Assembly](./04-register-conventions-architecture-1001-x86-64-assembly.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[06 The Stack - Architecture 1001: x86-64 Assembly](./06-the-stack-architecture-1001-x86-64-assembly.md)
+> ⬅️ 上一课：[寄存器使用约定与 ABI 契约](./04-register-conventions-architecture-1001-x86-64-assembly.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[程序运行的骨架——栈（The Stack）](./06-the-stack-architecture-1001-x86-64-assembly.md)

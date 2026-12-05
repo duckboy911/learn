@@ -1,5 +1,7 @@
 # 模块 3：Ghidra 调试器架构与 GDB / WinDbg 后端集成（OST2 Dbg1102 — Module 3: Ghidra Debugger Architecture (GDB / WinDbg Backends)）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 3](../README.md) › [3.4 Ghidra 系统课（OST2 Dbg1102）](./README.md) › 第 3 / 5 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 3：建立逆向思维 + 核心免费工具（Ghidra / GDB）](../README.md) |
@@ -398,6 +400,7 @@ Get-ChildItem -Path "C:\Program Files (x86)\Windows Kits\10\Debuggers\x64" -Filt
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[02 模块 2：CodeBrowser 静态分析界面、符号树与反编译器导览](./02-static-analysis-interface.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[04 模块 4：编译测试程序（fibber / echo）、启动调试与断点控制](./04-compiling-targets-and-breakpoints.md)
+> ⬅️ 上一课：[CodeBrowser 静态分析界面、符号树与反编译器导览](./02-static-analysis-interface.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[编译测试程序（fibber / echo）、启动调试与断点控制（OST2 Dbg11…](./04-compiling-targets-and-breakpoints.md)

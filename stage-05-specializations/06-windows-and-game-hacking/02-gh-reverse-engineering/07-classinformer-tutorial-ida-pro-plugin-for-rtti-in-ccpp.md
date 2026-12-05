@@ -1,5 +1,7 @@
 # ClassInformer 插件实战：用 IDA Pro 解析 C++ RTTI 还原类继承与虚表（ClassInformer Tutorial - IDA Pro Plugin for RTTI in C++）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.3 引擎与网络封包逆向（GH RE）](./README.md) › 第 7 / 10 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -424,4 +426,7 @@ Vftable             Methods  Flags  Type
 
 </details>
 
-> ⬅️ 上一课：[06 How To Find Offsets, Entity Addresses & Pointers](./06-how-to-find-offsets-entity-addresses-and-pointers.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[08 Practical Reverse Engineering Walkthrough with x64dbg](./08-practical-reverse-engineering-walkthrough-with-x64dbg.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[深入理解内存偏移、实体地址与多级指针链](./06-how-to-find-offsets-entity-addresses-and-pointers.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[动静结合逆向实战：用 IDA Pro 与 x64dbg 逐步拆解进程枚举样本](./08-practical-reverse-engineering-walkthrough-with-x64dbg.md)

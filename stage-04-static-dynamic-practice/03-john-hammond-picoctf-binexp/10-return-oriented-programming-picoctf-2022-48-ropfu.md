@@ -1,5 +1,7 @@
 # 面向返回编程原理与控制流防护机制（Return Oriented Programming — PicoCTF 2022 #48 'ropfu'）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.3 二进制安全实战（PicoCTF BinExp）](./README.md) › 第 10 / 10 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -212,4 +214,13 @@ Stack Canary 位于同一片可写常规栈内存上，依赖函数退出前的�
 
 </details>
 
-> ⬅️ 上一课：[09 Format String printf Vulnerabilities (PicoCTF 2022 #46 'flag-leak')](./09-format-string-printf-vulnerabilities-picoctf-2022-46-flag.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：无（已学完本课程，[返回阶段目录](../README.md)）
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[格式化字符串 printf 缺陷原理与防御分析](./09-format-string-printf-vulnerabilities-picoctf-2022-46-flag.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一站：[主线推荐下一站](../05-windows-pe-and-x64dbg-bridge/01-pe-file-format-headers-sections-iat.md)
+
+> [!TIP]
+> **🧭 本模块已完成！**
+>
+> - **主线推荐下一站**：[优先进入 **4.5 Windows PE / WinAPI / x64dbg 过渡（4 课）**，打通进入阶段 5 的关键桥梁](../05-windows-pe-and-x64dbg-bridge/01-pe-file-format-headers-sections-iat.md)
+> - **经典方法论补充（可选）**：[想补 32 位 x86 经典逆向方法论可先看 **4.4 OST 2013 Intro RE（24 课）**](../04-ost-intro-re-software/01-2013-day1-p1-intro-to-reing-software-what-is-reverse-engin.md)

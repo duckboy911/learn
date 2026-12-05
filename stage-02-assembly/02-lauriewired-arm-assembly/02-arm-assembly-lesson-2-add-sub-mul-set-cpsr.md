@@ -1,5 +1,7 @@
 # ARM 汇编第二课：`ADD`、`SUB`、`MUL` 与 `CPSR` 标志位设置（ARM Assembly: Lesson 2 - ADD, SUB, MUL, set CPSR）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.2 ARM 汇编入门（移动端/嵌入式选修）](./README.md) › 第 2 / 11 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -517,6 +519,7 @@ int res = (a * 6) - (b + 12);
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[01 ARM Assembly: Lesson 1 (MOV, Exit Syscall)](./01-arm-assembly-lesson-1-mov-exit-syscall.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[03 ARM Assembly: Lesson 3 (LDR, STR)](./03-arm-assembly-lesson-3-ldr-str.md)
+> ⬅️ 上一课：[ARM 汇编第一课：寄存器、`MOV` 指令与 `exit` 系统调用](./01-arm-assembly-lesson-1-mov-exit-syscall.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[内存加载与存储指令](./03-arm-assembly-lesson-3-ldr-str.md)

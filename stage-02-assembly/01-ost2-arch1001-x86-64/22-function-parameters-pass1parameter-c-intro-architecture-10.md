@@ -1,5 +1,7 @@
 # 第 22 课：函数参数传递入门与双平台 ABI 预演（Function Parameters: Pass1Parameter.c Intro）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 22 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -548,4 +550,7 @@ rm -f /tmp/ex3_char.c /tmp/ex3_char
 
 </details>
 
-> ⬅️ 上一课：[21 Local Variables: StructLocalVariable.c Explanation 2 - Architecture 1001: x86-64 Assembly](./21-local-variables-structlocalvariable-c-explanation-2-archit.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[23 Function Parameters: Pass1Parameter.c Explanation - Architecture 1001: x86-64 Assembly](./23-function-parameters-pass1parameter-c-explanation-architect.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[结构体局部变量的进阶拆解——栈重排禁忌、编译器优化差异与按值返回](./21-local-variables-structlocalvariable-c-explanation-2-archit.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[单参数函数调用的汇编逐行拆解与双 ABI 对照](./23-function-parameters-pass1parameter-c-explanation-architect.md)

@@ -1,5 +1,7 @@
 # 第 01 课：为什么要学习汇编语言？（Why Learn Assembly? - Architecture 1001: x86-64 Assembly）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 1 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -462,6 +464,7 @@ objdump -d -M intel demo_O2 | awk '/<digest_secret_bzero>:/,/^$/'
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：无（本课为第一课，[返回阶段目录](../README.md)） ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[02 Class Introduction - Architecture 1001: x86-64 Assembly](./02-class-introduction-architecture-1001-x86-64-assembly.md)
+> ⬅️ 上一课：本课起点（[查看通关向导](../../LEARNING-PATH.md)） ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[课程导论——架构基础、字节序、语法流派与双平台学习指南](./02-class-introduction-architecture-1001-x86-64-assembly.md)

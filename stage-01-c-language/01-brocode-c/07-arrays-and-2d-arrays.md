@@ -1,5 +1,7 @@
 # 第 7 课：一维数组、二维数组与字符串数组（Arrays, 2D Arrays & Array of Strings）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 1](../README.md) › [1.1 C 语言指针、堆内存与过关实战](./README.md) › 第 7 / 15 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 1：C 语言基础（指针与内存）](../README.md) |
@@ -718,6 +720,7 @@ users[3] = "dave" (len=4)
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[06 第 6 课：字符串处理函数与循环控制（for / while / do-while / break）](./06-strings-and-loops.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[08 第 8 课：变量交换与数组排序实战](./08-swapping-and-sorting-arrays.md)
+> ⬅️ 上一课：[字符串处理函数与循环控制](./06-strings-and-loops.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[变量交换与数组排序实战](./08-swapping-and-sorting-arrays.md)

@@ -1,5 +1,7 @@
 # 模块 6：汇编级单步调试（si / ni / finish）、反汇编视图与栈回溯（OST2 Dbg1012 — Module 6: Stepping Through Assembly (si / ni / finish)）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 3](../README.md) › [3.5 GDB 动态调试系统课（OST2 Dbg1012）](./README.md) › 第 6 / 9 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 3：建立逆向思维 + 核心免费工具（Ghidra / GDB）](../README.md) |
@@ -565,6 +567,7 @@ eax            0x58                88                    <-- (0x40 ^ 0x8) + 0x10
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[05 模块 5：检查与修改寄存器（info reg / set）及内存（x 命令全解）](./05-examining-modifying-registers-memory.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[07 模块 7：附加（attach）正在运行的用户态进程与权限配置](./07-attaching-running-processes.md)
+> ⬅️ 上一课：[检查与修改寄存器（info reg / set）及内存（x 命令全解）](./05-examining-modifying-registers-memory.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[附加（attach）正在运行的用户态进程与权限配置](./07-attaching-running-processes.md)

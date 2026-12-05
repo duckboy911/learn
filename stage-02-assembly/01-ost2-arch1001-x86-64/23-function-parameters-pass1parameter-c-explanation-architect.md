@@ -1,5 +1,7 @@
 # 第 23 课：单参数函数调用的汇编逐行拆解与双 ABI 对照（Function Parameters: Pass1Parameter.c Explanation）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 23 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -655,4 +657,7 @@ caller:
 
 </details>
 
-> ⬅️ 上一课：[22 Function Parameters: Pass1Parameter.c Intro - Architecture 1001: x86-64 Assembly](./22-function-parameters-pass1parameter-c-intro-architecture-10.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[24 Function Parameters: TooManyParameters.c Intro - Architecture 1001: x86-64 Assembly](./24-function-parameters-toomanyparameters-c-intro-architecture.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[函数参数传递入门与双平台 ABI 预演](./22-function-parameters-pass1parameter-c-intro-architecture-10.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[多参数溢出导入与双 ABI 栈传参预测](./24-function-parameters-toomanyparameters-c-intro-architecture.md)

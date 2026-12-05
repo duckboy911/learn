@@ -1,5 +1,7 @@
 # 第 44 课：BitmaskExample.c 逐行反汇编拆解与 TEST 实战惯用法（Boolean Logic: BitmaskExample.c Explanation）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 44 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -700,4 +702,7 @@ is_special_mode:
 
 </details>
 
-> ⬅️ 上一课：[43 Boolean Logic: BitmaskExample.c Intro - Architecture 1001: x86-64 Assembly](./43-boolean-logic-bitmaskexample-c-intro-architecture-1001-x86.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[45 Bit Shifting: ShiftExample1.c Intro - Architecture 1001: x86-64 Assembly](./45-bit-shifting-shiftexample1-c-intro-architecture-1001-x86-6.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[位掩码原理与 TEST 指令导学](./43-boolean-logic-bitmaskexample-c-intro-architecture-1001-x86.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[位移模块导入与 SHL/SHR 逻辑位移核心指令](./45-bit-shifting-shiftexample1-c-intro-architecture-1001-x86-6.md)

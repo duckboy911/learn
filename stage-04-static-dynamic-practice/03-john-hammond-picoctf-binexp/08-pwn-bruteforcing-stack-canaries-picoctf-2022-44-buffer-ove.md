@@ -1,5 +1,7 @@
 # 栈金丝雀（Stack Canary）实现机理、静态缺陷模型与现代随机化防御（PWN - Bruteforcing Stack Canaries - PicoCTF 2022 #44 'buffer-overflow3'）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.3 二进制安全实战（PicoCTF BinExp）](./README.md) › 第 8 / 10 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -362,6 +364,7 @@ python3 canary_entropy_audit.py ./auxv_canary_lab
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[07 Pwntools & GDB for Buffer Overflow w/ Arguments (PicoCTF 2022 #43 'buffer-overflow2')](./07-pwntools-and-gdb-for-buffer-overflow-w-arguments-picoctf-2.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[09 Format String printf Vulnerabilities (PicoCTF 2022 #46 'flag-leak')](./09-format-string-printf-vulnerabilities-picoctf-2022-46-flag.md)
+> ⬅️ 上一课：[函数参数栈传递机制、GDB 动态调试与 Python 测试脚本架构](./07-pwntools-and-gdb-for-buffer-overflow-w-arguments-picoctf-2.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[格式化字符串 printf 缺陷原理与防御分析](./09-format-string-printf-vulnerabilities-picoctf-2022-46-flag.md)

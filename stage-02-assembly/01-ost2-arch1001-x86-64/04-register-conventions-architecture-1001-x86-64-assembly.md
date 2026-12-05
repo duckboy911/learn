@@ -1,5 +1,7 @@
 # 寄存器使用约定与 ABI 契约（Register Conventions - Architecture 1001: x86-64 Assembly）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 4 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -504,6 +506,7 @@ calc:
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[03 x86-64 General Purpose Registers - Architecture 1001: x86-64 Assembly](./03-x86-64-general-purpose-registers-architecture-1001-x86-64.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[05 Your First Assembly Instruction: No-Operation (NOP) - Architecture 1001: x86-64 Assembly](./05-your-first-assembly-instruction-no-operation-nop-architect.md)
+> ⬅️ 上一课：[x86-64 通用寄存器详解](./03-x86-64-general-purpose-registers-architecture-1001-x86-64.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[你的第一条汇编指令](./05-your-first-assembly-instruction-no-operation-nop-architect.md)

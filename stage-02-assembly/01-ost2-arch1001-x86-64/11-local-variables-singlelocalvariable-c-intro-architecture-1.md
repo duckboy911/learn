@@ -1,5 +1,7 @@
 # 第 11 课：局部变量导学与 `SingleLocalVariable.c` 实操任务（Local Variables: SingleLocalVariable.c Intro - Architecture 1001: x86-64 Assembly）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 11 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -499,4 +501,7 @@ int func(void) {
 
 </details>
 
-> ⬅️ 上一课：[10 Stepping Through the Code in Visual Studio - Architecture 1001: x86-64 Assembly](./10-stepping-through-the-code-in-visual-studio-architecture-10.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[12 Local Variables: SingleLocalVariable.c Explanation - Architecture 1001: x86-64 Assembly](./12-local-variables-singlelocalvariable-c-explanation-architec.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[在 Visual Studio 中单步调试汇编代码](./10-stepping-through-the-code-in-visual-studio-architecture-10.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[`SingleLocalVariable.c` 逐行精讲与栈帧生命周期剖析](./12-local-variables-singlelocalvariable-c-explanation-architec.md)

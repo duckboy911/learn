@@ -1,5 +1,7 @@
 # 第 6 课：程序运行的骨架——栈（The Stack）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 6 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -576,6 +578,7 @@ foo_b:
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[05 Your First Assembly Instruction: No-Operation (NOP) - Architecture 1001: x86-64 Assembly](./05-your-first-assembly-instruction-no-operation-nop-architect.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[07 New Instructions: Push & Pop - Architecture 1001: x86-64 Assembly](./07-new-instructions-push-and-pop-architecture-1001-x86-64-ass.md)
+> ⬅️ 上一课：[你的第一条汇编指令](./05-your-first-assembly-instruction-no-operation-nop-architect.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[新指令解析：PUSH 与 POP 入栈出栈机制](./07-new-instructions-push-and-pop-architecture-1001-x86-64-ass.md)

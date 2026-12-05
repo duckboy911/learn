@@ -1,5 +1,7 @@
 # 在 Cheat Engine 中定位角色速度向量地址（How to Find Velocity Address in Cheat Engine - GHS108）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.1 游戏内存分析入门（GH 100）](./README.md) › 第 9 / 9 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -525,4 +527,12 @@ movss  DWORD PTR [rcx+0x38], xmm0
 
 </details>
 
-> ⬅️ 上一课：[08 How To Find Cheat Engine Coordinates 🔥 GHS107](./08-how-to-find-cheat-engine-coordinates-ghs107.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：无（已学完本课程，[返回阶段目录](../../README.md)）
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[定位三维空间坐标：未知初始值扫描与浮点数内存结构](./08-how-to-find-cheat-engine-coordinates-ghs107.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一站：[推荐下一站](../03-gh-windows-internals/01-windows-internals-processes-and-threads-explained.md)
+
+> [!TIP]
+> **🧭 内存扫描与指针链基础已掌握！**
+>
+> - **推荐下一站**：[先进入 **5.6.2 Windows 系统底层机制（11 课）** 打牢进程/虚存/PE 根基](../03-gh-windows-internals/01-windows-internals-processes-and-threads-explained.md)

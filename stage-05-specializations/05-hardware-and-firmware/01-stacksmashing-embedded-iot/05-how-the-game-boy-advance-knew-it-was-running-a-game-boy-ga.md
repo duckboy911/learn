@@ -1,5 +1,7 @@
 # GBA 如何识别自己正在运行 Game Boy 游戏：双架构向下兼容逆向剖析（How the Game Boy Advance knew it was running a Game Boy Game | MVG）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.5.1 嵌入式与 IoT 固件逆向（6 集）](./README.md) › 第 5 / 6 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -346,4 +348,7 @@ GB Advance   | 初始 A=0x11, B=0x01 -> 返回模式 2: GBA 增强模式
 
 </details>
 
-> ⬅️ 上一课：[04 How the Apple AirTags were hacked](./04-how-the-apple-airtags-were-hacked.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[06 Breaking Bitlocker - Bypassing the Windows Disk Encryption](./06-breaking-bitlocker-bypassing-the-windows-disk-encryption.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[硬件故障注入原理与防御：剖析 Apple AirTag 固件安全研究](./04-how-the-apple-airtags-were-hacked.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[TPM 总线信任边界与 BitLocker 磁盘加密防御原理](./06-breaking-bitlocker-bypassing-the-windows-disk-encryption.md)

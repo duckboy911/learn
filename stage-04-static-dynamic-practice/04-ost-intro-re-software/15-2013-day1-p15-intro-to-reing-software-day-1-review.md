@@ -1,5 +1,7 @@
 # Day 1 终章知识图谱复盘：方法论、四大控制流模式与动静闭环（2013 Day1 P15: Intro to REing Software - Day 1 Review）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.4 经典软件逆向方法论（OST 2013）](./README.md) › 第 15 / 24 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -397,4 +399,7 @@ bt 3
 
 </details>
 
-> ⬅️ 上一课：[14 2013 Day1 P14: Intro to REing Software - Debugging](./14-2013-day1-p14-intro-to-reing-software-debugging.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[16 2013 Day2 P1: Intro to REing Software - Day 1 Review 2](./16-2013-day2-p1-intro-to-reing-software-day-1-review-2.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[动态调试核心原理与逆向协同实践](./14-2013-day1-p14-intro-to-reing-software-debugging.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Day 2 晨间热身与进阶复盘：编译器产物陷阱、优化汇编冷读与数据结构过渡](./16-2013-day2-p1-intro-to-reing-software-day-1-review-2.md)

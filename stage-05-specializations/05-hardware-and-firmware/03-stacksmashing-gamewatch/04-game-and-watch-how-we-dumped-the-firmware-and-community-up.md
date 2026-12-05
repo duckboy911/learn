@@ -1,5 +1,7 @@
 # 深入剖析 Game & Watch 固件转储原理与社区硬件演进（Game & Watch: How we dumped the firmware & community-updates）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.5.3 Game & Watch 芯片固件提取（5 集）](./README.md) › 第 4 / 5 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -428,4 +430,7 @@ Game & Watch 的固件转储研究不仅造福了复古开源自制社区，更�
 
 </details>
 
-> ⬅️ 上一课：[03 Bringing homebrew to the Game & Watch](./03-bringing-homebrew-to-the-game-and-watch.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[05 Hacking the ████████® ████ & █████™](./05-hacking-the-and.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[为 Game & Watch 构建自制固件与开发生态：备份、解锁与裸机移植工程](./03-bringing-homebrew-to-the-game-and-watch.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[硬件逆向的法律边界、Content ID 机制与洁净室合规发布](./05-hacking-the-and.md)

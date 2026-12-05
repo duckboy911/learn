@@ -1,5 +1,7 @@
 # 第 50 课：乘除法模块导入与 IMUL/MUL/IDIV/DIV 指令全景（Multiplication & Division: MulDivExample1.c Intro）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 50 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -468,4 +470,7 @@ sub_140002410:
 
 </details>
 
-> ⬅️ 上一课：[49 Bit Shifting: ShiftExample3Signed.c Explanation - Architecture 1001: x86-64 Assembly](./49-bit-shifting-shiftexample3signed-c-explanation-architectur.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[51 Multiplication & Division: MulDivExample1.c Explanation - Architecture 1001: x86-64 Assembly](./51-multiplication-and-division-muldivexample1-c-explanation-a.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[ShiftExample3Signed.c 逐行反汇编拆解与有符号 2 的幂除法偏置修正](./49-bit-shifting-shiftexample3signed-c-explanation-architectur.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[MulDivExample1.c 逐行反汇编详解与乘除优化揭秘](./51-multiplication-and-division-muldivexample1-c-explanation-a.md)

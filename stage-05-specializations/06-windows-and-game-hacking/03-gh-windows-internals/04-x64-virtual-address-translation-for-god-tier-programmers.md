@@ -1,5 +1,7 @@
 # x64 虚拟地址转换深度剖析：多级页表与硬件寻址机制（x64 Virtual Address Translation For God Tier Programmers）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.2 Windows 系统底层机制（Windows Internals）](./README.md) › 第 4 / 11 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -544,4 +546,7 @@ $ python3 x64_mmu_sim.py
 
 </details>
 
-> ⬅️ 上一课：[03 🛠️ Windows Virtual Memory Explained 📚 Windows Internals 💻](./03-windows-virtual-memory-explained-windows-internals.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[05 Z3 Explained - Satisfiability Modulo Theories & SMT Solvers](./05-z3-explained-satisfiability-modulo-theories-and-smt-solver.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[Windows 虚拟内存原理解析](./03-windows-virtual-memory-explained-windows-internals.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[深入理解 Z3 求解器、SMT 理论与符号执行](./05-z3-explained-satisfiability-modulo-theories-and-smt-solver.md)

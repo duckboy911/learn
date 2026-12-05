@@ -1,5 +1,7 @@
 # 模块 2：将二进制文件加载进 GDB 与基础启动参数（OST2 Dbg1012 — Module 2: Loading Binaries into GDB）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 3](../README.md) › [3.5 GDB 动态调试系统课（OST2 Dbg1012）](./README.md) › 第 2 / 9 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 3：建立逆向思维 + 核心免费工具（Ghidra / GDB）](../README.md) |
@@ -610,6 +612,7 @@ gdb -q \
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[01 模块 1：编译带调试符号与无符号测试可执行文件](./01-create-test-executable.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[03 模块 3：启动（run/start）、暂停、继续与重启调试会话](./03-starting-stopping-restarting.md)
+> ⬅️ 上一课：[编译带调试符号与无符号测试可执行文件](./01-create-test-executable.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[启动（run/start）、暂停、继续与重启调试会话](./03-starting-stopping-restarting.md)

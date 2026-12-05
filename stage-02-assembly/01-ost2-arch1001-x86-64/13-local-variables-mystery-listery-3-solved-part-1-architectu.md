@@ -1,5 +1,7 @@
 # 局部变量悬疑清单 #3 揭秘（上）：为什么 4 字节 `int` 要分配 24 字节栈空间？（Local Variables: Mystery Listery 3 Solved Part 1）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 13 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -542,4 +544,7 @@ rm -f /tmp/test_my_stack /tmp/test_my_stack.c
 
 </details>
 
-> ⬅️ 上一课：[12 Local Variables: SingleLocalVariable.c Explanation - Architecture 1001: x86-64 Assembly](./12-local-variables-singlelocalvariable-c-explanation-architec.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[14 Local Variables: Mystery Listery 3 Solved Part 2 - Architecture 1001: x86-64 Assembly](./14-local-variables-mystery-listery-3-solved-part-2-architectu.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[`SingleLocalVariable.c` 逐行精讲与栈帧生命周期剖析](./12-local-variables-singlelocalvariable-c-explanation-architec.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[局部变量悬疑清单 #3 揭秘（下）：混合类型自然对齐、栈空洞与多变量栈帧布局](./14-local-variables-mystery-listery-3-solved-part-2-architectu.md)

@@ -1,8 +1,10 @@
 # CS50P Lecture 0：函数与变量（Functions, Variables）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.1 Python 基础（CS50P）](./README.md) › 第 2 / 11 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.1 Python 基础 — Harvard CS50P](./README.md)（第 2 / 11 课） |
 > | **原视频** | [CS50P - Lecture 0 - Functions, Variables（01:45:38）](https://www.youtube.com/watch?v=JP7ITIXGpHk&list=PLhQjrBD2T3817j24-GogXmWqO5Q5vYy0V&index=2) |
 > | **官方讲义与习题** | [CS50P Lecture 0 Notes](https://cs50.harvard.edu/python/2022/notes/0/) ｜ [Problem Set 0](https://cs50.harvard.edu/python/2022/psets/0/) |
@@ -520,6 +522,7 @@ main()
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[01 CS50P - Introduction](./01-cs50p-introduction.md) ｜ ⬆️ [返回 CS50P 目录](./README.md) ｜ ➡️ 下一课：[03 CS50P - Lecture 1 - Conditionals](./03-cs50p-lecture-1-conditionals.md)
+> ⬅️ 上一课：[Python 入门导论与本地环境搭建](./01-cs50p-introduction.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Conditionals（条件语句）](./03-cs50p-lecture-1-conditionals.md)

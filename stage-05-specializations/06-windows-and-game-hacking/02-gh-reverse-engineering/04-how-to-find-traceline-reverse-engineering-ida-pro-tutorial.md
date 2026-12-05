@@ -1,5 +1,7 @@
 # 3D 引擎射线检测函数的静态逆向定位：IDA Pro 逆推 TraceLine 实战（How to Find Traceline Reverse Engineering IDA Pro Tutorial）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.3 引擎与网络封包逆向（GH RE）](./README.md) › 第 4 / 10 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -641,4 +643,7 @@ bool TraceLine(const Vec3* from, const Vec3* to, TraceResult* out_res,
 
 </details>
 
-> ⬅️ 上一课：[03 Reverse Engineering Tibia Packet Function - x64dbg Tutorial 2/3](./03-reverse-engineering-tibia-packet-function-x64dbg-tutorial.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[05 Ziggy's KeyGenMe #0 Reverse Engineering Tutorial](./05-ziggy-s-keygenme-0-reverse-engineering-tutorial.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[封包组包与发送函数的动态逆向分析：x64dbg 调用栈回溯与调用约定还原](./03-reverse-engineering-tibia-packet-function-x64dbg-tutorial.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[逆向 KeyGenMe 算法并编写 Python 算号器](./05-ziggy-s-keygenme-0-reverse-engineering-tutorial.md)

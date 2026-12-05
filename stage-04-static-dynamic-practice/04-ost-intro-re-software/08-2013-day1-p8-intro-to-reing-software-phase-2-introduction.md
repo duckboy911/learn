@@ -1,5 +1,7 @@
 # Phase 2 逆向导论：栈数组、循环控制流图与递推逻辑识别（2013 Day1 P8: Phase 2 Introduction）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.4 经典软件逆向方法论（OST 2013）](./README.md) › 第 8 / 24 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -595,6 +597,7 @@ lea edx, [rsi + rdi*8 - 4]
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[07 2013 Day1 P7: Intro to REing Software - Creating the Bomb Lab Answers File](./07-2013-day1-p7-intro-to-reing-software-creating-the-bomb-lab.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[09 2013 Day1 P9: Intro to REing Software - Phase 2 Walkthrough](./09-2013-day1-p9-intro-to-reing-software-phase-2-walkthrough.md)
+> ⬅️ 上一课：[构建 Bomb Lab 自动化答案文件与命令行输入机制剖析](./07-2013-day1-p7-intro-to-reing-software-creating-the-bomb-lab.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Bomb Lab Phase 2 全流程静态逆向实战：循环与栈数组还原](./09-2013-day1-p9-intro-to-reing-software-phase-2-walkthrough.md)

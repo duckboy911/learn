@@ -1,5 +1,7 @@
 # 悬疑清单 #1 终极揭秘：为什么空 `main()` 也要 `sub rsp, 28h`？（Function Parameters: Mystery Listery 1 Solved）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 30 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -633,6 +635,7 @@ var_c_win64:
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[29 Function Parameters: 32-Bit Calling Conventions Part 2 - Architecture 1001: x86-64 Assembly](./29-function-parameters-32-bit-calling-conventions-part-2-arch.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[31 Function Parameters: SpecialMaths.c Intro - Architecture 1001: x86-64 Assembly](./31-function-parameters-specialmaths-c-intro-architecture-1001.md)
+> ⬅️ 上一课：[32 位调用约定深度解析（下）：`stdcall`、`fastcall`、`this…](./29-function-parameters-32-bit-calling-conventions-part-2-arch.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[函数参数实战与 `LEA` “特殊算术”导入](./31-function-parameters-specialmaths-c-intro-architecture-1001.md)

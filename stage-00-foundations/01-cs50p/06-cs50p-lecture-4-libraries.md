@@ -1,8 +1,10 @@
 # CS50P - Lecture 4 - Libraries（库与模块）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.1 Python 基础（CS50P）](./README.md) › 第 6 / 11 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.1 Python 基础 — Harvard CS50P](./README.md)（第 6 / 11 课） |
 > | **原视频/课程链接** | [CS50P - Lecture 4 - Libraries（01:17:29）](https://www.youtube.com/watch?v=MztLZWibctI&list=PLhQjrBD2T3817j24-GogXmWqO5Q5vYy0V&index=6) |
 > | **官方参考资料** | [CS50P Lecture 4 Notes](https://cs50.harvard.edu/python/2022/notes/4/) ｜ [Problem Set 4](https://cs50.harvard.edu/python/2022/psets/4/) ｜ [Python 标准库官方文档](https://docs.python.org/3/library/) |
@@ -1038,6 +1040,7 @@ Binary: crackme.elf (matched 2 functions)
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[05 CS50P - Lecture 3 - Exceptions](./05-cs50p-lecture-3-exceptions.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[07 CS50P - Lecture 5 - Unit Tests](./07-cs50p-lecture-5-unit-tests.md)
+> ⬅️ 上一课：[Exceptions（异常处理）](./05-cs50p-lecture-3-exceptions.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Unit Tests（单元测试）](./07-cs50p-lecture-5-unit-tests.md)

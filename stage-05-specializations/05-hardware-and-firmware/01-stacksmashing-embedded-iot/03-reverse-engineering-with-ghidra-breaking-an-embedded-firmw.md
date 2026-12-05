@@ -1,5 +1,7 @@
 # 使用 Ghidra 逆向分析嵌入式固件加密方案（Reverse engineering with #Ghidra: Breaking an embedded firmware encryption scheme）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.5.1 嵌入式与 IoT 固件逆向（6 集）](./README.md) › 第 3 / 6 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -537,4 +539,7 @@ void sub_8004120(uint8_t *buf, uint32_t len, const uint8_t *key, const uint8_t *
 
 </details>
 
-> ⬅️ 上一课：[02 Bare-metal ARM firmware reverse engineering with Ghidra and SVD-Loader](./02-bare-metal-arm-firmware-reverse-engineering-with-ghidra-an.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[04 How the Apple AirTags were hacked](./04-how-the-apple-airtags-were-hacked.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[裸机 ARM 固件逆向实战：Ghidra 与 SVD-Loader 外设符号恢复](./02-bare-metal-arm-firmware-reverse-engineering-with-ghidra-an.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[硬件故障注入原理与防御：剖析 Apple AirTag 固件安全研究](./04-how-the-apple-airtags-were-hacked.md)

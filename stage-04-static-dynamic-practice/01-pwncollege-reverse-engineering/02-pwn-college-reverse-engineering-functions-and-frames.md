@@ -1,5 +1,7 @@
 # 函数调用约定与栈帧结构深度剖析（pwn.college - Reverse Engineering - Functions and Frames）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.1 系统化逆向分析（pwn.college RE）](./README.md) › 第 2 / 6 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -475,6 +477,7 @@ mystery_calc:
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[01 pwn.college - Reverse Engineering - Introduction](./01-pwn-college-reverse-engineering-introduction.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[03 pwn.college - Reverse Engineering - Data Access](./03-pwn-college-reverse-engineering-data-access.md)
+> ⬅️ 上一课：[逆向工程导论与 ELF 二进制全貌](./01-pwn-college-reverse-engineering-introduction.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[内存中的数据寻址与结构还原](./03-pwn-college-reverse-engineering-data-access.md)

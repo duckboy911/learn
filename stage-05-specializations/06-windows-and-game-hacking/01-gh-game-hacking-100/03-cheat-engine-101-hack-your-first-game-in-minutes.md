@@ -1,5 +1,7 @@
 # Cheat Engine 101：首个进程内存扫描与数值锁定实战（Cheat Engine 101: Hack Your First Game in Minutes / GH102）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.1 游戏内存分析入门（GH 100）](./README.md) › 第 3 / 9 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -475,4 +477,7 @@ static bool get_gold(const ProtectedGold *g, uint32_t *out_val) {
 
 </details>
 
-> ⬅️ 上一课：[02 Install Cheat Engine - Avoid Viruses and Adware! | GH101](./02-install-cheat-engine-avoid-viruses-and-adware-gh101.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[04 Ultimate Cheat Engine Beginner Tutorial Part 2 - Value Types | GH103](./04-ultimate-cheat-engine-beginner-tutorial-part-2-value-types.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[安全安装与工程化配置 Cheat Engine：规避捆绑软件、权限原理与工作流调优](./02-install-cheat-engine-avoid-viruses-and-adware-gh101.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Cheat Engine 入门实战（下）：内存数据类型与 Memory Viewer…](./04-ultimate-cheat-engine-beginner-tutorial-part-2-value-types.md)

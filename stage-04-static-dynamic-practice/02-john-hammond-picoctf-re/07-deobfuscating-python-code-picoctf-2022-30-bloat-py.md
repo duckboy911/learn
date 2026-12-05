@@ -1,5 +1,7 @@
 # Python 代码反混淆与自动化还原实战：拆解字符表拼接、死代码膨胀与字节码观测（Deobfuscating Python Code — PicoCTF 2022 #30 'bloat.py'）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.2 CTF 逆向实战入门（PicoCTF RE）](./README.md) › 第 7 / 10 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -1237,4 +1239,7 @@ if __name__ == "__main__":
 
 </details>
 
-> ⬅️ 上一课：[06 Decrypting Packed Python Code (PicoCTF 2022 #28 'unpackme.py')](./06-decrypting-packed-python-code-picoctf-2022-28-unpackme-py.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[08 Decompiling Java Bytecode (PicoCTF 2022 #34 'fresh-java')](./08-decompiling-java-bytecode-picoctf-2022-34-fresh-java.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[解密加壳 Python 脚本与动态执行机制分析](./06-decrypting-packed-python-code-picoctf-2022-28-unpackme-py.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Java 字节码反编译原理与分析方法](./08-decompiling-java-bytecode-picoctf-2022-34-fresh-java.md)

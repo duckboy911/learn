@@ -1,5 +1,7 @@
 # 第 32 课：`SpecialMaths.c` 逐行汇编拆解与 `LEA` 硬件行为实证（Function Parameters: SpecialMaths.c Explanation）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 32 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -614,6 +616,7 @@ int main(int argc, char** argv) {
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[31 Function Parameters: SpecialMaths.c Intro - Architecture 1001: x86-64 Assembly](./31-function-parameters-specialmaths-c-intro-architecture-1001.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[33 Control Flow: GotoExample.c Intro - Architecture 1001: x86-64 Assembly](./33-control-flow-gotoexample-c-intro-architecture-1001-x86-64.md)
+> ⬅️ 上一课：[函数参数实战与 `LEA` “特殊算术”导入](./31-function-parameters-specialmaths-c-intro-architecture-1001.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[控制流与无条件跳转导入](./33-control-flow-gotoexample-c-intro-architecture-1001-x86-64.md)

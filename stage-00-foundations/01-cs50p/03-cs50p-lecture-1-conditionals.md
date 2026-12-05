@@ -1,8 +1,10 @@
 # CS50P - Lecture 1 - Conditionals（条件语句）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 0](../README.md) › [0.1 Python 基础（CS50P）](./README.md) › 第 3 / 11 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
-> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../../README.md) |
+> | **所属阶段** | [阶段 0：通用打底——Python、计算机通识与 Linux](../README.md) |
 > | **所属课程** | [0.1 Python 基础 — Harvard CS50P](./README.md)（第 3 / 11 课） |
 > | **原视频** | [CS50P - Lecture 1 - Conditionals（56:08）](https://www.youtube.com/watch?v=_b6NgY_pMdw&list=PLhQjrBD2T3817j24-GogXmWqO5Q5vYy0V&index=3) |
 > | **官方参考资料** | [CS50P Lecture 1 Notes](https://cs50.harvard.edu/python/2022/notes/1/) ｜ [Problem Set 1](https://cs50.harvard.edu/python/2022/psets/1/) |
@@ -840,6 +842,7 @@ Address 0x7fffffffe010 is 16-byte aligned.
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[02 CS50P - Lecture 0 - Functions, Variables](./02-cs50p-lecture-0-functions-variables.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[04 CS50P - Lecture 2 - Loops](./04-cs50p-lecture-2-loops.md)
+> ⬅️ 上一课：[函数与变量（Functions & Variables）](./02-cs50p-lecture-0-functions-variables.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Loops（循环、列表与字典）](./04-cs50p-lecture-2-loops.md)

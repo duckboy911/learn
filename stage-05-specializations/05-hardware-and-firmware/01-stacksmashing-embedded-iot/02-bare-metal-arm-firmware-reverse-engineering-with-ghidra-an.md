@@ -1,5 +1,7 @@
 # 裸机 ARM 固件逆向实战：Ghidra 与 SVD-Loader 外设符号恢复（Bare-metal ARM firmware reverse engineering with Ghidra and SVD-Loader）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.5.1 嵌入式与 IoT 固件逆向（6 集）](./README.md) › 第 2 / 6 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -708,6 +710,7 @@ print("\n已导出 108 字节真实 Cortex-M 裸机测试固件至 /tmp/stm32_mi
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[01 IoT Security: Backdooring a smart camera by creating a malicious firmware upgrade](./01-iot-security-backdooring-a-smart-camera-by-creating-a-mali.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[03 Reverse engineering with #Ghidra: Breaking an embedded firmware encryption scheme](./03-reverse-engineering-with-ghidra-breaking-an-embedded-firmw.md)
+> ⬅️ 上一课：[物联网固件逆向与未签名升级风险剖析](./01-iot-security-backdooring-a-smart-camera-by-creating-a-mali.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[使用 Ghidra 逆向分析嵌入式固件加密方案](./03-reverse-engineering-with-ghidra-breaking-an-embedded-firmw.md)

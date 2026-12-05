@@ -1,5 +1,7 @@
 # 第 04 课：按位逻辑运算指令（ARM Assembly: Lesson 4 - Logical Operators）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.2 ARM 汇编入门（移动端/嵌入式选修）](./README.md) › 第 4 / 11 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -476,6 +478,7 @@ BX  LR
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[03 ARM Assembly: Lesson 3 (LDR, STR)](./03-arm-assembly-lesson-3-ldr-str.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[05 ARM Assembly: Lesson 5 (Signed Number Conversions)](./05-arm-assembly-lesson-5-signed-number-conversions.md)
+> ⬅️ 上一课：[内存加载与存储指令](./03-arm-assembly-lesson-3-ldr-str.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[ARM 汇编第 5 课：有符号数与二进制补码换算](./05-arm-assembly-lesson-5-signed-number-conversions.md)

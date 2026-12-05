@@ -1,5 +1,7 @@
 # 底层 C 数据类型（中）：结构体内存布局与浮点数的二进制及汇编本质（Low Level C Data Types - Structs, Floats & Doubles）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.2 Windows 系统底层机制（Windows Internals）](./README.md) › 第 9 / 11 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -654,4 +656,7 @@ int check_unit(const Unit *u) {
 
 </details>
 
-> ⬅️ 上一课：[08 ELF File Format Explained](./08-elf-file-format-explained.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[10 Arrays in C - Low Level C Programming](./10-arrays-in-c-low-level-c-programming.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[Linux 可执行文件的解剖图：ELF 文件格式详解](./08-elf-file-format-explained.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[底层 C 数据类型（下）：数组连续内存、退化机制与汇编寻址模式](./10-arrays-in-c-low-level-c-programming.md)

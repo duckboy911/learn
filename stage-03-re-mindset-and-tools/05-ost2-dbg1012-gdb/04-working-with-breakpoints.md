@@ -1,5 +1,7 @@
 # 模块 4：软件断点、条件断点、硬件监视点（watchpoint）与断点管理（OST2 Dbg1012 — Module 4: Working with Breakpoints & Watchpoints）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 3](../README.md) › [3.5 GDB 动态调试系统课（OST2 Dbg1012）](./README.md) › 第 4 / 9 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 3：建立逆向思维 + 核心免费工具（Ghidra / GDB）](../README.md) |
@@ -507,4 +509,7 @@ break /tmp/ost2_dbg1012_lab/bp_lab.c:28
 
 </details>
 
-> ⬅️ 上一课：[03 模块 3：启动（run/start）、暂停、继续与重启调试会话](./03-starting-stopping-restarting.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[05 模块 5：检查与修改寄存器（info reg / set）及内存（x 命令全解）](./05-examining-modifying-registers-memory.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[启动（run/start）、暂停、继续与重启调试会话](./03-starting-stopping-restarting.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[检查与修改寄存器（info reg / set）及内存（x 命令全解）](./05-examining-modifying-registers-memory.md)

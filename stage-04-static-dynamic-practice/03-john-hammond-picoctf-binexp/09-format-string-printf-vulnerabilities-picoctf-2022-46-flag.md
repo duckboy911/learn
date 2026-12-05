@@ -1,5 +1,7 @@
 # 格式化字符串 printf 缺陷原理与防御分析（Format String printf Vulnerabilities — PicoCTF 2022 #46 'flag-leak'）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.3 二进制安全实战（PicoCTF BinExp）](./README.md) › 第 9 / 10 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -212,4 +214,7 @@ format_audit_demo.c:12:5: error: format not a string literal and no format argum
 
 </details>
 
-> ⬅️ 上一课：[08 PWN - Bruteforcing Stack Canaries (PicoCTF 2022 #44 'buffer-overflow3')](./08-pwn-bruteforcing-stack-canaries-picoctf-2022-44-buffer-ove.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[10 Return Oriented Programming (PicoCTF 2022 #48 'ropfu')](./10-return-oriented-programming-picoctf-2022-48-ropfu.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[栈金丝雀（Stack Canary）实现机理、静态缺陷模型与现代随机化防御](./08-pwn-bruteforcing-stack-canaries-picoctf-2022-44-buffer-ove.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[面向返回编程原理与控制流防护机制](./10-return-oriented-programming-picoctf-2022-48-ropfu.md)

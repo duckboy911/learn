@@ -1,5 +1,7 @@
 # Windows PE 文件格式深度剖析：揭开可执行文件与加载器的面纱（Windows PE File Format: A Peek Behind the Curtain）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.6.2 Windows 系统底层机制（Windows Internals）](./README.md) › 第 6 / 11 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -677,4 +679,7 @@ The Import Tables (interpreted .rdata section contents)
 
 </details>
 
-> ⬅️ 上一课：[05 Z3 Explained - Satisfiability Modulo Theories & SMT Solvers](./05-z3-explained-satisfiability-modulo-theories-and-smt-solver.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[07 Calling Conventions For Reverse Engineering GODS](./07-calling-conventions-for-reverse-engineering-gods.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[深入理解 Z3 求解器、SMT 理论与符号执行](./05-z3-explained-satisfiability-modulo-theories-and-smt-solver.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[逆向工程师必通的调用约定](./07-calling-conventions-for-reverse-engineering-gods.md)

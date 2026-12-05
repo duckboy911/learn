@@ -1,5 +1,7 @@
 # 从盲人摸象到按图索骥：基础逆向工程算法（2013 Day1 P4: Intro to REing Software - A Basic RE Algorithm）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.4 经典软件逆向方法论（OST 2013）](./README.md) › 第 4 / 24 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -624,6 +626,7 @@ static void stage_3(const char *line) {
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[03 2013 Day1 P3: Intro to REing Software - Know Your Tools](./03-2013-day1-p3-intro-to-reing-software-know-your-tools.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[05 2013 Day1 P5: Intro to REing Software - Applying the RE Algorithm to the Bomb Lab](./05-2013-day1-p5-intro-to-reing-software-applying-the-re-algor.md)
+> ⬅️ 上一课：[工欲善其事：逆向核心工具链与 IDA / Ghidra 交互式导览](./03-2013-day1-p3-intro-to-reing-software-know-your-tools.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[将基本逆向算法应用于 Bomb Lab 实战](./05-2013-day1-p5-intro-to-reing-software-applying-the-re-algor.md)

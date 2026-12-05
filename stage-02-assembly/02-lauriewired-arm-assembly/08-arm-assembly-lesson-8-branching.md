@@ -1,5 +1,7 @@
 # 第 8 课：无条件与条件分支跳转（ARM Assembly: Lesson 8 (Branching)）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.2 ARM 汇编入门（移动端/嵌入式选修）](./README.md) › 第 8 / 11 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -564,4 +566,7 @@ ARM32 `B<cond>` 指令中，低 28 位（操作码 `0xA` + 偏移 `imm24 = 0x000
 
 </details>
 
-> ⬅️ 上一课：[07 ARM Assembly: Lesson 7 (CMP)](./07-arm-assembly-lesson-7-cmp.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[09 ARM Assembly: Lesson 9 (While Loops)](./09-arm-assembly-lesson-9-while-loops.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[比较指令与状态标志位（ARM Assembly: Lesson 7 (CMP)）](./07-arm-assembly-lesson-7-cmp.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[While 循环的汇编实现](./09-arm-assembly-lesson-9-while-loops.md)

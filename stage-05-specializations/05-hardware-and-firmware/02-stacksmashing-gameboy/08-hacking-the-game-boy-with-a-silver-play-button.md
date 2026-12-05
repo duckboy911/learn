@@ -1,5 +1,7 @@
 # 用 YouTube 银牌触发硬件故障注入：Game Boy Boot ROM 提取史与抗毛刺防御解析（Hacking the Game Boy with a Silver Play Button）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.5.2 Game Boy 底层 ROM 与硬件机制（8 集）](./README.md) › 第 8 / 8 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -483,6 +485,12 @@ if __name__ == "__main__":
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[07 Online Multiplayer on the Game Boy](./07-online-multiplayer-on-the-game-boy.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：无（已学完本课程，[返回阶段目录](../../README.md)）
+> ⬅️ 上一课：[将 1989 年 Game Boy 俄罗斯方块接入互联网：串行联机协议逆向与 Web…](./07-online-multiplayer-on-the-game-boy.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一站：[推荐下一站](../03-stacksmashing-gamewatch/01-hacking-the-nintendo-game-and-watch.md)
+
+> [!TIP]
+> **🧭 Game Boy 架构实战完成！**
+>
+> - **推荐下一站**：[进入 **5.5.3 Game & Watch 芯片与固件提取实战（5 课）**](../03-stacksmashing-gamewatch/01-hacking-the-nintendo-game-and-watch.md)

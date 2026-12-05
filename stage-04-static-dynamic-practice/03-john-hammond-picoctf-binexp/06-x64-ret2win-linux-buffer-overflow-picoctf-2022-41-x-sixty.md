@@ -1,5 +1,7 @@
 # 64 位 x86-64 栈帧布局、栈对齐与控制流防护（x64 ret2win - LINUX Buffer Overflow - PicoCTF 2022 #41 'x-sixty-what'）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.3 二进制安全实战（PicoCTF BinExp）](./README.md) › 第 6 / 10 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -360,6 +362,7 @@ Saved registers:
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[05 Exploiting C strstr Function (PicoCTF 2022 #37 'rps')](./05-exploiting-c-strstr-function-picoctf-2022-37-rps.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[07 Pwntools & GDB for Buffer Overflow w/ Arguments (PicoCTF 2022 #43 'buffer-overflow2')](./07-pwntools-and-gdb-for-buffer-overflow-w-arguments-picoctf-2.md)
+> ⬅️ 上一课：[C 语言 strstr 子串匹配逻辑缺陷与安全校验](./05-exploiting-c-strstr-function-picoctf-2022-37-rps.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[函数参数栈传递机制、GDB 动态调试与 Python 测试脚本架构](./07-pwntools-and-gdb-for-buffer-overflow-w-arguments-picoctf-2.md)

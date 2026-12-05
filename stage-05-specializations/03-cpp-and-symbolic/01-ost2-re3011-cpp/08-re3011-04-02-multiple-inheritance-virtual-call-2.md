@@ -1,5 +1,7 @@
 # 多继承虚函数调用（下）：this 指针调整 Thunk、虚析构与 IDA/Ghidra 结构体和虚表重构（RE3011 04 02 Multiple Inheritance Virtual Call 2）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.3.1 现代 C++ 二进制逆向（OST2 RE3011）](./README.md) › 第 8 / 9 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -571,6 +573,7 @@ sub_401700:
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[07 RE3011 04 02 Multiple Inheritance Virtual Call 1](./07-re3011-04-02-multiple-inheritance-virtual-call-1.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[09 RE3011 05 01 BasicTemplates](./09-re3011-05-01-basictemplates.md)
+> ⬅️ 上一课：[多继承虚函数调用（上）：多 vptr 布局、次级基类指针转型与虚表派发路径](./07-re3011-04-02-multiple-inheritance-virtual-call-1.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[C++ 基础模板逆向：单态化实例化、内存布局、名称修饰与 IDA/Ghidra 重构](./09-re3011-05-01-basictemplates.md)

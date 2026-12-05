@@ -1,5 +1,7 @@
 # 第 1 课：Windows PE 文件格式精讲——DOS/NT 头、节表、RVA 换算与导入地址表（IAT）（Windows PE File Format: DOS/NT Headers, Sections, Imports (IAT) & Exports）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.5 Windows PE / WinAPI / x64dbg 过渡](./README.md) › 第 1 / 4 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -771,6 +773,7 @@ def inspect_tls_and_exports(blob, dd_off, dd_count, sections, size_of_headers):
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：无（本课为第一课，[返回阶段目录](../README.md)） ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[02 第 2 课：Windows API 核心机制、句柄、PEB/TEB 与 Windows x64 调用约定（RCX/RDX/R8/R9）](./02-winapi-and-windows-x64-calling-convention.md)
+> ⬅️ 上一课：本课起点（[查看通关向导](../../LEARNING-PATH.md)） ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Windows API 核心机制、句柄、PEB/TEB 与 Windows x64…](./02-winapi-and-windows-x64-calling-convention.md)

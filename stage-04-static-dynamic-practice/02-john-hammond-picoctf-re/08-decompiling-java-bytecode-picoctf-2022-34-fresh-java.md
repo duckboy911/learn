@@ -1,5 +1,7 @@
 # Java 字节码反编译原理与分析方法（Decompiling Java Bytecode - PicoCTF 2022 #34 'fresh-java'）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 4](../README.md) › [4.2 CTF 逆向实战入门（PicoCTF RE）](./README.md) › 第 8 / 10 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | 所属阶段 | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
@@ -106,4 +108,7 @@ JVM 类文件规范强制保留常量池、类型描述符与校验元数据，�
 
 </details>
 
-> ⬅️ 上一课：[07 Deobfuscating Python Code (PicoCTF 2022 #30 'bloat.py')](./07-deobfuscating-python-code-picoctf-2022-30-bloat-py.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[09 GHIDRA for Reverse Engineering (PicoCTF 2022 #42 'bbbloat')](./09-ghidra-for-reverse-engineering-picoctf-2022-42-bbbloat.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[Python 代码反混淆与自动化还原实战：拆解字符表拼接、死代码膨胀与字节码观测](./07-deobfuscating-python-code-picoctf-2022-30-bloat-py.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[使用 Ghidra 逆向分析冗余混淆二进制](./09-ghidra-for-reverse-engineering-picoctf-2022-42-bbbloat.md)

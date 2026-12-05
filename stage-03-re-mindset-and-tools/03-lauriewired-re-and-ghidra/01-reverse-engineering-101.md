@@ -1,5 +1,7 @@
 # 逆向工程 101：如何拆解并掌握任意平台程序（Reverse Engineering 101: How to Dissect and Master Any Platform）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 3](../README.md) › [3.3 逆向方法论与 Ghidra 脚本（LaurieWired）](./README.md) › 第 1 / 4 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 3：建立逆向思维 + 核心免费工具（Ghidra / GDB）](../README.md) |
@@ -438,6 +440,7 @@ nm check_code_O2_stripped
 
 </details>
 
+<!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：无（本课为第一课，[返回阶段目录](../README.md)） ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[02 Ghidra 自动化脚本编写：成倍加速逆向分析](./02-ghidra-scripting.md)
+> ⬅️ 上一课：本课起点（[查看通关向导](../../LEARNING-PATH.md)） ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[Ghidra 自动化脚本编写：成倍加速逆向分析](./02-ghidra-scripting.md)

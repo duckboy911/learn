@@ -1,5 +1,7 @@
 # 为 Game & Watch 构建自制固件与开发生态：备份、解锁与裸机移植工程（Bringing homebrew to the Game & Watch）
 
+> 📍 **当前位置**：[首页](../../../README.md) › [🧭 通关向导](../../../LEARNING-PATH.md) › [阶段 5](../../README.md) › [方向目录](../README.md) › [5.5.3 Game & Watch 芯片固件提取（5 集）](./README.md) › 第 3 / 5 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
@@ -583,4 +585,7 @@ $ python3 gw_mem_planner.py
 
 </details>
 
-> ⬅️ 上一课：[02 DOOM on the Game and Watch](./02-doom-on-the-game-and-watch.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[04 Game & Watch: How we dumped the firmware & community-updates](./04-game-and-watch-how-we-dumped-the-firmware-and-community-up.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[在 Game & Watch 上移植 DOOM：STM32H7B0 裸机内存工程与…](./02-doom-on-the-game-and-watch.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[深入剖析 Game & Watch 固件转储原理与社区硬件演进](./04-game-and-watch-how-we-dumped-the-firmware-and-community-up.md)

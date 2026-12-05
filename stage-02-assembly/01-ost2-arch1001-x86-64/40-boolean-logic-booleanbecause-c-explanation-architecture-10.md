@@ -1,5 +1,7 @@
 # 第 40 课：BooleanBecause.c 逐行反汇编拆解与编译器布尔惯用法（Boolean Logic: BooleanBecause.c Explanation）
 
+> 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 40 / 69 课
+
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](../README.md) |
@@ -565,4 +567,7 @@ auth_fail:
 
 </details>
 
-> ⬅️ 上一课：[39 Boolean Logic: BooleanBecause.c Intro - Architecture 1001: x86-64 Assembly](./39-boolean-logic-booleanbecause-c-intro-architecture-1001-x86.md) ｜ ⬆️ [返回课程目录](./README.md) ｜ ➡️ 下一课：[41 Boolean Logic: ForLoopNoRet.c Intro - Architecture 1001: x86-64 Assembly](./41-boolean-logic-forloopnoret-c-intro-architecture-1001-x86-6.md)
+<!-- NEXT_STEP_NAV_START -->
+---
+
+> ⬅️ 上一课：[布尔逻辑模块导入与 AND/OR/XOR/NOT 核心指令](./39-boolean-logic-booleanbecause-c-intro-architecture-1001-x86.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[ForLoopNoRet.c 导学、INC/DEC 指令与 for 循环汇编范式](./41-boolean-logic-forloopnoret-c-intro-architecture-1001-x86-6.md)
