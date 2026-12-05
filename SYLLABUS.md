@@ -1,6 +1,6 @@
 # 全量课表总索引（SYLLABUS）
 
-> [返回总览](./README.md) ｜ 全库共计 **602 篇**，当前已完成 **36 篇**。可使用浏览器 `Ctrl+F` 快速检索任意课程或知识点。
+> [返回总览](./README.md) ｜ 全库共计 **602 篇**，当前已完成 **51 篇**。可使用浏览器 `Ctrl+F` 快速检索任意课程或知识点。
 
 ## 阶段 0：通用打底——Python、计算机通识与 Linux（35 / 35）
 
@@ -54,27 +54,27 @@
 | 19 | 靶场模块 16：Daring Destruction | 在线靶场模块 | ✅ [阅读](./stage-00-foundations/03-linux-luminarium/19-dojo-daring-destruction.md) | [直达](https://pwn.college/linux-luminarium/destruction/) |
 | 20 | 靶场模块 17：Further Learning | 在线靶场模块 | ✅ [阅读](./stage-00-foundations/03-linux-luminarium/20-dojo-further-learning.md) | [直达](https://pwn.college/linux-luminarium/further-learning/) |
 
-## 阶段 1：C 语言基础（指针与内存）（0 / 15）
+## 阶段 1：C 语言基础（指针与内存）（15 / 15）
 
-### 1.1 C 语言完整入门与过关实战 — Bro Code C Programming（0 / 15）
+### 1.1 C 语言完整入门与过关实战 — Bro Code C Programming（15 / 15）
 
 | # | 课节 | 时长/范围 | 文档 | 原链接 |
 | :---: | :--- | :---: | :--- | :---: |
-| 01 | 第 1 课：C 语言环境搭建、编译流程与第一个程序 | 00:00:00–00:19:39 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=87SH2Cn0s9A&t=0s) |
-| 02 | 第 2 课：变量、数据类型、格式化输出与常量 | 00:19:39–00:42:43 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=87SH2Cn0s9A&t=1179s) |
-| 03 | 第 3 课：算术/复合赋值运算符、用户输入与数学函数 | 00:42:43–01:02:40 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=87SH2Cn0s9A&t=2563s) |
-| 04 | 第 4 课：条件分支（if / switch）与逻辑运算符 | 01:02:40–01:29:16 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=87SH2Cn0s9A&t=3760s) |
-| 05 | 第 5 课：函数、参数传递、返回值、三元运算符与函数原型 | 01:29:16–01:45:57 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=87SH2Cn0s9A&t=5356s) |
-| 06 | 第 6 课：字符串处理函数与循环控制（for / while / do-while / break） | 01:45:57–02:09:14 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=87SH2Cn0s9A&t=6357s) |
-| 07 | 第 7 课：一维数组、二维数组与字符串数组 | 02:09:14–02:28:52 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=87SH2Cn0s9A&t=7754s) |
-| 08 | 第 8 课：变量交换与数组排序实战 | 02:28:52–02:38:47 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=87SH2Cn0s9A&t=8932s) |
-| 09 | 第 9 课：结构体（struct）、typedef、结构体数组与枚举（enum） | 02:38:47–02:55:08 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=87SH2Cn0s9A&t=9527s) |
-| 10 | 第 10 课：伪随机数机制与控制台交互小程序 | 02:55:08–03:14:09 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=87SH2Cn0s9A&t=10508s) |
-| 11 | 第 11 课：位运算（AND / OR / XOR / 位移）——逆向加密基础 | 03:14:09–03:20:55 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=87SH2Cn0s9A&t=11649s) |
-| 12 | 第 12 课：内存地址、指针、动态堆内存（malloc/free）与大小端（逆向重中之重） | 03:20:55–03:35:59 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=87SH2Cn0s9A&t=12055s) |
-| 13 | 第 13 课：C 语言文件读写操作 | 03:35:59–03:44:51 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=87SH2Cn0s9A&t=12959s) |
-| 14 | 第 14 课：综合实战（井字棋）与 C 语言内存视角总结 | 03:44:51–04:05:19 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=87SH2Cn0s9A&t=13491s) |
-| 15 | 第 15 课：阶段 1 过关实战——编写 C 语言密码/异或校验程序并初探 GCC 编译产物 | 自测实战 | ⏳ 待撰写 | [直达](https://www.youtube.com/watch?v=87SH2Cn0s9A) |
+| 01 | 第 1 课：C 语言环境搭建、编译流程与第一个程序 | 00:00:00–00:19:39 | ✅ [阅读](./stage-01-c-language/01-brocode-c/01-env-setup-and-compilation.md) | [直达](https://www.youtube.com/watch?v=87SH2Cn0s9A&t=0s) |
+| 02 | 第 2 课：变量、数据类型、格式化输出与常量 | 00:19:39–00:42:43 | ✅ [阅读](./stage-01-c-language/01-brocode-c/02-variables-datatypes-format-specifiers.md) | [直达](https://www.youtube.com/watch?v=87SH2Cn0s9A&t=1179s) |
+| 03 | 第 3 课：算术/复合赋值运算符、用户输入与数学函数 | 00:42:43–01:02:40 | ✅ [阅读](./stage-01-c-language/01-brocode-c/03-operators-and-user-input.md) | [直达](https://www.youtube.com/watch?v=87SH2Cn0s9A&t=2563s) |
+| 04 | 第 4 课：条件分支（if / switch）与逻辑运算符 | 01:02:40–01:29:16 | ✅ [阅读](./stage-01-c-language/01-brocode-c/04-conditionals-and-logical-operators.md) | [直达](https://www.youtube.com/watch?v=87SH2Cn0s9A&t=3760s) |
+| 05 | 第 5 课：函数、参数传递、返回值、三元运算符与函数原型 | 01:29:16–01:45:57 | ✅ [阅读](./stage-01-c-language/01-brocode-c/05-functions-arguments-and-prototypes.md) | [直达](https://www.youtube.com/watch?v=87SH2Cn0s9A&t=5356s) |
+| 06 | 第 6 课：字符串处理函数与循环控制（for / while / do-while / break） | 01:45:57–02:09:14 | ✅ [阅读](./stage-01-c-language/01-brocode-c/06-strings-and-loops.md) | [直达](https://www.youtube.com/watch?v=87SH2Cn0s9A&t=6357s) |
+| 07 | 第 7 课：一维数组、二维数组与字符串数组 | 02:09:14–02:28:52 | ✅ [阅读](./stage-01-c-language/01-brocode-c/07-arrays-and-2d-arrays.md) | [直达](https://www.youtube.com/watch?v=87SH2Cn0s9A&t=7754s) |
+| 08 | 第 8 课：变量交换与数组排序实战 | 02:28:52–02:38:47 | ✅ [阅读](./stage-01-c-language/01-brocode-c/08-swapping-and-sorting-arrays.md) | [直达](https://www.youtube.com/watch?v=87SH2Cn0s9A&t=8932s) |
+| 09 | 第 9 课：结构体（struct）、typedef、结构体数组与枚举（enum） | 02:38:47–02:55:08 | ✅ [阅读](./stage-01-c-language/01-brocode-c/09-structs-typedef-and-enums.md) | [直达](https://www.youtube.com/watch?v=87SH2Cn0s9A&t=9527s) |
+| 10 | 第 10 课：伪随机数机制与控制台交互小程序 | 02:55:08–03:14:09 | ✅ [阅读](./stage-01-c-language/01-brocode-c/10-random-numbers-and-mini-games.md) | [直达](https://www.youtube.com/watch?v=87SH2Cn0s9A&t=10508s) |
+| 11 | 第 11 课：位运算（AND / OR / XOR / 位移）——逆向加密基础 | 03:14:09–03:20:55 | ✅ [阅读](./stage-01-c-language/01-brocode-c/11-bitwise-operators.md) | [直达](https://www.youtube.com/watch?v=87SH2Cn0s9A&t=11649s) |
+| 12 | 第 12 课：内存地址、指针、动态堆内存（malloc/free）与大小端（逆向重中之重） | 03:20:55–03:35:59 | ✅ [阅读](./stage-01-c-language/01-brocode-c/12-memory-addresses-and-pointers.md) | [直达](https://www.youtube.com/watch?v=87SH2Cn0s9A&t=12055s) |
+| 13 | 第 13 课：C 语言文件读写操作 | 03:35:59–03:44:51 | ✅ [阅读](./stage-01-c-language/01-brocode-c/13-file-io-in-c.md) | [直达](https://www.youtube.com/watch?v=87SH2Cn0s9A&t=12959s) |
+| 14 | 第 14 课：综合实战（井字棋）与 C 语言内存视角总结 | 03:44:51–04:05:19 | ✅ [阅读](./stage-01-c-language/01-brocode-c/14-capstone-tic-tac-toe-and-review.md) | [直达](https://www.youtube.com/watch?v=87SH2Cn0s9A&t=13491s) |
+| 15 | 第 15 课：阶段 1 过关实战——编写 C 语言密码/异或校验程序并初探 GCC 编译产物 | 自测实战 | ✅ [阅读](./stage-01-c-language/01-brocode-c/15-stage-01-capstone-password-checker.md) | [直达](https://www.youtube.com/watch?v=87SH2Cn0s9A) |
 
 ## 阶段 2：汇编入门（x86-64 主线 & ARM 选修）（0 / 80）
 

@@ -4,7 +4,7 @@
 > 覆盖 **阶段 0 – 阶段 5 全主线**（含 ARM 汇编选修与阶段 5 全部 6 个细分方向）以及 **Web / JavaScript 逆向补充支线**，共计 **602 篇** 独立教材课节。
 
 > [!TIP]
-> **当前全库编写进度**：**36 / 602** 篇已完成（点击下方任意阶段进入课表；完整逐课检索请查看 [全量课表总索引 `SYLLABUS.md`](./SYLLABUS.md)）。
+> **当前全库编写进度**：**51 / 602** 篇已完成（点击下方任意阶段进入课表；完整逐课检索请查看 [全量课表总索引 `SYLLABUS.md`](./SYLLABUS.md)）。
 >
 > **样板教材试读**：
 > - 基础编程课样板：[阶段 0 · CS50P Lecture 0：函数与变量](./stage-00-foundations/01-cs50p/02-cs50p-lecture-0-functions-variables.md)
@@ -35,13 +35,13 @@ flowchart TD
 | 状态 | 阶段目录 | 建议周期 | 包含课程 | 完成进度 |
 | :---: | :--- | :---: | :---: | :---: |
 | ✅ | [阶段 0：通用打底——Python、计算机通识与 Linux](./stage-00-foundations/README.md) | 第 1–8 周 | 3 门 | **35 / 35** |
-| ⏳ | [阶段 1：C 语言基础（指针与内存）](./stage-01-c-language/README.md) | 第 9–12 周 | 1 门 | **0 / 15** |
+| ✅ | [阶段 1：C 语言基础（指针与内存）](./stage-01-c-language/README.md) | 第 9–12 周 | 1 门 | **15 / 15** |
 | ⏳ | [阶段 2：汇编入门（x86-64 主线 & ARM 选修）](./stage-02-assembly/README.md) | 第 13–18 周 | 2 门 | **0 / 80** |
 | 🚧 | [阶段 3：建立逆向思维 + 核心免费工具（Ghidra / GDB）](./stage-03-re-mindset-and-tools/README.md) | 第 19–24 周 | 5 门 | **1 / 78** |
 | ⏳ | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](./stage-04-static-dynamic-practice/README.md) | 第 7–9 个月 | 6 门 | **0 / 55** |
 | ⏳ | [阶段 5：细分方向进阶（6 大方向全深度展开）](./stage-05-specializations/README.md) | 第 9 个月以后 | 22 门 | **0 / 278** |
 | ⏳ | [补充支线：Web / JavaScript 逆向方向](./branch-web-js-re/README.md) | 完成阶段 0 后随时切入 | 5 门 | **0 / 61** |
-| **合计** | **[查看全量 602 篇逐课索引 (`SYLLABUS.md`)](./SYLLABUS.md)** | — | **44 门** | **36 / 602** |
+| **合计** | **[查看全量 602 篇逐课索引 (`SYLLABUS.md`)](./SYLLABUS.md)** | — | **44 门** | **51 / 602** |
 
 ---
 
