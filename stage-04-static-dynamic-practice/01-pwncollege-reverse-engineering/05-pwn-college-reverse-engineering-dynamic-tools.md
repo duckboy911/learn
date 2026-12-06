@@ -6,7 +6,7 @@
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
 > | **所属课程** | [4.1 pwn.college — Module 7 Reverse Engineering](./README.md)（第 5 / 6 课） |
-> | **原视频 / 课程直达** | [YouTube 原视频（19:49）](https://www.youtube.com/watch?v=HcBordv7aWU&list=PL-ymxv0nOtqrGVyPIpJeostmi7zW5JS5l&index=5) ｜ [pwn.college Reversing 模块主页](https://pwn.college/modules/reversing) |
+> | **原视频 / 课程直达** | [YouTube 原视频（19:49）](https://www.youtube.com/watch?v=HcBordv7aWU&list=PL-ymxv0nOtqrGVyPIpJeostmi7zW5JS5l&index=5) ｜ [pwn.college Reversing 模块主页](https://pwn.college/program-security/) |
 > | **时长 / 章节范围** | 19:49（Module 7 第 5 讲：Dynamic Tools） |
 > | **前置知识** | ELF 二进制加载与栈帧布局、静态逆向工具（`objdump` / Ghidra）、GDB 基础断点与单步调试、Linux 系统调用概念 |
 > | **资料溯源与严谨度标注** | 基于本集原视频元数据与对应核心逆向技术原理编写，原样本逐帧细节与偏移请对照原视频；本文构建的本地等价教学程序 `license_gate.c` 及所有 `strace` / `ltrace` / `GDB` / `LD_PRELOAD` 输出均在 Ubuntu 24.04（GCC 13.3 + GDB 15.0）环境自编译实测验证，绝不虚构原平台题目偏移或 Flag |

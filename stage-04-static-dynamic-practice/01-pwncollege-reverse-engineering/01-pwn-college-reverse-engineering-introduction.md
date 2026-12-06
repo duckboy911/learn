@@ -6,7 +6,7 @@
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
 > | **所属课程** | [4.1 pwn.college — Module 7 Reverse Engineering](./README.md)（第 1 / 6 课） |
-> | **原视频 / 课程直达** | [YouTube 原视频（13:03）](https://www.youtube.com/watch?v=ClVocVk1c5g&list=PL-ymxv0nOtqrGVyPIpJeostmi7zW5JS5l&index=1) ｜ [pwn.college 模块主页](https://pwn.college/modules/reversing) |
+> | **原视频 / 课程直达** | [YouTube 原视频（13:03）](https://www.youtube.com/watch?v=ClVocVk1c5g&list=PL-ymxv0nOtqrGVyPIpJeostmi7zW5JS5l&index=1) ｜ [pwn.college 模块主页](https://pwn.college/program-security/reverse-engineering) |
 > | **时长 / 范围** | 13:03（Module 7 第 1 讲：Introduction） |
 > | **前置知识** | 阶段 1 C 语言基础、阶段 2 x86-64 汇编基础、阶段 3 Ghidra 与 GDB 基本使用、Linux 命令行基础 |
 > | **资料溯源与严谨度标注** | 基于本集原视频元数据与对应核心逆向技术原理编写，原样本逐帧细节与偏移请对照原视频；文中实操 C 源码与 Binutils 工具输出均在 Ubuntu 24.04 x86-64（GCC 13.3）下基于本地自编译的等价教学示例实测验证 |
@@ -383,7 +383,7 @@ objdump -d -M intel --start-address=0x10e0 --stop-address=0x1110 re_intro_stripp
 
 ## 五、配合 pwn.college 模块高效通关的思维习惯与避坑指南
 
-`pwn.college` 的 Reverse Engineering 模块（<https://pwn.college/modules/reversing>）采用了极具特色的“渐进式闯关”设计：每一道挑战程序都会随着难度提升逐步引入新的二进制形态（如逆向验证逻辑、自定义数据结构、简单混淆或状态机）。建议在同步刷题时养成一套标准的三步循环习惯：
+`pwn.college` 的 Reverse Engineering 模块（<https://pwn.college/program-security/reverse-engineering>；原视频简介中的旧链已迁移至当前 Program Security 路径）采用了极具特色的“渐进式闯关”设计：每一道挑战程序都会随着难度提升逐步引入新的二进制形态（如逆向验证逻辑、自定义数据结构、简单混淆或状态机）。建议在同步刷题时养成一套标准的三步循环习惯：
 
 1. **先初筛再深潜**：拿到 `/challenge/babyrev_*` 样本后，固定先跑 `file`、`readelf -h/-l` 与 `strings`，明确程序架构、PIE 状态和提示文本。
 2. **边读边做“重命名与类型标注”**：无论是记在笔记本上还是在 Ghidra 反编译视图中按 `L` 重命名变量，只要推理出某个栈变量或函数的语义，立刻给它起一个清晰的业务名字，降低大脑工作记忆负担。

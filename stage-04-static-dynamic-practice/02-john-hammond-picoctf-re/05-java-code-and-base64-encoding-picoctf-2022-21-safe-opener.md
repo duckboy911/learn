@@ -324,7 +324,7 @@ URL-Safe decoded : id>pw?
 
 | 工具方案 | 标准编码命令 / API | 标准解码命令 / API | URL-Safe 处理 | 典型适用场景 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Linux CLI** | ``printf '%s' 'txt' \| base64`` \| ``printf '%s' 'b64' \| base64 -d`` \| 先 ``tr -- '-_' '+/'`` 再解码 | 终端秒解单条字符串、管道拼接 |
+| **Linux CLI** | `printf '%s' 'txt' \| base64` | `printf '%s' 'b64' \| base64 -d` | 先 `tr -- '-_' '+/'` 再解码 | 终端秒解单条字符串、管道拼接 |
 | **Python 3** | `base64.b64encode(b)` | `base64.b64decode(s, validate=True)` | `base64.urlsafe_b64decode(s)` | 多层套娃解码、混合 XOR/解压自动化脚本 |
 | **Java 8+** | `Base64.getEncoder().encodeToString(b)` | `Base64.getDecoder().decode(s)` | `Base64.getUrlDecoder().decode(s)` | Java/Android 逆向复现与原生态验证 |
 

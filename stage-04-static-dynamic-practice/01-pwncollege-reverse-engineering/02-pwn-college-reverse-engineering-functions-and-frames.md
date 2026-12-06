@@ -6,7 +6,7 @@
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
 > | **所属课程** | [4.1 pwn.college — Module 7 Reverse Engineering](./README.md)（第 2 / 6 课） |
-> | **原视频 / 课程直达** | [YouTube 原视频（18:13）](https://www.youtube.com/watch?v=3IdeyjrMBA4&list=PL-ymxv0nOtqrGVyPIpJeostmi7zW5JS5l&index=2) ｜ [pwn.college 模块主页](https://pwn.college/modules/reversing) |
+> | **原视频 / 课程直达** | [YouTube 原视频（18:13）](https://www.youtube.com/watch?v=3IdeyjrMBA4&list=PL-ymxv0nOtqrGVyPIpJeostmi7zW5JS5l&index=2) ｜ [pwn.college 模块主页](https://pwn.college/program-security/) |
 > | **时长 / 范围** | 18:13（Module 7 第 2 讲：Functions and Frames） |
 > | **前置知识** | 本课程第 1 课（ELF 基础与初筛）、阶段 2 x86-64 寄存器与栈操作（`push`/`pop`/`call`/`ret`）、GDB 基础调试命令 |
 > | **资料溯源与严谨度标注** | 基于本集原视频元数据与对应核心逆向技术原理编写，原样本逐帧细节与偏移请对照原视频；文中所有 C 源码、反汇编清单与 GDB 栈帧内存快照均在 Ubuntu 24.04 x86-64（GCC 13.3 + GDB 15）下基于本地自编译等价教学示例实测验证 |

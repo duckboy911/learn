@@ -448,7 +448,7 @@ objdump -d -M intel l16_canary.o | awk '/<local_with_array>:/,/^$/'
      0000000000001190 <inspect_uninit>:
          1190: 48 83 ec 18          sub    rsp,0x18                 ; 因取地址 &ghost，-O2 仍须分配栈帧（FPO）
          1194: 48 8d 35 ad 0e 00 00 lea    rsi,[rip+0xead]          ; 第 2 参：格式字符串
-         119b: bf 02 00 00 00       mov    edi,0x2                  ; 第 1 参：Ubuntu 默认 _FORTIFY_SOURCE 的检查级别 2
+         119b: bf 02 00 00 00       mov    edi,0x2                  ; 第 1 参：__printf_chk 的 flag 参数（= __USE_FORTIFY_LEVEL - 1；Ubuntu 24.04 GCC 13.3 默认启用 _FORTIFY_SOURCE=3，故此处为 3 - 1 = 2）
          11a0: 31 c0                xor    eax,eax                  ; 变参调用规范：AL=0
          11a2: 8b 4c 24 0c          mov    ecx,DWORD PTR [rsp+0xc]  ; ★ 依然显式读栈！且因 __printf_chk 占了第 1 参，值参数落在 ECX 而非 EDX
          11a6: 48 8d 54 24 0c       lea    rdx,[rsp+0xc]            ; 第 3 参：&ghost（与 leave_footprint 的 &secret 同偏移！）

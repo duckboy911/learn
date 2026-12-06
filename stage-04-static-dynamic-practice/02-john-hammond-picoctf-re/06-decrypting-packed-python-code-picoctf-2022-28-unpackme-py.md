@@ -70,9 +70,10 @@ Python 加壳包装器常选用 `cryptography.fernet.Fernet` 实现认证对称�
   - **前 16 字节（Signing Key）**：用于计算与校验 HMAC-SHA256 消息认证码；
   - **后 16 字节（Encryption Key）**：用于 AES-128-CBC 对称加解密。
   - 只要密钥、密文或签名有任意 1 bit 偏差，`decrypt()` 都会直接抛出 `cryptography.fernet.InvalidToken`。
-- **常见密钥派生套路**：实际加壳脚本常借助 `hashlib` 与 `base64.urlsafe_b64encode` 把简短种子标准化为 44 字节合法 Fernet 密钥，典型写法有两种：
-  1. `hashlib.sha256(seed.encode()).digest()` 直接得到 **32 字节二进制摘要**，再做 `urlsafe_b64encode` 得到 44 字节密钥；
-  2. 部分 CTF 题目（例如 PicoCTF 2022 `unpackme.py` 这类脚本）会对种子调用 `hashlib.md5(...).hexdigest().encode()`——由于 MD5 的十六进制字符串恰好是 **32 个 ASCII 字符（32 字节）**，再经 `urlsafe_b64encode` 同样合法产出 44 字节 Fernet 密钥。
+- **常见密钥构造与派生套路**：实际加壳脚本把原始素材标准化为 44 字节合法 Fernet 密钥，常见做法有三类：
+  1. `hashlib.sha256(seed.encode()).digest()` 直接得到 **32 字节二进制摘要**，再做 `base64.urlsafe_b64encode()` 得到 44 字节密钥（下文教学靶场采用此写法）；
+  2. `hashlib.md5(seed.encode()).hexdigest().encode()` 利用 MD5 十六进制字符串恰好是 **32 个 ASCII 字符（32 字节）**的特性，再经 `base64.urlsafe_b64encode()` 产出 44 字节密钥；
+  3. 直接将 **32 字节硬编码 ASCII 密钥串**送入 `base64.b64encode()`（或 `urlsafe_b64encode()`）生成 44 字节密钥——**官方 PicoCTF 2022 `unpackme.py` 采用的正是直接对 32 字节硬编码密钥串做 Base64 编码，而非调用 MD5 哈希**。
 
 ### 2.1 Fernet Token 二进制布局与 `gAAAAA` 逆向静态指纹
 
@@ -105,7 +106,7 @@ Python 加壳包装器常选用 `cryptography.fernet.Fernet` 实现认证对称�
   - 按每 6 bit 切分映射到 Base64 码表（`0` → `A`，`32` → `g`）：
     - 第 1 组 `100000`（32）→ **`g`**；
     - 第 2~6 组全为 `000000`（0）→ **`AAAAA`**；
-  - 只要 Unix 时间戳小于 `2^36`（即公元 **4147 年 8 月**之前），前 36 bit 恒为 `100000` 后接 30 个 `0`，Token 必然以 **`gAAAAA`** 开头！而在 2004–2038 年间，第 5 字节（时间戳最高有效字节，如 `0x65`~`0x6B`）的高 2 位为 `01`，因此第 7 个字符恒为 **`B`**，形成极高辨识度的 **`gAAAAAB...`** 指纹。
+  - 只要 Unix 时间戳小于 `2^36`（即公元 **4147 年 8 月**之前），前 36 bit 恒为 `100000` 后接 30 个 `0`，Token 必然以 **`gAAAAA`** 开头！而在 2004–2038 年间，第 5 字节（8 字节大端时间戳低 32 位的最高有效字节，即当前纪元首个非零字节，如 `0x65`~`0x6B`）的高 2 位为 `01`，因此第 7 个字符恒为 **`B`**，形成极高辨识度的 **`gAAAAAB...`** 指纹。
 
 > [!TIP]
 > **逆向速查技巧**：今后审计任何未知 Python、Shell 或配置文件时，一旦看到以 `gAAAAA` / `gAAAAAB` 开头、只含 `A-Za-z0-9-_=` 的长字符串，即使没有看到 `from cryptography.fernet import Fernet`，也可第一时间怀疑其为 Fernet 密文，并立即做 Base64 解码核验首字节是否为 `0x80` 以及内嵌打包时间戳。
@@ -369,7 +370,7 @@ Enter stage-2 verification number: Access granted: LAB_DEMO{fernet_stage2_unpack
 Enter stage-2 verification number: Access denied. Keep analyzing!
 ```
 
-至此，我们就完整复现了从“外层 Fernet 密文黑盒”→“识别 `gAAAAA` 指纹与头部结构”→“截断 `exec()` 落盘明文”→“静态提取校验条件与解码令牌”的完整逆向闭环。在官方 PicoCTF 2022 `unpackme.py` 题目中，逻辑脉络如出一辙：外层先读取密钥种子并派生 Fernet 密钥解密一段源码交给 `exec()`；将其改为 `print()` 导出内层代码后，即可直接从第二阶段代码里的条件分支读出目标数字并完成验证。
+至此，我们就完整复现了从“外层 Fernet 密文黑盒”→“识别 `gAAAAA` 指纹与头部结构”→“截断 `exec()` 落盘明文”→“静态提取校验条件与解码令牌”的完整逆向闭环。在官方 PicoCTF 2022 `unpackme.py` 题目中，逻辑脉络如出一辙：外层直接将 32 字节硬编码 ASCII 密钥串经 `base64.b64encode()` 编码为 Fernet 密钥，再解密内嵌源码交给 `exec()`；将其改为 `print()` 导出内层代码后，即可直接从第二阶段源码的 `if` 条件分支中定位预期的口令字符串并完成验证。
 
 > [!TIP]
 > **逆向视角衔接**：第 7 课（`bloat.py`）聚焦纯冗余混淆的 Python 脚本；真实样本常将“外层加密加壳 + 内层代码混淆”叠加，先完成本课的外层解包再开展第 7 课的 AST/正则去混淆，是标准分层分析策略。
@@ -410,16 +411,16 @@ python3 -c 'import ast, pathlib; t=ast.parse(pathlib.Path("unpacked_stage2.py").
 ### 练习 2：靶场迁移——复现 PicoCTF 2022 官方 `unpackme.py`
 
 前往官方 PicoCTF 2022 平台下载 `unpackme.py` 题目文件，按本课规范化工作流完成独立解包与审计：
-1. 纯静态审阅下载的 `unpackme.py`，定位其密钥派生方式（对比本课的 `sha256` 与官方样本使用的哈希算法）以及密文前缀是否符合 `gAAAAA` 指纹；
+1. 纯静态审阅下载的 `unpackme.py`，核验其 32 字节原始密钥的编码方式（对比本课教学靶场的 `sha256` 派生与官方样本对 32 字节硬编码密钥串直接做 Base64 编码的方式）以及密文前缀是否符合 `gAAAAA` 指纹；
 2. 在独立 `venv` 中复制副本，将 `exec(...)` 替换为 `print(...)` 或写入 `stage2.py` 导出第二阶段源码；
-3. 静态阅读导出的第二阶段源码，找到程序期望的校验输入并在原脚本中验证结果。
+3. 静态阅读导出的第二阶段源码，找到程序期望的校验口令并在原脚本中验证结果。
 
 <details><summary>点击查看参考答案与解析</summary>
 
-标准迁移步骤清单（遵循诚实溯源原则，具体数值与 Flag 请以你从官方平台下载的实时样本为准）：
-1. **静态初筛**：用 `cat` 或只读编辑器打开官方 `unpackme.py`，确认密文以 `gAAAAA` 开头，并留意它通常将密钥种子经 `hashlib.md5(...).hexdigest()` 转为 32 字节 ASCII 十六进制串，再经 `base64.urlsafe_b64encode` 变为 44 字节 Fernet 密钥。
+标准迁移步骤清单（遵循诚实溯源原则，具体口令与 Flag 请以你从官方平台下载的实时样本为准）：
+1. **静态初筛**：用 `cat` 或只读编辑器打开官方 `unpackme.py`，确认密文以 `gAAAAA` 开头，并核验其密钥构造逻辑——官方样本并未调用 `hashlib` 做哈希派生，而是直接将 32 字节硬编码 ASCII 密钥串经 `base64.b64encode()` 编码为 44 字节 Fernet 密钥。
 2. **隔离解包**：激活 `venv` 后复制出 `unpackme_audit.py`，把末尾 `exec(plain.decode())` 改为 `print(plain.decode())` 运行，即可零风险查看内层源码。
-3. **二阶段审计**：在内层源码的 `if` 条件分支中直接读出硬编码的预期输入数字，再重新运行未修改的 `unpackme.py` 输入该数字即可验证通过。
+3. **二阶段审计**：在解包后的第二阶段源码 `if` 条件分支中直接定位预期的口令字符串，再重新运行未修改的 `unpackme.py` 输入该口令即可验证通过。
 
 </details>
 

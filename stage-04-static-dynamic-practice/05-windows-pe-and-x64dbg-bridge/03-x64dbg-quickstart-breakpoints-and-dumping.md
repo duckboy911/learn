@@ -460,7 +460,7 @@ HANDLE CreateFileW(
 
 请回答：
 1. 在刚断在 `CreateFileW` 第一条指令时，应当从哪些寄存器或栈偏移读取 `lpFileName`、`dwDesiredAccess` 与第 5 参数 `dwCreationDisposition`？
-2. 在 Dump 窗口中查看 `lpFileName` 指向的内存时，若默认 ASCII 视图看起来每个字母中间都夹着一个点（如 `C.:\.c.o.n.f.i.g.`），应如何切换视图才能清晰读取？
+2. 在 Dump 窗口中查看 `lpFileName` 指向的内存时，若默认 ASCII 视图看起来每个字母中间都夹着一个点（如 `C.:.\.c.o.n.f.i.g.`），应如何切换视图才能清晰读取？
 3. 如何立刻跳回用户模块中调用 `CreateFileW` 后的下一条指令？
 
 <details><summary>点击查看参考答案与解析</summary>

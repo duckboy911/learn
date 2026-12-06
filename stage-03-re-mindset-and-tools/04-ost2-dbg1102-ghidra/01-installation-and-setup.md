@@ -285,7 +285,7 @@ set MAXMEM=4G
 ```text
 ~/ghidra_projects/
 ├── OST2_Dbg1102.gpr          <-- 项目标记文件（体积很小，Ghidra 打开项目时选择它）
-├── ~OST2_Dbg1102.lock        <-- 进程独占锁文件（仅在项目打开时存在，防止双开写坏数据库）
+├── OST2_Dbg1102.lock         <-- 进程独占锁文件（项目打开时生成，常伴随临时辅锁 OST2_Dbg1102.lock~，防止双开写坏数据库）
 └── OST2_Dbg1102.rep/         <-- 真正的项目数据库根目录（千万不要单独丢弃！）
     ├── project.prp           <-- 项目属性配置
     ├── idata/                <-- 导入的所有二进制文件与分析数据库实体（按十六进制分片存储）
@@ -492,7 +492,7 @@ nm: probe_stripped: no symbols
 
 **两种正确方案**：
 1. **分享单个已分析程序（最推荐）**：在 Project Manager 中右键目标程序 → `Export...` → 选择格式 **`Ghidra Zip File (*.gzf)`**，生成独立的 `.gzf` 压缩包发送给队友；队友直接导入该 `.gzf` 即可无损恢复全部标注成果。
-2. **整库完整迁移或冷备份**：先彻底关闭 Ghidra（确保 `~项目名.lock` 锁文件消失），然后将 **`项目名.gpr` 与 `项目名.rep/` 文件夹一并打包压缩**后传输。若团队需要高频实时协作，则应改用 **Ghidra Server + Shared Project** 模式。
+2. **整库完整迁移或冷备份**：先彻底关闭 Ghidra（确保 `项目名.lock` 及 `项目名.lock~` 锁文件消失），然后将 **`项目名.gpr` 与 `项目名.rep/` 文件夹一并打包压缩**后传输。若团队需要高频实时协作，则应改用 **Ghidra Server + Shared Project** 模式。
 
 </details>
 

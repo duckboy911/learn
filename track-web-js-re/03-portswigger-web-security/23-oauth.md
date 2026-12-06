@@ -77,21 +77,21 @@ PortSwigger 官网一针见血地指出了核心根源：**OAuth 2.0 规范（RF
 
 ```mermaid
 sequenceDiagram
-    participant U as "用户浏览器（Resource Owner）"
-    participant C as "客户端应用（Client）"
-    participant A as "OAuth 授权服务器"
-    participant R as "OAuth 资源服务器"
+    participant U as 用户浏览器（Resource Owner）
+    participant C as 客户端应用（Client）
+    participant A as OAuth 授权服务器
+    participant R as OAuth 资源服务器
 
-    U->>C: "1. 点击 使用第三方账号登录"
-    C->>U: "2. 302 重定向到 /auth（携带 client_id, redirect_uri, response_type=code, scope, state）"
-    U->>A: "3. 访问授权页并登录确认授权"
-    A->>U: "4. 302 重定向回 redirect_uri?code=临时授权码&state=原值"
-    U->>C: "5. 浏览器将 code 与 state 提交给客户端回调接口"
-    Note over C: "客户端校验 state 与当前会话是否一致"
-    C->>A: "6. 后端直连 POST /token（提交 code + client_id + client_secret + redirect_uri）"
-    A->>C: "7. 校验通过，后端返回 JSON 形式的 access_token"
-    C->>R: "8. 后端携带 Authorization: Bearer access_token 请求 /me"
-    R->>C: "9. 返回受信任的用户标识（sub / email），客户端建立本地登录会话"
+    U->>C: 1. 点击“使用第三方账号登录”
+    C->>U: 2. 302 重定向到 /auth（携带 client_id, redirect_uri, response_type=code, scope, state）
+    U->>A: 3. 访问授权页并登录确认授权
+    A->>U: 4. 302 重定向回 redirect_uri?code=临时授权码&state=原值
+    U->>C: 5. 浏览器将 code 与 state 提交给客户端回调接口
+    Note over C: 客户端校验 state 与当前会话是否一致
+    C->>A: 6. 后端直连 POST /token（提交 code + client_id + client_secret + redirect_uri）
+    A->>C: 7. 校验通过，后端返回 JSON 形式的 access_token
+    C->>R: 8. 后端携带 Authorization: Bearer access_token 请求 /me
+    R->>C: 9. 返回受信任的用户标识（sub / email），客户端建立本地登录会话
 ```
 
 ### 2.2 隐式模式（Implicit Grant Type）

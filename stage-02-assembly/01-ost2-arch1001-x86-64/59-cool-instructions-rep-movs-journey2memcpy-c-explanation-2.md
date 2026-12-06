@@ -699,7 +699,7 @@ gcc -O2 -mstringop-strategy=rep_byte /tmp/lab59.c -o /tmp/lab59_repb
 
 1. **观察规律（GCC x86-64 典型行为）**：
    - **64 字节**：在 `-O2` 下通常展开为 4 对 `movdqu`/`movups`（8 条指令，极快且无分支）；在 `-Os` 下往往会收缩为 `mov ecx, 0x10; rep movsd`（因为 2 字节的 `f3 a5` 远比 4 对 XMM 指令短）。
-   - **4096 字节**：在 `-O2` 下展开会造成严重指令缓存（I-Cache）膨胀，GCC 通常会直接发出 **`call memcpy@plt`** 交由 glibc 运行时根据 CPU 型号（是否支持 ERMSB / AVX2 / AVX-512）动态挑选最优路径；而在 `-Os` 下，若无需对齐补偿，GCC 可能生成极短的 `mov ecx, 0x400; rep movsd`（仅 8 字节代码！）。
+   - **4096 字节**：在 `-O2` 下展开会造成严重指令缓存（I-Cache）膨胀，GCC 通常会直接发出 **`call memcpy@plt`** 交由 glibc 运行时根据 CPU 型号（是否支持 ERMSB / AVX2 / AVX-512）动态挑选最优路径；而在 `-Os` 下，若无需对齐补偿，GCC 可能生成极短的 `mov ecx, 0x400; rep movsd`（这两条核心指令仅 7 字节机器码：`b9 00 04 00 00` + `f3 a5`；计入末尾 `ret` 为 8 字节，含 `endbr64` 整函数共 12 字节！）。
 2. **为什么 19 字节即使加 `-mstringop-strategy=rep_byte` 仍保持 `XMM + DWORD`**：
    - `-mstringop-strategy` 控制的是**达到内联串操作门槛之后的块拷贝策略**；对于 19 字节这类极小且编译期完全已知的常量长度，GCC 成本模型判定“2 次 Load + 2 次 Store 的无分支首尾重叠拷贝”在延迟和代码体积上全面碾压微码启动开销较高的 `rep movsb`，因此直接由前端/RTL 展开为固定访存指令，不进入块串操作策略选择阶段。
    - 实验结束后记得执行 `rm -f /tmp/lab59*` 清理临时文件。

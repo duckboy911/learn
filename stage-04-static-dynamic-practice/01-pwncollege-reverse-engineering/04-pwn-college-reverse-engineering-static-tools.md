@@ -6,7 +6,7 @@
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
 > | **所属课程** | [4.1 pwn.college — Module 7 Reverse Engineering](./README.md)（第 4 / 6 课） |
-> | **原视频 / 课程直达链接** | [pwn.college - Reverse Engineering - Static Tools（YouTube 原视频）](https://www.youtube.com/watch?v=ls4Eoew6aSY&list=PL-ymxv0nOtqrGVyPIpJeostmi7zW5JS5l&index=4) ｜ [pwn.college 官方模块页](https://pwn.college/modules/reversing) |
+> | **原视频 / 课程直达链接** | [pwn.college - Reverse Engineering - Static Tools（YouTube 原视频）](https://www.youtube.com/watch?v=ls4Eoew6aSY&list=PL-ymxv0nOtqrGVyPIpJeostmi7zW5JS5l&index=4) ｜ [pwn.college 官方模块页](https://pwn.college/program-security/) |
 > | **时长 / 章节范围** | 14:32（Module 7 第 4 课：命令行侦察、`objdump` 反汇编、反汇编算法与 Ghidra/Binary Ninja/IDA/angr 静态平台） |
 > | **前置知识** | 第 1–3 课（ELF 结构、函数与栈帧、内存寻址与结构体布局）、Linux 命令行基础、基础 Python 编程 |
 > | **资料溯源与严谨度标注** | 基于本集原视频元数据与对应核心逆向技术原理编写，原样本逐帧细节与偏移请对照原视频；文中全部等价教学 C 源码、Stripped/Unstripped 工具输出与 Python 验证脚本均在本地 Linux x86-64（GCC 13.3 / GNU Binutils 2.42 / Python 3）实测验证，可直接复现 |

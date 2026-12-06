@@ -483,7 +483,7 @@ flowchart TD
 > [!TIP]
 > **IDA Pro / Ghidra 实操小贴士：一键让“天书偏移”变回 `foo.b[4]`**
 > 在 IDA Pro 中看到满屏的 `[rbp-20h]`、`[rbp-1Ah]`、`[rbp-10h]` 时：
-> 1. 按 `Shift+F9` 打开 **Local Types**，按 `Insert` 直接粘贴 C 语言 `struct mystruct { int a; short b[6]; long long c; };`；
+> 1. 按 `Shift+F1` 打开 **Local Types**（注意：旧版 IDA 的 `Shift+F9` 打开的是汇编风格 Structures 视图，不支持按 `Insert` 直接粘贴 C 代码，且 IDA 9.0 起已弃用并统一至 Local Types），按 `Insert` 直接粘贴 C 语言 `struct mystruct { int a; short b[6]; long long c; };`；
 > 2. 在函数栈帧视图（双击任意局部变量进入 Stack View）选中起始槽位 `-20h`，按 `Alt+Q`（或右键 `Create struct var`）将其设为 `mystruct`；
 > 3. 回到反汇编界面，原本冰冷的 `mov word ptr [rbp-14h], ax` 瞬间变成人类一眼秒懂的 **`mov [rbp+foo.b+8], ax`**！在 Ghidra 中同样可通过 Data Type Manager 新建 Structure 并对栈变量执行 Retype（快捷键 `Ctrl+L`）获得完全一致的可读性飞跃。
 

@@ -322,7 +322,7 @@ eflags         0x202               [ IF ]                            <-- ZF=0, S
       | [rbp-0x10] 4B 未使用空槽          |                | [rsp+0x28] local_b = 0x20 (4B)       |
       | [rbp-0x14] p1 (EDI 落盘, 4B)     |                | [rsp+0x24] res (4B)                  |
       | [rbp-0x18] p2 (ESI 落盘, 4B)     |                | [rsp+0x20..0x23] 4B 对齐填充 Padding  |
-      | [rbp-0x20..0x19] 8B 对齐填充      |                +--------------------------------------+
+      | [rbp-0x20..-0x19] 8B 对齐填充     |                +--------------------------------------+
       +----------------------------------+ <- RSP         | [rsp+0x00..0x1f] 32B Shadow Space    |
       低地址 (sub rsp, 0x20 共 32B)                       |   (为即将调用的 ext_helper 预留!)     |
                                                           +--------------------------------------+ <- RSP
@@ -391,20 +391,20 @@ eflags         0x202               [ IF ]                            <-- ZF=0, S
 
 ### 练习 3：动手对比 `-fno-stack-protector` 与 `-fstack-protector-strong` 对变量排布的影响
 
-在本地 Linux 终端复制本文第二节的 `l15_main.c`，把 `multi_types()` 中的变量声明改为 `char c1 = 0x41; int i = 0x11223344; char c2 = 0x42;`（返回 `c1 + i + c2`），分别使用 **`-fno-stack-protector`** 与 **`-fstack-protector-strong`**（均搭配 `-O0 -fcf-protection=none`）编译两个版本，并用 `objdump -d -M intel` 检查 GCC 为这三个变量分配的 `[rbp - offset]` 偏移：
+在本地 Linux 终端复制本文第二节的 `l15_main.c`（保存为 `/tmp/test_pad.c`），把 `multi_types()` 中的变量声明改为 `char c1 = 0x41; int i = 0x11223344; char c2 = 0x42;`（返回 `c1 + i + c2`），分别使用 **`-fno-stack-protector`** 与 **`-fstack-protector-strong`**（均搭配 `-O0 -fcf-protection=none -c` 仅编译目标文件，避免因未传入 `ext_helper.c` 而在链接阶段报错）编译两个版本，并用 `objdump -d -M intel` 检查 GCC 为这三个变量分配的 `[rbp - offset]` 偏移：
 1. 关闭栈保护（`-fno-stack-protector`）时，GCC 是否会自动把两个 `char` 打包重排，还是按源码声明顺序留下空洞？
 2. 开启 `-fstack-protector-strong` 后，三个变量的栈槽顺序与总占用字节发生了什么变化？
 
 <details>
 <summary>点击查看参考答案与解析</summary>
 
-1. **对照编译与反汇编命令（在 `/tmp` 目录测试，完成后清理）**：
+1. **对照编译与反汇编命令（在 `/tmp` 目录测试，因 `caller_ext` 引用外部 `ext_helper`，加 `-c` 仅生成目标文件 `.o`，完成后清理）**：
    ```bash
-   gcc -O0 -fno-stack-protector -fcf-protection=none /tmp/test_pad.c -o /tmp/test_pad_nosp
-   gcc -O0 -fstack-protector-strong -fcf-protection=none /tmp/test_pad.c -o /tmp/test_pad_sp
-   objdump -d -M intel /tmp/test_pad_nosp | awk '/<multi_types>:/,/^$/'
-   objdump -d -M intel /tmp/test_pad_sp   | awk '/<multi_types>:/,/^$/'
-   rm -f /tmp/test_pad.c /tmp/test_pad_nosp /tmp/test_pad_sp
+   gcc -O0 -fno-stack-protector -fcf-protection=none -c /tmp/test_pad.c -o /tmp/test_pad_nosp.o
+   gcc -O0 -fstack-protector-strong -fcf-protection=none -c /tmp/test_pad.c -o /tmp/test_pad_sp.o
+   objdump -d -M intel /tmp/test_pad_nosp.o | awk '/<multi_types>:/,/^$/'
+   objdump -d -M intel /tmp/test_pad_sp.o   | awk '/<multi_types>:/,/^$/'
+   rm -f /tmp/test_pad.c /tmp/test_pad_nosp.o /tmp/test_pad_sp.o
    ```
 2. **GCC 13.3.0 实测对照结果**：
    - **版本 1（`-O0 -fno-stack-protector`，严格按源码声明顺序，不重排）**：
@@ -429,4 +429,4 @@ eflags         0x202               [ IF ]                            <-- ZF=0, S
 <!-- NEXT_STEP_NAV_START -->
 ---
 
-> ⬅️ 上一课：[局部变量悬疑清单 #3 揭秘（下）：混合类型自然对齐、栈空洞与多变量栈帧布局](./14-local-variables-mystery-listery-3-solved-part-2-architectu.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[局部变量谜团终极收官：栈帧拆解公式、栈残留机制、优化与栈保护](./16-local-variables-mystery-listery-3-solved-part-4-architectu.md)
+> ⬅️ 上一课：[局部变量悬疑清单 #3 揭秘（二）：混合类型自然对齐、栈空洞与多变量栈帧布局](./14-local-variables-mystery-listery-3-solved-part-2-architectu.md) ｜ 📖 [本课目录](./README.md) ｜ ➡️ 下一课：[局部变量谜团终极收官：栈帧拆解公式、栈残留机制、优化与栈保护](./16-local-variables-mystery-listery-3-solved-part-4-architectu.md)

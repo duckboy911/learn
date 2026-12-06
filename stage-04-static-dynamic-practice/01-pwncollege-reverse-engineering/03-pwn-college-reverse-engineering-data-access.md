@@ -6,7 +6,7 @@
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
 > | **所属课程** | [4.1 pwn.college — Module 7 Reverse Engineering](./README.md)（第 3 / 6 课） |
-> | **原视频 / 课程直达链接** | [pwn.college - Reverse Engineering - Data Access（YouTube 原视频）](https://www.youtube.com/watch?v=AtVprTb5xBs&list=PL-ymxv0nOtqrGVyPIpJeostmi7zW5JS5l&index=3) ｜ [pwn.college 官方模块页](https://pwn.college/modules/reversing) |
+> | **原视频 / 课程直达链接** | [pwn.college - Reverse Engineering - Data Access（YouTube 原视频）](https://www.youtube.com/watch?v=AtVprTb5xBs&list=PL-ymxv0nOtqrGVyPIpJeostmi7zW5JS5l&index=3) ｜ [pwn.college 官方模块页](https://pwn.college/program-security/) |
 > | **时长 / 章节范围** | 6:56（Module 7 第 3 课：栈/堆/全局/只读数据寻址与数组、结构体内存布局） |
 > | **前置知识** | 第 1–2 课（ELF 基础、函数调用约定、栈帧 `rbp`/`rsp`）、C 语言指针/数组/结构体、x86-64 基础汇编与小端序 |
 > | **资料溯源与严谨度标注** | 基于本集原视频元数据与对应核心逆向技术原理编写，原样本逐帧细节与偏移请对照原视频；文中全部等价教学 C 源码、汇编与节表输出均在本地 Linux x86-64（GCC 13.3 / GNU Binutils 2.42）实测验证，可直接复现 |
@@ -422,7 +422,7 @@ struct Session 堆内存精确布局（总长 0x20 = 32 字节，低地址在左
 
 ## 五、连接 pwn.college 实战：逆向数据流的标准四步法
 
-在前往 [pwn.college Reverse Engineering 模块](https://pwn.college/modules/reversing) 刷题时，无论是文件格式解析题还是虚拟机/校验器题，梳理清楚**数据访问路径**都能帮你事半功倍。建议按以下四步建立分析习惯：
+在前往 [pwn.college Reverse Engineering 模块](https://pwn.college/program-security/) 刷题时，无论是文件格式解析题还是虚拟机/校验器题，梳理清楚**数据访问路径**都能帮你事半功倍。建议按以下四步建立分析习惯：
 
 1. **找入口数据落点**：看 `read`、`fgets`、`scanf` 或 `argv` 把用户输入写进了哪里——是栈缓冲区（`[rbp - ...]`）、全局缓冲区（`.bss`）还是堆块（`malloc` 返回值）？
 2. **找比对目标与常量表**：沿着 `lea reg, [rip + ...]` 追踪 `.rodata` 或 `.data` 中的固定字节数组、密钥表、魔数（Magic Bytes）与错误提示字符串。

@@ -6,7 +6,7 @@
 > | :--- | :--- |
 > | **所属阶段** | [阶段 4：系统化静态/动态分析 + Windows PE/x64dbg 过渡 + 刷题通关](../README.md) |
 > | **所属课程** | [4.1 pwn.college — Module 7 Reverse Engineering](./README.md)（第 6 / 6 课） |
-> | **原视频 / 课程直达** | [YouTube 原视频（13:29）](https://www.youtube.com/watch?v=2pqvHSy11JE&list=PL-ymxv0nOtqrGVyPIpJeostmi7zW5JS5l&index=6) ｜ [pwn.college Reversing 模块主页](https://pwn.college/modules/reversing) |
+> | **原视频 / 课程直达** | [YouTube 原视频（13:29）](https://www.youtube.com/watch?v=2pqvHSy11JE&list=PL-ymxv0nOtqrGVyPIpJeostmi7zW5JS5l&index=6) ｜ [pwn.college Reversing 模块主页](https://pwn.college/program-security/) |
 > | **时长 / 章节范围** | 13:29（Module 7 第 6 讲：Real-world Applications，本模块收官课） |
 > | **前置知识** | ELF 二进制格式、函数栈帧与数据访问模式、静态分析工具（`objdump` / Ghidra）与动态分析工具（`GDB` / `strace` / `ltrace`）全套流程 |
 > | **资料溯源与严谨度标注** | 基于本集原视频元数据、pwn.college Reverse Engineering 模块公开教学体系（含 `cIMG` 专有格式迭代训练思想）与对应核心逆向技术原理编写，原样本逐帧细节与偏移请对照原视频；本文构建的微型二进制图像解析器 `mini_img_v1.c`/`v2.c`、Python 构造脚本、反汇编与补丁对比输出均在 Ubuntu 24.04（GCC 13.3 + Python 3.12）环境自编译实测验证，全程采用蓝队防御与合法安全研究视角 |
@@ -448,7 +448,7 @@ diff -u v1_dims.asm v2_dims.asm
 - **第 4～5 讲**：打通静态分析（`file`/`strings`/`readelf`/`objdump`/Ghidra）与动态分析（`strace`/`ltrace`/`GDB`/`LD_PRELOAD`）双向验证闭环；
 - **第 6 讲**：把上述技能映射到专有格式还原（`cIMG` 范式）、补丁对比安全审计与真实世界复杂样本应对策略。
 
-建议你立刻前往 [pwn.college Reverse Engineering Dojo](https://pwn.college/modules/reversing) 亲手把实践关卡刷通；随后继续跟随本阶段后续目录，先后完成 **4.2 & 4.3 picoCTF 实战解析**、**4.4 OST 经典逆向方法论** 以及 **4.5 Windows PE / WinAPI / x64dbg 过渡专题**，彻底打通 Linux 与 Windows 双平台逆向能力！
+建议你立刻前往 [pwn.college Reverse Engineering Dojo](https://pwn.college/program-security/) 亲手把实践关卡刷通；随后继续跟随本阶段后续目录，先后完成 **4.2 & 4.3 picoCTF 实战解析**、**4.4 OST 经典逆向方法论** 以及 **4.5 Windows PE / WinAPI / x64dbg 过渡专题**，彻底打通 Linux 与 Windows 双平台逆向能力！
 
 ## 课后动手小练习
 

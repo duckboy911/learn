@@ -172,7 +172,8 @@ flowchart LR
 下面是一段结构清晰、可直接放进 Ghidra Script Manager 参考学习的**教学版 GhidraBoy ROM 导出脚本框架**（注意：该脚本依赖 Ghidra 运行时注入的 `currentProgram` 对象，需在 Ghidra 内部执行）：
 
 ```python
-# Ghidra Script Manager 脚本示例（Jython / GhidraBoy 导出参考实现）
+# -*- coding: utf-8 -*-
+# Ghidra Script Manager 脚本示例（Jython 2.7 / GhidraBoy 导出参考实现）
 # @category GameBoy
 # @description 按 Bank 顺序导出 GhidraBoy 修改后的 ROM 块并自动修正 0x014D / 0x014E-0x014F 校验和
 
@@ -196,7 +197,7 @@ def export_patched_gb_rom():
     # 2. 按 Bank 序号严格升序排列（Bank 0 -> Bank 1 -> ... -> Bank N）
     rom_blocks.sort(key=lambda item: item[0])
     if not rom_blocks:
-        printerr("未找到 rom0..romN 内存块，请确认已使用 GhidraBoy 加载器导入 ROM！")
+        printerr(u"未找到 rom0..romN 内存块，请确认已使用 GhidraBoy 加载器导入 ROM！")
         return
 
     # 3. 逐块提取已修改字节并拼接为连续 ROM 缓冲
@@ -209,7 +210,7 @@ def export_patched_gb_rom():
         block.getBytes(block.getStart(), buf)
         # Java byte[] 为有符号字节（-128..127），必须逐字节按位与 0xFF 转为无符号值再写入 Python bytearray
         full_rom.extend(b & 0xFF for b in buf)
-        println("已收集 Bank {:02d} ({} 字节)".format(bank_index, size))
+        println(u"已收集 Bank {:02d} ({} 字节)".format(bank_index, size))
 
     # 4. 重算并回填 0x014D 头部校验和（覆盖 0x0134..0x014C）
     hdr_chk = 0
@@ -221,11 +222,11 @@ def export_patched_gb_rom():
     global_chk = (sum(full_rom[:0x014E]) + sum(full_rom[0x0150:])) & 0xFFFF
     full_rom[0x014E:0x0150] = struct.pack(">H", global_chk)
 
-    # 6. 弹窗询问输出路径并写入磁盘
-    out_file = askFile("保存修补后的 Game Boy ROM (.gb)", "保存")
+    # 6. 弹窗询问输出路径并写入磁盘（Jython 2.7 下用 bytes(full_rom) 转为字节串，避免直接写 bytearray 触发 TypeError）
+    out_file = askFile(u"保存修补后的 Game Boy ROM (.gb)", u"保存")
     with open(out_file.getAbsolutePath(), "wb") as f:
-        f.write(full_rom)
-    println("导出成功！Header Checksum=0x{:02X}, Global Checksum=0x{:04X}".format(hdr_chk, global_chk))
+        f.write(bytes(full_rom))
+    println(u"导出成功！Header Checksum=0x{:02X}, Global Checksum=0x{:04X}".format(hdr_chk, global_chk))
 
 export_patched_gb_rom()
 ```

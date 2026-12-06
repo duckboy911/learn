@@ -256,7 +256,7 @@ with zipfile.ZipFile(ipa_path, "r") as zf:
 ```
 
 > [!TIP]
-> **逆向视角衔接（从 `Info.plist` 先拿“行为侧写”）**：在蓝队分析类似 goontact（一种通过企业证书侧载、窃取通讯录与短信的 iOS 间谍软件）这样的样本时，还没打开 Ghidra，单凭 `Info.plist` 的 `NSContactsUsageDescription`、`NSPhotoLibraryUsageDescription`、`NSAppTransportSecurity`（是否放宽 `NSAllowsArbitraryLoads` 允许明文 HTTP 通信）以及 `CFBundleURLTypes`，就已经能勾勒出样本的高风险能力轮廓！
+> **逆向视角衔接（从 `Info.plist` 先拿“行为侧写”）**：在蓝队分析类似 goontact（一种跨 Android/iOS 平台、在 iOS 端通过企业证书侧载并主要窃取通讯录与设备信息的间谍软件；其短信/照片窃取能力仅存在于权限更宽松的 Android 变体中）这样的样本时，还没打开 Ghidra，单凭 `Info.plist` 的 `NSContactsUsageDescription`、`NSPhotoLibraryUsageDescription`、`NSAppTransportSecurity`（是否放宽 `NSAllowsArbitraryLoads` 允许明文 HTTP 通信）以及 `CFBundleURLTypes`，就已经能勾勒出样本的高风险能力轮廓！
 
 ---
 

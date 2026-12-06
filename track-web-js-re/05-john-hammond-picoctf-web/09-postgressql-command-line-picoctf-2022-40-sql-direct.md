@@ -107,7 +107,7 @@ psql -E -h 127.0.0.1 -p 5432 -U lab_reader -d audit_lab
 | `\conninfo` | 查看当前连接的库名、用户、主机、端口及是否启用 SSL | `SELECT current_database(), current_user, inet_server_addr(), inet_server_port();` |
 | `\l` 或 `\l+` | 列出实例内所有数据库（`+` 显示占用空间与说明） | `SELECT datname FROM pg_catalog.pg_database;` |
 | `\c db_name` | 切换当前会话连接到指定数据库 `db_name` | 客户端重新握手建立连接，无单一等价 SQL |
-| `\dn` | 列出当前数据库中的所有 Schema（命名空间） | `SELECT nspname FROM pg_catalog.pg_namespace;` |
+| `\dn` 或 `\dnS` | `\dn` 默认列出用户 Schema（自动过滤 `pg_*` 与 `information_schema`）；需执行 `\dnS` 才会列出包含系统模式在内的全部 Schema | `SELECT nspname FROM pg_catalog.pg_namespace WHERE nspname !~ '^pg_' AND nspname <> 'information_schema';`（去掉 `WHERE` 过滤即对应 `\dnS`） |
 | `\dt` | 列出当前搜索路径（通常是 `public`）下的所有用户表 | `SELECT schemaname, tablename FROM pg_catalog.pg_tables WHERE schemaname = 'public';` |
 | `\dt *.*` | 列出**所有 Schema** 下的表（会一并列出 `pg_catalog`、`information_schema` 等系统模式下的表；若只想排查非 `public` 的特定业务模式，可先用 `\dn` 查清模式名再执行 `\dt custom_schema.*`） | `SELECT schemaname, tablename FROM pg_catalog.pg_tables;`（若只想排查所有用户业务表，可追加 `WHERE schemaname NOT IN ('pg_catalog', 'information_schema')` 过滤） |
 | `\d table_name` | 查看指定表的字段名、数据类型、默认值与索引 | `SELECT column_name, data_type FROM information_schema.columns WHERE table_name = 'table_name';` |
@@ -469,7 +469,7 @@ if __name__ == "__main__":
 
 > [!TIP]
 > **逆向视角衔接：在 Wireshark 或内存取证中快速定位数据库连接**
-> 当你对一个桌面客户端、微服务容器或流量 pcap 包做逆向分析时，如果发现目标正在向某个非标准端口发送以 `00 03 00 00` 开头且紧跟 `user\0...\0database\0` 的 TCP 报文，就能立刻识别出那是 **PostgreSQL Wire Protocol v3**（即便服务端改了默认端口 5432）。在 Wireshark 中右键该流选择 `Decode As -> PGSQL`，或直接过滤 `pgsql.query`，就能把所有明文 SQL 语句和返回行一览无余地还原出来——这也反过来说明了为什么生产环境必须强制开启 TLS（`hostssl` + `sslmode=verify-full`）。
+> 当你对一个桌面客户端、微服务容器或流量 pcap 包做逆向分析时，如果发现目标正在向某个非标准端口发送前 4 字节为大端长度、紧接（偏移 +4 处）协议版本号 `00 03 00 00` 与 `user\0...\0database\0` 的 TCP 报文，就能立刻识别出那是 **PostgreSQL Wire Protocol v3**（即便服务端改了默认端口 5432）。在 Wireshark 中右键该流选择 `Decode As -> PGSQL`，或直接过滤 `pgsql.query`，就能把所有明文 SQL 语句和返回行一览无余地还原出来——这也反过来说明了为什么生产环境必须强制开启 TLS（`hostssl` + `sslmode=verify-full`）。
 
 ### 3.3 进阶选修：使用 Docker 启动真实 PostgreSQL 16 本地靶场
 

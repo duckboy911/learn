@@ -144,7 +144,7 @@ VerifyDemo.class: compiled Java class data, version 61.0 (Java SE 17)
 - `00000008`: `00 16` → `constant_pool_count = 22`（意味着常量池包含 `#1` 到 `#21` 共 21 个表项）；
 - `0000000a`: `0a 00 02 00 03` → 常量池 `#1`：`tag = 0x0a (10)` 表示 `CONSTANT_Methodref`，指向类 `#2` 和名称类型 `#3`；
 - `0000000f`: `07 00 04` → 常量池 `#2`：`tag = 0x07 (7)` 表示 `CONSTANT_Class`，指向 Utf8 项 `#4`（`java/lang/Object`）；
-- `00000038`: `08 00 08` → 常量池 `#7`：`tag = 0x08 (8)` 表示 `CONSTANT_String`，紧随其后的 `#8`（`01 00 0e`）就是长度为 `0x0e = 14` 字节的明文常量 `"LAB_TOKEN_2026"`！
+- `00000039`: `08 00 08` → 常量池 `#7`：`tag = 0x08 (8)` 表示 `CONSTANT_String`，紧随其后起始于 `0000003c` 的 `#8`（`01 00 0e`）就是长度为 `0x0e = 14` 字节的明文常量 `"LAB_TOKEN_2026"`！
 
 再看 `strings VerifyDemo.class` 的输出，几乎把整个类的骨架和字面量全部吐了出来：
 

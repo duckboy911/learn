@@ -6,7 +6,7 @@
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
 > | **所属课程** | [5.5.1 stacksmashing — Embedded & IoT Hacking（已去重）](./README.md)（第 2 / 6 课） |
-> | **原视频 / 课程直达** | [YouTube: Bare-metal ARM firmware reverse engineering with Ghidra and SVD-Loader](https://www.youtube.com/watch?v=q4CxE5P6RUE&list=PLniOzp3l9V80YBUmIEOG4HYxEbkixOB7T&index=2) ｜ [SVD-Loader-Ghidra 插件](https://github.com/leveldown-security/SVD-Loader-Ghidra) ｜ [配套靶场 arm-bare-metal-1](https://github.com/ghidraninja/arm-bare-metal-1) ｜ [CMSIS-SVD 官方镜像库 (STMicro)](https://github.com/posborne/cmsis-svd/tree/master/data/STMicro) |
+> | **原视频 / 课程直达** | [YouTube: Bare-metal ARM firmware reverse engineering with Ghidra and SVD-Loader](https://www.youtube.com/watch?v=q4CxE5P6RUE&list=PLniOzp3l9V80YBUmIEOG4HYxEbkixOB7T&index=2) ｜ [SVD-Loader-Ghidra 插件](https://github.com/leveldown-security/SVD-Loader-Ghidra) ｜ [配套靶场 arm-bare-metal-1](https://github.com/ghidraninja/arm-bare-metal-1) ｜ [CMSIS-SVD 官方镜像库 (STMicro)](https://github.com/cmsis-svd/cmsis-svd-data/tree/main/data/STMicro) |
 > | **时长 / 章节范围** | 14:40（STM32F446RE ARM Cortex-M4 裸机固件结构、中断向量表解析、Ghidra 导入配置、CMSIS-SVD 与 GPIO 电路逆向） |
 > | **前置知识** | Ghidra 基础操作、ARM/Thumb 汇编基础概念、C 语言指针与位运算、数字电路高低电平与寄存器读写常识 |
 > | **资料溯源与严谨度标注** | 基于本集原视频元数据与对应核心逆向技术原理编写，原样本逐帧细节与偏移请对照原视频；文中引用的 STM32F446RE（Nucleo-F446RE 开发板）内存映射与外设寄存器基址严格依据 ST 官方参考手册 RM0390（DM00135183）核对，本地实操的裸机 Thumb-16 机器码构造与精简 CMSIS-SVD 符号恢复引擎已在 Linux Python 3.12 环境实测复现 |
@@ -89,7 +89,7 @@ flowchart LR
 |                            |  0x2002_0000)          |                       |
 +----------------------------+------------------------+-----------------------+
 | 0x4000_0000 - 0x4000_7FFF  | APB1 外设总线          | USART2 (0x4000_4400)  |
-| 0x4001_0000 - 0x4001_5BFF  | APB2 外设总线          | USART1、SPI1、SYSCFG  |
+| 0x4001_0000 - 0x4001_5FFF  | APB2 外设总线          | USART1、SPI1、SYSCFG  |
 | 0x4002_0000 - 0x4007_FFFF  | AHB1 外设总线          | GPIOA  (0x4002_0000)  |
 |                            |                        | GPIOB  (0x4002_0400)  |
 |                            |                        | GPIOC  (0x4002_0800)  |
@@ -192,7 +192,7 @@ flowchart LR
 ### 4.1 `SVD-Loader-Ghidra` 究竟在后台干了什么？
 
 stacksmashing 开源的 **[SVD-Loader-Ghidra](https://github.com/leveldown-security/SVD-Loader-Ghidra)**（由 `leveldown-security` 维护）是一个简洁高效的 Ghidra Python 脚本，它的自动化安装与运行只需三步：
-1. 从 GitHub 克隆 `SVD-Loader-Ghidra`，并在 [posborne/cmsis-svd](https://github.com/posborne/cmsis-svd/tree/master/data/STMicro) 下载目标芯片对应的 `.svd` 文件（本课对应 `STM32F446x.svd`）；
+1. 从 GitHub 克隆 `SVD-Loader-Ghidra`，并在 [cmsis-svd/cmsis-svd-data](https://github.com/cmsis-svd/cmsis-svd-data/tree/main/data/STMicro) 下载目标芯片对应的 `.svd` 文件（本仓库中对应 `STM32F446.svd`，旧版包中为 `STM32F446x.svd`）；
 2. 在 Ghidra CodeBrowser 打开 **Script Manager**（绿色播放按钮），点击右上角 **Manage Script Directories** 添加 `SVD-Loader-Ghidra` 目录；
 3. 选中 `SVD-Loader.py` 点击运行，在文件弹窗中选中 `STM32F446x.svd`。
 

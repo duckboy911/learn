@@ -292,7 +292,7 @@ gdb -batch -ex "b evaluate" -ex "run" -ex "info vtbl eng" \
 实测输出：
 
 ```text
-Breakpoint 1, evaluate (eng=0x4172b0, value=3405691582) at cpp_re_demo.cpp:44
+Breakpoint 1, evaluate (eng=0x4172b0, value=3405691582) at cpp_re_demo.cpp:50
 vtable for 'CheckEngine' @ 0x402058 (subobject @ 0x4172b0):
 [0]: 0x40139c <RotateEngine::~RotateEngine()>
 [1]: 0x4013c8 <RotateEngine::~RotateEngine()>
