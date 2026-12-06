@@ -330,10 +330,12 @@ else:
 在安装有 `angr 9.x` 的环境中运行上述脚本，预期控制台输出如下（其中的唯一解 `R3M9` 已通过本地穷举脚本与真实编译二进制双重验证）：
 
 ```text
-[*] Read strategies: [<SimConcretizationStrategySolutions>, <SimConcretizationStrategyRange>, <SimConcretizationStrategyAny>]
+[*] Read strategies: [<SimConcretizationStrategyRange>, <SimConcretizationStrategyAny>]
 [+] Found key: R3M9
 [*] Solutions (up to 2): 1 -> [b'R3M9']
 ```
+
+> 注：在 `angr 9.x` 中，`blank_state` 默认的 `state.memory.read_strategies` 仅包含 `SimConcretizationStrategyRange(1024)` 与 `SimConcretizationStrategyAny()` 两项（默认不包含 `SimConcretizationStrategySolutions`）；上方第 1 行为便于阅读采用简化类名展示，实际直接打印对象列表时会包含完整模块路径与对象内存地址。
 
 接下来，我们直接把求得的 `R3M9` 回填给本地真实编译的 `./symmem_intro_lab` 做**具象验证（Concrete Verification）**（以下为 Linux x86-64 实测输出）：
 

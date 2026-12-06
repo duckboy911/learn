@@ -66,7 +66,7 @@ flowchart TD
 | `OpenThread` | 根据线程 ID 打开线程内核对象句柄 | `THREAD_SUSPEND_RESUME`、`THREAD_GET_CONTEXT`、`THREAD_SET_CONTEXT` | 跨进程请求上述高危权限组合会直接暴露在内核对象回调视野中 |
 | `SuspendThread` | 递增目标线程挂起计数（SuspendCount）并暂停调度 | 仅当挂起计数归零时线程才会重新进入就绪队列 | 若目标线程恰好持有进程全局锁（如 Loader Lock 或堆锁），挂起极易引发全进程死锁 |
 | `GetThreadContext` | 读取已挂起线程的寄存器状态快照 | 需先填充 `CONTEXT.ContextFlags`（如 `CONTEXT_CONTROL` / `CONTEXT_FULL`） | 对运行中的线程调用结果不可靠；x64 进程操作 32 位目标需区分 `Wow64GetThreadContext` |
-| `SetThreadContext` | 将修改后的寄存器快照写回已挂起线程 | 需具备 `THREAD_SET_CONTEXT` 权限 | 核心篡改锚点；改写 `RIP`/`EIP` 指向匿名可执行页会直接触发内存完整性异常 |
+| `SetThreadContext` | 将修改后的寄存器快照写回已挂起线程 | 需具备 `THREAD_SET_CONTEXT` 权限 | 核心篡改锚点；改写 `RIP`/`EIP` 指向匿名可执行页在现代 EDR 或内核反作弊的内存完整性巡检中会直接触发高危无镜像执行告警 |
 | `ResumeThread` | 递减目标线程挂起计数，使其重新接受内核调度 | 返回值为调用前的挂起计数 | 恢复后若新控制流未遵守 ABI 栈对齐或破坏了原寄存器，目标进程会立刻崩溃 |
 | `VirtualAllocEx` | 在目标地址空间保留或提交虚拟内存页 | 关注保护标志（如 `PAGE_EXECUTE_READWRITE` / `PAGE_EXECUTE_READ`） | 产生的匿名区域类型为 `MEM_PRIVATE`，缺少磁盘文件签名与 PE 节表支撑 |
 
@@ -85,25 +85,33 @@ flowchart TD
 
 ### 2.1 x64 控制流中转时的线程栈帧模型
 
-下方 ASCII 栈帧图展示了满足现场守恒与 x64 ABI 对齐的控制流中转与恢复布局（地址从高到低增长）：
+下方 ASCII 栈帧图展示了**中断前 `RSP` 恰好 16 字节对齐**且**保存完整 7 个整型易失寄存器**时的标准控制流中转布局（地址从高到低增长）：
 
 ```text
 高地址 (Higher Address)
-+---------------------------------------------------------------+
-| 原线程已有的栈帧数据（不可踩踏）                                |
-+---------------------------------------------------------------+ <-- 中断前 RSP (16B 对齐: ...FC0)
-| 保存的原指令指针 Original RIP (8B)                             | <-- 压入返回目标后 RSP (...FB8, 入口对齐)
-+---------------------------------------------------------------+
-| 保存的标志寄存器 RFLAGS (8B)                                   |
-| 保存的易失寄存器 RAX / RCX / RDX / R8-R11 ... (需凑齐偶数个8B) |
-+---------------------------------------------------------------+ <-- 现场保存完毕 (恢复 16B 对齐: ...FA0)
-| 32 字节 Shadow Space / Home Space (0x20 字节预留区)            |
-+---------------------------------------------------------------+ <-- 调用子例程前 RSP (...F80, 16B 对齐!)
++--------------------------------------------------------------------+
+| 原线程已有的栈帧数据（不可踩踏）                                     |
++--------------------------------------------------------------------+ <-- 中断前 RSP (假设 16B 对齐: ...FC0)
+| 保存的原指令指针 Original RIP (8B)                                  | <-- 压入返回目标后 RSP (...FB8, 入口对齐)
++--------------------------------------------------------------------+
+| 保存的标志寄存器 RFLAGS (8B)                                        |
+| 保存的全部 7 个整型易失寄存器: RAX/RCX/RDX/R8/R9/R10/R11 (7×8B=0x38)| <-- 合计 8×8B=0x40 字节，RSP 至 ...F78
++--------------------------------------------------------------------+     (此时累计压入 9 个 8B，RSP % 16 == 8!)
+| 8 字节对齐填充槽 Alignment Padding (8B)                             | <-- 补齐第 10 个 8B 后 RSP (...F70, 16B 对齐!)
++--------------------------------------------------------------------+     ┐ 实践中常合并为一条
+| 32 字节 Shadow Space / Home Space (0x20 字节预留区)                 |     ┘ sub rsp, 0x28 (8B + 32B)
++--------------------------------------------------------------------+ <-- 调用子例程前 RSP (...F50, 16B 对齐!)
 低地址 (Lower Address)
 
 恢复顺序（严格 LIFO 逆序）：
-  释放 32B Shadow Space -> 弹出全部易失寄存器 -> 恢复 RFLAGS -> 弹出 Original RIP 回到断点指令
+  add rsp, 0x28 (释放 32B Shadow Space + 8B 对齐槽) -> 逆序弹出 R11..RAX -> popfq 恢复 RFLAGS -> ret 弹出 Original RIP
 ```
+
+> [!NOTE]
+> **三个实战关键补充**：
+> 1. **异步挂起时原 `RSP` 未必 16B 对齐（需动态对齐）**：`SuspendThread` 可能在函数序言或叶函数内部冻结线程，此时中断前的 `RSP % 16` 可能是 `8`（如 `...FC8`）而非 `0`，静态写死 `sub rsp, 0x28` 仍会导致未对齐崩溃。因此生产级中转存根通常会先保存原始 `RSP`（例如暂存至已保护的非易失寄存器 `RBP`/`RBX` 或栈槽），再执行 **`and rsp, -16`** 强制清零低 4 位对齐到 16 字节边界，并额外预留 `0x20` 字节 Shadow Space，调用结束后直接恢复原 `RSP`。
+> 2. **向量与浮点寄存器保护**：若中转调用的子例程涉及浮点或 SSE/AVX 指令（大多数 Win32/CRT API 均可能使用），还须按 Windows x64 ABI 额外保存并恢复 6 个易失向量寄存器 **`XMM0`–`XMM5`**（每个 16 字节，共 96 字节）。
+> 3. **与下方 2.2 简化实验的对照**：为聚焦核心不变式，2.2 节的 `context_invariant_lab.cpp` 仅演示 `RAX`、`RCX` 两个代表性易失寄存器，加上 `Original RIP` 与 `RFLAGS` 恰好为偶数（4 个 8B = `0x20` 字节），故栈顶依次变化为 `...FC0 → ...FB8 → ...FA0`，预留 32B Shadow Space 后落至 `...F80`。
 
 ### 2.2 动手复现：本地单进程 x64 上下文与栈对齐不变式实验
 
@@ -236,7 +244,7 @@ g++ -std=c++17 -O2 -Wall -Wextra /tmp/context_invariant_lab.cpp -o /tmp/context_
 ```
 
 > [!TIP]
-> **逆向视角衔接**：在 **x64dbg** 中动态分析经过线程劫持或热补丁插桩的程序时，若在陌生内存段开头看到成片 `pushfq`、`push rax/rcx/rdx/r8-r11`、`sub rsp, 20h`，且尾部以对称的 `add rsp, 20h`、批量 `pop`、`popfq` 与 `ret` 收尾，这正是典型的“异步现场保护存根（Context-Preserving Stub）”。
+> **逆向视角衔接**：在 **x64dbg** 中动态分析经过线程劫持或热补丁插桩的程序时，若在陌生内存段开头看到成片 `pushfq`、`push rax/rcx/rdx/r8-r11`、`sub rsp, 28h`（含 8 字节对齐槽 + 32 字节 Shadow Space），且尾部以对称的 `add rsp, 28h`、批量 `pop`、`popfq` 与 `ret` 收尾，这正是典型的“异步现场保护存根（Context-Preserving Stub）”。由于异步挂起时原 `RSP` 未必满足 16 字节对齐，更健壮的生产级存根还会采用**先保存原 `RSP` 再执行 `and rsp, -16`** 的动态对齐序列；若目标子例程涉及浮点或向量运算，同时也会看到对易失向量寄存器 **`XMM0`–`XMM5`** 的保存与恢复指令。
 
 ---
 
@@ -428,18 +436,18 @@ if __name__ == "__main__":
 在 `audit_thread_events` 函数的规则 3 之后补充如下逻辑即可完成栈区归属核验：
 
 ```python
-        # 规则 4：核验 RSP 是否位于正常的非可执行读写私有内存段
+        # 规则 4：核验 RSP 是否位于合法的可读写私有栈区（MEM_PRIVATE 且 PAGE_READWRITE）
         rsp_region = locate_region(rec.rsp, regions)
         if rsp_region is None:
             alerts.append(f"RSP=0x{rec.rsp:016X} 未命中任何已登记内存区域")
-        elif rsp_region.mem_type != "MEM_PRIVATE" or "EXECUTE" in rsp_region.protect:
+        elif rsp_region.mem_type != "MEM_PRIVATE" or rsp_region.protect != "PAGE_READWRITE":
             alerts.append(
                 f"RSP=0x{rec.rsp:016X} 指向异常栈区域"
                 f"（类型={rsp_region.mem_type}, 保护={rsp_region.protect}）"
             )
 ```
 
-该检查可以有效捕获栈迁移（Stack Pivot）或将栈指针指向可执行匿名页等非常规上下文篡改模式。
+该检查不仅可以有效捕获栈迁移（Stack Pivot）或将栈指针指向可执行匿名页等非常规上下文篡改模式，也能严格拦截 `PAGE_READONLY`、`PAGE_NOACCESS` 等非可写私有区域，与合法线程栈属性要求保持完全一致。
 
 </details>
 

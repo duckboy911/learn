@@ -5,7 +5,7 @@
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [补充支线：Web / JavaScript 逆向方向](../README.md) |
-> | **所属课程** | [W.5 Web 安全与逆向题解入门 — John Hammond PicoCTF 2022 Web](./README.md)（第 9 / 10 课） |
+> | **所属课程** | [W.4 Web 安全与逆向题解入门 — John Hammond PicoCTF 2022 Web](./README.md)（第 9 / 10 课） |
 > | **原视频 / 课程直达链接** | [PostgresSQL Command-line (PIcoCTF 2022 #40 'sql-direct') — YouTube](https://www.youtube.com/watch?v=MgKd0yKTMI8&list=PL1H1sBF1VAKXlstTqPdp9L-CfyGoAu80J&index=9) |
 > | **时长 / 章节范围** | 11:02（PostgreSQL 客户端 `psql` 连接参数、逻辑层级模型、元命令 `\l`/`\dt`/`\d` 与 `pg_catalog` 系统目录查询、Wire Protocol v3 报文拆解、数据库最小权限与网络访问加固） |
 > | **前置知识** | Linux 终端基础命令、TCP/IP 主机与端口概念、关系型数据库（表、行、列）与基础 `SELECT` 语法 |
@@ -54,11 +54,11 @@
 
 ```mermaid
 flowchart TD
-    A["连接 PostgreSQL 实例 Cluster (TCP 5432)"] --> B["列举实例内全部数据库 (元命令 l / pg_database)"]
-    B --> C["切换到目标业务库 (元命令 c target_db)"]
-    C --> D["查看库内命名空间 Schema (元命令 dn / pg_namespace)"]
-    D --> E["列出目标 Schema 下业务表 (元命令 dt / pg_tables)"]
-    E --> F["查看表字段与类型定义 (元命令 d+ / columns)"]
+    A["连接 PostgreSQL 实例 Cluster (TCP 5432)"] --> B["列举实例内全部数据库 (元命令 \l / pg_database)"]
+    B --> C["切换到目标业务库 (元命令 \c target_db)"]
+    C --> D["查看库内命名空间 Schema (元命令 \dn / pg_namespace)"]
+    D --> E["列出目标 Schema 下业务表 (元命令 \dt / pg_tables)"]
+    E --> F["查看表字段与类型定义 (元命令 \d+ / columns)"]
     F --> G["执行受限只读查询 (SELECT ... LIMIT 20)"]
 ```
 
@@ -109,7 +109,7 @@ psql -E -h 127.0.0.1 -p 5432 -U lab_reader -d audit_lab
 | `\c db_name` | 切换当前会话连接到指定数据库 `db_name` | 客户端重新握手建立连接，无单一等价 SQL |
 | `\dn` | 列出当前数据库中的所有 Schema（命名空间） | `SELECT nspname FROM pg_catalog.pg_namespace;` |
 | `\dt` | 列出当前搜索路径（通常是 `public`）下的所有用户表 | `SELECT schemaname, tablename FROM pg_catalog.pg_tables WHERE schemaname = 'public';` |
-| `\dt *.*` | 列出**所有 Schema** 下的表（含隐藏在非 `public` 模式下的表） | `SELECT schemaname, tablename FROM pg_catalog.pg_tables WHERE schemaname NOT IN ('pg_catalog', 'information_schema');` |
+| `\dt *.*` | 列出**所有 Schema** 下的表（会一并列出 `pg_catalog`、`information_schema` 等系统模式下的表；若只想排查非 `public` 的特定业务模式，可先用 `\dn` 查清模式名再执行 `\dt custom_schema.*`） | `SELECT schemaname, tablename FROM pg_catalog.pg_tables;`（若只想排查所有用户业务表，可追加 `WHERE schemaname NOT IN ('pg_catalog', 'information_schema')` 过滤） |
 | `\d table_name` | 查看指定表的字段名、数据类型、默认值与索引 | `SELECT column_name, data_type FROM information_schema.columns WHERE table_name = 'table_name';` |
 | `\du` | 列出数据库所有角色（用户）及其属性（如 `Superuser`） | `SELECT rolname, rolsuper, rolcanlogin FROM pg_catalog.pg_roles;` |
 | `\x` | 切换扩展显示模式（字段特别宽时按“列: 值”纵向排版） | 客户端排版控制 |
@@ -457,7 +457,7 @@ if __name__ == "__main__":
   | 2 | audit_marker | LAB_DEMO{pg_direct_access_needs_least_privilege} |
   | 3 | hardening | Restrict pg_hba.conf to scram-sha-256 and private subnets |
   [CommandComplete] SELECT 3
-[Server] 收到 Terminate ('X')，关闭会话。
+[Server] 收到 Terminate ('X')，正常关闭会话。
 ```
 
 把第一行十六进制手工拆开看看，你就能亲眼读懂 Wireshark 中的 PostgreSQL 流量特征：
@@ -579,24 +579,25 @@ WHERE schemaname NOT IN ('pg_catalog', 'information_schema')
 ### 练习 2：手工解码 Wire Protocol v3 报文头
 
 在网络流量审计中，你捕获到一条发往 TCP 5432 端口的明文消息片段（十六进制）：
-`51 00 00 00 1b 53 45 4c 45 43 54 20 76 65 72 73 69 6f 6e 28 29 3b 00`
+`51 00 00 00 16 53 45 4c 45 43 54 20 76 65 72 73 69 6f 6e 28 29 3b 00`
 请对照第 3.1 节的帧格式，人工拆解出：消息类型（Type）、长度字段数值（Length）以及它携带的 SQL 载荷内容，并用一行 Python 验证你的判断。
 
 <details><summary>点击查看参考答案与解析</summary>
 
 逐段拆解如下：
 1. **第 1 字节 `0x51`**：ASCII 字符 `'Q'`，代表客户端发出的 **Simple Query（简单查询）**。
-2. **第 2–5 字节 `00 00 00 1b`**：大端无符号整数 `0x1b` = **27 字节**（包含这 4 字节长度字段本身，所以后续 SQL 载荷长度为 `27 - 4 = 23` 字节）。
-3. **剩余 23 字节**：以 `\x00` 结尾的 UTF-8 字符串 **`SELECT version();`**。
+2. **第 2–5 字节 `00 00 00 16`**：大端无符号整数 `0x16` = **22 字节**（含自身 4 字节长度字段，后续 SQL 载荷长度为 `22 - 4 = 18` 字节；加上首字节 `'Q'`，整帧共 23 字节）。
+3. **剩余 18 字节**：17 字节 ASCII 字符串 **`SELECT version();`** 加 1 字节 `\x00` 终止符。
 
 Python 单行验证命令：
 
 ```bash
 python3 -c '
 import struct
-raw = bytes.fromhex("51 00 00 00 1b 53 45 4c 45 43 54 20 76 65 72 73 69 6f 6e 28 29 3b 00")
+raw = bytes.fromhex("51 00 00 00 16 53 45 4c 45 43 54 20 76 65 72 73 69 6f 6e 28 29 3b 00")
 m_type = chr(raw[0])
 m_len = struct.unpack("!I", raw[1:5])[0]
+assert len(raw[5:]) == m_len - 4
 sql = raw[5:].rstrip(b"\x00").decode("utf-8")
 print(f"Type={m_type!r}, Length={m_len}, SQL={sql!r}")
 '

@@ -674,11 +674,12 @@ is_special_mode:
 <details><summary>点击查看参考答案与解析</summary>
 
 1. **新增检查 5 的验证要点**：
-   - `0x80001337 & 0x80000000 = 0x80000000`：
+   - 在本机 Linux x86-64 GCC 13 下，即使开启 `-O0`，编译器对最高位（Bit 31）检测 `if (perms & 0x80000000U)` 也会直接翻译为 `mov eax, DWORD PTR [rbp-0x8]; test eax, eax; jns ...`（不生成 `and eax, 0x80000000`）。因此停在检查 5 的 `test eax, eax` 之后时，`RAX` 仍为 `0x80001337`：
      - Bit 31 为 `1` → **`SF = 1`**；
      - 非零 → **`ZF = 0`**；
-     - 低字节 `0x00` 有 0 个 `1`（偶数）→ **`PF = 1`**；
-     - GDB 中 `info registers eflags` 会显示 `0x286 [ PF SF IF ]`（其中 `0x80` 是 `SF`，`0x04` 是 `PF`，`0x02` 保留位，`0x200` 是 `IF`）。
+     - 低字节 `AL = 0x37`（二进制 `0011_0111`）含 **5** 个 `1`（奇数）→ **`PF = 0`**；
+     - GDB 中 `info registers eflags` 实际显示 **`0x282 [ SF IF ]`**（其中 `0x80` 是 `SF`，`0x02` 是保留位，`0x200` 是 `IF`）。
+     - *(补充：若换用其他显式保留 `and eax, 0x80000000` 指令的编译器，`EAX` 结果变为 `0x80000000`，低字节 `0x00` 含 0 个 `1`（偶数）才会点亮 `PF = 1`，此时 `eflags` 才会显示 `0x286 [ PF SF IF ]`。)*
    - 原 `score` 为 `0x16` (22)，加上 `0x40` (64) 得 **`0x56`（十进制 86）**。
 
 2. **用 GDB 手动改 `ZF` 绕过检查 2 的动态调试命令示范**：
@@ -692,7 +693,7 @@ is_special_mode:
    (gdb) run
    # 此时停在 je 前，eflags 应显示 [ PF ZF IF ]（ZF=1，原本会跳过 += 0x20）
    (gdb) info registers eflags
-   # 手动将 RFLAGS 的 Bit 6 (ZF) 清零，强迫程序进入“未命中”的分支！
+   # 手动将 RFLAGS 的 Bit 6 (ZF) 清零，阻止 je 跳转，强迫程序进入原本未命中的 if 分支（伪造“命中”执行 score += 0x20）！
    (gdb) set $eflags = $eflags & ~(1 << 6)
    (gdb) info registers eflags    # 确认 ZF 已消失：[ PF IF ]
    (gdb) continue

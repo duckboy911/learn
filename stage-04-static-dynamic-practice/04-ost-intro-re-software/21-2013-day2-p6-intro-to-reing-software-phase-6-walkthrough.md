@@ -231,7 +231,7 @@ objdump -d -M intel --disassemble=validate_permutation phase6_part1_O1
 > [!WARNING]
 > **常见坑点与避坑指南**：
 > 1. **漏读中间预处理循环**：许多初学者在确认阶段一“必须是 1..N 的无重复排列”后过于兴奋，直接跳到后面的链表部分，忽略了夹在中间仅有几条指令的算术变换循环（如 `x = (N+1) - x`）。结果即使把链表节点顺序算得完全正确，输入顺序却恰好与真实要求完全反转！**务必逐个确认每个循环是否写回了原输入数组。**
-> 2. **把无符号范围折叠看晕**：在某些编译器版本中，`if (x < 1 || x > 6)` 会被优化成两条指令：`sub eax, 1; cmp eax, 5; ja fail`。这里利用了无符号下溢特性——当 `x <= 0` 时，`x - 1` 会回绕成极大的无符号数（如 `0xFFFFFFFF`），同样满足无符号大于 `5`（`ja`），一条分支即可同时拦截下界和上界。
+> 2. **把无符号范围折叠看晕**：在某些编译器版本中，`if (x < 1 || x > 6)` 会被优化成三条指令：`sub eax, 1; cmp eax, 5; ja fail`。这里利用了无符号下溢特性——当 `x <= 0` 时，`x - 1` 会回绕成极大的无符号数（如 `0xFFFFFFFF`），同样满足无符号大于 `5`（`ja`），一条分支即可同时拦截下界和上界。
 
 ## 三、识别全局静态单向链表与结构体内存布局
 
@@ -242,7 +242,7 @@ objdump -d -M intel --disassemble=validate_permutation phase6_part1_O1
 让我们查看刚才编译的 `phase6_part1_O1` 中 `main` 函数尾部遍历静态链表的真实反汇编片段：
 
 ```bash
-objdump -d -M intel --disassemble=main phase6_part1_O1 | tail -n 25
+objdump -d -M intel --disassemble=main phase6_part1_O1 | tail -n 35
 ```
 
 关键指令如下：

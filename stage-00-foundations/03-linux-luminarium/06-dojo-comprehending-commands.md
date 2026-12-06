@@ -86,7 +86,7 @@ flowchart TD
   ▼          ▼               ▼
  grep       -n          "pwn.college"   /challenge/data.txt
  ls         -la         /challenge
- ln         -s          /flag           /tmp/not-the-flag
+ ln         -s          /flag           /home/hacker/not-the-flag
 ```
 
 几乎所有命令都遵循“**命令名 + 可选的 `-选项` + 一个或多个操作目标（文件/目录/关键词）**”的格式，各部分之间用空格分隔。接下来，我们严格按照 pwn.college 官方关卡的脉络，逐组拆解底层原理、真实用法和通关要点。
@@ -451,17 +451,18 @@ rm -r ./old_workspace
 | **移入/拷入目录示例** | `mv report.txt /tmp/` | `cp report.txt /tmp/` |
 | **处理目录时** | 直接 `mv dir1 dir2` 即可 | **必须加 `-r`**：`cp -r dir1 dir2` |
 
-来看这两个关卡的典型实操演示：
+来看这两个关卡的典型实操演示（注意：`mv` 和 `cp` 执行成功后默认静默无输出，在官方第 9 关与第 10 关中完成移动或复制后，**必须再运行校验程序 `/challenge/check`** 才能验证结果并打印 Flag；实际源路径与目标路径请以当关实时提示为准）：
 
 ```bash
-# [moving files 示例] 将目标文件移动到关卡要求的路径（例如将 /flag 移动到 /tmp/hack-the-planet）
-# 注意：实际关卡中请以当关页面提示的准确源路径和目标路径为准！
+# [第 9 关 moving files 示例] 将 /flag 移动到目标路径，再运行校验程序领取 flag
 mv /flag /tmp/hack-the-planet
+/challenge/check
 
-# [copying files 示例] 将 /flag 复制一份到 /tmp/copied_flag，同时保留原文件
-cp /flag /tmp/copied_flag
+# [第 10 关 copying files 示例] 将 /flag 复制到目标路径（典型目标路径同样为 /tmp/hack-the-planet，保留原文件），再运行校验程序
+cp /flag /tmp/hack-the-planet
+/challenge/check
 
-# 如果要复制整个文件夹及其内部所有子文件，必须加上 -r（递归）
+# 拓展：如果要复制整个文件夹及其内部所有子文件，必须加上 -r（递归）
 cp -r ./my_project ./my_project_backup
 ```
 
@@ -552,7 +553,7 @@ flowchart LR
     end
 
     subgraph SL["符号链接 / 软链接 Symlink (ln -s)"]
-        S1["符号链接 (/tmp/not-the-flag)"] -->|"内部仅存路径文本: /flag"| F3["目标路径 (/flag)"]
+        S1["符号链接 (/home/hacker/not-the-flag)"] -->|"内部仅存路径文本: /flag"| F3["目标路径 (/flag)"]
         F3 --> IN2["Inode #20042"]
         IN2 --> D2["磁盘实际数据块"]
     end
@@ -566,36 +567,36 @@ flowchart LR
 
 ```bash
 # 黄金语法：ln -s <真正存在的目标路径 TARGET> <你想新建的链接名字 LINK_NAME>
-# 例如：创建一个名为 /tmp/not-the-flag 的符号链接，让它指向 /flag
-ln -s /flag /tmp/not-the-flag
+# 例如：创建一个名为 /home/hacker/not-the-flag 的符号链接，让它指向 /flag
+ln -s /flag /home/hacker/not-the-flag
 
 # 使用 ls -l 查看符号链接，注意首字母 "l" 和右侧的指向箭头 "->"
-ls -l /tmp/not-the-flag
+ls -l /home/hacker/not-the-flag
 ```
 
 典型终端输出：
 
 ```text
-lrwxrwxrwx 1 hacker hacker 5 Dec  5 02:50 /tmp/not-the-flag -> /flag
+lrwxrwxrwx 1 hacker hacker 5 Dec  5 02:50 /home/hacker/not-the-flag -> /flag
 ```
 
 仔细看这一行 `ls -l` 的三个细节：
 1. 最左侧第一个字符是 **`l`**（link），普通文件是 `-`，目录是 `d`。
 2. 文件大小是 **`5`** 字节——数一下 `/flag` 这个字符串的长度：`/` `f` `l` `a` `g`，不多不少正好 5 个字节！这直接印证了“软链接里存的就是目标路径文本”。
-3. 右侧明确用箭头 `->` 标出了它的指向：`/tmp/not-the-flag -> /flag`。
+3. 右侧明确用箭头 `->` 标出了它的指向：`/home/hacker/not-the-flag -> /flag`。
 
 #### 第 15 关 `linking files` 的通关思路
 
-在 `linking files` 关卡中，靶场程序（例如 `/challenge/catflag`）被硬编码为只去读取某个固定的路径（比如 `/tmp/not-the-flag`），而你无法直接修改靶场程序，却对 `/tmp` 目录有写权限。于是只需要执行：
+在 `linking files` 关卡中，靶场程序（例如 `/challenge/catflag`）被硬编码为只去读取某个固定的路径（即 `/home/hacker/not-the-flag`），而你无法直接修改靶场程序，却对 `/home/hacker` 目录有写权限。于是只需要执行：
 
 ```bash
-# 如果 /tmp/not-the-flag 已经存在，先用 rm 删除它（否则 ln 会报错 File exists）
-rm -f /tmp/not-the-flag
+# 如果 /home/hacker/not-the-flag 已经存在，先用 rm 删除它（否则 ln 会报错 File exists）
+rm -f /home/hacker/not-the-flag
 
 # 建立指向 /flag 的符号链接
-ln -s /flag /tmp/not-the-flag
+ln -s /flag /home/hacker/not-the-flag
 
-# 运行靶场程序：当它按部就班打开 /tmp/not-the-flag 时，内核会自动把它重定向到 /flag！
+# 运行靶场程序：当它按部就班打开 /home/hacker/not-the-flag 时，内核会自动把它重定向到 /flag！
 /challenge/catflag
 ```
 
@@ -603,7 +604,7 @@ ln -s /flag /tmp/not-the-flag
 
 > [!WARNING]
 > **高频踩坑避坑指南 3：`ln -s` 与 `find` 的三大经典失误**
-> 1. **把 `ln -s` 的两个参数写反！** 记忆口诀：**“和 `cp` / `mv` 顺序完全一致——先写已有的旧目标，再写要造的新名字”**（`cp 原文件 新文件`、`ln -s 原目标 新链接`）。写反成 `ln -s /tmp/not-the-flag /flag` 会报错权限不足或文件已存在。
+> 1. **把 `ln -s` 的两个参数写反！** 记忆口诀：**“和 `cp` / `mv` 顺序完全一致——先写已有的旧目标，再写要造的新名字”**（`cp 原文件 新文件`、`ln -s 原目标 新链接`）。写反成 `ln -s /home/hacker/not-the-flag /flag` 会报错权限不足或文件已存在。
 > 2. **用相对路径建软链接导致断链！** 软链接里存的相对路径是**相对于软链接自己所在的目录**去解析的，而不是相对于你敲命令时的当前目录。例如你在家目录 `~` 里敲 `ln -s flag /tmp/my_link`，系统会去找 `/tmp/flag` 而不是 `~/flag`！**最佳实践：目标路径尽量一律写绝对路径（以 `/` 开头）**。
 > 3. **给 `find -name` 传通配符忘记加引号！** 如果你在当前目录已有 `a.txt` 的情况下直接敲 `find /tmp -name *.txt`（不加引号），Shell 会抢在 `find` 运行前就把 `*.txt` 替换成 `a.txt`，导致实际执行的是 `find /tmp -name a.txt`！**最佳实践：凡是带 `*`、`?` 的 `-name` 模式，一律用双引号或单引号包起来**（如 `find /tmp -name "*.txt"`）。
 
@@ -702,8 +703,8 @@ ln -s /tmp/luminarium_mod3/quest/alpha/beta/.gamma/.hidden_flag workspace/flag_l
 ls -l workspace/flag_link
 cat workspace/flag_link
 
-# 练习完毕后，清理临时演练目录
-rm -rf /tmp/luminarium_mod3
+# 练习完毕后，先切出实验目录再清理，避免终端滞留在已删除目录中
+cd /tmp && rm -rf /tmp/luminarium_mod3
 ```
 
 典型验证输出：

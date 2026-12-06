@@ -46,12 +46,12 @@
 2. **地址空间布局随机化（ASLR）**：哪怕是全局静态变量（在 Cheat Engine 中显示为**绿色**的地址），现代 Windows/Linux 内核每次启动进程时也会随机化可执行文件自身的加载基址（Module Base）。
 
 那么，程序自己的代码为什么重启后依然能准确找到玩家的弹药？答案在于**相对不变量（Invariants）**：
-- 虽然可执行模块 `target.exe` 的基址会随 ASLR 变化，但全局变量 `g_world` 相对于模块起始位置的距离（**RVA，相对虚拟地址**）由编译器在链接阶段固定下来，记作 `"target.exe"+0x18`；
+- 虽然可执行模块 `target.exe` 的基址会随 ASLR 变化，但全局变量 `g_world` 相对于模块起始位置的距离（**RVA，相对虚拟地址**）由编译器在链接阶段固定下来，通常位于 PE/ELF 的 `.data`/`.bss` 静态数据段（而非文件头所在的 `+0x00~+0xFFF` 低偏移），记作 `"target.exe"+0x4018`；
 - 虽然 `world`、`player`、`weapon` 这三个对象在堆上的绝对地址每次都会漂移，但对象之间互相持有的指针以及结构体内部字段的**偏移量（Offset）**由类定义决定，永远保持不变！
 
 ```mermaid
 flowchart LR
-    M["模块基址 target.exe (随 ASLR 变化)"] -->|"加上编译期固定 RVA (+0x18)"| S["静态基址指针 g_world (CE 绿色地址)"]
+    M["模块基址 target.exe (随 ASLR 变化)"] -->|"加上编译期固定 RVA (+0x4018)"| S["静态基址指针 g_world (CE 绿色地址)"]
     S -->|"解引用 1: 读取堆上 GameWorld* 地址"| W["GameWorld 对象 (堆)"]
     W -->|"加上成员偏移 +0x10 并解引用 2"| P["Player 对象 (堆)"]
     P -->|"加上成员偏移 +0x10 并解引用 3"| WP["Weapon 对象 (堆)"]
@@ -61,7 +61,7 @@ flowchart LR
 用严谨的 C 风格伪代码与数学解引用公式表达，这条 3 级指针链写作：
 
 ```text
-Weapon*  wpn  = *(*( *(ModuleBase + 0x18) + 0x10 ) + 0x10)
+Weapon*  wpn  = *(*( *(ModuleBase + 0x4018) + 0x10 ) + 0x10)
 int32_t* ammo = (int32_t*)((uint8_t*)wpn + 0x05)
 ```
 
@@ -70,7 +70,7 @@ int32_t* ammo = (int32_t*)((uint8_t*)wpn + 0x05)
 ```text
 [静态数据段 .bss]                     [动态堆区 Heap]
 +---------------------------+
-| "target.exe"+0x18         |
+| "target.exe"+0x4018       |
 |  存放: 0x5A007FB4F2B0  ---|----->  +---------------------------+ (GameWorld)
 +---------------------------+        | +0x00: world_tick         |
                                      | +0x08: decoy_npc*         |
@@ -153,7 +153,9 @@ mov [rsi + 0x05], eax             ; 将新弹药值 eax 写回 rsi 指向对象�
 - 带前缀元数据字节的脚本虚拟机对象（如 Lua / 自定义引擎字节码块）；
 
 就会导致目标字段甚至中间指针落在**非对齐偏移**上（例如 `+0x05`、`+0x13`、`+0x1D`）。此时若保留默认对齐开关，Pointer Scanner 会直接返回 **`0` 条结果**！
-解决思路是：在 Pointer Scanner 选项中**取消勾选 `Addresses must be 32-bit aligned`（或勾选允许未对齐/放宽对齐步长）**，同时务必配合**减小 `Max Level`（如先从 3–4 级试起）+ 限定 `Max Offset` + 填入代码反查得到的末级偏移**，以防搜索空间组合爆炸。
+解决思路有两种，实战中推荐优先考虑第 2 种工程变通方案：
+1. **完整关闭对齐约束扫描**：在 Pointer Scanner 选项中**取消勾选 `Addresses must be 32-bit aligned`**；同时必须注意一个极易踩坑的前提——默认勾选的 **`Compressed pointerscan file`** 也会隐式强制对齐约束，取消 `Addresses must be 32-bit aligned` 时通常需要**一并取消勾选 `Compressed pointerscan file`**。由于放宽对齐并关闭压缩会显著增大搜索空间与扫描文件体积，务必配合**减小 `Max Level`（如先从 3–4 级试起）+ 限定 `Max Offset` + 填入代码反查得到的末级偏移**，以防组合爆炸。
+2. **更高效的工程变通法（先对齐扫、后补余数）**：若仅是末级目标字段未按 4 字节对齐（例如 `ammo` 落在 `0x...425`，相对 4 字节边界的余数为 `1`），可以先对**向下取整到 4 字节对齐的邻近地址**（`0x...424 = addr & ~3`）执行常规高速指针扫描；找到跨重启稳定的指针链后，再**手动给末级偏移补上对应字节余数 `+0x1`**（如将 `+0x4` 改为 `+0x5`），既能保留默认扫描速度，又能精准命中非对齐字段。
 
 ---
 
@@ -174,8 +176,8 @@ mov [rsi + 0x05], eax             ; 将新弹药值 eax 写回 rsi 指向对象�
       <ID>1</ID>
       <Description>"本地教学靶标 - 当前武器弹药 (Ammo)"</Description>
       <VariableType>4 Bytes</VariableType>
-      <!-- 模块相对静态基址：自动适配每次重启后的 ASLR 随机化 -->
-      <Address>"ptr_chain_lab"+00000018</Address>
+      <!-- 模块相对静态基址（指向 .bss 段中的 g_world）：自动适配每次重启后的 ASLR 随机化 -->
+      <Address>"ptr_chain_lab"+00004018</Address>
       <!-- 注意 XML 内偏移顺序与 CE 弹窗一致：从最底层(+0x10)到最末级(+0x5)反向排列 -->
       <Offsets>
         <Offset>5</Offset>    <!-- 末级偏移: Weapon->ammo (非对齐) -->
@@ -199,10 +201,12 @@ mov [rsi + 0x05], eax             ; 将新弹药值 eax 写回 rsi 指向对象�
 ### 5.1 编写多级堆对象靶标程序（`ptr_chain_lab.c`）
 
 ```c
+#define _GNU_SOURCE
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
 #include <string.h>
+#include <link.h>
 
 /* 1 字节紧凑对齐（故意制造非对齐偏移，演示 GH105 的 Memory Misalignment 场景） */
 typedef struct __attribute__((packed)) {
@@ -230,7 +234,29 @@ static GameWorld *g_world = NULL;
 /* 额外的静态干扰指针：在 Run 1 中偶然指向武器，重启后失效 */
 static void *g_temp_cache = NULL;
 
-/* 导出教学用迷你 Pointer Map（仅记录本进程静态段基址与教学堆块） */
+/* 通过 Linux dl_iterate_phdr 获取主 ELF 映像真实加载基址（Windows 下等价于 GetModuleHandle(NULL)） */
+static int find_main_base_cb(struct dl_phdr_info *info, size_t size, void *data) {
+    (void)size;
+    if (info->dlpi_name && info->dlpi_name[0] == '\0') {
+        for (int i = 0; i < info->dlpi_phnum; i++) {
+            if (info->dlpi_phdr[i].p_type == PT_LOAD) {
+                *(uintptr_t *)data = (uintptr_t)(info->dlpi_addr + info->dlpi_phdr[i].p_vaddr);
+                return 1;
+            }
+        }
+        *(uintptr_t *)data = (uintptr_t)info->dlpi_addr;
+        return 1;
+    }
+    return 0;
+}
+
+static uintptr_t get_module_base(void) {
+    uintptr_t base = 0;
+    dl_iterate_phdr(find_main_base_cb, &base);
+    return base;
+}
+
+/* 导出教学用迷你 Pointer Map（仅记录本进程真实模块基址、静态指针与教学堆块） */
 static void export_pointer_map(const char *path, uintptr_t module_base,
                                const void *objs[], const size_t sizes[], int count,
                                uintptr_t target_ammo_addr) {
@@ -287,13 +313,14 @@ int main(int argc, char **argv) {
     /* Run 1 时让临时缓存直接指向 wpn（伪静态快捷链），Run 2 时改指 npc（模拟失效） */
     g_temp_cache = (run_id == 1) ? (void *)wpn : (void *)npc;
 
-    uintptr_t approx_mod_base = ((uintptr_t)&g_world) & ~(uintptr_t)0xFFF;
+    uintptr_t mod_base = get_module_base();
     uintptr_t ammo_addr = (uintptr_t)&wpn->ammo;
 
     printf("=== Run %d 启动 (模拟进程重启/切换关卡) ===\n", run_id);
-    printf("静态符号 g_world  地址: 0x%lx (相对基址 RVA: +0x%lx)\n",
+    printf("模块基址 ModuleBase: 0x%lx\n", (unsigned long)mod_base);
+    printf("静态符号 g_world  地址: 0x%lx (真实模块 RVA: +0x%lx)\n",
            (unsigned long)(uintptr_t)&g_world,
-           (unsigned long)((uintptr_t)&g_world - approx_mod_base));
+           (unsigned long)((uintptr_t)&g_world - mod_base));
     printf("堆对象   world    地址: 0x%lx\n", (unsigned long)(uintptr_t)world);
     printf("堆对象   player   地址: 0x%lx\n", (unsigned long)(uintptr_t)player);
     printf("堆对象   weapon   地址: 0x%lx\n", (unsigned long)(uintptr_t)wpn);
@@ -305,7 +332,7 @@ int main(int argc, char **argv) {
     snprintf(map_path, sizeof(map_path), "/tmp/ptrmap_run%d.txt", run_id);
     const void *objs[] = { world, npc, player, wpn };
     const size_t sizes[] = { sizeof(GameWorld), sizeof(Player), sizeof(Player), sizeof(Weapon) };
-    export_pointer_map(map_path, approx_mod_base, objs, sizes, 4, ammo_addr);
+    export_pointer_map(map_path, mod_base, objs, sizes, 4, ammo_addr);
 
     free(wpn); free(j4); free(player); free(j3); free(npc); free(j2); free(world); free(j1);
     return 0;
@@ -433,47 +460,49 @@ gcc -Wall -Wextra -O0 /tmp/ptr_chain_lab.c -o /tmp/ptr_chain_lab
 python3 /tmp/mini_ptrscan.py
 ```
 
-实测运行输出如下（每次运行 ASLR 基址与堆地址会不同，但相对 RVA 与最终指针链严格一致）：
+实测运行输出如下（每次运行 ASLR 基址与堆地址会不同，但 `.bss` 静态变量相对真实 ELF 映像基址的 RVA `+0x4018` 与最终指针链严格一致；注意不同编译器/链接器版本下 `.bss` 的 RVA 可能略有差异）：
 
 ```text
 === Run 1 启动 (模拟进程重启/切换关卡) ===
-静态符号 g_world  地址: 0x63ab7271c018 (相对基址 RVA: +0x18)
-堆对象   world    地址: 0x63ab8b73f2f0
-堆对象   player   地址: 0x63ab8b73f3e0
-堆对象   weapon   地址: 0x63ab8b73f420
-目标字段 ammo     地址: 0x63ab8b73f425 (当前值: 30, 块内偏移: +0x5)
+模块基址 ModuleBase: 0x5bdedca11000
+静态符号 g_world  地址: 0x5bdedca15018 (真实模块 RVA: +0x4018)
+堆对象   world    地址: 0x5bdee4f512f0
+堆对象   player   地址: 0x5bdee4f513e0
+堆对象   weapon   地址: 0x5bdee4f51420
+目标字段 ammo     地址: 0x5bdee4f51425 (当前值: 30, 块内偏移: +0x5)
 === Run 2 启动 (模拟进程重启/切换关卡) ===
-静态符号 g_world  地址: 0x5a007dc38018 (相对基址 RVA: +0x18)
-堆对象   world    地址: 0x5a007fb4f2b0
-堆对象   player   地址: 0x5a007fb4fd10
-堆对象   weapon   地址: 0x5a007fb50040
-目标字段 ammo     地址: 0x5a007fb50045 (当前值: 24, 块内偏移: +0x5)
+模块基址 ModuleBase: 0x5a84445e5000
+静态符号 g_world  地址: 0x5a84445e9018 (真实模块 RVA: +0x4018)
+堆对象   world    地址: 0x5a84487312b0
+堆对象   player   地址: 0x5a8448731d10
+堆对象   weapon   地址: 0x5a8448732040
+目标字段 ammo     地址: 0x5a8448732045 (当前值: 24, 块内偏移: +0x5)
 
 [实验 1] 默认严格 4 字节对齐扫描 (aligned_only=True):
   命中链数: 0  (因 ammo 位于非对齐偏移 +0x5, 对齐扫描全部漏检!)
 
 [实验 2] 关闭严格对齐限制扫描 Run 1 (aligned_only=False):
   Run 1 命中候选链数: 4
-    ("ptr_chain_lab"+0x20) -> +0x5
-    ("ptr_chain_lab"+0x18) -> +0x10 -> +0x45
-    ("ptr_chain_lab"+0x18) -> +0x8 -> +0x50 -> +0x5
-    ("ptr_chain_lab"+0x18) -> +0x10 -> +0x10 -> +0x5
+    ("ptr_chain_lab"+0x4020) -> +0x5
+    ("ptr_chain_lab"+0x4018) -> +0x10 -> +0x45
+    ("ptr_chain_lab"+0x4018) -> +0x8 -> +0x50 -> +0x5
+    ("ptr_chain_lab"+0x4018) -> +0x10 -> +0x10 -> +0x5
 
 [实验 3] 用 Run 2 Pointer Map 交叉过滤 (Compare with other saved pointermap):
   跨重启验证存活链数: 1
-    ("ptr_chain_lab"+0x18) -> +0x10 -> +0x10 -> +0x5  <-- 跨重启稳定基址链!
+    ("ptr_chain_lab"+0x4018) -> +0x10 -> +0x10 -> +0x5  <-- 跨重启稳定基址链!
 
 [实验 4] 结合代码反汇编已知末级偏移 (+0x5) 联合过滤:
   Run 1 末级偏移约束后候选数: 3 -> Run 2 交叉验证后: 1
-    ("ptr_chain_lab"+0x18) -> +0x10 -> +0x10 -> +0x5
+    ("ptr_chain_lab"+0x4018) -> +0x10 -> +0x10 -> +0x5
 ```
 
 **实验亮点复盘**：观察实验 2 中混入的 3 条虚假路径——
-- `("ptr_chain_lab"+0x20) -> +0x5`：命中了 Run 1 恰好缓存武器指针的临时静态变量 `g_temp_cache`；
-- `("ptr_chain_lab"+0x18) -> +0x10 -> +0x45`：从 `player` 越界跨堆块凑巧滑落到了相邻 `weapon->ammo` 上（因为 Run 1 中 `0x...3e0 + 0x45 = 0x...425`！）；
-- `("ptr_chain_lab"+0x18) -> +0x8 -> +0x50 -> +0x5`：从无关对象 `decoy_npc` 跨堆块滑到了 `player->active_wpn` 上！
+- `("ptr_chain_lab"+0x4020) -> +0x5`：命中了 Run 1 恰好缓存武器指针的临时静态变量 `g_temp_cache`；
+- `("ptr_chain_lab"+0x4018) -> +0x10 -> +0x45`：从 `player` 越界跨堆块凑巧滑落到了相邻 `weapon->ammo` 上（因为 Run 1 中 `0x...3e0 + 0x45 = 0x...425`！）；
+- `("ptr_chain_lab"+0x4018) -> +0x8 -> +0x50 -> +0x5`：从无关对象 `decoy_npc` 跨堆块滑到了 `player->active_wpn` 上！
 
-而在 Run 2 模拟**切换场景、打乱对象间堆碎片布局**之后，这 3 条脆弱的巧合链全部土崩瓦解，唯有真实语义路径 **`("ptr_chain_lab"+0x18) -> +0x10 -> +0x10 -> +0x5`** 巍然不动！这也是为什么在实际生成多份 Pointer Map 时，最好**不仅重启程序，还加载不同的存档或切换到不同地图**，才能最彻底地淘汰“同堆相邻假指针”。
+而在 Run 2 模拟**切换场景、打乱对象间堆碎片布局**之后，这 3 条脆弱的巧合链全部土崩瓦解，唯有真实语义路径 **`("ptr_chain_lab"+0x4018) -> +0x10 -> +0x10 -> +0x5`** 巍然不动！这也是为什么在实际生成多份 Pointer Map 时，最好**不仅重启程序，还加载不同的存档或切换到不同地图**，才能最彻底地淘汰“同堆相邻假指针”。
 
 ---
 
@@ -482,7 +511,7 @@ python3 /tmp/mini_ptrscan.py
 ### 6.1 从 Pointer Chain 到 C++ 结构体逆向还原
 
 在系统逆向与安全审计（IDA Pro / Ghidra / ReClass.NET）中，找到一条稳定的多级指针链绝不仅仅是为了复现一个数字，它本质上是在还原程序的**运行时对象图（Object Graph）**：
-- 静态基址 `"target.exe"+0x18` 通常对应一个全局单例管理器（如 `GWorld`、`CGameManager`）；
+- 静态基址 `"target.exe"+0x4018` 通常对应一个全局单例管理器（如 `GWorld`、`CGameManager`）；
 - 中间每一级指针（`+0x10`、`+0x10`）对应组合关系或组件指针（`Player*`、`WeaponComponent*`），往往在对象起始偏移 `+0x00` 处还存放着 C++ 虚函数表指针（`vftable`），结合符号或 RTTI 即可还原出完整类名与继承层次；
 - 当你在后续学习 ReClass 或 IDA 结构体定义时，本课的每一条偏移都将直接转化为结构体里的具名成员。
 
@@ -536,7 +565,7 @@ uintptr_t target_addr = p3 + 0x24;                   /* 末级偏移 +0x24（不
 <details><summary>点击查看参考答案与解析</summary>
 
 1. **内存非对齐（Memory Misalignment）**：目标字段位于紧凑打包结构体（如 `#pragma pack(1)`）的非 4 字节对齐偏移（例如 `+0x05`、`+0x0D`），而扫描器开启了严格对齐限制。
-   - **对策**：关闭 Pointer Scanner 的 32-bit/4-byte 对齐约束，同时利用代码访问指令确定末级偏移以控制搜索规模。
+   - **对策**：在 Pointer Scanner 中同时取消勾选 `Addresses must be 32-bit aligned` 与 `Compressed pointerscan file`，并利用代码访问指令确定末级偏移以控制搜索规模；若仅末级字段非对齐，也可采用“先对向下 4 字节对齐的邻近地址执行常规扫描，再手动给末级偏移补上余数”的实战加速法。
 2. **最大层级（`Max Level`）或最大偏移（`Max Offset`）设置过小**：真实对象链深度超过默认值（如对象封装了 6 层管理器），或某个大型结构体成员偏移超出了 `Max Offset`（如超过 `0x1000`）。
    - **对策**：先通过“查看访问该地址的指令”确认最后 1–2 级的真实偏移量大小，再按需放宽 `Max Offset` 或增加 1 级深度。
 3. **跨快照目标地址类型/语义不一致，或目标位于加密指针链背后**：例如两次重启时，一次保存的是真实逻辑值地址，另一次误存了 UI 显示副本地址（导致交集为空）；或者程序对中间指针做了 XOR/位旋转混淆。
@@ -545,7 +574,7 @@ uintptr_t target_addr = p3 + 0x24;                   /* 末级偏移 +0x24（不
 </details>
 
 ### 练习 3：为什么只“重启后立刻加载同一个存档”可能删不干净假指针？
-回顾第 5 节的本地 C 实验：如果我们在 `ptr_chain_lab.c` 中删掉对象之间不同大小的 `malloc` 填充块（即两次运行以完全相同的顺序分配 `npc`、`player`、`wpn`），为什么像 `("ptr_chain_lab"+0x18) -> +0x10 -> +0x45` 这样的错误跨对象路径依然会在两次重启后同时存活？我们在实际生成 Pointer Map 时应该怎么做？
+回顾第 5 节的本地 C 实验：如果我们在 `ptr_chain_lab.c` 中删掉对象之间不同大小的 `malloc` 填充块（即两次运行以完全相同的顺序分配 `npc`、`player`、`wpn`），为什么像 `("ptr_chain_lab"+0x4018) -> +0x10 -> +0x45` 这样的错误跨对象路径依然会在两次重启后同时存活？我们在实际生成 Pointer Map 时应该怎么做？
 
 <details><summary>点击查看参考答案与解析</summary>
 

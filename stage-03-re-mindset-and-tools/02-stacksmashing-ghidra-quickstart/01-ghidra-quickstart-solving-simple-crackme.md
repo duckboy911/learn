@@ -93,8 +93,8 @@ unzip -P crackmes.one *.zip
 file rev50_linux64-bit
 # 典型输出: ELF 64-bit LSB executable, x86-64, ..., not stripped
 
-# 3. 提取可打印字符串，快速观察提示文案（如 Usage / Success / Wrong）
-strings rev50_linux64-bit | grep -E "Usage|flag|key|Nice|Wrong|Access|pass" -i
+# 3. 提取可打印字符串，快速观察提示文案（如 USAGE / try again / Nice Job / flag）
+strings rev50_linux64-bit | grep -E "Usage|try again|flag|key|Nice|Wrong|Access|pass" -i
 
 # 4. 赋予执行权限并试运行一次，观察正常交互方式
 chmod +x rev50_linux64-bit
@@ -152,7 +152,7 @@ chmod +x rev50_linux64-bit
 > [!TIP]
 > **逆向视角衔接**：真实世界和进阶 CTF 里的大多数程序都是 **stripped（去掉了 `main` 符号名）** 的，Symbol Tree 里只有一堆 `FUN_00401140`。这时最稳的方法是**顺着打印出来的提示字符串找上门**：
 > 1. 顶部菜单打开 `Window → Defined Strings`；
-> 2. 在底部过滤框搜索刚才运行看到的失败或成功提示语（如 `Usage` / `Wrong` / `Nice`）；
+> 2. 在底部过滤框搜索刚才运行看到的提示语（如原题 `rev50_linux64-bit` 中的 `USAGE` / `try again` / `Nice Job` / `flag`）；
 > 3. 双击该字符串跳转到 `.rodata` 只读数据段；
 > 4. 在该字符串右侧看到 **`XREF[1]: main:...`**（或选中该行按 `Ctrl+Shift+F` 查找引用），双击引用地址即可瞬间直达验证逻辑所在的函数！
 
@@ -160,10 +160,10 @@ chmod +x rev50_linux64-bit
 
 ## 五、读懂反编译伪 C 代码，一击破解 `easy_reverse`
 
-点击 `main` 后，看右侧 **Decompiler** 窗口。Ghidra 默认不知道原始变量名，会生成 `param_1`、`param_2`、`sVar1` 这类占位名。对于 `easy_reverse`（`rev50`），反编译出的核心逻辑结构大致如下（已整理为标准教学示意）：
+点击 `main` 后，看右侧 **Decompiler** 窗口。Ghidra 默认不知道原始变量名，会生成 `param_1`、`param_2`、`sVar1` 这类占位名。对于 `easy_reverse`（`rev50_linux64-bit`），反编译出的核心逻辑结构大致如下（已按原题结构整理为标准教学示意，其中三个失败分支均调用辅助函数 `usage(*argv)` 输出 `USAGE: ...` 与 `try again!`）：
 
 ```c
-// Ghidra 初始反编译出的伪 C 代码（未重命名变量前）
+// Ghidra 初始反编译出的伪 C 代码（按原题 rev50_linux64-bit 整理为教学示意，未重命名变量前）
 undefined8 main(int param_1, long param_2)
 {
     size_t sVar1;
@@ -178,14 +178,19 @@ undefined8 main(int param_1, long param_2)
         if (sVar1 == 10) {
             // 检查 3：输入字符串的第 5 个字符（下标 4）是否为 '@'（ASCII 0x40）
             if (*(char *)(*(long *)(param_2 + 8) + 4) == '@') {
-                puts("Nice Job!!"); // 校验成功分支
-                return 0;
+                puts("Nice Job!!");
+                printf("flag{%s}\n", *(char **)(param_2 + 8)); // 校验成功并打印 flag
+            }
+            else {
+                usage(*(char **)param_2); // 失败分支调用辅助函数 usage(*argv)
             }
         }
-        puts("Wrong!");             // 校验失败分支
+        else {
+            usage(*(char **)param_2);
+        }
     }
     else {
-        puts("Usage: ./rev50 <key>");
+        usage(*(char **)param_2);
     }
     return 0;
 }
@@ -199,7 +204,7 @@ undefined8 main(int param_1, long param_2)
 2. 光标点在 `param_2` 上 → 按 **`Ctrl+L`**（Retype Variable）→ 把类型从 `long` 改为 **`char **`**，再按 **`L`** 改名为 `argv`；
 3. 光标点在 `sVar1` 上 → 按 **`L`** → 改名为 `key_len`。
 
-只要把 `param_2` 的类型修正为 `char **`，Ghidra 会立刻重新渲染反编译结果——那些吓人的指针解引用 `*(char *)(*(long *)(param_2 + 8) + 4)` 会瞬间变成你一眼就能看懂的 C 语言数组下标：
+只要把 `param_2` 的类型修正为 `char **`，Ghidra 会立刻重新渲染反编译结果——那些吓人的指针解引用 `*(char *)(*(long *)(param_2 + 8) + 4)` 和 `*(char **)param_2` 会瞬间变成你一眼就能看懂的 `argv[1][4]` 与 `*argv`：
 
 ```c
 int main(int argc, char **argv)
@@ -211,13 +216,18 @@ int main(int argc, char **argv)
         if (key_len == 10) {
             if (argv[1][4] == '@') {
                 puts("Nice Job!!");
-                return 0;
+                printf("flag{%s}\n", argv[1]);
+            }
+            else {
+                usage(*argv);
             }
         }
-        puts("Wrong!");
+        else {
+            usage(*argv);
+        }
     }
     else {
-        puts("Usage: ./rev50 <key>");
+        usage(*argv);
     }
     return 0;
 }
@@ -253,24 +263,31 @@ int main(int argc, char **argv)
 
 ```asm
 CMP   RAX, 0xa        ; 将 strlen 返回值(存放在 RAX) 与 0xa (十进制 10) 比较
-JNZ   LAB_wrong       ; Jump if Not Zero：如果两者不相等，就跳去打印失败
+JNZ   LAB_fail        ; Jump if Not Zero：如果两者不相等，就跳去失败分支
 ```
 
 同理，点击 `if (argv[1][4] == '@')`，汇编会高亮：
 
 ```asm
 CMP   AL, 0x40        ; 比较第 5 个字节是否等于 0x40 (ASCII '@')
-JNZ   LAB_wrong       ; 如果不等于 '@'，跳去失败分支
+JNZ   LAB_fail        ; 如果不等于 '@'，跳去失败分支
 ```
 
 ### 6.2 另一种破法：直接给二进制打补丁（Patch Instruction）
 
-如果不想找密码，而是想让程序**输入任何密码都显示成功**，可以在 Ghidra 里直接改写跳转指令：
+如果不想找密码，而是想让程序**输入任何密码都显示成功**，可以在 Ghidra 里直接改写跳转指令。实战中有两种常见 Patch 思路，务必分清效果差异：
 
-1. 在 Listing 窗口选中那两条 `JNZ LAB_wrong` 指令；
+- **方案 A（推荐：任意密码都成功）**：将这两条 `JNZ LAB_fail` 条件跳转全部用**等长的 `NOP`（空操作，机器码 `0x90`）**覆盖，不再跳往失败分支，让程序顺着往下走进成功分支（也可以直接改为无条件跳转 `JMP` 飞向成功分支）。
+- **方案 B（仅反转条件，对比说明）**：如果把 `JNZ` 改成 `JZ`，只是**翻转判断条件**——虽然错误密码可以通过，但原本合法的 10 位且第 5 位为 `@` 的口令反而会失败，并不能实现“输入任意密码都成功”。
+
+按方案 A 打补丁的标准操作步骤：
+
+1. 在 Listing 窗口选中那两条 `JNZ LAB_fail` 指令，并留意左侧显示的指令机器码字节数（例如 2 字节短跳 `75 xx`，或 6 字节近跳 `0f 85 ...`）；
 2. 按 **`Ctrl+Shift+G`**（Patch Instruction），或者右键选择 `Patch Instruction`；
-3. 将 `JNZ` 改为 **`JZ`**（反转条件），或右键 `Clear Code Bytes` / 替换为 **`NOP`**（空操作，不执行跳转，直接顺着往下走进成功分支）；
-4. 导出修改后的新程序：`File → Export Program...` → Format 选择 **`ELF`**（注意不要选默认的 Ghidra Zip File）→ 导出后 `chmod +x` 运行，随便输什么密码都会通过！
+3. 将整条跳转指令占用的**每一个字节**都替换为 **`NOP`**（`0x90`）：
+   - **切记：Ghidra 的 `Patch Instruction` 不会自动用 `NOP` 补齐残余字节！** 对 2 字节短跳 `75 xx` 输入一条 1 字节 `NOP` 只会覆盖第 1 个字节 `75`，必须对残留的第 2 个字节 `xx` **再次**按 `Ctrl+Shift+G` 填入 `NOP`（或者打开 `Window → Bytes`，点击工具栏铅笔图标进入编辑模式，直接把 `75 xx` 改为 `90 90`；若是 6 字节近跳，则需将全部 6 个字节填满 `90`）；
+   - **切勿混淆**：右键菜单中的 `Clear Code Bytes`（快捷键 `C`）只是清除 Ghidra 数据库里的反汇编代码单元标注（界面退回 `??`），**完全不会修改底层二进制机器码**，不能用来打补丁；
+4. 导出修改后的新程序：`File → Export Program...` → 在 **Ghidra 10.3+ / 11.x** 中将 Format 选择为 **`Original File`**（点击 `Options` 确认保留用户字节修改；早期 Ghidra 10.0–10.2 旧版对应选项名为 `ELF` / `PE`，切勿选默认的 `Ghidra Zip File`）→ 导出后 `chmod +x` 运行，随便输什么密码都会通过！
 
 ---
 
@@ -319,7 +336,7 @@ gcc -O0 -s mini_rev50.c -o mini_rev50_stripped
 ## 八、常见坑点与避坑指南
 
 > [!WARNING]
-> 1. **Ghidra 导不出可执行 ELF**：点击 `Export Program` 时，默认格式往往是 `Ghidra Zip File`，一定要手动把 Format 下拉框改成 **`ELF`**（Windows 程序选 **`PE`**），导出后别忘了 `chmod +x`。
+> 1. **Ghidra 导不出可执行程序**：点击 `Export Program` 时，默认格式往往是 `Ghidra Zip File`。自 **Ghidra 10.3 起（含全部 Ghidra 11.x 版本）**，旧版的 `ELF` / `PE` 导出选项已移除并统一合并为 **`Original File`**，请手动将 Format 下拉框改为 **`Original File`**（并在 `Options` 中确认保留用户字节修改；早期 Ghidra 10.0–10.2 旧版对应选项名为 `ELF` / `PE`），导出后别忘了 `chmod +x`。
 > 2. **把整数看成十六进制或十进制混淆**：Ghidra 反编译默认常把数字显示为十六进制（如 `0xa`、`0x40`）。选中常量右键选择 **`Convert → Decimal`** 或 **`Convert → Char`**，可以把 `0x40` 直观显示成 `'@'`，把 `0xa` 显示成 `10`。
 > 3. **过度迷信反编译器**：简单程序里 Ghidra 反编译非常漂亮，但遇到强优化（`-O3`）、手写汇编或加壳混淆程序时，反编译器可能会生成错乱或漏掉细节的伪代码——因此后面必须继续学好 **GDB 动态调试** 与 **x86-64 汇编对照**。
 
@@ -380,10 +397,10 @@ undefined8 main(int argc, char **argv) {
 <details>
 <summary>点击查看参考操作步骤</summary>
 
-1. 在 `main` 函数的 Decompiler 中分别点击 `len == 10` 和 `argv[1][4] == '@'`，观察 Listing 中高亮的两条跳转指令（通常是 `JNZ` / `JNE` 跳往 `Wrong key!` 分支）。
-2. 依次选中这两条 `JNZ` 指令，按 `Ctrl+Shift+G`，把整条跳转指令改成 `NOP`（注意：一条 2 字节的短跳 `75 xx` 改为 `NOP` 时，Ghidra 会自动补齐对应字节数的 `NOP` 以保持指令对齐）。
+1. 在 `main` 函数的 Decompiler 中分别点击 `len == 10` 和 `argv[1][4] == '@'`，观察 Listing 中高亮的两条跳转指令（使用 `gcc -O0` 编译 `mini_rev50.c` 时通常是两条 2 字节短跳 `JNZ` / `JNE`，机器码形如 `75 2c` 与 `75 16`，跳往 `Wrong key!` 分支）。
+2. 依次将这两条 `JNZ` 指令占用的**全部字节**覆写为 `NOP`（`0x90`）。**特别注意：Ghidra 的 `Patch Instruction` 不会自动用 `NOP` 填充较短指令留下的残余字节！** 若对 2 字节短跳 `75 xx` 按 `Ctrl+Shift+G` 只填入 1 条 `NOP`（1 字节 `0x90`），只会覆盖首字节 `75`，残留的偏移字节 `xx` 会吞掉下一条指令的 REX 前缀或解码为非法指令，导致程序运行时触发 `SIGSEGV` 或 `SIGILL`。正确做法是对残留的第 2 个字节**再次**按 `Ctrl+Shift+G` 填入 `NOP`（或使用 2 字节 `NOP` / 在 `Window → Bytes` 开启编辑模式后直接把 `75 xx` 改为 `90 90`）；如果编译器生成的是 6 字节近跳（`0f 85 ...`），则必须将全部 6 个字节填满 `0x90`。
 3. 观察右侧 Decompiler 窗口实时刷新：`if` 失败跳转消失，程序直接走向 `puts("Nice Job!! Access Granted.")`！
-4. 执行 `File → Export Program...`，Format 选择 **`ELF`**，导出为 `mini_rev50_patched`。
+4. 执行 `File → Export Program...`，在 **Ghidra 10.3+ / 11.x** 中将 Format 选择为 **`Original File`**（点击 `Options` 确认保留用户字节修改；早期 Ghidra 10.0–10.2 旧版对应选项名为 `ELF` / `PE`），导出为 `mini_rev50_patched`。
 5. 终端执行 `chmod +x mini_rev50_patched && ./mini_rev50_patched anything`，确认打印成功！
 
 </details>

@@ -187,6 +187,8 @@ objdump -d -M intel --disassemble=verify_descending list_relink_demo
     11d1: c3                    ret
     11d2: b8 00 00 00 00        mov    eax,0x0                     ; 发现逆序，返回 0
     11d7: c3                    ret
+    11d8: b8 01 00 00 00        mov    eax,0x1                     ; 空链表直接返回 1
+    11dd: c3                    ret
 ```
 
 ### 使用 GDB 现场检验内存指针链与小端字节
@@ -271,7 +273,10 @@ flowchart TD
 
 <details><summary>点击查看参考答案与解析</summary>
 
-重连完成后，`node2->next` 指向 `node1`，`node1->next` 指向 `node4`，`node4->next` 指向 `node3`；但因为没有把尾节点 `node3->next` 置空，`node3->next` 仍保留着初始化时的旧地址 `&node4`！结果 `node4 <-> node3` 形成闭环，后续依赖 `p != NULL` 终止的遍历循环将永远无法退出（陷入死循环）。
+重连完成后，`node2->next` 指向 `node1`，`node1->next` 指向 `node4`，`node4->next` 指向 `node3`；但因为没有把尾节点 `node3->next` 置空，`node3->next` 仍保留着初始化时的旧地址 `&node4`，导致 `node4 <-> node3` 形成闭环。两段代码的运行现象有所区别：
+
+1. **`verify_descending` 不会死循环，而是提前返回 `0`（输出 `FAIL`）**：遍历依次经过 `node2(910) -> node1(650) -> node4(420) -> node3(180)`，当 `cur` 到达 `node3` 时，`cur->next` 为 `node4(420)`，满足逆序条件 `cur->payload < cur->next->payload`（`180 < 420`），函数直接 `return 0`，因此 `main` 会先打印 `[*] Order check after relink: FAIL`。
+2. **`main` 中的打印遍历会陷入死循环**：紧随其后的 `for (const ListNode *p = new_head; p != NULL; p = p->next)` 仅以 `p != NULL` 作为终止条件，没有数值早退或步数上限，因此会在 `Node#4 -> Node#3 -> Node#4 -> ...` 之间无限循环输出，永远无法退出。
 
 </details>
 

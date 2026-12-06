@@ -76,7 +76,7 @@ flowchart LR
 在纯 C 中，函数调用大多数是直接跳转（`call 0x401200`），反汇编器可以轻松画出完整的调用图（Call Graph）。而在 C++ 多态场景中，调用虚函数会被编译成类似 `mov rax, [rdi]; call qword ptr [rax+0x10]` 的**间接调用（Indirect Call）**。静态分析器如果不追踪对象在构造函数中写入的 `vtable` 地址，就无法知道这条 `call` 究竟跳向了哪个子类的实现，导致“交叉引用（Xrefs）”在这里突然中断。
 
 ### 3. 名称修饰（Name Mangling）与符号噪音
-纯 C 不允许同名函数并存，因此链接器符号通常就是函数原名（如 `sensor_read`）。但 C++ 允许**函数重载（Overloading）**、**类作用域（Class Scope）**、**命名空间（Namespace）**和**模板参数**。为了让底层链接器区分 `Sensor::read()` 和 `Sensor::read(int)`，编译器必须把完整类型签名编码进符号名里，形成像 `_ZNK6Sensor4readEi`（GCC/Clang）或 `?read@Sensor@@QEBADH@Z`（MSVC）这样的“天书”。而在发布版二进制执行 `strip` 剥离符号后，这些名字还会彻底消失。
+纯 C 不允许同名函数并存，因此链接器符号通常就是函数原名（如 `sensor_read`）。但 C++ 允许**函数重载（Overloading）**、**类作用域（Class Scope）**、**命名空间（Namespace）**和**模板参数**。为了让底层链接器区分 `Sensor::read()` 和 `Sensor::read(int)`，编译器必须把完整类型签名编码进符号名里，形成像 `_ZNK6Sensor4readEi`（GCC/Clang）或 `?read@Sensor@@QEBAHH@Z`（MSVC）这样的“天书”。而在发布版二进制执行 `strip` 剥离符号后，这些名字还会彻底消失。
 
 ### 4. 编译器自动生成的“幽灵代码”
 即便你在 C++ 源码中只写了短短 10 行代码，编译出的二进制里也可能多出大量你从未亲手编写的函数与数据表：

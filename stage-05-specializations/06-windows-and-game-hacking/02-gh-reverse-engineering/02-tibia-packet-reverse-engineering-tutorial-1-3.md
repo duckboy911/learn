@@ -253,6 +253,135 @@ strings -t x /tmp/packet_proto_demo | grep -E "Welcome|Hello|Prototype"
 > [!TIP]
 > **逆向视角衔接**：注意最后一行 `mov rax, QWORD PTR fs:0x28`！这是编译器为包含局部缓冲区或复杂对象的函数自动启用的 **Stack Canary（栈金丝雀）** 安全缓解机制。在逆向分析中，识别 `fs:0x28`（Linux x64）或 `__security_cookie`（Windows MSVC）既能帮你迅速排除无关的栈保护代码，也是评估目标二进制安全编译选项的重要线索。
 
+### 4. 动态调试验证：在底层发送边界下断并回溯调用栈
+
+在真实无符号客户端中，并非所有业务函数旁边都有现成的可读字符串（尤其是网络封包函数，玩家发送的内容往往来自运行时输入框而非只读字符串段）。此时就需要用到本课流程图中的另一条核心路径——**在底层发送边界下断点并执行调用栈回溯（Call Stack Backtracing）**：
+
+- **Windows 调试器实操思路（OllyDbg / x64dbg）**：对系统套接字发送 API 下断点（如命令栏执行 `bp ws2_32.send`），在客户端触发一次发言后命中断点，随即打开 **Call Stack（快捷键 `Alt+K`）** 窗口，沿返回地址由底层逐帧向上双击，即可跳过底层传输封装，直达构造聊天封包的业务函数及其调用点。
+- **本地 GDB 等价实操验证**：在我们的教学程序 `/tmp/packet_proto_demo` 中，底层发送边界对应 `MockTransportSend`。执行以下 GDB 批处理命令即可重现“底层下断 → 检查出站缓冲 → 调用栈回溯锁定 `SendSpeechPacket`”全过程：
+
+```bash
+gdb -batch \
+  -ex "set disassembly-flavor intel" \
+  -ex "b MockTransportSend" \
+  -ex "run" \
+  -ex "bt" \
+  -ex "info registers rdi rsi" \
+  -ex "x/11bx \$rdi" \
+  -ex "frame 1" \
+  -ex "x/2i \$rip-5" \
+  -ex "frame 2" \
+  -ex "x/5i \$rip-20" \
+  /tmp/packet_proto_demo
+```
+
+实测调试输出：
+
+```text
+Breakpoint 1, 0x000055555555530d in MockTransportSend(unsigned char const*, unsigned long) ()
+#0  0x000055555555530d in MockTransportSend(unsigned char const*, unsigned long) ()
+#1  0x0000555555555517 in SendSpeechPacket(unsigned char, char const*) ()
+#2  0x00005555555555b1 in OnClientLoginReady() ()
+#3  0x00005555555555c5 in main ()
+rdi            0x55555556e6c0      93824992339648
+rsi            0xb                 11
+0x55555556e6c0: 0x09  0x00  0x96  0x01  0x05  0x00  0x48  0x65
+0x55555556e6c8: 0x6c  0x6c  0x6f
+#1  0x0000555555555517 in SendSpeechPacket(unsigned char, char const*) ()
+   0x555555555512 <_Z16SendSpeechPackethPKc+401>: call   0x555555555305 <_Z17MockTransportSendPKhm>
+=> 0x555555555517 <_Z16SendSpeechPackethPKc+406>: lea    rax,[rbp-0x30]
+#2  0x00005555555555b1 in OnClientLoginReady() ()
+   0x55555555559d <_Z18OnClientLoginReadyv+28>:  lea    rax,[rip+0x2ac5]        # 0x555555558069
+   0x5555555555a4 <_Z18OnClientLoginReadyv+35>:  mov    rsi,rax
+   0x5555555555a7 <_Z18OnClientLoginReadyv+38>:  mov    edi,0x1
+   0x5555555555ac <_Z18OnClientLoginReadyv+43>:  call   0x555555555381 <_Z16SendSpeechPackethPKc>
+=> 0x5555555555b1 <_Z18OnClientLoginReadyv+48>:  nop
+```
+
+这段输出清晰展示了动态回溯与静态反汇编的闭环对照：
+1. 在 `#0` 帧的 `MockTransportSend` 入口，寄存器 `RDI` 与 `RSI` 分别指向已序列化好的 11 字节封包缓冲区（`09 00 96 01 05 00 48 65 6C 6C 6F`）及其长度 `0xb`（11）；
+2. 切到 `#1` 帧即确认封包由 `SendSpeechPacket` 组装并传出；再切到 `#2` 帧观察 `call 0x555555555381` 前的三条准备指令，立刻确认第 1 参数 `edi = 0x1`、第 2 参数 `rsi = "Hello"`；
+3. 由于 GDB 默认关闭 ASLR，该 PIE 可执行文件的加载基址为 `0x0000555555554000`，因此函数入口的相对偏移为 `0x555555555381 - 0x555555554000 = 0x1381`，与前面 `objdump` 中观察到的静态偏移 `0x1381` 严丝合缝。
+
+### 5. 剥离符号场景衔接：用 `ModuleBase + RVA` 绑定强类型函数指针
+
+上面的 `packet_proto_demo.cpp` 为了演示方便，在 `main()` 中直接对本地符号取址（`&PrintStatusText`）。但在原视频讲解的真实无符号逆向场景中，分析者既没有源码也没有导出表符号，手中掌握的只有两项信息：
+1. 从汇编调用点与函数序言/尾声推导出的**完整函数原型**（返回类型、调用约定与各参数类型）；
+2. 从 OllyDbg / x64dbg / IDA 中查出的函数**相对虚拟地址（RVA，Relative Virtual Address）**。
+
+由于现代操作系统启用了 **ASLR / PIE（地址空间布局随机化）**，同一个模块每次启动时被映射到进程虚拟内存中的**加载基址（`ModuleBase`）**都会变化，但同一构建版本内任意内部函数相对于模块基址的 **RVA 是恒定不变的**。因此，在 C++ 中按地址绑定还原后的函数原型，标准写法始终是 **`ModuleBase + RVA` 配合 `reinterpret_cast`**：
+
+- **Windows 平台概念写法**（对应原视频 32 位客户端的调用约定还原）：
+  ```cpp
+  // Windows 下通过 GetModuleHandleA(nullptr) 动态获取主模块运行期加载基址
+  // 32 位程序务必在 typedef/using 中显式标注逆向判定的调用约定（如 __cdecl / __stdcall）
+  using PrintStatusFn = void (__cdecl *)(int32_t, const char*);
+  uintptr_t module_base = reinterpret_cast<uintptr_t>(GetModuleHandleA(nullptr));
+  auto fn_print = reinterpret_cast<PrintStatusFn>(module_base + rva_print_status);
+  ```
+- **Linux PIE 本地自检实验**：下面这段完全无害的单进程自检程序 `/tmp/rva_bind_demo.cpp` 使用 `dl_iterate_phdr` 动态获取自身可执行映像的加载基址（等价于 Windows 的 `GetModuleHandleA(nullptr)`），演示在开启 ASLR/PIE 的环境中如何通过 `reinterpret_cast<PrintStatusFn>(module_base + rva)` 将基址加 RVA 转换为强类型函数指针并完成调用验证：
+
+```cpp
+#include <cstdint>
+#include <cstdio>
+#include <link.h>
+
+__attribute__((noinline))
+void PrintStatusText(int32_t style_flag, const char* message) {
+    if (message) {
+        std::printf("[UI-Status][style=%d] %s\n", style_flag, message);
+    }
+}
+
+// 获取当前可执行映像的运行时加载基址（Linux PIE 下对应 Windows 的 GetModuleHandleA(nullptr)）
+static uintptr_t get_self_module_base() {
+    uintptr_t base = 0;
+    dl_iterate_phdr([](struct dl_phdr_info* info, size_t, void* data) -> int {
+        if (info->dlpi_name == nullptr || info->dlpi_name[0] == '\0') {
+            *static_cast<uintptr_t*>(data) = static_cast<uintptr_t>(info->dlpi_addr);
+            return 1; // 找到主可执行模块即停止遍历
+        }
+        return 0;
+    }, &base);
+    return base;
+}
+
+int main() {
+    const uintptr_t module_base = get_self_module_base();
+    // 本地自检中反算出函数相对映像基址的 RVA（在真实无符号逆向中，该 RVA 直接来自调试器/IDA）
+    const uintptr_t rva_print = reinterpret_cast<uintptr_t>(&PrintStatusText) - module_base;
+
+    std::printf("[Info] ModuleBase = 0x%016lx, RVA = +0x%lx\n",
+                static_cast<unsigned long>(module_base),
+                static_cast<unsigned long>(rva_print));
+
+    // 核心衔接：将“运行期模块基址 + 逆向查得的 RVA”强转为已还原的函数指针类型
+    using PrintStatusFn = void (*)(int32_t, const char*);
+    auto fn_print = reinterpret_cast<PrintStatusFn>(module_base + rva_print);
+
+    fn_print(3, "Called via ModuleBase + RVA!");
+    return 0;
+}
+```
+
+编译运行，并与 `nm -C` 查看的静态符号表 RVA 对照验证：
+
+```bash
+g++ -O0 -Wall -Wextra /tmp/rva_bind_demo.cpp -o /tmp/rva_bind_demo
+/tmp/rva_bind_demo
+nm -C /tmp/rva_bind_demo | grep PrintStatusText
+```
+
+实测输出（每次运行 `ModuleBase` 会随 ASLR 随机变化，但 `RVA` 始终与静态偏移一致）：
+
+```text
+[Info] ModuleBase = 0x00005ed821730000, RVA = +0x118a
+[UI-Status][style=3] Called via ModuleBase + RVA!
+000000000000118a T PrintStatusText(int, char const*)
+```
+
+可以看到，即便进程在 ASLR 保护下每次启动都获得了完全不同的加载基址（如 `0x00005ed821730000`），只要将运行期 `ModuleBase` 加上静态/动态逆向查得的固定偏移 `+0x118a`，再用 `reinterpret_cast` 绑定到与二进制 ABI 严格匹配的函数指针原型，就能准确无误地还原调用契约（在安全审计中，这也是构建同进程接口契约测试桩与自动化协议 Fuzzing Harness 的通用底层原理）。
+
 ---
 
 ## 四、协议逆向与安全审计视角：为什么明文客户端发包架构存在风险

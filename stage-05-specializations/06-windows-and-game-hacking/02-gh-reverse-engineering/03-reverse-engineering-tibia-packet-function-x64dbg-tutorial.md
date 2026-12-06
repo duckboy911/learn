@@ -470,19 +470,24 @@ rdx            0x8                 8
 紧接着查看 `#1` 帧调用的加密子函数 `xtea_encrypt_block` 的真实反汇编（`g++ -O1` 生成）：
 
 ```assembly
-0x0000555555555253 <+20>:  mov    edx, eax             ; edx = sum
-0x0000555555555255 <+22>:  and    edx, 0x3             ; key 索引: sum & 3
-0x000055555555525a <+27>:  add    edi, DWORD PTR [r9+rdx*4]
-0x0000555555555260 <+33>:  shl    edx, 0x4             ; v1 << 4
-0x0000555555555266 <+39>:  shr    r10d, 0x5            ; v1 >> 5
-0x000055555555526a <+43>:  xor    edx, r10d            ; (v1 << 4) ^ (v1 >> 5)
-...
-0x0000555555555273 <+52>:  sub    eax, 0x61c88647      ; 亮点! 等价于 sum += 0x9E3779B9
-0x000055555555527a <+59>:  shr    edx, 0xb             ; sum >> 11
-0x000055555555527d <+62>:  and    edx, 0x3             ; (sum >> 11) & 3
-...
-0x000055555555529b <+92>:  cmp    eax, 0xc6ef3720      ; 32 * 0x9E3779B9 (mod 2^32)
-0x00005555555552a0 <+97>:  jne    0x555555555253       ; 循环执行 32 轮
+; 循环前已初始化寄存器：esi = v0, ecx = v1, eax = sum (初值 0), r9 = key
+0x0000555555555253 <+20>:  mov    edx, eax                   ; edx = sum
+0x0000555555555255 <+22>:  and    edx, 0x3                   ; key 索引: sum & 3
+0x0000555555555258 <+25>:  mov    edi, eax                   ; edi = sum
+0x000055555555525a <+27>:  add    edi, DWORD PTR [r9+rdx*4]  ; edi = sum + key[sum & 3]
+0x000055555555525e <+31>:  mov    edx, ecx                   ; edx = v1
+0x0000555555555260 <+33>:  shl    edx, 0x4                   ; v1 << 4
+0x0000555555555263 <+36>:  mov    r10d, ecx                  ; r10d = v1
+0x0000555555555266 <+39>:  shr    r10d, 0x5                  ; v1 >> 5
+0x000055555555526a <+43>:  xor    edx, r10d                  ; (v1 << 4) ^ (v1 >> 5)
+...                                                          ; (省略 + v1、^ edi 及累加到 v0/esi)
+0x0000555555555273 <+52>:  sub    eax, 0x61c88647            ; 亮点! 等价于 sum += 0x9E3779B9
+0x0000555555555278 <+57>:  mov    edx, eax                   ; edx = 更新后的 sum
+0x000055555555527a <+59>:  shr    edx, 0xb                   ; sum >> 11
+0x000055555555527d <+62>:  and    edx, 0x3                   ; (sum >> 11) & 3
+...                                                          ; (省略后半轮对 v1/ecx 的更新)
+0x000055555555529b <+92>:  cmp    eax, 0xc6ef3720            ; 32 * 0x9E3779B9 (mod 2^32)
+0x00005555555552a0 <+97>:  jne    0x555555555253             ; 循环执行 32 轮
 ```
 
 > [!TIP]
@@ -606,15 +611,17 @@ print(f"64 rounds sum     = 0x{sum_64:08X}")     # 0x8DDE6E40
 gdb -q ./packet_pipeline_demo
 (gdb) break pkt_begin
 (gdb) run
-# 停在 pkt_begin 入口后，对 out_buf.data[2]（操作码字节）设置硬件写观察点
-(gdb) watch *(uint8_t*)((char*)$rdi + 2)
+# 停在 pkt_begin 入口后，务必带 -l (-location) 对当前计算出的固定地址 out_buf.data[2] 下硬件写观察点
+# （若省略 -l，表达式含寄存器 $rdi 会退化为软件观察点，函数返回后 $rdi 变化会导致误报无关地址）
+(gdb) watch -l *(uint8_t*)((char*)$rdi + 2)
+(gdb) delete 1   # 删除入口软件断点，仅保留硬件写入观察点以便纯净观测
 (gdb) continue
 ```
 
-预期观测到的三次典型命中顺序：
+预期观测到的典型命中顺序：
 1. **第一次命中**：位于 `pkt_begin` 内部，旧值 `0x00` 变为明文操作码 `0x65`（移动包序列化开始）；
 2. **第二次命中**：位于 `session_encrypt_and_send` 的 `memcpy(pkt->data + offset, block, 8)` 处，明文 `0x65` 被原地覆写为密文字节 `0xDF`（确认了明文向密文跃迁的精确指令地址）；
-3. **第三次命中**：发送第二条聊天包时再次停在 `pkt_begin`，说明多条不同业务的封包复用了同一块 `NetSession::out_buf` 缓冲区。这正是 x64dbg 硬件写入断点能在无符号二进制中一击定位所有组包函数的核心原因。
+3. **第三次与第四次命中**：发送第二条聊天包再次进入 `pkt_begin` 时，函数开头的 `std::memset(pkt->data, 0, sizeof(pkt->data))` 会先将该字节由密文 `0xDF` 清零为 `0x00`（第三次命中），紧接着写入聊天包的新明文操作码（第四次命中）。这说明多条不同业务的封包复用了同一块 `NetSession::out_buf` 缓冲区，也正是 x64dbg 硬件写入断点能在无符号二进制中一击定位所有组包函数的核心原因。
 
 </details>
 

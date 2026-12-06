@@ -36,8 +36,8 @@
 | **Semicolon (`;`)** | 分号操作符 | 最基础的无条件命令分隔符；作用近似于按回车，无论前一条命令成功还是失败，都会继续执行下一条 |
 | **Exit Code / Exit Status** | 退出码 / 退出状态 | 每个 Linux 进程结束时向父进程返回的整数（可通过 `$?` 查看）；惯例上 **`0` 表示成功，非 `0`（1–255）表示失败** |
 | **Logical AND (`&&`)** | 逻辑与操作符 | 条件链式操作符：仅当前一条命令**成功**（退出码为 `0`）时，才执行后一条命令 |
-| **Logical OR (`||`)** | 逻辑或操作符 | 条件链式操作符：仅当前一条命令**失败**（退出码非 `0`）时，才执行后一条命令，常用于出错兜底 |
-| **Short-Circuit Evaluation** | 短路求值 | `&&` 与 `||` 的核心求值规则：一旦前一条命令的结果已经决定了后续是否需要执行，就会跳过不需要运行的命令 |
+| **Logical OR (`\|\|`)** | 逻辑或操作符 | 条件链式操作符：仅当前一条命令**失败**（退出码非 `0`）时，才执行后一条命令，常用于出错兜底 |
+| **Short-Circuit Evaluation** | 短路求值 | `&&` 与 `\|\|` 的核心求值规则：一旦前一条命令的结果已经决定了后续是否需要执行，就会跳过不需要运行的命令 |
 | **Shell Script** | Shell 脚本 | 按行保存一系列 Shell 命令的纯文本文件（通常以 `.sh` 结尾），可交给 Shell 解释器批量自动化执行 |
 | **Shebang (`#!`)** | 释伴 / 井叹号 | 脚本第一行开头的两个特殊魔数字节（`0x23 0x21`），告诉 Linux 内核应调用哪个解释器（如 `/bin/bash`）来运行该文件 |
 | **Interpreter** | 解释器 | 负责逐行读取并执行脚本文本的程序，例如 `/bin/bash`、`/bin/sh`、`/usr/bin/python3` |
@@ -255,7 +255,7 @@ touch 失败了，所以我作为兜底命令运行了！
 | :---: | :--- | :--- | :--- | :--- | :--- |
 | **`;`** | Semicolon | 无条件 | 执行 `cmd2` | 依然执行 `cmd2` | 两条彼此独立的顺序操作 |
 | **`&&`** | Logical AND | 仅当 `cmd1` 成功 | 执行 `cmd2` | **跳过** `cmd2` | 强依赖前置步骤（如 `cd dir && rm ...`、`gcc && ./a.out`） |
-| **`||`** | Logical OR | 仅当 `cmd1` 失败 | **跳过** `cmd2` | 执行 `cmd2` | 错误提示、依赖检查、备用方案回退 |
+| **`\|\|`** | Logical OR | 仅当 `cmd1` 失败 | **跳过** `cmd2` | 执行 `cmd2` | 错误提示、依赖检查、备用方案回退 |
 
 下面这张决策流程图展示了 Shell 在解析 `cmd1 && cmd2` 与 `cmd1 || cmd2` 时的真实判断路径：
 
@@ -278,6 +278,8 @@ flowchart LR
 > ```
 > 执行过程是：先算 `true && false` → `true` 成功于是跑了 `false` → 整个左半边的结果变成了退出码 `1` → 右边的 `||` 看到前面是 `1`，于是把 `echo` 也给跑了！
 > **结论**：仅当 `cmd2` 极其简单且不会失败时，才适合简写 `&& ... || ...`；一旦逻辑稍复杂，请老老实实使用本课第五章要学的标准 `if / else / fi` 语句！
+
+避开上述组合陷阱后，命令链就会成为日常终端编译、调试与逆向自动化中的顺手利器：
 
 > [!TIP]
 > **逆向视角衔接：命令链是二进制分析与调试的“效率倍增器”**
@@ -388,9 +390,9 @@ rm -f /tmp/sys_report.sh /tmp/report.txt
 ```text
 --- 文件 /tmp/report.txt 内容 ---
 === 系统基础侦察报告 ===
-当前用户: just
+当前用户: hacker
 内核版本: 6.8.0-generic
-工作目录: /home/just/Desktop/nixiang
+工作目录: /home/hacker
 --- 管道过滤包含冒号的行数 ---
 3
 ```
@@ -436,7 +438,7 @@ rm -f /tmp/hello.sh
 
 ```text
 bash: /tmp/hello.sh: Permission denied
--rwxrwxr-x 1 just just 39 Dec  5 03:00 /tmp/hello.sh
+-rwxrwxr-x 1 hacker hacker 41 Dec  5 03:00 /tmp/hello.sh
 我现在可以直接运行啦！
 ```
 
@@ -601,7 +603,7 @@ rm -f /tmp/show_args.sh
 参数总数 ($#): 3
 第 1 个参数 ($1): pwn
 第 2 个参数 ($2): linux luminarium
-全部参数 ($@): pwn linux luminarium
+全部参数 ($@): pwn linux luminarium 2026
 ```
 
 注意在写脚本时，请养成**给变量加上双引号（如 `"$1"`、`"$@"`）**的铁律——如果第 2 个参数里包含空格（`"linux luminarium"`），不加双引号会导致它被再次按空格拆成两个词，引发各种隐蔽 Bug。
@@ -844,11 +846,13 @@ rm -f /tmp/multi_check.sh
 > ```
 > 在 pwn.college 的关卡 9–11 中，重点训练的是 `if` → `else` → `elif` 体系，不过顺手认得 `case ... esac`，能让你在关卡 12 及日后阅读别人脚本时畅通无阻。
 
+动手编写带条件判断的 Bash 脚本前，先提前扫清下面这四个新手最高频的语法雷区：
+
 > [!WARNING]
 > **Bash 脚本新手四大高频踩雷区（90% 的报错都源于此！）**
 > 1. **方括号 `[` / `]` 漏掉空格**：写成 `if ["$1"="pwn"]` 会直接报错 `command not found`。记住口诀：**`[` 后、`]` 前、运算符两侧，统统要有空格**（例如 `if [ "$1" = "pwn" ]; then`）。
 > 2. **变量不加双引号**：如果写成 `if [ $1 = "pwn" ]`，一旦调用者没传参数（`$1` 展开为空），整句会变成 `if [ = "pwn" ]`，立刻触发 `[: =: unary operator expected` 语法崩溃！**永远写成 `"$1"`**。
-> 3. **在 `[ ... ]` 里用 `>` / `<` 比较大小**：在单中括号 `[ "$a" > "$b" ]` 中，`>` **不会被当成大于号，而是被 Bash 当成输出重定向符**，直接在当前目录凭空创建一个名为 `$b` 的空文件且判断永远为真！比较整数必须用 **`-gt` / `-lt` / `-ge` / `-le`**。
+> 3. **在 `[ ... ]` 里用 `>` / `<` 比较大小**：在单中括号 `[ "$a" > "$b" ]` 中，`>` **不会被当成大于号，而是被 Bash 当成输出重定向符**，直接在当前目录凭空创建一个名为 `$b` 的空文件，且只要 `$a` 非空就会误判为真（等价于 `[ "$a" ]`）！比较整数必须用 **`-gt` / `-lt` / `-ge` / `-le`**。
 > 4. **Windows 换行符（CRLF）幽灵报错**：如果在 Windows 记事本写好脚本再传到 Linux，第一行 `#!/bin/bash\r` 末尾多出的回车符 `\r` 会让内核去寻找一个不存在的 `/bin/bash^M` 解释器，报出经典错题：`bad interpreter: No such file or directory`。遇到时用 `file script.sh` 检查是否含 `CRLF`，再用 `sed -i 's/\r$//' script.sh` 或 `dos2unix script.sh` 一键修复！
 
 ---
@@ -957,7 +961,7 @@ rm -f /tmp/mock_challenge.sh
 | :---: | :--- | :--- | :--- |
 | **01** | **Chaining with Semicolons** | 分号 `;` 无条件顺序链式执行 | `/challenge/pwn; /challenge/college` |
 | **02** | **Building on Success** | 逻辑与 `&&`（前序退出码为 `0` 才继续） | `/challenge/first-success && /challenge/second` |
-| **03** | **Handling Failure** | 逻辑或 `||`（前序退出码非 `0` 才兜底） | `/challenge/first-failure || /challenge/second` |
+| **03** | **Handling Failure** | 逻辑或 `\|\|`（前序退出码非 `0` 才兜底） | `/challenge/first-failure \|\| /challenge/second` |
 | **04** | **Your First Shell Script** | 将多条命令写入 `x.sh` 并用 `bash` 执行 | 将 `/challenge/pwn` 与 `/challenge/college` 写入 `x.sh`，运行 `bash x.sh` |
 | **05** | **Redirecting Script Output** | 将整个脚本的汇聚输出重定向或管道转发 | 把脚本整体作为单条命令，执行 `bash x.sh > 文件` 或 `bash x.sh \| 目标程序` |
 | **06** | **Executable Shell Scripts** | 用 `chmod +x` 赋予执行权限并直接运行 | `chmod +x x.sh` 后，使用 `./x.sh`（或指定路径）直接执行 |

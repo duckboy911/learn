@@ -260,7 +260,7 @@ objdump -d -M intel --start-address=0x11c9 --stop-address=0x1217 vault_check_str
     11de: 48 83 fa 08             cmp    rdx, 0x8                    ; 校验 len == 8 ?
     11e2: 75 2a                   jne    120e <__printf_chk@plt+0x13e> ; 长度不为 8 直接返回 0
     11e4: ba 00 00 00 00          mov    edx, 0x0                    ; 循环索引 i = 0
-    11e9: 48 8d 0d b0 0e 00 00    lea    rcx, [rip+0xeb0]            ; rcx = 0x11f0 + 0xeb0 = 0x20a0 (.rodata!)
+    11e9: 48 8d 0d b0 0e 00 00    lea    rcx, [rip+0xeb0]            # 20a0 <__printf_chk@plt+0xfd0> ; 实为 0x11f0 + 0xeb0 = 0x20a0 (.rodata!)
     11f0: 0f b6 04 13             movzx  eax, BYTE PTR [rbx+rdx*1]   ; eax = (uint8_t)input[i]
     11f4: 83 f0 5a                xor    eax, 0x5a                   ; eax = input[i] ^ 0x5A
     11f7: 83 c0 03                add    eax, 0x3                    ; eax = (input[i] ^ 0x5A) + 3

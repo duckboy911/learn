@@ -5,7 +5,7 @@
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [补充支线：Web / JavaScript 逆向方向](../README.md) |
-> | **所属课程** | [W.5 Web 安全与逆向题解入门 — John Hammond PicoCTF 2022 Web](./README.md)（第 7 / 10 课） |
+> | **所属课程** | [W.4 Web 安全与逆向题解入门 — John Hammond PicoCTF 2022 Web](./README.md)（第 7 / 10 课） |
 > | **原视频 / 课程直达链接** | [Secrets in robots.txt (PicoCTF 2022 #36 'roboto-sans') — YouTube](https://www.youtube.com/watch?v=TohdZdwNsbQ&list=PL1H1sBF1VAKXlstTqPdp9L-CfyGoAu80J&index=7) |
 > | **时长 / 章节范围** | 9:41（站点根目录元文件枚举、RFC 9309 robots.txt 协议、Base64 编码原理与离线解码、服务端访问控制加固） |
 > | **前置知识** | HTTP 请求与响应状态码基础、Chrome DevTools 基础、Linux 命令行（`curl` / `base64`）或 Python 3 基础 |
@@ -67,7 +67,7 @@ flowchart TD
     A["站点根目录公开文件 /robots.txt"] --> B["合规搜索引擎爬虫 (如 Googlebot)"]
     A --> C["浏览器 / curl / 安全分析人员"]
     B --> D["解析 Disallow 列表并主动跳过对应路径"]
-    D --> E["路径不会出现在搜索引擎公开索引中"]
+    D --> E["合规爬虫跳过抓取该路径正文（若有外链仍可能收录 URL）"]
     C --> F["直接读取明文或编码后的隐藏路径"]
     F --> G["向目标路径发起常规 HTTP GET 请求"]
     G --> H{"服务端是否配置强制认证鉴权?"}
@@ -496,7 +496,7 @@ server {
 
 ### 练习 1：手工计算与验证 Base64 填充规律
 
-不借助任何工具，先口算判断以下两个 ASCII 字符串进行标准 Base64 编码后，末尾分别会有几个 `=` 填充符，再在终端使用 `printf` + `base64` 验证你的结论：
+不借助任何工具，先口算判断以下三个 ASCII 字符串进行标准 Base64 编码后，末尾分别会有几个 `=` 填充符，再在终端使用 `printf` + `base64` 验证你的结论：
 1. `"flag"`（4 字节）
 2. `"admin"`（5 字节）
 3. `"robots"`（6 字节）

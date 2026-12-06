@@ -361,14 +361,14 @@ Dump of assembler code for function main:
 **真实 GDB 实测输出**：
 
 ```text
-Breakpoint 1, 0x00005555555551ec in main () at step_stack_lab.c:23
+Breakpoint 1, 0x00005555555551ec in main () at step_stack_lab.c:27
 => 0x5555555551ec <main+24>:	call   0x55555555519c <evaluate_code>
    0x5555555551f1 <main+29>:	mov    DWORD PTR [rbp-0x4],eax
 rip            0x5555555551ec      0x5555555551ec <main+24>
 rsp            0x7fffffffd540      0x7fffffffd540        <-- call 之前 rsp = ...d540
 
 # 执行 si 之后：
-evaluate_code (seed=0) at step_stack_lab.c:15
+evaluate_code (seed=0) at step_stack_lab.c:18
 => 0x55555555519c <evaluate_code>:	endbr64
    0x5555555551a0 <evaluate_code+4>:	push   rbp
    0x5555555551a1 <evaluate_code+5>:	mov    rbp,rsp
@@ -377,7 +377,7 @@ rsp            0x7fffffffd538      0x7fffffffd538        <-- call 自动执行 r
 0x7fffffffd538:	0x00005555555551f1                       <-- 栈顶正好是 <main+29> 返回地址!
 
 # 执行 finish 之后：
-0x00005555555551f1 in main () at step_stack_lab.c:23
+0x00005555555551f1 in main () at step_stack_lab.c:27
 Value returned is $1 = 204                               <-- 自动打印返回值 204 (0xCC)
 => 0x5555555551f1 <main+29>:	mov    DWORD PTR [rbp-0x4],eax
 
@@ -420,21 +420,21 @@ Final checksum = 0xCC (204)                              <-- printf@plt 整体�
 **真实 GDB 实测输出**：
 
 ```text
-Breakpoint 2, mix_value (acc=64, salt=8) at step_stack_lab.c:5
+Breakpoint 2, mix_value (acc=64, salt=8) at step_stack_lab.c:6
 1: x/3i $rip
 => 0x555555555157 <mix_value+14>:	mov    eax,DWORD PTR [rbp-0x14]
    0x55555555515a <mix_value+17>:	xor    eax,DWORD PTR [rbp-0x18]
    0x55555555515d <mix_value+20>:	add    eax,0x10
 
 # bt 输出（清晰展示 4 层调用链）：
-#0  mix_value (acc=64, salt=8) at step_stack_lab.c:5
-#1  0x0000555555555194 in transform_round (base=32, step=5) at step_stack_lab.c:11
-#2  0x00005555555551ba in evaluate_code (seed=32) at step_stack_lab.c:16
-#3  0x00005555555551f1 in main () at step_stack_lab.c:23
+#0  mix_value (acc=64, salt=8) at step_stack_lab.c:6
+#1  0x0000555555555194 in transform_round (base=32, step=5) at step_stack_lab.c:13
+#2  0x00005555555551ba in evaluate_code (seed=32) at step_stack_lab.c:19
+#3  0x00005555555551f1 in main () at step_stack_lab.c:27
 
 # info frame 输出（与底层内存严丝合缝）：
 Stack level 0, frame at 0x7fffffffd390:
- rip = 0x555555555157 in mix_value (step_stack_lab.c:5); saved rip = 0x555555555194
+ rip = 0x555555555157 in mix_value (step_stack_lab.c:6); saved rip = 0x555555555194
  called by frame at 0x7fffffffd3b8
  Arglist at 0x7fffffffd380, args: acc=64, salt=8
  Saved registers:
@@ -449,14 +449,14 @@ Stack level 0, frame at 0x7fffffffd390:
 0x7fffffffd3d0:	0x00007fffffffd3f0	0x00005555555551f1   <-- Frame #2 Saved RBP & RIP (#3)
 
 # up 切到 #1 帧后 info args / info locals：
-#1  0x0000555555555194 in transform_round (base=32, step=5) at step_stack_lab.c:11
+#1  0x0000555555555194 in transform_round (base=32, step=5) at step_stack_lab.c:13
 base = 32
 step = 5
 temp = 64
 res = 0
 
 # frame 0 后执行 finish：
-0x0000555555555194 in transform_round (base=32, step=5) at step_stack_lab.c:11
+0x0000555555555194 in transform_round (base=32, step=5) at step_stack_lab.c:13
 Value returned is $1 = 88
 eax            0x58                88                    <-- (0x40 ^ 0x8) + 0x10 = 0x58
 ```
@@ -531,9 +531,11 @@ eax            0x58                88                    <-- (0x40 ^ 0x8) + 0x10
 
 - 如果进入 PLT 桩后因系统版本差异遇到 `finish` 无法识别栈帧，可立刻查看栈顶保存的返回地址并设临时断点：
   ```gdb
-  (gdb) x/1gx $rsp             # 读取刚压栈的返回地址（例如 0x555555555210）
-  (gdb) tbreak *(void**)$rsp   # 直接把返回地址设为一次性临时断点！
-  (gdb) continue               # 立即脱困并停在 <main+60>
+  (gdb) x/1gx $rsp                 # 读取刚压栈的返回地址（例如 0x555555555210）
+  # 注意两层星号不可省略：外层 * 是 GDB“按地址下断点”的前缀，内层 *(void**)$rsp 才是解引用取栈顶保存的返回地址；
+  # 若漏写一层写成 tbreak *(void**)$rsp，GDB 会把断点误设在栈地址 $rsp 本身，写入 0xCC 篡改返回地址导致 ret 时 SIGSEGV！
+  (gdb) tbreak *(*(void**)$rsp)    # 等价于直接填入上行读出的地址：tbreak *0x555555555210
+  (gdb) continue                   # 立即脱困并停在 <main+60>
   ```
 - 最后按下键盘快捷键 **`Ctrl+L`**，TUI 窗口立即恢复整洁；按 **`Ctrl+X` 后松开再按 `A`** 可随时退出 TUI。
 

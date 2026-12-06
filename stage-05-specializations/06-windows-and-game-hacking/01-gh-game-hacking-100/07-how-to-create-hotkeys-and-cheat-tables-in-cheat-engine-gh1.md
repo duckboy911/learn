@@ -80,9 +80,9 @@ flowchart LR
 ```
 
 ### 2. 分组联动选项（Group Config）的妙用
-右键点击分组标题，打开 **Group config**，有两个极其高效但新手常忽略的勾选开关：
-- **Hide children when deactivated（未激活时隐藏子项）**：勾选后，只有当你点开（激活）该分组时才会展开下面的具体内存条目，适合条目上百个的大型项目，保持界面整洁；
-- **Activating this entry activates children（激活父项时联动激活所有子项）**：极其适合打包“测试套装”！例如你把“锁血 + 锁精力 + 锁道具”全部挂在 `God Mode Bundle` 分组下并勾选此选项，随后只需给父分组绑定一个热键，按一次就能同时开启或关闭整组冻结，而不必逐个条目按热键。
+右键点击分组标题，打开 **Group config**，最实用且新手常忽略的联动勾选开关有三项：
+- **Hide children when deactivated（未激活时隐藏子项）**（对应 XML 属性 `moHideChildren="1"`）：勾选后，只有当你点开（激活）该分组时才会展开下面的具体内存条目，适合条目上百个的大型项目，保持界面整洁；
+- **Activating this entry activates children（激活父项时联动激活所有子项）**（`moActivateChildrenAsWell="1"`）与 **Deactivating this entry deactivates children（取消激活父项时联动取消激活所有子项）**（`moDeactivateChildrenAsWell="1"`）：**这两个选项在 Cheat Engine 中是相互独立的开关**！如果你要把“锁血 + 锁精力 + 锁道具”打包挂在 `God Mode Bundle` 分组下，并希望给父分组绑定一个热键实现“按一次全开、再按一次全关”，务必将两者**同时勾选**——若仅开启前者，再次按热键关闭父分组时，子项仍会保持冻结状态。
 
 ### 3. 色彩编码与命名约定
 右键任意条目选择 **Change Color** 即可自定义前景色。推荐在个人所有分析项目中坚持统一的色彩语义，降低视觉识别成本：
@@ -129,7 +129,7 @@ sequenceDiagram
    - 作用：极其实用的“单向阀门冻结”！
    - 场景：如果你开启了普通的 `Toggle freeze` 锁定 `HP = 100`，当你角色升级后上限涨到 `150` 或喝药回血时，CE 反而会把你的血量强制压回 `100`！改用 **`Toggle freeze and allow increase`** 后，CE 每次写回前先读取当前值 `curr`，仅当 `curr < locked_val` 时才写回，若 `curr > locked_val` 则自动把锁定阈值同步抬高为 `curr`。
 3. **`Set value to:`（写入自定义数值）**
-   - 作用：不持续冻结，仅在按下热键那一瞬间向内存执行一次 `WriteProcessMemory`，将属性改成任意指定值（例如按 `F2` 将金币或精力瞬间设为 `9999`）。这正是原视频要点 3 强调的“将任意游戏属性设为任何你想要的值”，也是单机测试数值上限、商店溢出边界最安全的做法。
+   - 作用：不持续冻结，仅在按下热键那一瞬间向内存执行一次 `WriteProcessMemory`，将属性改成任意指定值（例如按 `F2` 将金币或精力瞬间设为 `9999`）。这正是原视频在热键配置环节强调的核心能力——将任意游戏属性快速设为指定测试值，也是单机测试数值上限、商店溢出边界最安全的做法。
 4. **`Increase value with:` / `Decrease value with:`（步进增减）**
    - 作用：每按一次键，先读取当前值，加上或减去固定步长后再写回（例如 `F3` 每次 `+500` 金币，或调节浮点移动速度每次 `+0.5`），非常适合调试物理参数与经验值阈值。
 
@@ -152,8 +152,8 @@ sequenceDiagram
     <CheatEntry>
       <ID>0</ID>
       <Description>"[Group] 玩家生存与资源调试 (Mini RPG)"</Description>
-      <!-- moHideChildren=1: 折叠隐藏子项; moActivateChildrenAsWell=1: 联动激活子项 -->
-      <Options moHideChildren="1" moActivateChildrenAsWell="1"/>
+      <!-- moHideChildren=1: 未激活时隐藏子项; moActivateChildrenAsWell / moDeactivateChildrenAsWell: 联动开启与关闭子项 -->
+      <Options moHideChildren="1" moActivateChildrenAsWell="1" moDeactivateChildrenAsWell="1"/>
       <!-- 注意：CE 使用 Delphi/Windows 的 BGR 字节序，0080FF 表示橙色 (R=FF, G=80, B=00) -->
       <Color>0080FF</Color>
       <GroupHeader>1</GroupHeader>
@@ -444,7 +444,7 @@ if __name__ == "__main__":
 ```text
 === Cheat Table 静态解析报告 (CE Table Version: 45) ===
 [+] 安全检查通过：未包含内嵌 <LuaScript> 代码块。
-[分组] [Group] 玩家生存与资源调试 (Mini RPG) | 颜色(BGR)=#0080FF | 选项: moHideChildren=1, moActivateChildrenAsWell=1
+[分组] [Group] 玩家生存与资源调试 (Mini RPG) | 颜色(BGR)=#0080FF | 选项: moHideChildren=1, moActivateChildrenAsWell=1, moDeactivateChildrenAsWell=1
   [条目] HP (当前生命值 - God Mode) | 类型=4 Bytes | 颜色(BGR)=#0000FF
          指针链: "mini_rpg_target.exe"+00004018 -> +0x8 -> +0x4
          热键: [F1] 动作=Toggle Activation
@@ -523,7 +523,7 @@ if __name__ == "__main__":
 
 <details><summary>点击查看参考答案与解析</summary>
 
-1. **缺陷 1（父分组无法联动激活子项）**：父节点的 `<Options moHideChildren="1"/>` 缺少属性 **`moActivateChildrenAsWell="1"`**。补齐为 `<Options moHideChildren="1" moActivateChildrenAsWell="1"/>` 即可实现点击或热键激活父分组时一键联动全部子项。
+1. **缺陷 1（父分组无法联动激活子项）**：父节点的 `<Options moHideChildren="1"/>` 缺少属性 **`moActivateChildrenAsWell="1"`**。补齐为 `<Options moHideChildren="1" moActivateChildrenAsWell="1" moDeactivateChildrenAsWell="1"/>`（同时加上 `moDeactivateChildrenAsWell="1"` 才能在关闭父分组时一并取消子项冻结），即可实现父分组对全部子项的双向一键联动。
 2. **缺陷 2（条目 A 重启后显示 `??`）**：`<Address>1E4B90C4</Address>` 保存的是上一局游戏运行时的**动态堆虚拟地址**而非多级指针链！重启后因 ASLR 与堆分配变化，该地址已失效甚至未映射。应替换为通过 GH105 指针扫描得到的模块静态入口与偏移链（如 `"mini_rpg_target.exe"+00004018` 配合 `<Offsets><Offset>4</Offset><Offset>8</Offset></Offsets>`）。
 3. **缺陷 3（条目 B 按 `F2` 无反应）**：`<Key>112</Key>` 对应的 Windows Virtual-Key 键码是 **`VK_F1`（`0x70 = 112`）**，而不是 `F2`！将 `<Key>` 改为 **`113`（`0x71 = VK_F2`）** 即可响应 `F2` 键。
 

@@ -5,7 +5,7 @@
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [补充支线：Web / JavaScript 逆向方向](../README.md) |
-> | **所属课程** | [W.5 Web 安全与逆向题解入门 — John Hammond PicoCTF 2022 Web](./README.md)（第 8 / 10 课） |
+> | **所属课程** | [W.4 Web 安全与逆向题解入门 — John Hammond PicoCTF 2022 Web](./README.md)（第 8 / 10 课） |
 > | **原视频 / 课程直达链接** | [Hidden Website Directories (PicoCTF 2022 #38 'secrets') — YouTube](https://www.youtube.com/watch?v=9EQV-dKy2A4&list=PL1H1sBF1VAKXlstTqPdp9L-CfyGoAu80J&index=8) |
 > | **时长 / 章节范围** | 7:45（隐藏目录层次分析、HTML/CSS/JS 资源引用路径溯源、RFC 3986 相对路径归一化、CSS 视觉隐藏识别、Web 目录安全加固） |
 > | **前置知识** | HTML/CSS 基础标签与属性（`href`/`src`/`url()`）、Chrome DevTools（Elements/Sources/Network）、HTTP 状态码（`200`/`301`/`403`/`404`） |
@@ -448,7 +448,7 @@ MAX_PAGES = 20  # 限制最大访问页面数，防止意外陷入死循环
 CSS_URL_RE = re.compile(r"url\(\s*['\"]?([^'\"\)]+)['\"]?\s*\)", re.IGNORECASE)
 # 检测白字隐藏或常见 CSS 不可见样式特征
 HIDDEN_CSS_RE = re.compile(
-    r"(color\s*:\s*#fff(?:fff)?|display\s*:\s*none|visibility\s*:\s*hidden|opacity\s*:\s*0\b)",
+    r"((?<![-\w])color\s*:\s*#fff(?:fff)?\b|display\s*:\s*none|visibility\s*:\s*hidden|opacity\s*:\s*0(?:\.0+)?(?![.\d]))",
     re.IGNORECASE,
 )
 

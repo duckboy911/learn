@@ -404,11 +404,13 @@ if __name__ == "__main__":
    - 客户端根本**不向服务端发送绝对坐标**，只发送紧凑的玩家操作输入包（`InputCmd`: 按键掩码 `WASD/Jump`、视角 `Yaw/Pitch`、帧时间 `deltaTime`、序号 `seq`）；
    - 为了消除网络延迟带来的操作滞后感，客户端在本地先行跑一遍物理步进（**客户端预测 Client-Side Prediction**）；
    - 与此同时，服务端利用同一套物理参数与服务器侧地图碰撞网格独立演算权威坐标，并将结果回传客户端。如果发现本地坐标与服务端权威值偏差超限（例如本地被外部工具强行改大了 `pos.z`），服务端直接强制下发权威位置将角色拉回（即玩家常说的**“橡皮筋回拉 / Rubber-banding”**）。
-2. **服务端启发式位移与物理合法性审计（Movement Sanity Validation）**
-   - 对于部分为了降低服务器 CPU 压力而允许客户端上报关键帧坐标的弱权威架构，服务端必须在每次收到新坐标 $\mathbf{p}_{t}$ 时执行严格的物理边界校验：
-     - **水平位移上限校验**：$\sqrt{(x_t - x_{t-1})^2 + (y_t - y_{t-1})^2} \le v_{\text{horiz\_max}} \cdot \Delta t + \varepsilon$（其中 $\varepsilon$ 为容忍网络抖动的微小宽限值）；
-     - **垂直上升与滞空时间校验**：$\Delta z \le v_{\text{jump\_max}} \cdot \Delta t + \varepsilon$，且持续离地时间（Air-time）不得超过自由落体物理上限，彻底封杀冻结 `pos.z` 实现的“滞空飞天”；
-     - **射线碰撞检测（Raycast / Swept Capsule）**：在服务端从 $\mathbf{p}_{t-1}$ 向 $\mathbf{p}_{t}$ 发射碰撞射线，若连线穿过不可通行的墙壁或地形，直接判定非法穿墙并拒绝该次位移。
+2. **服务端启发式位移与运动学合法性审计（Movement Sanity Validation）**
+   - 对于部分为了降低服务器 CPU 压力而允许客户端上报关键帧坐标的弱权威架构，服务端必须在每次收到新坐标 $\mathbf{p}_{t}$ 时执行严格的运动学边界校验：
+     - **水平位移上限校验**：$\sqrt{(x_t - x_{t-1})^2 + (y_t - y_{t-1})^2} \le v_{\text{horiz\_max}} \cdot \Delta t + \varepsilon$（其中 $\varepsilon$ 为容忍网络抖动的微小宽限值），拦截加速与瞬间传送；
+     - **垂直上升与滞空时间校验**：$\Delta z \le v_{\text{jump\_max}} \cdot \Delta t + \varepsilon$，且持续离地时间（Air-time）不得超过自由落体物理上限，彻底封杀冻结 `pos.z` 实现的“滞空飞天”。
+3. **服务端几何碰撞与穿墙校验（Raycast / Swept Capsule Collision Audit）**
+   - 仅靠速率上限还不足以阻挡小步幅穿墙（Noclip）：服务端还需在服务器侧权威地图碰撞网格上，沿上一帧合法位置 $\mathbf{p}_{t-1}$ 到新坐标 $\mathbf{p}_{t}$ 发射碰撞射线或执行角色胶囊体扫掠检测（Swept Capsule）；
+   - 一旦位移路径穿透不可通行的墙体、楼板或空气墙，即使单帧位移长度完全符合最大速度限制，服务端也会直接判定为非法穿墙，拒绝本次位移并强制回滚到上一合法坐标。
 
 下面是一段简洁可复现的服务端位移校验原型（Python 3.12 实测验证）：
 
@@ -491,7 +493,7 @@ print(validate_movement((10.0, 5.0, 2.0), (10.2, 5.1, 8.0), dt=0.1))  # 垂直�
 1. 选择 `Value Type = Float`，执行 `Unknown Initial Value`；
 2. 站在平坦草地上按住 `W` 键往前跑了 5 秒，搜索 `Increased Value`；
 3. 继续按住 `W` 键再往前跑 5 秒，再次搜索 `Increased Value`；
-4. 接着原地原地站着不动，搜索 `Unchanged Value` —— 结果候选列表竟然变成了 **`0 results`**！
+4. 接着原地站着不动，搜索 `Unchanged Value` —— 结果候选列表竟然变成了 **`0 results`**！
 
 请指出导致这次扫描彻底归零的 **三种最常见原因**，并给出最稳妥的排查修正方案。
 

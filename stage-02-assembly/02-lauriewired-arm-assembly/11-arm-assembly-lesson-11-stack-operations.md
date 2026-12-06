@@ -295,6 +295,10 @@ add_six:
 > 3. 当函数执行到最后一条尾声指令 **`POP {R4, R5, FP, PC}`** 时，CPU 毫无防备地把攻击者塞进 `0x0000FFF4` 的恶意地址弹进了 **`PC`（程序计数器）**——控制流瞬间被完全劫持（这是 ARM Pwn、ROP 链构造以及 IoT 固件远程代码执行漏洞 RCE 的物理基石）！
 > 4. 同时，在 Ghidra 反编译窗口里，你也能明白为什么 Ghidra 能自动把 `[FP, #4]` 标成 `param_5`、把 `[FP, #-16]` 标成 `local_10`——反编译器内部做的正是我们刚才手工推演的栈指针追踪（Stack Depth Tracking）！
 
+### 3. ARM 栈操作与多参数传递常见坑点
+
+掌握了栈帧偏移与 `SP`/`FP` 寻址规律之后，在手写 ARM 汇编或排查真实二进制崩溃时，还需要重点避开以下 4 类最容易引发栈失衡或安全隐患的典型错误：
+
 > [!WARNING]
 > **常见坑点与避坑指南（ARM 栈操作与多参数传递的 4 大致命雷区）**
 >
@@ -318,7 +322,7 @@ add_six:
 打开 [CPULator ARMv7](https://cpulator.01xz.net/?sys=arm)（架构选择 `ARMv7`，系统选择 `ARMv7 Generic` 或 `ARMv7 DE1-SoC` 均可），将以下代码粘贴进编辑区，点击 **`Compile and Load (F5)`**：
 
 ```armasm
-@ 文件示例：add_six_stack_demo.s（适用于 CPULator ARMv7 / ARMv7 Linux）
+@ 文件示例：add_six_stack_demo.s（适用于 CPULator ARMv7 模拟器，裸机/教学演示）
 @ 等价 C 代码：
 @   int add_six(int a, int b, int c, int d, int e, int f) {
 @       return a + b + c + d + e + f;
@@ -333,7 +337,8 @@ add_six:
 
 @ ======================== 主程序 _start (调用者 Caller) ========================
 _start:
-    MOV SP, #0x10000        @ 显式初始化满递减栈顶为 0x00010000（8 字节对齐，方便在 Memory 窗口定点观察）
+    MOV SP, #0x10000        @ 仅用于 CPULator 裸机演示：显式初始化满递减栈顶为 0x00010000（8 字节对齐，方便在 Memory 窗口定点观察）
+                            @ 注意：若在真实 ARMv7 Linux / qemu-arm 用户态运行，应删除此行，直接复用内核初始化的高地址合法 SP
 
     @ --- 第 1 步：在栈上分配 8 字节空间，存入第 5 与第 6 个参数 ---
     SUB SP, SP, #8          @ 栈向低地址生长：SP 变为 0x0000FFF8（为 2 个 32 位参数分配 8 字节，保持 8 字节对齐）
@@ -499,7 +504,7 @@ Address      00 01 02 03  04 05 06 07  08 09 0A 0B  0C 0D 0E 0F
 .text
 
 _start:
-    MOV SP, #0x10000        @ 初始栈顶（8 字节对齐）
+    MOV SP, #0x10000        @ 仅 CPULator 裸机演示用（8 字节对齐）；真实 ARMv7 Linux / qemu-arm 运行时应删除此行
 
     @ 即使只有 1 个栈参数（4 字节），也必须按 8 字节分配以保持 AAPCS 8 字节栈对齐！
     SUB SP, SP, #8          @ SP = 0x0000FFF8（[SP, #0] 放第 5 参数，[SP, #4] 作 4 字节对齐填充）
@@ -542,7 +547,7 @@ weighted_sum:
 
 ```armasm
 _start:
-    MOV SP, #0x10000
+    MOV SP, #0x10000        @ 仅 CPULator 裸机演示用；真实 ARMv7 Linux / qemu-arm 运行时应删除此行
     MOV R5, #3              @ 循环计数：调用 3 次
 loop:
     SUB SP, SP, #8

@@ -42,7 +42,8 @@
 
 ```mermaid
 flowchart TD
-    S1["阶段 1：目标进程句柄申请 (OpenProcess)"] --> Gate1{"内核安全校验 (Access Token / MIC / PPL)"}
+    S0["前置环节：只读进程快照检索 PID (CreateToolhelp32Snapshot + Process32FirstW/NextW)"] --> S1["阶段 1：目标进程句柄申请 (OpenProcess)"]
+    S1 --> Gate1{"内核安全校验 (Access Token / MIC / PPL)"}
     Gate1 -- "权限不足或受 PPL 保护" --> Deny["内核拒绝并返回 ACCESS_DENIED"]
     Gate1 -- "校验通过并签发句柄" --> S2["阶段 2：分配数据缓冲页 (VirtualAllocEx / PAGE_READWRITE)"]
     S2 --> S3["阶段 3：写入完整 DLL 路径字符串 (WriteProcessMemory)"]
@@ -51,6 +52,15 @@ flowchart TD
     S5 --> S6["PE 映射、重定位、IAT 修复与 DllMain 回调"]
     S6 --> S7["线程退出与资源回收 (释放缓冲页并 CloseHandle)"]
 ```
+
+### 前置只读环节：按进程名枚举目标 PID（Toolhelp32 快照）
+
+原视频在进入 `OpenProcess` 之前，第一步先演示了如何通过纯只读的 **Toolhelp32 快照 API** 由进程文件名检索目标 PID（同样也是编写合法任务管理器与诊断工具的通用方法）：
+
+1. 调用 `CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0)` 获取当前系统所有活动进程的只读快照（该标志下第 2 参数会被忽略，传 `0` 即可）；需注意该函数失败返回 **`INVALID_HANDLE_VALUE`** 而非 `NULL`。
+2. 声明 `PROCESSENTRY32W pe{};` 并**务必在遍历前初始化 `pe.dwSize = sizeof(PROCESSENTRY32W)`**，否则 `Process32FirstW` 会直接失败。
+3. 通过 `Process32FirstW` / `Process32NextW` 逐项迭代，用不区分大小写的 `_wcsicmp(pe.szExeFile, targetName)` 比对可执行文件名（`szExeFile` 仅含文件名如 `notepad.exe`，不含完整路径），命中后读取 `pe.th32ProcessID`。
+4. 遍历结束后立即对快照句柄调用 `CloseHandle`（或交由 RAII 包装类托管），杜绝内核句柄泄漏。
 
 ### 四个核心 Win32 API 的内核契约解析
 
@@ -132,6 +142,7 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID reserved) {
     switch (reason) {
     case DLL_PROCESS_ATTACH:
         // 禁用 DLL_THREAD_ATTACH / DLL_THREAD_DETACH 回调，降低锁竞争与性能开销
+        // 注意：微软官方文档禁止在链接静态 CRT（/MT）的 DLL 中调用此 API，编译时必须使用动态 CRT（/MD）
         DisableThreadLibraryCalls(hModule);
         // 仅执行极轻量的原子计数更新
         g_attachCount.fetch_add(1);
@@ -152,6 +163,9 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID reserved) {
 // abi_and_mitigation_lab.cpp - 本地单进程 ABI 签名验证、RAII 句柄管理与缓解策略审计
 #define _WIN32_WINNT 0x0A00
 #include <windows.h>
+#include <io.h>
+#include <fcntl.h>
+#include <cstdio>
 #include <iostream>
 #include <iomanip>
 #include <string>
@@ -211,6 +225,10 @@ static void AuditCurrentProcessMitigations() {
 }
 
 int wmain() {
+    // 将标准输出/错误流切换为 UTF-16 模式，避免 MSVC 默认 "C" locale 下 std::wcout 输出中文触发 failbit 截断
+    _setmode(_fileno(stdout), _O_U16TEXT);
+    _setmode(_fileno(stderr), _O_U16TEXT);
+
     // 1. 将相对文件名规范化为绝对路径，避免 DLL 搜索路径歧义
     wchar_t fullPath[MAX_PATH]{};
     DWORD pathLen = GetFullPathNameW(L"safe_demo_dll.dll", MAX_PATH, fullPath, nullptr);
@@ -290,11 +308,11 @@ int wmain() {
 
 ### 编译与本地运行输出示例
 
-在 Windows 的 **x64 Native Tools Command Prompt for VS** 中编译并运行：
+在 Windows 的 **x64 Native Tools Command Prompt for VS** 中编译并运行（`/utf-8` 避免中文 Windows 代码页下的源码编码错误，DLL 必须添加 `/MD` 使用动态 CRT，因静态 CRT `/MT` 依赖线程通知管理每线程状态而禁止调用 `DisableThreadLibraryCalls`）：
 
 ```bat
-cl /EHsc /LD safe_demo_dll.cpp /Fe:safe_demo_dll.dll
-cl /EHsc abi_and_mitigation_lab.cpp /Fe:abi_and_mitigation_lab.exe
+cl /utf-8 /EHsc /MD /LD safe_demo_dll.cpp /Fe:safe_demo_dll.dll
+cl /utf-8 /EHsc abi_and_mitigation_lab.cpp /Fe:abi_and_mitigation_lab.exe
 abi_and_mitigation_lab.exe
 ```
 

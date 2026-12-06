@@ -413,6 +413,8 @@ struct Session 堆内存精确布局（总长 0x20 = 32 字节，低地址在左
 > [!TIP]
 > **逆向视角衔接**：在下一课使用 Ghidra 或 Binary Ninja 等反编译器时，未还原结构体之前，反编译窗口里往往会充斥着丑陋的 `*(int *)((long)param_1 + 4)` 和 `*(ulong *)((long)param_1 + 8)`。只要你用上述三步法在 Ghidra 的 **Data Type Manager** 里建出 `struct Session` 并把 `param_1` 的类型设为 `Session *`，整段伪代码会瞬间蜕变成赏心悦目的 `s->uid`、`s->token` 与 `s->name`！
 
+---
+
 > [!WARNING]
 > **常见坑点与避坑指南**：仔细看上面的 `-O2` 汇编——整个 `inspect_data` 函数竟然连 `push rbp; mov rbp, rsp` 都没有！开启优化（`-O2` 或 `-fomit-frame-pointer`）后，编译器常会彻底省略 `rbp` 帧指针，局部变量要么直接“住进”寄存器（如 `local_bias = 10` 直接变成立即数 `0xa` 蒸发掉了），要么改用 `[rsp + offset]` 寻址。千万不要以为“没有 `rbp` 就没有局部变量”。
 

@@ -6,7 +6,7 @@
 > | :--- | :--- |
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
 > | **所属课程** | [5.6.1 Guided Hacking — Game Hacking 100 入门主线](./README.md)（第 2 / 9 课） |
-> | **原视频 / 课程直达** | [YouTube: Install Cheat Engine - Avoid Viruses and Adware! | GH101](https://www.youtube.com/watch?v=bj7kmxyCPp8&list=PLt9cUwGw6CYHfDY-vj1AFxfWCd5r9bPd4&index=2) |
+> | **原视频 / 课程直达** | [YouTube: Install Cheat Engine - Avoid Viruses and Adware! \| GH101](https://www.youtube.com/watch?v=bj7kmxyCPp8&list=PLt9cUwGw6CYHfDY-vj1AFxfWCd5r9bPd4&index=2) |
 > | **时长 / 章节范围** | 4:30（GH101：安全获取与安装 Cheat Engine、Windows 安全拦截排错、管理员权限与全局热键配置） |
 > | **前置知识** | Windows 基础操作与 UAC 权限弹窗概念、文件哈希校验基础（SHA-256）、理解病毒木马与潜在不受欢迎程序（PUP）的区别 |
 > | **资料溯源与严谨度标注** | 基于本集原视频元数据与对应核心逆向技术原理编写，原样本逐帧细节与偏移请对照原视频；本课中的供应链校验脚本与 Speedhack 墙钟审计模型均在本地环境运行验证，Windows 权限 API 演示基于公开 Win32 官方文档编写 |
@@ -189,7 +189,7 @@ SHA-256    : eef52d1656582cb18a4f2deba3aed5256f754e45998dc718845b013bccb44186
 |        |                                                          |
 |        |  调用 OpenProcess(PROCESS_VM_READ | PROCESS_VM_WRITE)     |
 |        v                                                          |
-|  Windows 内核对象管理器 (ObReferenceObjectByHandle / SeAccessCheck)|
+|  Windows 内核对象管理器 (ObOpenObjectByPointer / SeAccessCheck)   |
 |        |-- 若目标进程为 High IL（管理员启动的靶标/调试器）         |
 |        |--> 拒绝访问！返回 NULL，GetLastError() == 5 (ACCESS_DENIED)|
 +-------------------------------------------------------------------+
@@ -372,7 +372,7 @@ if __name__ == "__main__":
 
 > [!TIP]
 > **逆向视角衔接：进程挂起与时间控制在通用逆向中的妙用**
-> 即使你将来研究的是恶意软件脱壳或桌面软件协议分析，“挂起目标进程”与“控制时间 API”同样是高频技巧：恶意软件常使用 `Sleep(600000)` 或 `GetTickCount64` 差值检测沙箱超时，沙箱分析平台（如 Cuckoo / CAPA / CAPE）正是通过加速时间 API 跳过休眠等待，其底层 Hook 思路与 Speedhack 如出一辙！
+> 即使你将来研究的是恶意软件脱壳或桌面软件协议分析，“挂起目标进程”与“控制时间 API”同样是高频技巧：恶意软件常使用 `Sleep(600000)` 或 `GetTickCount64` 差值检测沙箱超时，沙箱分析平台（如 Cuckoo / CAPE / ANY.RUN）正是通过加速时间 API 跳过休眠等待，其底层 Hook 思路与 Speedhack 如出一辙！
 
 ---
 

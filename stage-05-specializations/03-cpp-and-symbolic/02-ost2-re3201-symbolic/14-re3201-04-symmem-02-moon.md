@@ -241,7 +241,7 @@ moon_vault_lab: ELF 64-bit LSB pie executable, x86-64, dynamically linked, not s
 |    RIP = 0x004011E9   (BASE + 0x11E9: verify_moon_token 入口)                    |
 |    RDI = 0x01000000   ---> 指向 8 字节符号载荷缓冲区 PAYLOAD_ADDR                 |
 |    RSI = 0x01001000   ---> 指向 16 字节模拟结构体 CTX_ADDR                        |
-|    RSP = 0x7fffffffffeff00 (angr 默认安全栈顶，供函数保存 RBP 与局部变量)          |
+|    RSP = 0x00007fffffff0000 (angr 默认安全栈顶，供函数保存 RBP 与局部变量)         |
 |                                                                                 |
 |  [模拟虚拟内存区 1：PAYLOAD_ADDR = 0x01000000]  (原始字节流：默认大端序写入)       |
 |    +0x00 .. +0x07 : payload_sym = claripy.BVS("moon_payload", 64)               |
@@ -418,14 +418,22 @@ Moon Vault Token (format MOON-XXXXXXXX): [-] Invalid token format.
 | 求出的解包含 `\x00` 或不可见乱码，真机运行失败 | **欠约束（Under-constrained）**：定点切入跳过了上游的字符集/格式检查 | 调用 `found_state.solver.eval_upto(sym, 5, cast_to=bytes)` 检查是否存在多个等价解 | 用 `sym.chop(8)` 对每字节施加 `0x20..0x7E` 或具体字符集约束，必要时结合已知前缀/后缀固定部分字节 |
 | `FIND_ADDR` 永远对不上实际执行流 | 目标为 PIE 二进制，脚本直接填了 `objdump` 的相对偏移（如 `0x1305`），而 `angr` 默认加载在 `0x400000` | 打印 `hex(proj.loader.main_object.mapped_base)` 与 `hex(state.addr)` 核对基址 | 始终在 `angr.Project(..., main_opts={"base_addr": 0x400000})` 中显式固定基址，所有地址统一用 `BASE + rva` 表示 |
 
-当 `simgr.explore()` 出现无响应或瞬间结束时，最有效的现场诊断手法是将一步 `explore()` 临时替换为可视化单步探针循环：
+当 `simgr.explore()` 出现无响应或瞬间结束时，最有效的现场诊断手法是先通过 `simgr.use_technique(...)` 显式挂载 `Explorer`（否则在 `angr 9.x` 中直接访问尚未创建的 `simgr.found` / `simgr.avoid` 桶会抛出 `AttributeError`，且纯 `simgr.step()` 不会自动分拣目标与规避地址），再将一步 `explore()` 临时替换为可视化单步探针循环：
 
 ```python
-# 可视化单步诊断探针：实时观察每个步进周期内活跃状态所在的指令地址
+# 可视化单步诊断探针：先挂载 Explorer 自动创建并维护 found/avoid 桶，再单步观察活跃 PC
+simgr.use_technique(
+    angr.exploration_techniques.Explorer(find=FIND_ADDR, avoid=AVOID_ADDRS)
+)
+step_idx = 0
 while simgr.active and len(simgr.found) == 0:
     pcs = [hex(s.addr) for s in simgr.active[:5]]
-    print(f"[step] active={len(simgr.active)} avoid={len(simgr.avoid)} PCs={pcs}")
+    print(f"[step {step_idx}] active={len(simgr.active)} avoid={len(simgr.avoid)} PCs={pcs}")
     simgr.step()
+    step_idx += 1
+
+avoid_pcs = [hex(s.addr) for s in simgr.avoid[:5]]
+print(f"[done] found={len(simgr.found)} avoid={len(simgr.avoid)} avoid_PCs={avoid_pcs}")
 ```
 
 > [!TIP]

@@ -325,7 +325,7 @@ objdump -d -M intel --no-show-raw-insn pass1_ms | sed -n '/<func_win>:/,/^$/p; /
 
 1. **MSVC x64 默认省略 `RBP` 帧指针，直接以 `RSP` 正向寻址**：
    - 上面 GCC `ms_abi` 因为执行了 `push rbp; mov rbp, rsp`，所以返回地址在 `[rbp+0x08]`，Shadow Space 第 1 槽在 `[rbp+0x10]`。
-   - 而在原课 MSVC `/Od` 下，`func` 往往**不执行 `push rbp`**！刚进函数时栈顶 `[rsp+0x00]` 就是返回地址，紧贴着返回地址上方的 **`[rsp+0x08]`** 就是 Shadow Space 第 1 槽！因此你在 MSVC 反汇编的第一条指令常常直接看到：
+   - 而在原课 MSVC `/Od` 下，`func` 往往**不执行 `push rbp`**！刚进函数时栈顶 `[rsp+0x00]` 就是返回地址，紧贴着返回地址上方的 **`[rsp+0x08]`** 就是 Shadow Space 第 1 槽（被调函数竟然越过返回地址向正偏移回写参数——**预告第 26 课 Mystery Listery 2！**）。因此你在 MSVC 反汇编的第一条指令常常直接看到：
      ```asm
      ; Windows Visual Studio MSVC x64 (/Od) 典型无帧指针形态示意
      func:
@@ -338,7 +338,7 @@ objdump -d -M intel --no-show-raw-insn pass1_ms | sed -n '/<func_win>:/,/^$/p; /
          add    rsp, 0x18                   ; 回收局部栈帧
          ret
      ```
-2. **神秘的 `sub rsp, 0x28`（40 字节）现象（预告第 26 课 Mystery Listery 2！）**：
+2. **神秘的 `sub rsp, 0x28`（40 字节）现象（预告第 30 课 Mystery Listery 1！）**：
    - 在 MSVC 编译的 `main` 中，哪怕 `main` 没有任何局部变量、只调用一个单参数函数 `func(0x1111)`，开头也几乎总是出现 **`sub rsp, 0x28`** 而不是 `sub rsp, 0x20`！
    - 原因很简单：进入 `main` 时 `call main` 已经压入了 8 字节返回地址，导致 `RSP` 是 `16k + 8`（未对齐）；因为 MSVC 没有执行 `push rbp`（否则 `push rbp` 会再减 8 凑成对齐），所以它必须在 32 字节（`0x20`）Shadow Space 的基础上再多减 **8 字节对齐填充**，合计 `0x20 + 0x08 = 0x28`（40 字节），从而保证 `call func` 时 `RSP` 恰好落在 16 字节边界上！
 
@@ -403,7 +403,7 @@ rip    0x555555555135    rsp    0x7fffffffced8    rbp    0x7fffffffcef0
 rdi    0x1111            eflags 0x216 [ PF AF IF ]
 
 # 步骤 E：执行完 add eax, 0x2222 并写入 [rbp-0x4] 之后，查看 func 栈帧内存！
-rip    0x555555555140    rax    0x3333            eflags 0x206 [ PF IF ]
+rip    0x555555555143    rax    0x3333            eflags 0x206 [ PF IF ]
 (gdb) x/6wx $rbp-0x14
 0x7fffffffcedc:  0x00001111  0x00000000  0x00000000  0x00000000
 0x7fffffffceec:  0x00003333  0xffffcf10

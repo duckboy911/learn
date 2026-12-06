@@ -158,7 +158,8 @@ typedef struct {
 重点留意 `e_ident[16]` 的前 7 个关键字节：
 - `e_ident[0..3]`：`0x7F, 'E', 'L', 'F'`（魔数）；
 - `e_ident[4]`（`EI_CLASS`）：`1` 表示 32 位（`ELF32`），`2` 表示 64 位（`ELF64`）；
-- `e_ident[5]`（`EI_DATA`）：`1` 表示小端序（`ELFDATA2LSB`，x86/x64 常见），`2` 表示大端序（`ELFDATA2MSB`，常见于部分网络设备 MIPS/PowerPC 固件）。
+- `e_ident[5]`（`EI_DATA`）：`1` 表示小端序（`ELFDATA2LSB`，x86/x64 常见），`2` 表示大端序（`ELFDATA2MSB`，常见于部分网络设备 MIPS/PowerPC 固件）；
+- `e_ident[6]`（`EI_VERSION`）：固定为 `1`（`EV_CURRENT`），表示当前 ELF 头部版本。
 
 ### 3.2 Program Header Table（`Elf64_Phdr`，每项 56 字节）
 
@@ -537,6 +538,7 @@ if __name__ == "__main__":
 尝试在本地运行本文的 `elf_demo.c` 和 `mini_elf_parser.py`，并完成一个小改造：
 1. 分别使用默认参数 `gcc elf_demo.c -o demo_pie` 与禁用 PIE 参数 `gcc -no-pie elf_demo.c -o demo_nopie` 编译，运行 `mini_elf_parser.py` 对比两者的 `e_type` 与 `e_entry` 差异；
 2. 思考：如何进一步扩展 `mini_elf_parser.py`，让它不仅能检测到 `PT_GNU_RELRO`（Partial RELRO），还能区分程序是否开启了更严格的 **Full RELRO**？（提示：查阅 `PT_DYNAMIC` 指向的 `Elf64_Dyn` 数组中的 `DT_BIND_NOW` 或 `DT_FLAGS_1` 中的 `DF_1_NOW`）。
+3. 思考：如何继续扩展 `mini_elf_parser.py` 来自动检测二进制是否启用了 **Stack Canary**？请说明基于节头表（`.dynsym`/`.dynstr`）与无节头表场景（`PT_DYNAMIC`）的检测思路，并说明为什么用默认参数编译本文的 `elf_demo.c` 时可能检测不到它。
 
 <details><summary>点击查看参考答案与解析</summary>
 
@@ -547,6 +549,10 @@ if __name__ == "__main__":
    - 在遍历 `Program Headers` 找到 `PT_DYNAMIC` 段后，记录其 `p_offset` 和 `p_filesz`；
    - 按 16 字节一组（`struct.unpack_from("<qQ", data, off)`，对应 `d_tag` 和 `d_val`）遍历 `Elf64_Dyn` 动态条目表，直到遇到 `d_tag == 0`（`DT_NULL`）；
    - 如果同时满足存在 `PT_GNU_RELRO` **且**在动态表中找到了 `d_tag == 24`（`DT_BIND_NOW`）、或 `d_tag == 30`（`DT_FLAGS`）且 `(d_val & 0x8)`（`DF_BIND_NOW`）、或 `d_tag == 0x6ffffffb`（`DT_FLAGS_1`）且 `(d_val & 0x1)`（`DF_1_NOW`），即可判定为 **Full RELRO**；否则仅为 **Partial RELRO**！
+3. **检测 Stack Canary 的实现思路与编译触发条件**：
+   - **常规路径（有节头表时解析 `.dynsym` 与 `.dynstr`）**：在节头表中查找 `sh_type == 11`（`SHT_DYNSYM`，即 `.dynsym`），根据其 `sh_link` 下标定位关联的动态字符串表 `.dynstr`；随后按每项 24 字节（`Elf64_Sym`，格式 `"<IBBHQQ"`，首字段为 `st_name`）遍历 `.dynsym` 全部条目，用 `read_cstr(dynstr, st_name)` 还原符号名，若匹配到 `__stack_chk_fail`（或部分平台上的 `__stack_chk_guard`），即判定启用了 **Stack Canary**。
+   - **无节头表兜底路径（解析 `PT_DYNAMIC`）**：当节头表被抹除时，可从 `PT_DYNAMIC` 表中读取 `d_tag == 6`（`DT_SYMTAB`）和 `d_tag == 5`（`DT_STRTAB`）对应的虚拟地址，借助 `PT_LOAD` 段的 `FileOffset = p_offset + (VAddr - p_vaddr)` 换算回文件偏移后继续检索 `__stack_chk_fail` 符号。
+   - **实测注意事项**：GCC 默认的 `-fstack-protector-strong` 仅在函数内存在局部数组/取地址等高风险栈变量时才插入 Canary，而本文 `elf_demo.c` 的数组均定义在全局区，因此默认编译可能不会引用 `__stack_chk_fail`；验证扩展脚本时可使用 `gcc -fstack-protector-all elf_demo.c -o demo_canary` 强制全函数插桩进行对比测试。
 
 </details>
 

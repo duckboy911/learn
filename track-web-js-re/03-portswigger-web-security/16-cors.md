@@ -253,23 +253,28 @@ STRICT_TRUSTED_ORIGINS = frozenset({
 
 
 def normalize_origin(raw_origin: str) -> Optional[str]:
-    """严格规范化 Origin：仅接受合法的 https://host[:port]，拒绝 null 及多余成分"""
+    """严格规范化 Origin：仅接受合法的 https://host[:port]，拒绝 null、畸形端口及多余成分"""
     if not raw_origin or raw_origin.lower() == "null":
         return None
-    parsed = urlparse(raw_origin)
+    try:
+        parsed = urlparse(raw_origin)
+        port = parsed.port
+    except ValueError:
+        # 捕获畸形端口（如 :abc、:99999）或非法主机格式引发的 ValueError，避免服务端 500 崩溃
+        return None
     # 强制使用 HTTPS，避免明文 HTTP 削弱 TLS 边界
     if parsed.scheme != "https":
         return None
-    # Origin 头不应包含用户信息、路径、查询参数或片段
+    # 标准 HTTP Origin 头（RFC 6454 / Fetch 规范）不应包含用户信息、路径、参数、查询串或片段
     if not parsed.hostname or parsed.username or parsed.password:
         return None
-    if parsed.path not in ("", "/") or parsed.query or parsed.fragment:
+    if parsed.path or parsed.params or parsed.query or parsed.fragment:
         return None
 
     host = parsed.hostname.lower()
-    # 规范化默认端口 443，保留非标准端口以完成精确匹配
-    if parsed.port and parsed.port != 443:
-        return f"{parsed.scheme}://{host}:{parsed.port}"
+    # 规范化默认端口 443，保留非标准端口（含 :0）以完成精确匹配
+    if port is not None and port != 443:
+        return f"{parsed.scheme}://{host}:{port}"
     return f"{parsed.scheme}://{host}"
 
 
@@ -295,6 +300,8 @@ if __name__ == "__main__":
         ("后缀匹配边界失误", "https://not-trusted.example"),
         ("明文 HTTP 协议降级", "http://trusted.example"),
         ("沙箱/重定向 null 源", "null"),
+        ("含尾斜杠非法 Origin", "https://trusted.example/"),
+        ("畸形端口输入", "https://trusted.example:99999"),
         ("未授权第三方源", "https://untrusted.invalid"),
     ]
 
@@ -326,6 +333,10 @@ python3 cors_policy_demo.py
   -> 脆弱策略 ACAO: http://trusted.example | 加固策略 ACAO: <拒绝>
 [沙箱/重定向 null 源] Origin=null
   -> 脆弱策略 ACAO: null | 加固策略 ACAO: <拒绝>
+[含尾斜杠非法 Origin] Origin=https://trusted.example/
+  -> 脆弱策略 ACAO: https://trusted.example/ | 加固策略 ACAO: <拒绝>
+[畸形端口输入] Origin=https://trusted.example:99999
+  -> 脆弱策略 ACAO: https://trusted.example:99999 | 加固策略 ACAO: <拒绝>
 [未授权第三方源] Origin=https://untrusted.invalid
   -> 脆弱策略 ACAO: <拒绝> | 加固策略 ACAO: <拒绝>
 ```
@@ -395,13 +406,28 @@ ALLOWED_ORIGINS = frozenset({
 })
 
 def is_allowed_origin_safe(origin: str) -> bool:
-    parsed = urlparse(origin)
+    try:
+        parsed = urlparse(origin)
+        port = parsed.port
+    except ValueError:
+        return False
     if parsed.scheme != "https" or not parsed.hostname:
         return False
-    if parsed.username or parsed.password or parsed.path not in ("", "/") or parsed.query or parsed.fragment:
+    if (
+        parsed.username
+        or parsed.password
+        or parsed.path
+        or parsed.params
+        or parsed.query
+        or parsed.fragment
+    ):
         return False
     host = parsed.hostname.lower()
-    normalized = f"https://{host}:{parsed.port}" if (parsed.port and parsed.port != 443) else f"https://{host}"
+    normalized = (
+        f"https://{host}:{port}"
+        if (port is not None and port != 443)
+        else f"https://{host}"
+    )
     return normalized in ALLOWED_ORIGINS
 ```
 
@@ -428,7 +454,7 @@ def is_allowed_origin_safe(origin: str) -> bool:
 
 ### 练习 3：扩展本地 CORS 中间件支持受控预检响应
 
-基于第四节的 `cors_policy_demo.py`，尝试编写一个 `cors_preflight_headers(origin, request_method, request_headers)` 函数，在满足以下全部条件时返回合规的预检响应头，否则仅返回 `{"Vary": "Origin"}`：
+基于第四节的 `cors_policy_demo.py`，尝试编写一个 `cors_preflight_headers(origin, request_method, request_headers)` 函数，在满足以下全部条件时返回合规的预检响应头，否则仅返回不含 `Access-Control-*` 授权头的 `Vary` 响应头（建议包含 `Origin`、`Access-Control-Request-Method`、`Access-Control-Request-Headers`）：
 - `origin` 必须通过 `normalize_origin` 并命中 `STRICT_TRUSTED_ORIGINS`；
 - 请求方法必须位于白名单 `{"GET", "POST", "PUT"}` 中；
 - 逗号分隔的请求头（忽略大小写和前后空格）必须全部位于白名单 `{"content-type", "x-csrf-token", "authorization"}` 中；

@@ -28,7 +28,7 @@
 | **`SetWindowsHookEx`** | 安装消息钩子 API | `user32.dll` 导出接口，向指定线程或全局桌面的钩子链登记回调函数 |
 | **Hook Chain** | 钩子链 | `win32k.sys` 维护的回调链表，按后进先出（LIFO）顺序分发窗口消息 |
 | **`HOOKPROC`** | 钩子回调签名 | `LRESULT CALLBACK HookProc(int nCode, WPARAM wParam, LPARAM lParam)` 入口约定 |
-| **`CallNextHookEx`** | 传递至下一钩子 | 回调处理完毕后将消息交由下游节点的接口；漏调会截断消息链 |
+| **`CallNextHookEx`** | 传递至下一钩子 | 回调处理完毕后将钩子通知交由链中下一 `HOOKPROC` 的接口；漏调会截断下游钩子链 |
 | **`UnhookWindowsHookEx`** | 卸载消息钩子 | 从钩子链注销指定钩子句柄的清理接口，避免钩子长期残留 |
 | **`win32k.sys`** | 内核图形子系统 | 管理窗口对象、消息分发与钩子链的内核组件，`user32.dll` 系统调用落点 |
 | **`KiUserCallbackDispatcher`** | 用户态内核回调分发器 | `ntdll.dll` 内部入口，内核向目标 GUI 线程投递回调时借此切回用户态 |
@@ -49,7 +49,8 @@ flowchart TD
     GUI["目标 GUI 线程（Ring 3）"] -->|"调用 GetMessage 或 PeekMessage"| W32K
     W32K -->|"命中挂钩事件，触发用户态回调"| CB["ntdll.dll!KiUserCallbackDispatcher"]
     CB -->|"按需将指定 DLL 映射入目标进程"| PROC["执行 DLL 导出的 HOOKPROC 回调"]
-    PROC -->|"调用 CallNextHookEx"| NEXT["传递至下一钩子节点与目标 WndProc"]
+    PROC -->|"调用 CallNextHookEx"| NEXT["传递至钩子链中的下一 HOOKPROC"]
+    NEXT -->|"返回至 GetMessage 或 win32k"| LOOP["应用消息循环经 DispatchMessage 派发至 WndProc"]
 ```
 
 从调用链可提炼出四个关键底层机制：
@@ -73,7 +74,7 @@ flowchart TD
 | 钩子类型 | 触发时机 | 跨进程时是否向目标加载 DLL | 合法工程用途 | 安全分析关注点 |
 | :--- | :--- | :--- | :--- | :--- |
 | **`WH_GETMESSAGE`** | 线程调用 `GetMessage`/`PeekMessage` 取出消息时 | 是（需独立 DLL） | 界面辅助、快捷键扩展 | 常被用于将非预期 DLL 引入指定 GUI 进程 |
-| **`WH_CALLWNDPROC`** | 系统向目标窗口过程 `WndProc` 发送消息前 | 是（需独立 DLL） | 窗口布局调试、UI 框架监听 | 观察窗口状态变化与拦截特定控制消息 |
+| **`WH_CALLWNDPROC`** | 系统向目标窗口过程 `WndProc` 发送消息前 | 是（需独立 DLL） | 窗口布局调试、UI 框架监听 | 观察窗口状态变化与在 `WndProc` 执行前监控特定控制消息（注：`WH_CALLWNDPROC` 仅可观测，不能修改或阻断消息） |
 | **`WH_CBT`** | 窗口创建、激活、移动、销毁等生命周期事件前 | 是（需独立 DLL） | 窗口管理器、自动化测试工具 | 全局挂载时会波及同会话大量图形进程 |
 | **`WH_KEYBOARD_LL`** | 底层键盘输入事件进入线程输入队列之前 | 否（在安装者自身消息循环执行） | 全局热键、无障碍辅助输入 | 高风险输入监听切面，常涉及键盘记录风险审计 |
 
@@ -82,20 +83,35 @@ flowchart TD
 在内核图形子系统内部，同一类钩子以链表形式串联，**新安装的钩子插入链首（LIFO，后进先出）**。每次目标 GUI 线程拉取消息时，系统按如下顺序逐级派发：
 
 ```text
-目标 GUI 线程调用 GetMessage() -> 陷入 win32k.sys 钩子链头部:
+目标 GUI 线程调用 GetMessage() -> 陷入 win32k.sys 的 WH_GETMESSAGE 钩子链头部:
 
   +-------------------------+       CallNextHookEx()       +-------------------------+
   | Hook Node #2 (最新安装) | ---------------------------> | Hook Node #1 (较早安装) |
   | 模块: plugin_b.dll      |                              | 模块: local_ime.dll     |
   +-------------------------+                              +-------------------------+
                                                                         |
-                                                                CallNextHookEx()
+                                                                返回至 win32k.sys
+                                                                / GetMessage()
+                                                                        v
+                                                           +-------------------------+
+                                                           | 应用消息循环            |
+                                                           | 调用 DispatchMessage()  |
+                                                           +-------------------------+
+                                                                        |
                                                                         v
                                                            +-------------------------+
                                                            | 目标窗口过程 WndProc    |
                                                            | (正常处理 WM_* 消息)    |
                                                            +-------------------------+
-  注：若任一节点未调用 CallNextHookEx()，消息链将在此处截断，下游钩子与 WndProc 均无法收到该消息。
+
+  关键机制辨析（按 Microsoft Win32 官方文档）：
+  1. CallNextHookEx() 仅负责将钩子通知传递给链中的下一个 HOOKPROC，并不负责把消息派发给 WndProc；
+     若某节点漏调 CallNextHookEx()，被截断的是下游钩子链（后续 HookNode 收不到通知）。
+  2. 目标窗口 WndProc 是否仍会收到消息，取决于具体钩子类型：
+     - WH_GETMESSAGE / WH_CALLWNDPROC：漏调 CallNextHookEx() 不会阻断消息抵达 WndProc；
+       其中 WH_GETMESSAGE 若要丢弃消息，需将 MSG.message 改写为 WM_NULL（而 WH_CALLWNDPROC 仅可观测）。
+     - WH_KEYBOARD / WH_KEYBOARD_LL / WH_MOUSE / WH_CBT：阻断事件送达目标窗口依赖回调返回非零 LRESULT，
+       而非单纯省略 CallNextHookEx()。
 ```
 
 ### 2.3 动手复现：本地 C++17 模拟 `win32k` 钩子链、UIPI 边界与消息派发
@@ -126,12 +142,14 @@ const char* integrity_name(IntegrityLevel lvl) {
 }
 
 // 模拟 Win32 窗口消息结构（简化版 MSG）
+constexpr uint32_t kWmNull = 0x0000;
+
 struct WindowMessage {
     uint32_t msg_id;
     std::string description;
 };
 
-// 模拟挂载在 win32k 钩子链上的单个钩子节点（对应 HOOK 对象）
+// 模拟挂载在 win32k WH_GETMESSAGE 钩子链上的单个钩子节点（对应 HOOK 对象）
 struct HookNode {
     uint32_t hook_id;
     uint32_t installer_pid;
@@ -141,7 +159,7 @@ struct HookNode {
     std::function<bool(WindowMessage&)> callback; // 返回 true 表示继续调用 CallNextHookEx
 };
 
-// 模拟 Win32k 图形子系统的消息钩子管理器
+// 模拟 Win32k 图形子系统的 WH_GETMESSAGE 消息钩子管理器
 class Win32kHookSubsystem {
 public:
     Win32kHookSubsystem(uint32_t target_pid, IntegrityLevel target_il)
@@ -177,9 +195,9 @@ public:
         return next_id_++;
     }
 
-    // 模拟目标 GUI 线程调用 GetMessage/PeekMessage 时由 KiUserCallbackDispatcher 触发链式派发
+    // 模拟目标 GUI 线程调用 GetMessage/PeekMessage 时由 KiUserCallbackDispatcher 触发 WH_GETMESSAGE 链式派发
     void dispatch_message(WindowMessage& msg) {
-        std::printf("\n[消息派发] 目标线程(PID=%u) 拉取消息 0x%04X (%s)\n",
+        std::printf("\n[消息派发] 目标线程(PID=%u) 调用 GetMessage 拉取消息 0x%04X (%s)\n",
                     target_pid_, msg.msg_id, msg.description.c_str());
 
         for (const auto& node : hook_chain_) {
@@ -187,12 +205,20 @@ public:
                         node.hook_id, node.module_name.c_str());
             bool call_next = node.callback(msg);
             if (!call_next) {
-                std::printf("  [链中断警告] HookID=%u 未调用 CallNextHookEx，后续钩子与目标窗口未收到消息！\n",
+                // WH_GETMESSAGE 规范：漏调 CallNextHookEx 仅截断下游钩子链，不阻断 GetMessage 返回消息给消息循环
+                std::printf("  [钩子链中断警告] HookID=%u 未调用 CallNextHookEx，下游钩子节点将无法收到通知！\n",
                             node.hook_id);
-                return;
+                break;
             }
         }
-        std::printf("  -> 消息抵达目标窗口过程 WndProc，正常处理完毕。\n");
+
+        // 钩子链执行完毕后返回 GetMessage，再由应用消息循环调用 DispatchMessage 交给 WndProc
+        if (msg.msg_id == kWmNull) {
+            std::printf("  -> 消息已被改写为 WM_NULL (0x0000)，目标窗口过程 WndProc 忽略此消息。\n");
+        } else {
+            std::printf("  -> GetMessage 返回消息 0x%04X 至应用消息循环，经 DispatchMessage 抵达目标窗口过程 WndProc。\n",
+                        msg.msg_id);
+        }
     }
 
     // 模拟 UnhookWindowsHookEx 卸载钩子
@@ -270,20 +296,20 @@ g++ -std=c++17 -O2 -Wall -Wextra /tmp/win_hook_chain_lab.cpp -o /tmp/win_hook_ch
   [安全审计告警] 跨进程非签名 DLL 挂钩企图: PID 9050 -> PID 4200 | 模块=unsigned_demo_hook.dll
 
 === 步骤 2：目标线程拉取消息，观察 LIFO 链式触发顺序 ===
-[消息派发] 目标线程(PID=4200) 拉取消息 0x0102 (WM_CHAR (演示按键消息))
+[消息派发] 目标线程(PID=4200) 调用 GetMessage 拉取消息 0x0102 (WM_CHAR (演示按键消息))
   -> 经由 KiUserCallbackDispatcher 调用 HookID=1002 [unsigned_demo_hook.dll]
      [unsigned_demo_hook.dll] 优先收到消息 0x0102，调用 CallNextHookEx 继续传递
   -> 经由 KiUserCallbackDispatcher 调用 HookID=1001 [local_ime_helper.dll]
      [local_ime_helper.dll] 观测到消息 0x0102，调用 CallNextHookEx 放行
-  -> 消息抵达目标窗口过程 WndProc，正常处理完毕。
+  -> GetMessage 返回消息 0x0102 至应用消息循环，经 DispatchMessage 抵达目标窗口过程 WndProc。
 
 === 步骤 3：卸载异常钩子后再次派发消息 ===
 [win32k 卸载] 已移除 HookID=1002 [unsigned_demo_hook.dll]
 
-[消息派发] 目标线程(PID=4200) 拉取消息 0x000F (WM_PAINT (演示重绘消息))
+[消息派发] 目标线程(PID=4200) 调用 GetMessage 拉取消息 0x000F (WM_PAINT (演示重绘消息))
   -> 经由 KiUserCallbackDispatcher 调用 HookID=1001 [local_ime_helper.dll]
      [local_ime_helper.dll] 观测到消息 0x000F，调用 CallNextHookEx 放行
-  -> 消息抵达目标窗口过程 WndProc，正常处理完毕。
+  -> GetMessage 返回消息 0x000F 至应用消息循环，经 DispatchMessage 抵达目标窗口过程 WndProc。
 
 [win32k 卸载] 已移除 HookID=1001 [local_ime_helper.dll]
 ```
@@ -482,7 +508,7 @@ if __name__ == "__main__":
 
 > [!WARNING]
 > **工程坑点与安全合规边界**：
-> 1. **切勿在钩子回调中执行耗时操作或漏调 `CallNextHookEx`**：全局或窗口消息钩子位于图形界面的高频事件路径上，耗时 I/O 会导致整个桌面明显卡顿；若漏调 `CallNextHookEx`，还会直接破坏输入法或其他合法组件的正常消息流。
+> 1. **切勿在钩子回调中执行耗时操作或漏调 `CallNextHookEx`**：全局或窗口消息钩子位于图形界面的高频事件路径上，耗时 I/O 会导致整个桌面明显卡顿；若漏调 `CallNextHookEx`，则会直接截断下游钩子链，令输入法或其他合法钩子组件无法收到正常通知。
 > 2. **卸载后 DLL 并非瞬时从宿主进程消失**：调用 `UnhookWindowsHookEx` 只会立刻解除钩子链登记，但已映射进其他 GUI 进程的 DLL 通常需要等目标线程下一次收到窗口消息时才会被操作系统递减引用计数并释放，开发合法插件时必须妥善处理清理时机。
 > 3. **严守安全合规红线**：消息钩子机制仅限用于自有测试程序、无障碍辅助功能与授权安全审计研究，严禁用于编写键盘记录器、凭据窃取组件或对第三方软件与联机游戏进行未授权挂钩。
 
@@ -510,19 +536,20 @@ if __name__ == "__main__":
 
 </details>
 
-### 练习 3：扩展 `win_hook_chain_lab.cpp` 验证回调截断现象
+### 练习 3：扩展 `win_hook_chain_lab.cpp` 验证钩子链截断与消息派发边界
 
-尝试在本地复制本课的 `win_hook_chain_lab.cpp`，将场景 C（`unsigned_demo_hook.dll`）的 Lambda 回调返回值改为 `false`（模拟未调用 `CallNextHookEx`），重新编译运行并观察 `local_ime_helper.dll` 与 `WndProc` 的输出变化。
+尝试在本地复制本课的 `win_hook_chain_lab.cpp`，将场景 C（`unsigned_demo_hook.dll`）的 Lambda 回调返回值改为 `false`（模拟在 `WH_GETMESSAGE` 回调中未调用 `CallNextHookEx`），重新编译运行并观察 `local_ime_helper.dll` 与 `WndProc` 的输出变化；若希望在 `WH_GETMESSAGE` 中真正令目标窗口忽略 `WM_CHAR`，还应如何处理？
 
 <details><summary>点击查看参考答案与解析</summary>
 
-将场景 C 回调末尾的 `return true;` 改为 `return false;` 并重新编译运行后，在步骤 2 派发 `WM_CHAR` 时，`Win32kHookSubsystem::dispatch_message` 会在执行完 `HookID=1002` 后立即打印：
+将场景 C 回调末尾的 `return true;` 改为 `return false;` 并重新编译运行后，在步骤 2 派发 `WM_CHAR` 时，`Win32kHookSubsystem::dispatch_message` 会在执行完 `HookID=1002` 后打印警告并提前 `break` 跳出钩子链循环，但随后 `GetMessage` 仍会将消息正常返回给应用消息循环：
 
 ```text
-  [链中断警告] HookID=1002 未调用 CallNextHookEx，后续钩子与目标窗口未收到消息！
+  [钩子链中断警告] HookID=1002 未调用 CallNextHookEx，下游钩子节点将无法收到通知！
+  -> GetMessage 返回消息 0x0102 至应用消息循环，经 DispatchMessage 抵达目标窗口过程 WndProc。
 ```
 
-此时排在下游的 `HookID=1001`（`local_ime_helper.dll`）以及目标窗口过程 `WndProc` 均完全收不到 `WM_CHAR` 消息。这直观解释了为何编写合法钩子插件时必须严格遵守链式传递规范。
+可以看到：排在下游的 `HookID=1001`（`local_ime_helper.dll`）确实收不到 `WM_CHAR` 通知，但**目标窗口过程 `WndProc` 依然能正常收到该消息**。这是因为按 Win32 官方规范，`CallNextHookEx` 仅负责向钩子链中的下一 `HOOKPROC` 传递通知；在 `WH_GETMESSAGE` 中，若要阻止目标窗口按原消息处理 `WM_CHAR`，必须在回调内显式将 `MSG.message` 改写为 `WM_NULL`（本实验中的 `msg.msg_id = kWmNull`）。而在 `WH_KEYBOARD`、`WH_KEYBOARD_LL`、`WH_MOUSE` 或 `WH_CBT` 等可拦截型钩子中，阻断事件送达目标窗口则依赖回调函数返回非零 `LRESULT`。
 
 </details>
 

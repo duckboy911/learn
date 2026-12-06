@@ -273,7 +273,7 @@ hello, my name is David
 
 ```text
 Traceback (most recent call last):
-  File "name.py", line 4, in <module>
+  File "name.py", line 5, in <module>
     print("hello, my name is", sys.argv[1])
                                ~~~~~~~~^^^
 IndexError: list index out of range
@@ -909,6 +909,8 @@ def main():
     try:
         key = int(sys.argv[2])
     except ValueError:
+        sys.exit("Key must be an integer (0-255)")
+    if not 0 <= key <= 255:
         sys.exit("Key must be an integer (0-255)")
 
     # 将字符串按 UTF-8 编码为字节序列后进行异或加密

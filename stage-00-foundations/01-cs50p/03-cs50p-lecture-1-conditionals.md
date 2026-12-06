@@ -235,9 +235,9 @@ flowchart TD
 ```
 
 > [!TIP]
-> **逆向视角衔接（控制流图 CFG 与条件跳转）**：你刚刚看到的这两张 Mermaid 流程图，就是二进制逆向分析里最核心的视图——**控制流图（CFG, Control Flow Graph）**！当你将来打开 IDA Pro、Ghidra 或 Binary Ninja 查看一个未知程序时，软件会把机器码自动还原成一模一样的方块和连线（绿线代表条件成立，红线代表不成立）。
+> **逆向视角衔接（控制流图 CFG 与条件跳转）**：你刚刚看到的这两张 Mermaid 流程图，就是二进制逆向分析里最核心的视图——**控制流图（CFG, Control Flow Graph）**！当你将来打开 IDA Pro、Ghidra 或 Binary Ninja 查看一个未知程序时，软件会把机器码自动还原成类似的方块和连线（绿线通常代表条件跳转生效，红线代表未跳转、继续顺序执行；注意当编译器生成反向跳转指令如 `jge` 时，绿/红线对应的分支可能与源码 `if` 的真假直觉相反）。
 >
-> 在底层 x86-64 汇编中，Python 的 `if x < y:` 会对应两条核心指令：先用 `cmp`（Compare）比较两个寄存器，再用 `jl`（Jump if Less，小于则跳转）或 `jge`（Jump if Greater or Equal）决定跳去哪一段代码。很多新手入门的第一道 CrackMe（逆向破解题），本质上就是找到检查密码的菱形分支，把 `je`（相等跳转）直接改写（Patch）成 `jne`（不等跳转），从而翻转整个 `if / else` 逻辑！
+> 在 C/C++ 等编译型语言生成的底层 x86-64 汇编中，与 `if x < y:` 等价的条件判断通常会对应两条核心指令（而 Python 代码则是先编译为字节码，再交由解释器执行）：先用 `cmp`（Compare）比较两个寄存器，再用 `jl`（Jump if Less，小于则跳转）或 `jge`（Jump if Greater or Equal，大于等于则跳转）决定跳去哪一段代码。很多新手入门的第一道 CrackMe（逆向破解题），本质上就是找到检查密码的条件分支，把 `je`（相等跳转）直接改写（Patch）成 `jne`（不等跳转），从而翻转整个 `if / else` 逻辑！
 
 ---
 
@@ -807,8 +807,8 @@ def main():
 
 
 def identify_magic(magic_hex):
-    # 清洗格式：去空白、转小写、去掉可能存在的 "0x" 前缀
-    cleaned = magic_hex.strip().lower().removeprefix("0x")
+    # 清洗格式：去除所有空白（含字节间空格）、转小写、去掉可能存在的 "0x" 前缀
+    cleaned = "".join(magic_hex.split()).lower().removeprefix("0x")
     match cleaned:
         case "7f454c46":
             return "ELF (Linux 可执行文件)"

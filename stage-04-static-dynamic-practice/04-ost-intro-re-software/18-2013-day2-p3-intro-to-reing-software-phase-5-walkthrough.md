@@ -501,7 +501,7 @@ Breakpoint 1, explode_bomb () at phase5_walkthrough_lab.c:18
 ```
 
 看到了吗？只用一次运行，在命中 `strings_not_equal` 的瞬间：
-- `$rdi` 直接吐出了 `lut_table[1..6] == "wbhcpn"`（再试 `"ghijkl"` 与 `"mnop`..." 即可无痛导出整张运行时动态表！）；
+- `$rdi` 直接吐出了 `lut_table[1..6] == "wbhcpn"`（再试 `"ghijkl"` 获取 `lut_table[7..12]`，以及满足 6 字符定长要求的 `"mnopaa"`——其低 4 位为 `0xd, 0xe, 0xf, 0x0, 0x1, 0x1`——一次补齐剩余的 `lut_table[13..15]` 与 `lut_table[0]`，即可无痛导出整张运行时动态表！）；
 - `$rsi` 直接暴露了目标串 `"cipher"`；
 - 随后即使放行，也在 `explode_bomb` 入口被安全截停，并经 `bt 3` 清晰看到调用栈源自 `phase_5` 内的比对失败分支！
 

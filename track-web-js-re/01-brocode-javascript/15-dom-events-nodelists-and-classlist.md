@@ -73,11 +73,12 @@ targetElement.addEventListener(eventType, callbackFunction, options);
 ```mermaid
 flowchart TD
     User["用户物理操作: 点击按钮或按下键盘"] --> Create["浏览器构造 Event 对象: 设置 target 与 isTrusted=true"]
-    Create --> Capture["阶段 1 捕获阶段 Capturing: window -> document -> body -> 父容器"]
-    Capture --> Target["阶段 2 目标阶段 Target: 抵达实际触发元素 event.target"]
-    Target --> Bubble["阶段 3 冒泡阶段 Bubbling: 父容器 -> body -> document -> window"]
-    Bubble --> Handler["按注册顺序执行匹配的 addEventListener 回调"]
-    Handler --> Effect["修改 DOM / 切换 classList / 发起网络请求"]
+    Create --> Capture["阶段 1 捕获阶段 Capturing: 沿 window -> document -> body -> 父容器 向下传播，逐级按注册顺序执行匹配的 capture: true 回调"]
+    Capture --> Target["阶段 2 目标阶段 Target: 抵达实际触发元素 event.target，按注册顺序执行目标元素上的匹配回调"]
+    Target --> Bubble["阶段 3 冒泡阶段 Bubbling: 沿 父容器 -> body -> document -> window 向上传播，逐级按注册顺序执行匹配的默认冒泡回调 (capture: false)"]
+    Capture -.->|"各阶段实时生效"| Effect["任一阶段回调均可产生副作用: 修改 DOM / 切换 classList / 发起网络请求 / 调用 stopPropagation 阻断后续传播"]
+    Target -.->|"各阶段实时生效"| Effect
+    Bubble -.->|"各阶段实时生效"| Effect
 ```
 
 ### 1.2 鼠标事件实战：`click`、`mouseover` 与 `mouseout`（09:03:03）
@@ -297,7 +298,7 @@ Bro Code 原课用一个小方块（`#myBox`）配合一个按钮（`#myButton`�
 | **是否响应鼠标点击事件** | 不响应 | 不响应 | **仍可响应点击**（除非加 `pointer-events: none`） |
 | **在 DOM 树中是否还存在** | **依然存在**（可通过 `querySelector` 查到） | **依然存在** | **依然存在** |
 
-下面是一份对比演示的完整可运行代码（使用内置 SVG 卡片替代外部图片，确保零外网依赖直接运行）：
+下面是一份对比演示的完整可运行代码（使用内置 CSS 渐变卡片替代外部图片，确保零外网依赖直接运行）：
 
 ```html
 <!DOCTYPE html>
@@ -333,28 +334,32 @@ Bro Code 原课用一个小方块（`#myBox`）配合一个按钮（`#myButton`�
     const visBtn = document.getElementById("toggleVisibilityBtn");
     const dispBtn = document.getElementById("toggleDisplayBtn");
 
+    // 统一根据当前显隐状态同步刷新两个按钮文案，避免交替点击时文案与真实状态不同步
+    function syncButtons() {
+      visBtn.textContent =
+        card.style.visibility === "hidden"
+          ? "用 visibility 显示"
+          : "用 visibility 隐藏（占位不跳动）";
+      dispBtn.textContent =
+        card.style.display === "none"
+          ? "用 display 显示"
+          : "用 display 隐藏（收回空间会跳动）";
+    }
+
     // 方式 1：Bro Code 原课推荐用于防按钮跳动的 visibility 切换
     visBtn.addEventListener("click", () => {
       card.style.display = "flex"; // 先确保 display 处于显示状态
-      if (card.style.visibility === "hidden") {
-        card.style.visibility = "visible";
-        visBtn.textContent = "用 visibility 隐藏（占位不跳动）";
-      } else {
-        card.style.visibility = "hidden";
-        visBtn.textContent = "用 visibility 显示";
-      }
+      card.style.visibility =
+        card.style.visibility === "hidden" ? "visible" : "hidden";
+      syncButtons();
     });
 
     // 方式 2：display: none 切换（下方按钮会立刻上移填补空缺）
     dispBtn.addEventListener("click", () => {
-      card.style.visibility = "visible";
-      if (card.style.display === "none") {
-        card.style.display = "flex";
-        dispBtn.textContent = "用 display 隐藏（收回空间会跳动）";
-      } else {
-        card.style.display = "none";
-        dispBtn.textContent = "用 display 显示";
-      }
+      card.style.visibility = "visible"; // 先确保 visibility 处于可见状态
+      card.style.display =
+        card.style.display === "none" ? "flex" : "none";
+      syncButtons();
     });
   </script>
 </body>
@@ -948,10 +953,30 @@ const liveList   = document.getElementsByClassName("myButtons");// 实时 HTMLCo
 <details>
 <summary>点击查看参考答案与解析</summary>
 
-只需在 `image-slider.html` 的 `<script>` 中新增一个 `isPaused` 状态标志和 `document` 的 `keydown` 监听器：
+在 `image-slider.html` 的 `<script>` 中新增一个 `isPaused` 状态标志、统一的 `updateIndicator()` 提示更新函数和 `document` 的 `keydown` 监听器，并同步改造 `initializeSlider()`、`startAutoPlay()` 与 `showSlide()`：
 
 ```javascript
 let isPaused = false;
+
+// 统一按当前页码与暂停状态刷新 #indicator 文案，避免切图时状态后缀丢失
+function updateIndicator() {
+  indicator.textContent = `当前展示：第 ${slideIndex + 1} / ${slides.length} 张${isPaused ? "（已暂停）" : "（自动播放中）"}`;
+}
+
+// 同步改造初始化函数：首屏激活第 1 张幻灯片时也调用 updateIndicator()
+function initializeSlider() {
+  slides = document.querySelectorAll(".slides .slide");
+  indicator = document.getElementById("indicator");
+
+  if (slides.length > 0) {
+    slides[slideIndex].classList.add("displaySlide");
+    updateIndicator();
+    startAutoPlay();
+  }
+
+  document.getElementById("prevBtn").addEventListener("click", prevSlide);
+  document.getElementById("nextBtn").addEventListener("click", nextSlide);
+}
 
 // 改造自动播放函数：仅在未暂停时启动定时器
 function startAutoPlay() {
@@ -959,6 +984,22 @@ function startAutoPlay() {
   if (!isPaused) {
     intervalId = setInterval(() => showSlide(slideIndex + 1), 4000);
   }
+}
+
+// 同步改造 showSlide()：切图时统一通过 updateIndicator() 拼接状态后缀
+function showSlide(index) {
+  if (index >= slides.length) {
+    slideIndex = 0;
+  } else if (index < 0) {
+    slideIndex = slides.length - 1;
+  } else {
+    slideIndex = index;
+  }
+
+  slides.forEach((slide) => slide.classList.remove("displaySlide"));
+  slides[slideIndex].classList.add("displaySlide");
+  updateIndicator();
+  console.log(`[Slider] 切换至 index=${slideIndex} (第 ${slideIndex + 1}/${slides.length} 张)`);
 }
 
 document.addEventListener("keydown", (event) => {
@@ -971,18 +1012,18 @@ document.addEventListener("keydown", (event) => {
     isPaused = !isPaused;
     if (isPaused) {
       clearInterval(intervalId);
-      indicator.textContent = `当前展示：第 ${slideIndex + 1} / ${slides.length} 张（已暂停）`;
     } else {
       startAutoPlay();
-      indicator.textContent = `当前展示：第 ${slideIndex + 1} / ${slides.length} 张（自动播放中）`;
     }
+    updateIndicator();
   }
 });
 ```
 
 **核心解析**：
 - 空格键在浏览器中的默认行为是向下滚屏，因此必须先调用 `event.preventDefault()`；
-- 在 `startAutoPlay()` 里检查 `if (!isPaused)`，保证用户在暂停期间按左右方向键手动切图时，不会意外重新把自动播放打开。
+- 在 `startAutoPlay()` 里检查 `if (!isPaused)`，保证用户在暂停期间按左右方向键或点击前后按钮手动切图时，不会意外重新把自动播放打开；
+- 将 `#indicator` 的文本更新统一抽离到 `updateIndicator()` 并在 `showSlide()` 中调用，彻底解决暂停后手动切图导致 `（已暂停）` 提示被覆盖、以及恢复自动播放 4 秒切图后 `（自动播放中）` 提示消失的问题。
 
 </details>
 

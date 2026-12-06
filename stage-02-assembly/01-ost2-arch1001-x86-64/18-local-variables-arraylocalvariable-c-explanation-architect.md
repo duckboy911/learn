@@ -146,7 +146,7 @@ OST2 Arch1001 原视频采用 Windows Visual Studio（MSVC `/Od`）演示 `Array
 | 对比点 | Linux GCC 13 `-O0`（上文实测） | Windows MSVC `/Od`（OST2 课堂典型范式） |
 | :--- | :--- | :--- |
 | **栈寻址基准** | 默认使用帧指针 `RBP` + **负偏移**（`[rbp-0x1a]`） | x64 模式默认省略 `RBP`，直接用 `RSP` + **正偏移**（`[rsp+...]`） |
-| **常量下标 `b[1]`、`b[4]` 计算** | 编译期直接折叠成最终偏移：`b[0]` 在 `rbp-0x1c`，直接写出 `[rbp-0x1a]`、`[rbp-0x14]` | 极其忠实还原语法树：常先执行 `imul rax, 2, 1` 或 `imul rax, 2, 4` 算出字节偏移，再用 `[rsp + rax + 基址]` 访存 |
+| **常量下标 `b[1]`、`b[4]` 计算** | 编译期直接折叠成最终偏移：`b[0]` 在 `rbp-0x1c`，直接写出 `[rbp-0x1a]`、`[rbp-0x14]` | 极其忠实还原语法树：常先执行 `mov eax, 2` 紧接 `imul rax, rax, 1` 或 `imul rax, rax, 4` 算出字节偏移，再用 `[rsp + rax + 基址]` 访存 |
 | **局部数组初始化顺序** | 常见变量重排（按对齐粒度分组，见下节） | 同样可能发生变量重排与额外对齐/调试填充，不能迷信 C 源码声明顺序 |
 | **16 位加法处理** | 先 `movzx` 到 32 位 `eax/edx` 做 `add eax, edx`，最后截断写回 `ax` | 常使用 `movsx` 将 `short` 符号扩展到 32 位 `eax/ecx` 做整数提升后再相加，再写回 `WORD PTR` |
 
@@ -337,7 +337,7 @@ eflags         0x212               [ AF IF ]           # ★ add eax, edx 后的
     11b2:  e8 99 fe ff ff   call   1050 <printf@plt>           ; 打印 "-8166 (0xe01a)"
 ```
 
-请留意第 `119a` 行与第 `119d` 行这一对绝妙的同框对比：同一个栈槽 `[rbp-0x2]` 里的 2 字节 `0xe01a`，用 `movzx edx, ax` 读出传给 `%04hx` 得到无符号 `0xe01a`，用 `movsx eax, WORD PTR [rbp-0x2]` 读出传给 `%hd` 得到有符号 `-8166`（`0xffffe01a`）！同时注意 `printf` 在 Linux System V AMD64 下使用 `RDI, RSI, EDX` 传前 3 个参数；而在 Windows x64 下则会使用 `RCX, RDX, R8D` 且必须在 `call printf` 前预留 `sub rsp, 0x20` 的 Shadow Space。
+请留意第 `119a` 行与第 `119d` 行这一对绝妙的同框对比：同一个栈槽 `[rbp-0x2]` 里的 2 字节 `0xe01a`，用 `movzx edx, ax` 读出传给 `%04hx` 得到无符号 `0xe01a`，用 `movsx eax, WORD PTR [rbp-0x2]` 读出传给 `%hd` 得到有符号 `-8166`（`0xffffe01a`）！同时注意 `printf` 在 Linux System V AMD64 下使用 `RDI, RSI, EDX` 传前 3 个参数；而在 Windows x64 下则会使用 `RCX, RDX, R8D` 传参，且调用方必须在函数序言中连同 16 字节对齐要求一并预留 `0x20`（32 字节）Shadow Space（例如至少 `sub rsp, 0x28`，含局部变量时常为 `sub rsp, 0x38`）。
 
 ### 2. 默认开启 Linux Red Zone 时的惊人变化
 

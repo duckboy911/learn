@@ -491,8 +491,8 @@ void phase_1_ms(const char *input) {
 
 | 维度 | System V AMD64（Linux / macOS ELF） | Microsoft x64（Windows PE） |
 | :--- | :--- | :--- |
-| **前 6 个整数/指针参数** | **`RDI, RSI, RDX, RCX, R8, R9`** | **`RCX, RDX, R8, R9`**（第 5 个起放栈上 `[RSP+0x20]`） |
-| **Shadow Space（影子空间）** | **无**（0 字节） | **必须预留 32 字节**（`0x20`，紧贴返回地址下方，供被调函数暂存 4 个参数寄存器） |
+| **前 6 个整数/指针参数** | **`RDI, RSI, RDX, RCX, R8, R9`** | **`RCX, RDX, R8, R9`**（第 5 个起放栈上：`CALL` 前位于 `[RSP+0x20]`，进入被调函数瞬间位于 `[RSP+0x28]`） |
+| **Shadow Space（影子空间）** | **无**（0 字节） | **必须预留 32 字节**（`0x20`），位于返回地址上方（高地址侧，进入被调函数瞬间为 `[RSP+0x08..0x27]`），供被调函数暂存 4 个参数寄存器 |
 | **返回值寄存器** | `RAX`（64 位）/ `EAX`（32 位） | `RAX`（64 位）/ `EAX`（32 位） |
 | **Caller-Saved（易失寄存器）** | `RAX, RCX, RDX, RSI, RDI, R8–R11` | `RAX, RCX, RDX, R8–R11` |
 | **Callee-Saved（非易失寄存器）** | `RBX, RBP, R12–R15` | `RBX, RBP, RDI, RSI, R12–R15`（**注意：`RDI`/`RSI` 在 Windows 下必须保存！**） |
@@ -500,7 +500,7 @@ void phase_1_ms(const char *input) {
 > [!TIP]
 > **逆向视角衔接（一秒辨别未知二进制的调用约定）**
 > 拿到一段没有文件头信息的裸 Shellcode 或陌生函数反汇编，怎么瞬间判定它是 Linux 还是 Windows 编译的？**看函数开头两眼就够了**：
-> 1. 如果刚进函数就 `sub rsp, 0x28`（或 `0x38`/`0x48` 等 `0x20 + 8` 的倍数），随后给 `RCX`/`RDX` 填参数，99% 是 **Windows x64**；
+> 1. 如果刚进函数就 `sub rsp, 0x28`（或 `0x38`/`0x48` 等 `0x28 + 0x10*n`，即 `0x20` 影子空间 + 8 字节对齐 + 16 字节整数倍），随后给 `RCX`/`RDX` 填参数，99% 是 **Windows x64**；
 > 2. 如果只见 `sub rsp, 0x8`（甚至无 `sub`），随后给 `RDI`/`RSI` 填参数，几乎必定是 **Linux/macOS System V AMD64**！
 
 ---
@@ -636,6 +636,8 @@ Phase 1 defused. How about the next one?
 > 2. **在 `lea rsi, [rip+0xdee]` 执行“之前”就去查看 `RSI` 内存**：正如我们上面实验 A 断点 1 实测拍到的惊人画面——在 `0x40128b` 这一行停住时，`lea` **尚未执行**，`RSI` 里装着上一个函数 `strlen` 留下的残余数据 `0x6d6f62206f6c6c65`（去解引用直接报错 `Cannot access memory`）！**必须再按一次 `F8` 让指令执行完毕，停在 `call strings_not_equal` 那一行再去查看参数寄存器。**
 > 3. **Windows 记事本编辑 `answers.txt` 混入 CRLF（`\r\n`）导致永远报错**：这是 Linux VM / WSL 学员最高频的“灵异事件”！在 Windows 下保存的文本文件行尾是两字节 `\r\n`（`0x0d 0x0a`），而 Linux 版 `read_line()` 通常只去掉末尾的 `\n`（`0x0a`），导致你输入的字符串末尾偷偷黏着一个看不见的 `\r`（`0x0d`），`string_length` 永远比参考串多 1 个字节！解决方法：用 `file answers.txt` 检查，若出现 `CRLF line terminators`，立即执行 `sed -i 's/\r$//' answers.txt` 或 `dos2unix answers.txt` 转为纯 LF 换行！
 > 4. **试图在 Windows 宿主机直接用 IDA Free 本地运行 Linux ELF 炸弹**：IDA Free 可以完美**静态反汇编** Linux ELF（在 Windows 上看 CFG 和 `.rodata` 完全没问题！），但 Windows 内核无法原生执行 Linux ELF 程序，因此 `Local Windows debugger` 不能直接跑 ELF 文件。若想同时在 IDA Free 里动态调试 Linux ELF 炸弹，请在 Linux 虚拟机（如 Ubuntu VM）里安装 Linux 版 IDA Free 并启用 `Local Linux debugger`，或采用“宿主机 IDA Free 静态看图 + 终端 GDB 动态验证”的黄金双屏组合！
+
+---
 
 > [!TIP]
 > **逆向视角衔接（从 OST2 Arch1001 迈向阶段 3：你的真正征程才刚刚开始！）**

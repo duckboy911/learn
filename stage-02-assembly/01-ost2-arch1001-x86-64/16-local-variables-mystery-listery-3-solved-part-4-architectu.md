@@ -72,9 +72,9 @@ flowchart TD
 | :--- | :--- | :--- |
 | 无 `sub rsp`（仅 `push rbp; mov rbp, rsp`） | Linux GCC `-O0` 叶函数 | 局部变量总量 $\le 128$ 字节，全部直接放在 `RSP` 下方的 **Red Zone** 内 |
 | `sub rsp, 0x10`（配合 `push rbp`） | Linux GCC `-O0` 非叶函数 | 1–16 字节局部变量/溢出槽，补齐至 16 字节倍数 |
-| `sub rsp, 0x18`（无 `push rbp`） | MSVC / Windows x64 叶函数 | 1–16 字节局部变量 + 对齐补齐（`0x18 + 8 = 0x20`，OST2 `SingleLocalVariable.c` 经典指纹！） |
-| `sub rsp, 0x28`（无 `push rbp`） | MSVC / Windows x64 非叶函数 | **0 个局部变量** + 32 字节 Shadow Space（`0x20`）+ 8 字节对齐（`0x08`）= `0x28` |
-| `sub rsp, 0x38`（无 `push rbp`） | MSVC / Windows x64 非叶函数 | 32 字节 Shadow Space（`0x20`）+ 至多 16 字节局部变量 + 8 字节对齐 = `0x38` |
+| `sub rsp, 0x18`（无 `push rbp`） | MSVC / Windows x64 叶函数 | 至多 24 字节（`0x18`）局部变量与对齐填充（`0x18 + 8 = 0x20` 满足 16B 对齐；MSVC `/Od` 单 `int` 亦常分配此值，OST2 `SingleLocalVariable.c` 经典指纹！） |
+| `sub rsp, 0x28`（无 `push rbp`） | MSVC / Windows x64 非叶函数 | 32 字节 Shadow Space（`0x20`）+ 0–8 字节局部变量或对齐填充（0 个局部变量时即纯 8 字节对齐补齐，合计 `0x28 + 8 = 0x30` 满足 16B 对齐） |
+| `sub rsp, 0x38`（无 `push rbp`） | MSVC / Windows x64 非叶函数 | 32 字节 Shadow Space（`0x20`）+ 9–24 字节局部变量与对齐填充（共 `0x18`，合计 `0x38 + 8 = 0x40` 满足 16B 对齐；MSVC `/Od` 对较小局部变量有时亦分配此值） |
 | `sub rsp, 0x30` + 读 `fs:0x28` | Linux GCC 开启 Stack Canary | 8 字节 Canary 紧贴 `[rbp-0x8]`，下面按“数组靠近 Canary、标量远离 Canary”重排 |
 
 ## 二、栈退出不会“擦黑板”：未初始化局部变量与栈内存复用实验
@@ -197,9 +197,13 @@ gcc -O0 -g -fno-stack-protector -fcf-protection=none lesson16_reuse.c -o l16_reu
 > **为什么在 OST2 的 Visual Studio 调试演示中常看到满屏 `0xCCCCCCCC`？**
 > 在 Windows Visual Studio 的 **Debug 构建**（默认启用 `/RTC1` 运行时检查）下，MSVC 会在函数序言主动插入一段 `rep stosd` 指令（将在第 52–56 课详讲），把新分配的栈空间全部刷成 **`0xCCCCCCCC`**。选择 `0xCC` 有双重用意：既方便程序员一眼看出“这是未初始化的垃圾值”，又因为 `0xCC` 恰好是 x86 的软件断点指令 **`INT 3`**——万一栈数据被误当代码执行，CPU 会立刻断下而不是跑飞。但请注意：**一旦切换到 Release 构建或 Linux GCC 默认编译，这种保护填充会彻底消失！**
 
+---
+
 > [!TIP]
 > **逆向视角衔接（未初始化栈变量信息泄露与 ASLR 绕过）**
 > 这种“退栈不擦除”的机制不仅是教科书趣闻，更是真实世界漏洞挖掘（尤其是操作系统内核驱动、浏览器与路由器固件）中的高危漏洞类别——**Uninitialized Stack Variable Information Disclosure**。如果上一个内核函数在栈上留下了内核代码地址或堆指针，紧随其后的 `ioctl` 处理函数把包含未初始化成员（或对齐 Padding 空洞！）的结构体 `copy_to_user` 返回给用户态，攻击者就能直接拿到内核基址，一举击穿 KASLR！
+
+---
 
 > [!WARNING]
 > **常见坑点与避坑指南**
@@ -342,11 +346,12 @@ objdump -d -M intel l16_canary.o | awk '/<local_with_array>:/,/^$/'
 +--------------+--------------------------------------------------------+
 | [rbp - 0x10] | char buf[0..7] = 'O','S','T','2','A','S','M','\0' (8B) | <-- 源码后声明，却被编译器挪到高地址紧贴 Canary!
 +--------------+--------------------------------------------------------+
-| [rbp - 0x14] | int tag = 0x42 (4B)                                    | <-- 源码先声明，却被挪到 buf 下方免受溢出波及!
-| [rbp - 0x24] | int idx (参数落盘, 4B)                                  |
-| [rbp - 0x30] | 对齐空槽 (12B)                                  <- RSP |
+| [rbp - 0x14] | int tag = 0x42 (4B: rbp-0x14 .. rbp-0x11)              | <-- 源码先声明，却被挪到 buf 下方免受溢出波及!
+| [rbp - 0x20] | 未用空槽/对齐间隙 (12B: rbp-0x20 .. rbp-0x15)          |
+| [rbp - 0x24] | int idx (参数落盘, 4B: rbp-0x24 .. rbp-0x21)           |
+| [rbp - 0x30] | 尾部对齐空槽 (12B: rbp-0x30 .. rbp-0x25)        <- RSP |
 +--------------+--------------------------------------------------------+
-低地址 (Low Address, sub rsp, 0x30 共 48B)
+低地址 (Low Address, sub rsp, 0x30 共 48B: 8+8+4+12+4+12 = 48B)
 ```
 
 如果把这份代码换到 **Windows x64（MSVC `/GS`）** 上编译，核心防御思想完全一致，仅具体实现细节略有不同：
@@ -418,9 +423,11 @@ objdump -d -M intel l16_canary.o | awk '/<local_with_array>:/,/^$/'
 
 </details>
 
-### 练习 3：动手对比 `-O0` 与 `-O2` 对栈残留现象的影响
+### 练习 3：动手对比 `-O0` 与 `-O2`（以及是否取地址 `&ghost`）对栈残留现象的影响
 
-将本文第二节的 `lesson16_reuse.c` 保存到 `/tmp/reuse_lab.c`，分别用 `-O0` 和 `-O2` 编译并运行，观察两次运行打印的 `ghost` 残留值是否仍然相同，并用 `objdump -d -M intel` 解释背后的汇编原因（实验完毕后请删除 `/tmp` 下的临时文件）。
+将本文第二节的 `lesson16_reuse.c` 保存到 `/tmp/reuse_lab.c`，分别用 `-O0` 和 `-O2`（均配合 `-fno-stack-protector -fcf-protection=none`）编译并运行，并用 `objdump -d -M intel` 观察 `inspect_uninit` 的反汇编：
+1. 在原版源码（打印了 `(void *)&ghost` 地址）下，`-O2` 运行时是否依然会读出 `0x1337beef`？为什么？
+2. 再做一次对照修改：删除 `(void *)&ghost` 取地址打印（仅保留 `printf("[inspect_uninit]  ghost  = 0x%x\n", ghost);`），重新用 `-O2` 编译并反汇编，观察编译器优化行为发生了怎样的剧变？（实验完毕后请删除 `/tmp` 下的临时文件）
 
 <details>
 <summary>点击查看参考答案与解析</summary>
@@ -434,10 +441,33 @@ objdump -d -M intel l16_canary.o | awk '/<local_with_array>:/,/^$/'
    objdump -d -M intel /tmp/reuse_o2 | awk '/<inspect_uninit>:/,/^$/'
    rm -f /tmp/reuse_lab.c /tmp/reuse_o0 /tmp/reuse_o2
    ```
-2. **典型现象与原理解析**：
-   - 在 `-O0` 下，`inspect_uninit` 必然从 `[rbp-0x4]` 读取旧值，稳定打印 `0x1337beef`。
-   - 在 `-O2` 下，由于 `ghost` 未初始化属于 C 语言未定义行为（UB），GCC 开启优化后可能**直接把 `ghost` 对应的传参寄存器 `EDX` 置空或复用上一个残留在寄存器里的任意值**，甚至根本不为 `ghost` 生成任何读栈指令（因为除了 `printf` 取地址 `&ghost` 外它从未被写入过）！
-   - **逆向启示**：未定义行为在 `-O0` 和 `-O2` 下可能产生截然不同的机器码，逆向分析漏洞是否可利用时，**永远要以目标二进制实际编译出的反汇编为准**，不能仅凭源码猜测。
+2. **GCC 13.3.0 实测现象与原理解析（保留 `&ghost` 时，`-O2` 依然读出 `0x1337beef`！）**：
+   - 在 `-O0` 下，`leave_footprint` 与 `inspect_uninit` 均通过 `[rbp-0x4]` 访问栈槽，稳定打印相同地址与 `0x1337beef`。
+   - 在 `-O2` 下，**不要想当然以为栈残留一定会消失！** 由于源码对 `ghost` 执行了取地址 `(void *)&ghost`，GCC 13.3.0 仍必须把 `ghost` 实体落地在栈上（与 `leave_footprint` 一样分配 `sub rsp, 0x18` 并使用相同偏移 `[rsp+0xc]`），因此运行 `/tmp/reuse_o2` **依然稳定打印相同栈地址与 `0x1337beef`**！实测反汇编如下：
+     ```nasm
+     0000000000001190 <inspect_uninit>:
+         1190: 48 83 ec 18          sub    rsp,0x18                 ; 因取地址 &ghost，-O2 仍须分配栈帧（FPO）
+         1194: 48 8d 35 ad 0e 00 00 lea    rsi,[rip+0xead]          ; 第 2 参：格式字符串
+         119b: bf 02 00 00 00       mov    edi,0x2                  ; 第 1 参：Ubuntu 默认 _FORTIFY_SOURCE 的检查级别 2
+         11a0: 31 c0                xor    eax,eax                  ; 变参调用规范：AL=0
+         11a2: 8b 4c 24 0c          mov    ecx,DWORD PTR [rsp+0xc]  ; ★ 依然显式读栈！且因 __printf_chk 占了第 1 参，值参数落在 ECX 而非 EDX
+         11a6: 48 8d 54 24 0c       lea    rdx,[rsp+0xc]            ; 第 3 参：&ghost（与 leave_footprint 的 &secret 同偏移！）
+         11ab: e8 80 fe ff ff       call   1030 <__printf_chk@plt>  ; Ubuntu 开启 -O2 自动将 printf 替换为 __printf_chk
+         11b0: 48 83 c4 18          add    rsp,0x18
+         11b4: c3                   ret
+     ```
+3. **对照实验（删除 `&ghost` 取地址或换用 Clang `-O2` 时，UB 优化彻底消除读栈）**：
+   - 一旦把 `inspect_uninit` 改为不再取地址（仅 `printf("[inspect_uninit]  ghost  = 0x%x\n", ghost);`），GCC 13.3.0 `-O2` 发现 `ghost` 既不需要内存地址又从未被赋值（属于未定义行为 UB），直接彻底删掉 `sub rsp` 和所有读栈指令，编译出仅 5 条指令的尾调用函数（实测打印 `0x0`）：
+     ```nasm
+     0000000000001180 <inspect_uninit>:
+         1180: 31 d2                xor    edx,edx                  ; 不分配栈槽、不读栈，直接将未初始化参数清零！
+         1182: 48 8d 35 a7 0e 00 00 lea    rsi,[rip+0xea7]
+         1189: bf 02 00 00 00       mov    edi,0x2
+         118e: 31 c0                xor    eax,eax
+         1190: e9 9b fe ff ff       jmp    1030 <__printf_chk@plt>  ; 尾调用优化（Tail Call）
+     ```
+   - 若换用 **Clang `-O2`** 编译这类无取地址的未初始化变量，编译器甚至连 `xor edx, edx` 都会省略，直接把调用前残留在 `EDX` 寄存器里的未定义值传给 `printf`。
+   - **逆向启示**：分析未初始化栈变量漏洞是否真能泄露旧栈数据时，**绝不能只看源码或单凭经验臆测，必须以目标二进制实际反汇编为准**——像“是否取过地址 `&var`”、“是否启用 `_FORTIFY_SOURCE`”、“GCC 还是 Clang”都会彻底改变最终生成的机器码。
 
 </details>
 

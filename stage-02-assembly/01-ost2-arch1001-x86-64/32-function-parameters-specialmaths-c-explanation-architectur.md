@@ -80,7 +80,7 @@ int main(int argc, char** argv) {
     1160:   add    rax, 0x8                     ; 指针算术：RAX = argv + 1 * sizeof(char*) = &argv[1]（更新 RFLAGS）
     1164:   mov    rax, QWORD PTR [rax]         ; 二级解引用：读取 8 字节 char* 指针 argv[1] 到 RAX
     1167:   mov    rdi, rax                     ; 准备 System V 第 1 参数：RDI = argv[1]（指向 "42"）
-    116a:   call   1050 <atoi@plt>              ; 调用 atoi(argv[1])；返回值 int 存入 EAX（高 32 位清零）
+    116a:   call   1050 <atoi@plt>              ; 调用 atoi(argv[1])；32 位 int 返回值在 EAX 中（ABI 不保证 RAX 高 32 位清零）
     116f:   mov    DWORD PTR [rbp-0x4], eax     ; 将返回值存入局部变量 int a（槽位 [rbp-0x4]）
 
     ; === 阶段 3：Special Maths 核心——用 LEA 计算 2 * argc 并加上 a ===
@@ -195,7 +195,7 @@ flowchart TD
 ================================================================================
 寄存器       call atoi 之前 (BP2)         call atoi 之后 (BP3)         变化解析
 --------------------------------------------------------------------------------
-RAX / EAX   0x00007fffffffd765 ("42")    0x000000000000002a (42)      返回值写入 EAX，高 32 位清零！
+RAX / EAX   0x00007fffffffd765 ("42")    0x000000000000002a (42)      正数返回值 42 位于 EAX（因 glibc atoi 尾调用 strtol，正数高 32 位为 0，负数则为 0xffffffff，见第五节实测）
 RDI         0x00007fffffffd765 ("42")    0x000000000000000a (10!)     ★ 被踩踏！atoi 内部基数 10 残留！
 RDX         0x00007fffffffd360 (envp)    0x0000000000000000 (0!)      ★ 被踩踏！易失寄存器已面目全非！
 RSP         0x00007fffffffd200           0x00007fffffffd200           严格守恒（call 压栈 8B，ret 弹栈 8B）
@@ -284,7 +284,7 @@ RBP         0x00007fffffffd220           0x00007fffffffd220           Callee-Sav
 
 ### 1. Linux GCC `-O2` 实测反汇编：一条 `LEA` 秒杀整个函数！
 
-使用 `gcc -O2 -fno-stack-protector /tmp/SpecialMaths.c -o /tmp/special_o2` 并执行 `objdump -d -M intel --no-show-raw-insn /tmp/special_o2 | sed -n '/<main>:/,/^$/p'`，你会看到教科书级的精简汇编——**原本 18 条指令瞬间浓缩成 9 条，零局部栈槽！**
+使用 `gcc -O2 -fno-stack-protector /tmp/SpecialMaths.c -o /tmp/special_o2` 并执行 `objdump -d -M intel --no-show-raw-insn /tmp/special_o2 | sed -n '/<main>:/,/^$/p'`，你会看到教科书级的精简汇编——**原本 18 条指令瞬间浓缩成 10 条（不含 `endbr64` 仅 9 条），零局部栈槽！**
 
 ```nasm
 0000000000001060 <main>:
@@ -491,7 +491,7 @@ eflags         0x257               [ CF PF AF ZF IF ]
 
 ### 练习 1：单步人工追踪 GCC `-O2` 版 `SpecialMaths.c`
 
-假设你运行了 GCC `-O2` 编译出的 `/tmp/special_o2 15 99 100`，请逐行追踪以下 8 条关键指令（假设初始 `RSP = 0x7fffffffd508`，`RBX = 0x123456789abcdef0`，`argv[1]` 指向 `"15"`），写出执行完每一行后 `RSP`、`RBX`、`RDI`、`RSI`、`RDX`、`RAX` 的关键状态：
+假设你运行了 GCC `-O2` 编译出的 `/tmp/special_o2 15 99 100`，请逐行追踪以下 9 条关键指令（假设初始 `RSP = 0x7fffffffd508`，`RBX = 0x123456789abcdef0`，`argv[1]` 指向 `"15"`），写出执行完每一行后 `RSP`、`RBX`、`RDI`、`RSI`、`RDX`、`RAX` 的关键状态：
 
 ```nasm
 1064:   push   rbx

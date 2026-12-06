@@ -83,7 +83,7 @@
 3. **Data Type Manager（左下）**：存放所有 C 基础类型（`uint32_t`、`char *`）、系统库结构体以及你为当前样本新建的结构体和枚举。
 4. **Listing（中央）**：最核心的反汇编窗口，从左到右显示地址、原始机器字节、指令助记符、操作数、右侧 XREF 列表及行尾注释。最右边缘还有一条竖直的 **Overview Margin（概览条）**，用不同色块标出整份文件的代码区、数据区、未定义字节和已分析函数分布。
 5. **Decompile（右侧）**：自动随 Listing 光标所在函数动态刷新，输出结构化伪 C 代码。**点击伪代码里的任意一行或表达式，中央 Listing 会自动把对应的多条汇编指令全部高亮！**
-6. **界面乱了怎么办？**：如果一不小心关掉了某个窗口，在顶部菜单 **`Window`** 下勾选对应名称即可重新打开；如果拖拽停靠把整个工作区弄乱了，可在 Project Manager 中删除旧工具配置，或在 CodeBrowser 选择 **`Window → Close`** 调整，最省事的一键还原方式是点击顶部菜单 **`Tool → Close Tool`** 并在 Project Manager 通过 `Tools → Import Default Tools` 恢复默认 CodeBrowser。
+6. **界面乱了怎么办？**：如果想关闭某个单个子面板，直接点击该面板右上角的 **`×`** 即可；若不小心误关了某个窗口，在顶部菜单 **`Window`** 下重新勾选对应名称即可找回。如果拖拽停靠把整个 CodeBrowser 工作区弄乱了，最省事的一键还原方式是：在 CodeBrowser 中点击 **`File → Close Tool`** 关闭当前工具，回到 Project Manager 右键删除旧的 CodeBrowser 工具，再通过顶部菜单 **`Tools → Import Default Tools`** 重新导入默认 CodeBrowser。
 
 ### 1.2 Auto-Analysis（自动分析）关键选项解读
 

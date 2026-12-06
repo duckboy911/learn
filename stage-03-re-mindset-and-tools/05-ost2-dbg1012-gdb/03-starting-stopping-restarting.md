@@ -219,11 +219,11 @@ Argument list to give program being debugged when it is started is "".
 
 ```text
 (gdb) start OST2_GDB
-Temporary breakpoint 1 at 0x124e: file /tmp/ost2_dbg1012_lab/session_lab.c, line 25.
+Temporary breakpoint 1 at 0x124e: file /tmp/ost2_dbg1012_lab/session_lab.c, line 27.
 [.init_array] pre_main_init() executed before main!
 
-Temporary breakpoint 1, main (argc=2, argv=0x7fffffffd388) at /tmp/ost2_dbg1012_lab/session_lab.c:25
-25	    printf("[main] PID=%d, argc=%d, g_init_token=0x%x\n", getpid(), argc, g_init_token);
+Temporary breakpoint 1, main (argc=2, argv=0x7fffffffd388) at /tmp/ost2_dbg1012_lab/session_lab.c:27
+27	    printf("[main] PID=%d, argc=%d, g_init_token=0x%x\n", getpid(), argc, g_init_token);
 (gdb) info inferiors
   Num  Description       Connection           Executable
 * 1    process 54087     1 (native)           /tmp/ost2_dbg1012_lab/session_lab
@@ -351,8 +351,10 @@ SIGINT        Yes	Yes	No		Interrupt
 
 ```text
 (gdb) c                # 恢复目标进程运行（SIGINT 不会被传递给程序）
-(gdb) c 5              # 进阶用法：恢复运行，并忽略当前所停位置的断点接下来 4 次命中（第 5 次才停）
+(gdb) c 5              # 进阶用法（仅停在断点处有效）：忽略当前断点接下来 4 次命中，第 5 次才停
 ```
+
+注意：`c <N>`（即 `continue <N>`）仅在程序**当前停在某个断点处**时才会生效，用于忽略该断点后续 `N-1` 次命中；如果像上文 4.1–4.2 节那样因 `Ctrl+C`（`SIGINT`）信号中断而停在非断点位置，执行 `c 5` 时 GDB 会忽略数字参数并提示 `Not stopped at any breakpoint; argument ignored.`。
 
 > [!TIP]
 > **逆向视角衔接**：在分析包含多层嵌套循环或未知休眠等待的二进制时，不必从入口傻傻单步。先直接 `run` 让它跑到“卡住”或“忙等”状态，按一次 `Ctrl+C` 中断，立刻敲 `bt` 看调用栈——往往一秒就能定位到核心事件循环或阻塞函数所在地址！
@@ -368,13 +370,13 @@ SIGINT        Yes	Yes	No		Interrupt
 ```text
 # 先在 compute_checksum 处设一个断点并运行命中它
 (gdb) b compute_checksum
-Breakpoint 1 at 0x11f9: file /tmp/ost2_dbg1012_lab/session_lab.c, line 17.
+Breakpoint 1 at 0x11f9: file /tmp/ost2_dbg1012_lab/session_lab.c, line 18.
 (gdb) run OST2_GDB
 [.init_array] pre_main_init() executed before main!
 [main] PID=54113, argc=2, g_init_token=0x1337
 
-Breakpoint 1, compute_checksum (s=0x7fffffffd7b3 "OST2_GDB") at /tmp/ost2_dbg1012_lab/session_lab.c:17
-17	    int sum = 0;
+Breakpoint 1, compute_checksum (s=0x7fffffffd7b3 "OST2_GDB") at /tmp/ost2_dbg1012_lab/session_lab.c:18
+18	    int sum = 0;
 
 # 查看当前正在运行的 Inferior（PID=54113）
 (gdb) info inferiors
@@ -392,7 +394,7 @@ Kill the program being debugged? (y or n) y
 * 1    <null>                                 /tmp/ost2_dbg1012_lab/session_lab
 (gdb) info breakpoints
 Num     Type           Disp Enb Address            What
-1       breakpoint     keep y   0x00005555555551f9 in compute_checksum at /tmp/ost2_dbg1012_lab/session_lab.c:17
+1       breakpoint     keep y   0x00005555555551f9 in compute_checksum at /tmp/ost2_dbg1012_lab/session_lab.c:18
 	breakpoint already hit 1 time
 
 # 带着新参数重新启动：分配全新 PID=54116，断点 1 自动再次生效！
@@ -400,8 +402,8 @@ Num     Type           Disp Enb Address            What
 [.init_array] pre_main_init() executed before main!
 [main] PID=54116, argc=2, g_init_token=0x1337
 
-Breakpoint 1, compute_checksum (s=0x7fffffffd7b1 "ReverseEng") at /tmp/ost2_dbg1012_lab/session_lab.c:17
-17	    int sum = 0;
+Breakpoint 1, compute_checksum (s=0x7fffffffd7b1 "ReverseEng") at /tmp/ost2_dbg1012_lab/session_lab.c:18
+18	    int sum = 0;
 ```
 
 ### 5.2 原地直接重启：`run` / `start` 的快捷覆盖
@@ -413,6 +415,7 @@ Breakpoint 1, compute_checksum (s=0x7fffffffd7b1 "ReverseEng") at /tmp/ost2_dbg1
 The program being debugged has been started already.
 Start it from the beginning? (y or n) y
 Starting program: /tmp/ost2_dbg1012_lab/session_lab OST2_GDB
+[.init_array] pre_main_init() executed before main!
 [main] PID=54513, argc=2, g_init_token=0x1337
 [main] argv[1]="OST2_GDB" -> checksum=596 (0x254)
 [Inferior 1 (process 54513) exited normally]
@@ -506,7 +509,9 @@ Quit anyway? (y or n) y
 $ gcc -g -O0 /tmp/ost2_dbg1012_lab/session_lab.c -o /tmp/ost2_dbg1012_lab/session_lab
 $ gdb -q /tmp/ost2_dbg1012_lab/session_lab
 (gdb) run --loop
+[.init_array] pre_main_init() executed before main!
 [main] PID=54510, argc=2, g_init_token=0x1337
+[main] Entering heartbeat loop (press Ctrl+C in GDB to pause)...
 [loop] tick=1
 [loop] tick=2
 ^C
@@ -517,6 +522,7 @@ Program received signal SIGINT, Interrupt.
 (gdb) run OST2_GDB            # 询问是否重头启动时输入 y
 The program being debugged has been started already.
 Start it from the beginning? (y or n) y
+[.init_array] pre_main_init() executed before main!
 [main] PID=54513, argc=2, g_init_token=0x1337
 [main] argv[1]="OST2_GDB" -> checksum=596 (0x254)
 [Inferior 1 (process 54513) exited normally]

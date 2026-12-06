@@ -141,7 +141,7 @@ flowchart LR
      - Length: `0x20000`（STM32F446RE 为 128 KB）
      - Permissions: 勾选 `Read`、`Write`，`Uninitialized`（未初始化内存块）。
 3. **手动解析向量表并创建 `Reset_Handler` 入口**：
-   - 跳转到 `0x08000000`，选中前 4 字节按 `D`（或设为 `pointer` / `uint32_t`），确认这是 `Initial MSP`（如 `0x20020000`）；
+   - 跳转到 `0x08000000`，选中前 4 字节按 `P`（设为 `pointer`）或按 `T`（打开 Choose Data Type 选择 `uint32_t` / `dword`，也可右键 `Data -> pointer` / `dword`），确认这是 `Initial MSP`（如 `0x20020000`）；
    - 选中 `0x08000004` 处 4 字节，记录其值（例如 `0x08000189`），按 `G` 跳转到真实地址 **`0x08000188`**（务必减 1！）；
    - 在 `0x08000188` 处右键确认处理器上下文寄存器 `TMode = 1`（Thumb 模式，可通过 `Ctrl+R` 检查寄存器值），然后按 **`D`** 反汇编，再按 **`F`** 创建函数并按 `L` 重命名为 `Reset_Handler`。
 4. **顺藤摸瓜找到 `main()`**：

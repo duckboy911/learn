@@ -539,14 +539,14 @@ gcc -g -fsanitize=address memory_bug.c -o memory_bug
 =================================================================
 ==20558==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x50200000001c ...
 WRITE of size 4 at 0x50200000001c thread T0
-    #0 0x5ee2050dd29c in main memory_bug.c:13
+    #0 0x5ee2050dd29c in main memory_bug.c:17
 
 0x50200000001c is located 0 bytes after 12-byte region [0x502000000010,0x50200000001c)
 allocated by thread T0 here:
     #0 0x7fac158fd9c7 in malloc ...
-    #1 0x5ee2050dd1be in main memory_bug.c:6
+    #1 0x5ee2050dd1be in main memory_bug.c:8
 
-SUMMARY: AddressSanitizer: heap-buffer-overflow memory_bug.c:13 in main
+SUMMARY: AddressSanitizer: heap-buffer-overflow memory_bug.c:17 in main
 ```
 
 如果把下标改成 `x[0]`, `x[1]`, `x[2]` 却依然忘记 `free(x)`，再运行带 `-fsanitize=address` 的程序，内置的 LeakSanitizer 就会立刻抓到内存泄漏：
@@ -693,8 +693,8 @@ flowchart TD
 
         TEXT --> DATA
         DATA --> HEAP
-        HEAP -->|"malloc() 扩张 ->"| FREE
-        STACK -->|"函数调用压栈 ->"| FREE
+        HEAP ---|"↓ malloc() 向高地址扩张"| FREE
+        FREE ---|"↑ 函数调用压栈向低地址扩张"| STACK
     end
 ```
 
@@ -934,10 +934,10 @@ CS50 Lecture 4 的最后一章将**图形学（Graphics）**、**十六进制**�
 使用 `<stdint.h>` 中的无符号单字节类型 **`uint8_t`**（正好 1 字节，取值 `0`–`255`，即 `0x00`–`0xFF`）配合 **`fread()`**，我们可以用不到 40 行 C 代码写出自己的二进制文件头探测器 `jpeg.c`：
 
 ```c
-// jpeg.c：用 fread 逐字节读取任意文件前 3 个字节，判断是否为 JPEG 图像
 #include <stdint.h>
 #include <stdio.h>
 
+// jpeg.c：用 fread 逐字节读取任意文件前 3 个字节，判断是否为 JPEG 图像
 int main(int argc, char *argv[])
 {
     // 1. 检查命令行参数个数

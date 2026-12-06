@@ -467,7 +467,7 @@ struct NetEndpoint {
 """
 
 # 2. 解析 C 声明并注册到当前 IDB 的本地类型库（Local Types）
-errors = ida_typeinf.parse_decls(None, c_decl, None, ida_typeinf.PT_TYP)
+errors = ida_typeinf.parse_decls(None, c_decl, None, ida_typeinf.HTI_DCL)
 if errors == 0:
     tif = ida_typeinf.tinfo_t()
     if tif.get_named_type(None, "NetEndpoint"):

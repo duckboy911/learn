@@ -134,6 +134,16 @@ void phase_3(const char *input) {
         explode_bomb();
     }
 }
+
+int main(void) {
+    char line[128];
+    if (fgets(line, sizeof(line), stdin) == NULL) {
+        return 1;
+    }
+    phase_3(line);
+    puts("Halfway there!");
+    return 0;
+}
 ```
 
 ### 2.2 32 位 x86 反汇编与 `.rodata` 跳转表实测（忠实还原 2013 OST 视角）
@@ -294,7 +304,7 @@ int calc_switch(int k, int x) {
 
 把前面的 `phase3_lab.c` 放到现代 64 位 Linux（默认开启 **PIE + ASLR**）下编译后，跳转表发生了一个极其重要且精妙的变化：**`.rodata` 里不再存放 64 位绝对地址，而是存放 32 位有符号相对偏移！**
 
-以下是 `gcc -O1 -fno-omit-frame-pointer -fPIE -pie -fno-stack-protector` 实测生成的 `phase_3` 分发代码：
+以下是使用 `gcc -O1 -fno-omit-frame-pointer -fPIE -pie -fno-stack-protector /tmp/phase3_lab.c -o /tmp/phase3_pie` 实测生成的 `phase_3` 分发代码（若需对照非 PIE 可执行文件，可将 `-fPIE -pie` 替换为 `-fno-pie -no-pie` 编译为 `/tmp/phase3_nopie`）：
 
 ```nasm
 0000000000001223 <phase_3>:
@@ -369,6 +379,12 @@ for idx, (offset,) in enumerate(struct.iter_unpack("<i", raw_entries)):
     print(f"entry[{idx}]: offset={offset:#x} -> target={target:#x}")
 ```
 
+先将 2.1 节源码编译为非 PIE 等价教学靶场 `/tmp/phase3_nopie`：
+
+```bash
+gcc -O1 -fno-omit-frame-pointer -fno-pie -no-pie -fno-stack-protector /tmp/phase3_lab.c -o /tmp/phase3_nopie
+```
+
 在本地终端运行等价教学靶场 `/tmp/phase3_nopie` 的实测验证输出如下：
 
 ```text
@@ -423,7 +439,7 @@ BOOM!!! The bomb has blown up.   # idx = -1 (0xFFFFFFFF > 7) 同样被 ja 拦截
 某 64 位 PIE 二进制的跳转表分发指令如下：
 
 ```nasm
-  1410: lea    rdx, [rip+0xc38]              ; RDX = 0x2050 (.rodata 跳转表首地址)
+  1410: lea    rdx, [rip+0xc39]              ; RDX = 0x2050 (.rodata 跳转表首地址)
   1417: movsxd rax, DWORD PTR [rdx+rax*4]
   141b: add    rax, rdx
   141e: notrack jmp rax

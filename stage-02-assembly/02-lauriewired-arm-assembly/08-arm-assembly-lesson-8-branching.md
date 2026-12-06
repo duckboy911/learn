@@ -509,12 +509,10 @@ done:
 check_packet_len:
     CMP R0, #64                 @ 检查包长度是否超过 64 字节缓冲区
     BGT packet_too_large        @ 如果超过 64 字节，报错拒绝
-    BL  copy_to_64byte_buf      @ 否则调用拷贝函数（内部把 R0 当作无符号 size_t）
-    B   end_check
+    B   copy_to_64byte_buf      @ 否则尾调用拷贝函数（保留原 LR 由被调函数直接返回；内部把 R0 当作无符号 size_t）
 
 packet_too_large:
     MOV R0, #-1                 @ 返回错误码 -1
-end_check:
     BX  LR
 ```
 
@@ -529,7 +527,7 @@ end_check:
      - `0xFFFFFFF0 + (~0x00000040 = 0xFFFFFFBF) + 1 = 0x1_FFFFFFB0`。
      - 结果 `0xFFFFFFB0` 非零且最高位为 `1`，第 32 位产生进位（无借位），负数减正数仍为负数未溢出：
      - **`N = 1, Z = 0, C = 1, V = 0`**。
-   - 紧接着执行 **`BGT packet_too_large`**：`BGT` 检查有符号条件 `Z == 0 && N == V`。由于 `N (1) != V (0)`，条件为 **False**！CPU 认为 `-16 <= 64`，直接放行去执行 `BL copy_to_64byte_buf`，造成约 4 GB 的灾难性栈/堆缓冲区溢出！
+   - 紧接着执行 **`BGT packet_too_large`**：`BGT` 检查有符号条件 `Z == 0 && N == V`。由于 `N (1) != V (0)`，条件为 **False**！CPU 认为 `-16 <= 64`，直接放行去执行 `B copy_to_64byte_buf`（尾调用），造成约 4 GB 的灾难性栈/堆缓冲区溢出！
 
 2. **修复方案**：
    - 将有符号大于 **`BGT packet_too_large`** 修改为无符号大于 **`BHI packet_too_large`**！

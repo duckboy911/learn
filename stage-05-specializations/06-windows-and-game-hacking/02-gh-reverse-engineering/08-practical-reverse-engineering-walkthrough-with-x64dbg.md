@@ -197,9 +197,9 @@ int main(void) {
 
 ### 2. 核心逻辑逐行 x86 汇编拆解（对照 IDA 视图与手写汇编重构）
 
-在未开启优化的 32 位 x86 编译产物（以及经典 Sample J 风格的手写/编译汇编）中，上述核心循环会被翻译为如下极具代表性的 Intel 语法指令序列。请逐行阅读右侧注释，重点关注**寄存器分工**、**`__stdcall` 栈平衡**与**标志位跳转**：
+在未开启优化的 32 位 x86 编译产物（以及经典 Sample J 风格的手写/编译汇编）中，上述核心循环会被翻译为如下极具代表性的指令序列（以下采用 IDA / MASM 风格的 Intel 汇编语法展示；若使用 NASM 重写，需去掉 `ptr` / `offset` 关键字）。请逐行阅读右侧注释，重点关注**寄存器分工**、**`__stdcall` 栈平衡**与**标志位跳转**：
 
-```nasm
+```asm
 ; 等价教学函数：find_process_id_by_name(const char* target_name)
 ; 栈帧局部变量规划（相对 EBP）：
 ;   [ebp+08h]   : const char* target_name  (调用者传入的第 1 参数)
@@ -367,7 +367,7 @@ bp Process32First
 [ESP+08]  00000000   参数 2: th32ProcessID = 0
 ```
 
-按下 **`Ctrl+F9`**（Execute till return，执行到当前 API 返回）再按一次 **`F8`**，即可稳稳落回用户代码 `0x0040104B` 处，此时查看右上角寄存器面板的 **`EAX`**（例如 `0x0000008C`），确认它不是 `0xFFFFFFFF`。
+此时可以直接按下 **`Alt+F9`**（Run to user code，一键运行直至返回用户代码领空），或按下 **`Ctrl+F9`**（Execute till return，执行到当前 API 的 `ret` 指令）再按一次 **`F8`**，即可稳稳落回用户代码 `0x0040104B` 处；随后查看右上角寄存器面板的 **`EAX`**（例如 `0x0000008C`），确认它不是 `0xFFFFFFFF`。
 
 ### 第 3 步：在 Dump 窗口“现场直播”结构体被填充的瞬间
 
@@ -381,7 +381,7 @@ bp Process32First
 
 现代 Windows 系统同时运行着 100～250 个进程，如果手动在循环里按 `F9` 找 `explorer.exe` 会非常耗时。实战中推荐两种更高效的定位法：
 - **命中分支断点法（最简单）**：既然已经在 IDA 中看清了 `jnz loc_next_proc` 下方紧跟着就是匹配成功的处理代码块（即 `mov eax, [ebp-128h]`），直接在该命中分支第一条指令按 `F2` 下软件断点，再按 `F9` 运行，一瞬间就能跳过所有不匹配的进程直达 `explorer.exe`！
-- **条件断点法**：若想在调用 `_stricmp` 时仅在遇到特定进程时中断，可在该行右键 `Breakpoint -> Set Conditional Breakpoint`，在 `Break Condition` 填入如 `strstr(utf8([esp]), "explorer")`（或直接对比寄存器指向的字符串）进行条件过滤。
+- **条件断点法**：若想在调用 `_stricmp` 时仅在遇到特定进程时中断，可在 `call _stricmp` 该行右键 `Breakpoint -> Set Conditional Breakpoint`，在 `Break Condition` 填入大小写无关的匹配条件 `stristr(utf8([esp]), "explorer")`（`call` 执行前栈顶 `[esp]` 指向第 1 参数 `pe32.szExeFile`，也可直接对比寄存器指向的字符串）进行条件过滤。
 
 ### 第 5 步：同步 IDA Pro 与 x32dbg 地址（处理 ASLR 基址偏移）
 
@@ -395,6 +395,8 @@ $$\text{IDA 对应地址} = \text{IDA ImageBase} + \text{RVA}$$
 
 > [!TIP]
 > **逆向视角衔接**：本课视频作者在结束分析后特别展示了“用纯汇编把读懂的逻辑重新写一遍（Re-create in Assembly）”的训练法。对于初学者而言，**读懂十段汇编不如亲手重写并单步核对一段汇编**：当你自己手写 `push 0` / `push 2` / `call CreateToolhelp32Snapshot` 并用 x32dbg 观察自己写的代码如何操纵 `EAX`、`ZF` 标志位和 `ESP` 栈顶时，你对 Windows 二进制底层的理解会立刻从“背概念”跃迁为“形成肌肉记忆”。
+
+---
 
 > [!WARNING]
 > **常见坑点与避坑指南**
@@ -418,9 +420,9 @@ $$\text{IDA 对应地址} = \text{IDA ImageBase} + \text{RVA}$$
 
 ### 练习 1：从未知汇编片段速判 API 版本与结构体字段
 
-你在 IDA Pro 中查看一个 32 位 Windows 程序时，遇到如下核心汇编片段（无符号名，仅可见导入函数）：
+你在 IDA Pro 中查看一个 32 位 Windows 程序时，遇到如下核心汇编片段（无符号名，仅可见导入函数，采用 IDA / MASM 风格的 Intel 汇编语法）：
 
-```nasm
+```asm
 mov     dword ptr [ebp-230h], 22Ch
 lea     eax, [ebp-230h]
 push    eax

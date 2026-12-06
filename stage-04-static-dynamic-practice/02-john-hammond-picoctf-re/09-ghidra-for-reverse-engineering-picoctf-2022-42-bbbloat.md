@@ -235,7 +235,9 @@ objdump -d -M intel -j .text /tmp/demo_bloat_stripped | head -n 22
 拿到核心函数后，切忌从第一行逐行死磕，而是采用**“先做减法、再做聚焦”**的四步重构法。以无符号 `demo_bloat_stripped` 的原始伪代码为例：
 
 ```c
-/* 重构前的典型 Ghidra 原始伪代码风格 */
+/* 重构前的典型 Ghidra 原始伪代码风格
+ * 注：为突出核心逻辑，此处略去了 GCC 默认插入的栈金丝雀（Stack Canary，读取自 fs:0x28）校验变量，
+ * 实际含金丝雀栈帧中各局部变量的栈偏移命名会顺延。 */
 undefined8 FUN_004012a1(void)
 {
   int iVar1;
@@ -245,7 +247,7 @@ undefined8 FUN_004012a1(void)
   local_14 = 0;
   local_10 = FUN_00401196(0x2a);
   printf("Enter local demo PIN: ");
-  iVar1 = __isoc99_scanf(&DAT_0040201f, &local_14);
+  iVar1 = __isoc99_scanf("%d", &local_14);  /* 位于 .rodata 实测地址 0x402028 */
   if (iVar1 == 1) {
     if (local_10 == -99999) {
       puts("Unreachable diagnostic branch A.");

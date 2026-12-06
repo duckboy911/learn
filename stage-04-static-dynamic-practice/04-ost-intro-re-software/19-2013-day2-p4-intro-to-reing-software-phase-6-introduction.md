@@ -169,11 +169,13 @@ summarize_record(&n1) = 305
     1185: 74 0e                 je     1195                   ; 指针为空则直接返回当前 score
     1187: 03 02                 add    eax,DWORD PTR [rdx]    ; 解引用 next->value（同结构偏移 +0x0）
     1189: c3                    ret                           ; 返回累加结果 EAX
-    118a: b8 ff ff ff ff        mov    eax,0xffffffff         ; 返回 -1
+    118a: b8 ff ff ff ff        mov    eax,0xffffffff         ; rec == NULL 时返回 -1
     118f: c3                    ret
+    1190: b8 ff ff ff ff        mov    eax,0xffffffff         ; active == 0 时返回 -1
+    1195: c3                    ret                           ; 复用此 ret 作为 rec->next == NULL 返回出口
 ```
 
-再对照将同一 `summarize_record` 函数用 `gcc -m32 -O1 -fno-pic -fno-omit-frame-pointer -c` 编译后得到的 **32 位 x86** 实测反汇编（完美还原 OST 2013 原课风格，此时 `sizeof(RecordNode) == 12`）：
+再对照将同一 `summarize_record` 函数用 `gcc -m32 -O1 -fno-pic -fno-omit-frame-pointer -c` 编译后得到的 **32 位 x86** 实测反汇编（完美还原 OST 2013 原课风格，此时 `sizeof(RecordNode) == 12`；注：在 64 位 Linux 上若直接对包含 `<stdio.h>` 的完整 `struct_layout_demo.c` 执行 `-m32` 编译，需先安装 `gcc-multilib`，否则可去掉 `<stdio.h>` 与 `main()`，仅保留 `<stddef.h>`、`RecordNode` 与 `summarize_record` 即可无依赖生成 `.o` 目标文件）：
 
 ```asm
 00000000 <summarize_record>:
@@ -192,6 +194,10 @@ summarize_record(&n1) = 305
   1d: 03 02                 add    eax,DWORD PTR [edx]        ; 读 next->value（同一结构体的 +0x0）
   1f: 5d                    pop    ebp                        ; 恢复帧指针并返回
   20: c3                    ret
+  21: b8 ff ff ff ff        mov    eax,0xffffffff             ; rec == NULL 分支：返回 -1
+  26: eb f7                 jmp    1f                         ; 跳回 1f 恢复帧指针并返回
+  28: b8 ff ff ff ff        mov    eax,0xffffffff             ; active == 0 分支：返回 -1
+  2d: eb f0                 jmp    1f                         ; 跳回 1f 恢复帧指针并返回
 ```
 
 仔细对比上面两段实测指令，你可以提炼出三条极高价值的逆向线索：

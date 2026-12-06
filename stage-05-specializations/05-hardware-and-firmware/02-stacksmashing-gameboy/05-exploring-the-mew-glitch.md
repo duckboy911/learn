@@ -161,8 +161,8 @@ typedef union {
 ```text
 WRAM 物理地址      |    0xCD2C     |    0xCD2D     |    0xCD2E     |
 -------------------+---------------+---------------+---------------+
-【阶段 1：逃逸后】  |     0x00      |  0xDA (218)   |     0x01      |
-大世界视角解读：    |   (其它变量)   | 赌徒(200+18)  |  赌徒队伍 #1   |
+【阶段 1：逃逸后】  |     0x00      |  0xD9 (217)   |     0x01      |
+大世界视角解读：    |   (其它变量)   | 赌徒(200+17)  |  赌徒队伍 #1   |
 -------------------+---------------+---------------+---------------+
 【阶段 2：战呆呆兽】|     0x00      |  0x15 (21)    |   (战斗写入)   |
 战斗视角写入：      | <--- wEnemyMonUnmodifiedSpecial (u16 BE) ---> |
@@ -210,7 +210,7 @@ DEF OPP_ID_OFFSET EQU 200               ; 分界魔数：十进制 200（十六�
 
 DispatchPendingEncounter:
     ld   a, [$CD2D]                     ; 从 WRAM 0xCD2D 读取 wEngagedTrainerClass 到寄存器 A
-                                        ; 正常赌徒为 218 (0xDA)；被呆呆兽覆盖后为 21 (0x15)
+                                        ; 正常赌徒为 217 (0xD9)；被呆呆兽覆盖后为 21 (0x15)
     ld   [wCurOpponent], a              ; 将该值写入当前对手槽位变量 wCurOpponent
     cp   OPP_ID_OFFSET                  ; 计算 A - 200（仅影响标志位，不修改 A）
                                         ; 若 A >= 200，无借位 -> Carry Flag (C) = 0
@@ -224,7 +224,7 @@ DispatchPendingEncounter:
     ret
 
 .startTrainerBattle:                    ; A >= 200 分支：启动训练家战斗
-    sub  OPP_ID_OFFSET                  ; A = A - 200，还原真实训练家类别索引（如 218-200=18 赌徒）
+    sub  OPP_ID_OFFSET                  ; A = A - 200，还原真实训练家类别索引（如 217-200=17 赌徒）
     ld   [wTrainerClass], a             ; 保存训练家类别号并加载对应训练家队伍
     call InitTrainerBattle              ; 启动训练家对战
     ret
@@ -258,20 +258,20 @@ DispatchPendingEncounter:
 
 ```text
 # 1. 查看逃离 8 号道路赌徒后 0xCD2C..0xCD2E 的初始字节
-examine 0xCD2C 4
+examine/4 0xCD2C
 # 预期看到 0xCD2D 存着赌徒对应的训练家编码（>= 0xC8）
 
 # 2. 在 0xCD2D 下硬件写入观察点（Write Watchpoint），捕捉谁改写了它！
-watch -w 0xCD2D
+watch/w 0xCD2D
 
 # 3. 正常继续运行，进入 25 号道路短裤小子战斗 -> 呆呆兽出场瞬间断点立刻触发！
 # 此时查看 0xCD2C..0xCD2D：
-examine 0xCD2C 2
+examine/2 0xCD2C
 # 观察到大端序 16 位值：00 15（即十进制 21，低字节 0x15 精准覆盖 0xCD2D！）
 
-# 4. 取消观察点或改为读取观察点，飞回紫苑镇步入 8 号道路验证 DisplayEnemyTrainerTextAndStartBattle 读取 0xCD2D
-unwatch 0xCD2D
-watch -r 0xCD2D
+# 4. 取消 1 号观察点（不带参数直接执行 unwatch 可清空全部）并改为读取观察点，飞回紫苑镇步入 8 号道路验证 DisplayEnemyTrainerTextAndStartBattle 读取 0xCD2D
+unwatch 1
+watch/r 0xCD2D
 ```
 
 > [!WARNING]
@@ -320,7 +320,7 @@ INTERNAL_SPECIES_TABLE = {
 # 节选训练家类别表（实际存储值 = 200 + 类别号）
 TRAINER_CLASS_TABLE = {
     1:  "Youngster (短裤小子)",
-    18: "Gambler (赌徒)",
+    17: "Gambler (赌徒)",
 }
 
 
@@ -366,7 +366,7 @@ class GameBoyMewLab:
     def step1_escape_long_range_trainer(self) -> None:
         print("\n=== 阶段 1：8 号道路长距离赌徒视线触发 + Start 菜单飞翔逃逸 ===")
         # 玩家按下 Start 的同一帧，赌徒进入视口；飞翔动画前引擎将赌徒信息与挂起脚本写入状态
-        gambler_raw_id = OPP_ID_OFFSET + 18  # 200 + 18 = 218 (0xDA)
+        gambler_raw_id = OPP_ID_OFFSET + 17  # 200 + 17 = 217 (0xD9)
         self.write_u8(ADDR_ENGAGED_TRAINER, gambler_raw_id)
         self.write_u8(ADDR_ENGAGED_SET, 1)
         self.state.route8_script = 1          # 挂起：DisplayEnemyTrainerTextAndStartBattle
@@ -430,7 +430,7 @@ if __name__ == "__main__":
 
 === 阶段 1：8 号道路长距离赌徒视线触发 + Start 菜单飞翔逃逸 ===
 -> 主角飞往华蓝市！但 route8_script 仍残留为 1，start_menu_locked = True
-[WRAM 快照 | 飞翔逃逸后] 0xCD2C=0x00, 0xCD2D=0xDA | 按 Special(u16 BE) 解读 = 218 (0x00DA) | 按 wEngagedTrainerClass(u8) 解读 = 218 (0xDA)
+[WRAM 快照 | 飞翔逃逸后] 0xCD2C=0x00, 0xCD2D=0xD9 | 按 Special(u16 BE) 解读 = 217 (0x00D9) | 按 wEngagedTrainerClass(u8) 解读 = 217 (0xD9)
 
 === 阶段 2：在 25 号道路对战短裤小子（呆呆兽 Special = 21）===
 -> 击败短裤小子！Start 菜单锁已解除，可以再次使用飞翔。
@@ -444,7 +444,7 @@ if __name__ == "__main__":
 
 === 阶段 1：8 号道路长距离赌徒视线触发 + Start 菜单飞翔逃逸 ===
 -> 主角飞往华蓝市！但 route8_script 仍残留为 1，start_menu_locked = True
-[WRAM 快照 | 飞翔逃逸后] 0xCD2C=0x00, 0xCD2D=0xDA | 按 Special(u16 BE) 解读 = 218 (0x00DA) | 按 wEngagedTrainerClass(u8) 解读 = 218 (0xDA)
+[WRAM 快照 | 飞翔逃逸后] 0xCD2C=0x00, 0xCD2D=0xD9 | 按 Special(u16 BE) 解读 = 217 (0x00D9) | 按 wEngagedTrainerClass(u8) 解读 = 217 (0xD9)
 
 === 阶段 2：在 25 号道路对战短裤小子（呆呆兽 Special = 201）===
 -> 击败短裤小子！Start 菜单锁已解除，可以再次使用飞翔。

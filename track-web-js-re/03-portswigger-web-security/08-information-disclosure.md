@@ -68,37 +68,163 @@ flowchart TD
 
 ---
 
-## 二、典型信息泄露场景与工程成因
+## 二、典型信息泄露场景、协议表现与工程成因
 
-信息泄露既可能出现在用户正常浏览页面时（被动暴露），也可能在请求触发边界异常或意外状态时显现（异常暴露）。下表总结了 PortSwigger 专题中涵盖的核心暴露场景及其工程根因：
+信息泄露既可能出现在正常浏览静态页面与标准配置文件时（被动暴露），也可能在输入非预期数据类型或调用非预期 HTTP 方法时显现（异常暴露）。对照 PortSwigger 官方专题 `Exploiting information disclosure` 的核心分类，下面逐一拆解六类高频暴露源的底层技术机理、HTTP 报文特征与防御要点。
+
+### 2.1 站点元数据、HTML 开发者注释与目录列表
+
+1. **`robots.txt` 与 `sitemap.xml` 暴露隐藏入口**：很多运维人员将未公开后台路径写入 `/robots.txt`（如 `Disallow: /admin-portal`）或 `/sitemap.xml`，误以为禁止搜索引擎抓取即可隐藏功能。实际上这两个文件均面向公网明文开放，直接勾勒出站点的内部目录树。
+2. **HTML / JS 源代码中的开发者注释**：开发阶段残留的注释常常直接包含临时测试凭据、内部接口路径、数据库字段名或待修复缺陷说明，虽然浏览器不会把注释渲染在可见页面上，但在原始 HTTP 响应体中一览无余：
+
+```http
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+
+<!-- TODO: remove temporary debug endpoint /cgi-bin/phpinfo.php before release -->
+<!-- Internal staging API: http://10.24.0.15:8080/v1/health -->
+<main>Welcome to our storefront</main>
+```
+
+3. **目录列表浏览（Directory Listing）**：当 Web 服务器（如 Apache `Options +Indexes` 或 Nginx `autoindex on`）访问一个不含 `index.html` 的目录时，若未关闭目录浏览，服务器会自动生成该目录下所有文件与子目录的超链接列表，使原本依赖文件名隐蔽的日志、备份包或归档文件直接暴露。
+
+### 2.2 详尽报错信息与生产环境调试页面
+
+在开发排错期间，详尽的堆栈跟踪（Stack Trace）和诊断页面非常有用；但若被带入生产环境，就会成为技术指纹与内部配置的放大器。
+
+#### （1）输入非预期数据类型触发框架详尽报错
+
+即使正常请求没有任何异常，向查询参数、Cookie 或 JSON 字段传入**非预期的数据类型或边界值**（例如向预期为整数的商品编号传入带引号字符串、数组符号 `[]` 或超长数值），若服务端缺少前置输入校验与全局异常拦截器，底层框架便会把完整堆栈、精确组件版本号甚至数据库查询片段直接吐回客户端：
+
+```http
+# 请求：向预期整型参数传入非预期字符串类型
+GET /product?productId="invalid_type" HTTP/1.1
+Host: app.example.test
+
+# 存在缺陷的响应：直接暴露异常类型、源码路径与精确框架版本号
+HTTP/1.1 500 Internal Server Error
+Content-Type: text/html; charset=utf-8
+
+java.lang.NumberFormatException: For input string: ""invalid_type""
+    at com.example.shop.ProductController.show(ProductController.java:48)
+    ...
+Apache Struts 2 2.3.31
+```
+
+一旦暴露出具体框架版本（如 `Apache Struts 2 2.3.31`）与内部类路径，外部视角即可迅速对应已知 CVE 清单与框架默认路由约定。
+
+#### （2）遗留调试页面（如 `phpinfo()` 与框架诊断面板）
+
+部分项目上线前遗漏清理 `/cgi-bin/phpinfo.php`、Django `DEBUG = True` 错误页或 Spring Boot Actuator 诊断端点。这类页面会一次性输出**服务端环境变量（常含数据库口令、云端 `SECRET_KEY`）、PHP/JVM 模块清单、物理文件系统绝对路径以及客户端与代理层的完整请求头视图**，危害等同于内部配置全盘泄露。
+
+### 2.3 编辑器临时备份文件导致的源代码泄露
+
+服务端脚本（如 `.php`、`.jsp`、`.py`、`.rb`）在正常情况下不会把源码发送给浏览器，因为 Web 服务器根据文件扩展名将其交给对应的脚本解释器执行，仅把**执行后的输出**返回给客户端。
+
+然而，当开发人员直接在服务器上编辑代码，或者发布脚本将本地工作目录整体打包上传时，文本编辑器（Vim、Emacs、Nano 等）或手动备份习惯常在 Web 根目录下留下**备份后缀文件**，例如：
+
+- `index.php~`（Emacs/常见编辑器自动备份后缀）
+- `ProductTemplate.java.bak`（人工修改前的 `.bak` / `.old` / `.orig` 备份）
+- `.config.php.swp`（Vim 异常退出遗留的交换文件）
+
+**底层泄露机理**：当客户端请求 `GET /backup/ProductTemplate.java.bak` 或 `GET /admin/config.php~` 时，Web 服务器的 MIME 与处理器映射表**无法识别 `.bak`、`~` 或 `.swp` 等备份后缀**，因此**不会将该文件移交给后端脚本解释器执行**，而是回退为静态文件处理器，直接以 `text/plain` 或二进制流把**完整的服务端源代码（包括其中硬编码的数据库账号口令、签名密钥与内部逻辑）原样返回给客户端**：
+
+```http
+# 请求 Web 根目录下残留的编辑器备份文件
+GET /backup/ProductTemplate.java.bak HTTP/1.1
+Host: app.example.test
+
+# 响应：Web 服务器未识别 .bak 后缀，直接以纯文本返回服务端源码
+HTTP/1.1 200 OK
+Content-Type: text/plain; charset=utf-8
+
+package com.example.shop;
+// ConnectionBuilder("org.postgresql.Driver", "db.internal", 5432, "app_db", "app_user", "Redacted_Prod_Pass_2026")
+public class ProductTemplate { ... }
+```
+
+### 2.4 版本控制元数据目录（`.git`）暴露与历史机密还原
+
+许多运维部署流程习惯直接在 Web 根目录执行 `git clone` 或 `git pull` 拉取代码，却未在 Web 服务器配置中禁止对外访问隐藏的 `.git/` 目录。即使生产环境最新一次提交中已经“删除了硬编码密码”，攻击视角或审计视角仍可通过读取公开暴露的 `.git` 内部元数据重建完整版本库与历史变更：
+
+| 关键 `.git` 暴露路径 | 内部包含的核心元数据 | 安全风险 |
+| :--- | :--- | :--- |
+| `/.git/HEAD` | 当前检出的分支引用（如 `ref: refs/heads/main`） | 确认 `.git` 目录暴露并定位主分支指针 |
+| `/.git/config` | 远程仓库地址（有时内嵌访问 Token）、分支与用户配置 | 暴露内网 Git 服务器域名、仓库名或认证凭据 |
+| `/.git/logs/HEAD` | 本地分支每一次 commit / checkout 的完整 SHA-1 哈希与提交备注 | 直接获取历史提交哈希列表，便于定位敏感变更记录 |
+| `/.git/index` 与 `/.git/objects/xx/...` | 暂存区文件清单与 zlib 压缩的 commit/tree/blob 对象 | 离线还原全部源码目录及**历史 commit 中曾提交后又删除的密码与密钥** |
+
+```http
+# 审计检测示例：验证 Web 根目录是否意外暴露 .git 元数据
+GET /.git/HEAD HTTP/1.1
+Host: app.example.test
+
+# 存在配置缺陷时的响应
+HTTP/1.1 200 OK
+Content-Type: application/octet-stream
+
+ref: refs/heads/main
+```
+
+**加固原则**：严禁将 `.git`、`.svn`、`.hg` 目录部署至公网 Web 根目录（应通过 CI/CD 导出纯净构建制品）；同时在 Nginx/Apache 边界配置中全局拒绝以点号开头的隐藏目录与备份后缀访问；若密钥曾经误提交至 Git 历史，必须**立即轮换吊销该密钥**，不能仅靠新增一次删除提交了事。
+
+### 2.5 不安全配置下 HTTP `TRACE` 方法反射内部代理头
+
+在现代 Web 架构中，前端反向代理（CDN、WAF、API 网关）经常在将请求转发给后端应用前，自动注入内部信任请求头（例如 `X-Custom-IP-Authorization`、`X-Forwarded-User`、`X-Internal-Role` 等），后端则依据这些内部头识别来源可信度或绕过内部管理限制。
+
+HTTP 协议标准中定义了一个用于链路诊断的 **`TRACE`** 方法——当后端服务器或中间组件错误地开启了 `TRACE` 支持时，服务端会把**自己实际收到的完整 HTTP 请求报文（包括经过反向代理后被自动追加的内部头）原封不动地反射在响应体中**：
+
+```http
+# 客户端向支持诊断方法 TRACE 的端点发送请求
+TRACE /admin HTTP/1.1
+Host: app.example.test
+
+# 存在缺陷的响应：后端将反向代理注入的内部信任头完整回显给客户端
+HTTP/1.1 200 OK
+Content-Type: message/http
+
+TRACE /admin HTTP/1.1
+Host: app.example.test
+X-Custom-IP-Authorization: 192.0.2.10
+X-Internal-Gateway-Id: gw-edge-03
+```
+
+原本对外完全不可见的内部头名称与格式（如 `X-Custom-IP-Authorization`）由此被彻底曝光。如果后端未验证该头确实仅来自受信任代理（未在代理边界清洗客户端伪造同名头），这一信息泄露便会直接串联引发高危访问控制绕过。生产环境应在 Web 服务器与反向代理层**全局禁用 `TRACE` 与 `TRACK` 方法**（返回 `405 Method Not Allowed`），并对所有内部信任头实施严格的边界覆写策略。
+
+### 2.6 接口过度返回与响应行为差异
+
+1. **API 过度返回（Excessive Data Exposure）**：前后端分离架构中，后端直接序列化 ORM 实体返回 JSON，导致页面虽然只展示 `display_name`，原始响应体却附带了 `email`、`password_hash`、`internal_risk_flag` 或 `db_shard` 等敏感属性。
+2. **响应行为差异（Behavioral Differences）**：在登录、密码找回或资源检索接口中，针对存在与不存在的主体返回不同的状态码、字节长度或耗时，间接暴露账号清单或内部资源 ID（详见第 6 课与第 7 课）。
+
+### 2.7 信息泄露常见场景与工程成因总览
 
 | 暴露场景 | 典型表现形式 | 工程成因 | 治理与修复方向 |
 | :--- | :--- | :--- | :--- |
-| **隐藏路径与目录清单** | `robots.txt` 列举敏感后台路径，或服务器开启目录索引直接展示文件清单 | 误将爬虫提示当作访问控制；服务器沿用不安全默认配置 | 敏感路径强制服务端鉴权；全局禁用目录列表浏览 |
-| **源码与备份残留** | Web 根目录遗留编辑器临时备份文件、历史压缩包或版本控制元数据目录 | 发布流程缺少构建物清理与静态路径隔离机制 | 采用纯净 CI/CD 制品发布，Web 根层拦截隐藏元数据与备份后缀 |
-| **详尽报错与调试界面** | 响应直接输出异常堆栈、SQL 语句片段、数据库表/列名或生产调试页 | 生产环境误开启 `DEBUG` 模式，缺少全局异常拦截器 | 严格隔离环境配置；详细错误只写入受控服务端日志 |
-| **过度返回与硬编码机密** | API 返回完整数据库实体（含隐藏字段）；源码/前端 JS 硬编码密钥或内网地址 | 直接序列化 ORM 模型；缺少密钥托管与代码扫描流程 | 引入 DTO 白名单投影；机密统一托管并接入 CI 密钥扫描 |
-| **响应行为差异** | 针对存在与不存在的账号或资源返回细微不同的错误文案、状态码或耗时 | 错误分支设计不统一，未按最小信息原则收敛外部反馈 | 统一认证与资源查询的泛化提示语义，减少侧信道差异 |
+| **站点元数据与开发者注释** | `robots.txt` / `sitemap.xml` 暴露后台；HTML 注释含测试路径；开启目录列表 | 误将爬虫提示当权限边界；上线前未清理注释；沿用不安全默认目录配置 | 敏感路径强制鉴权；构建阶段剥离注释；全局关闭目录索引 |
+| **详尽报错与调试页面** | 非预期类型输入触发堆栈与版本号泄露；遗留 `phpinfo()` / `DEBUG` 面板 | 生产环境误启 `DEBUG` 模式；缺少统一异常拦截器与输入类型校验 | 强制环境隔离关闭调试页；详尽堆栈仅写服务端日志，对外返回泛化提示与 `trace_id` |
+| **编辑器备份与源码泄露** | 请求 `.php~`、`.bak`、`.swp` 直接以纯文本下载服务端源码 | 编辑器残留文件随代码上线；Web 服务器不识别备份后缀而按静态文本返回 | 纯净 CI/CD 制品发布；Web 边界阻断 `~` / `.bak` / `.swp` 等后缀访问 |
+| **`.git` 版本库元数据暴露** | `/.git/HEAD`、`/.git/logs/HEAD` 可公开访问并还原历史已删密钥 | 直接在 Web 根目录 `git pull` 部署，且未拦截隐藏目录 | 剥离 VCS 元数据出发布包；Nginx/Apache 拦截 `/.git`；泄露密钥立即轮换 |
+| **HTTP `TRACE` 反射内部头** | `TRACE` 响应体回显反向代理注入的 `X-Custom-IP-Authorization` 等内部头 | Web 服务器未关闭诊断方法 `TRACE`，暴露内部代理契约 | 全局禁用 `TRACE`/`TRACK`（返回 `405`）；代理边界严格覆写内部头 |
+| **过度返回与行为差异** | JSON 返回完整数据库模型字段；异常分支暴露对象或账号存在性 | 直接序列化 ORM 实体；不同错误分支缺乏统一脱敏规范 | 引入 DTO 字段白名单投影；统一外部错误语义与防枚举响应 |
 
-从宏观工程角度看，信息泄露通常源自三类根因：
-
-1. **内部内容未在上线前清理**：测试注释、诊断端点或开发期调试开关被直接带入生产环境。
-2. **不安全的默认配置**：Web 服务器、应用框架或第三方组件开箱即用时往往倾向于提供详尽报错和版本标识，若未针对生产环境加固，便会持续对外输出技术指纹。
-3. **应用设计与响应边界缺陷**：接口直接暴露内部数据模型，或在不同异常分支间缺乏一致的脱敏规范，使响应体无意间泄露内部状态。
+从宏观工程角度看，上述场景可归结为三类根本成因：**内部开发资产未在上线前清理**、**Web 服务器与框架沿用不安全的默认配置**，以及**接口输出与异常边界缺少显式契约约束**。
 
 > [!WARNING]
-> **常见避坑指南**：切勿把敏感管理路径写入 `robots.txt` 期望“隐藏”它——`robots.txt` 是公开可读的标准协议文件，只对守规爬虫起提示作用。另外，切勿只在前端页面隐藏报错详情或敏感字段，只要原始 HTTP 响应体仍携带完整数据，风险就并未消除。
+> **常见避坑指南**：切勿把敏感管理路径写入 `robots.txt` 期望“隐藏”它——`robots.txt` 是公开可读的标准协议文件；切勿认为把密钥从最新代码里删除提交一次就万事大吉——若 `.git` 目录暴露或仓库历史未清理，历史 commit 仍完整留存旧密钥；另外，切勿只在前端页面隐藏报错详情或敏感字段，只要原始 HTTP 响应体仍携带完整数据，泄露风险就并未消除。
 
 ---
 
 ## 三、风险影响与严重度评估思路
 
-在安全评审与漏洞定级中，信息泄露的严重程度高度**依赖业务上下文**，不能脱离场景一概而论：
+在安全评审与漏洞定级中，信息泄露的严重程度高度**依赖业务上下文与可组合性**，不能脱离架构环境一概而论。实际评估通常按以下三个层级区分：
 
-- **直接敏感度评估**：若泄露内容直接包含他人身份凭据、隐私数据、支付信息或核心商业机密，其本身即构成高风险事件，需要立即阻断并排查影响范围。
-- **架构放大效应评估**：若泄露的仅是框架版本号、内部组件名或错误提示，需要结合实际架构判断其是否暴露了未修补组件、受限内部接口或关键业务假设。例如，一条公开可查的通用框架版本号本身风险较低，但若伴随未保护的调试配置或硬编码凭据，整体风险会显著跃升。
+| 严重度层级 | 典型泄露内容示例 | 风险机理与业务影响 | 响应优先级 |
+| :--- | :--- | :--- | :--- |
+| **高危 / 严重（High / Critical）** | 源码备份或 `.git` 历史暴露生产数据库口令 / 云密钥；`phpinfo()` 暴露 `SECRET_KEY`；接口直接泄露他人隐私或会话凭据 | **直接危害**：无需复杂前置条件即可造成数据失窃、账号接管或基础设施失控 | 立即阻断访问、轮换全部暴露凭据并审计访问日志 |
+| **中危（Medium）** | 详尽报错暴露含已知高危漏洞的精确框架版本；`TRACE` 反射内部认证代理头名称；暴露未鉴权隐藏后台路径或内部网络拓扑 | **风险放大器 / 组合链条**：单独存在时可能无法直接读取业务数据，但能精确串联后续访问控制绕过或组件漏洞利用 | 纳入近期版本强制修复，同步排查关联组件与鉴权防线 |
+| **低危 / 信息级（Low / Info）** | 通用 Web 服务器大类标识（无已知可利用缺陷）、公开且已受严格服务端鉴权保护的普通路径线索 | 略微增加外部信息侦察便利度，在纵深防御健全时直接影响有限 | 作为安全基线加固项纳入配置模板统一收敛 |
 
-在安全治理实践中，与其争论单条技术线索的绝对分值，不如坚持**最小暴露原则（Least Disclosure）**：凡是客户端完成正常业务不需要的内部信息，均应默认从响应与前端资产中剥离。
+在安全治理实践中，与其在评审会上反复争论单条技术线索的绝对分值，不如贯彻**最小暴露原则（Least Disclosure）**：凡是客户端完成正常业务不需要的内部信息、诊断细节与非必要 HTTP 方法，均应默认从生产响应、静态制品与服务端配置中彻底剥离。
 
 ---
 
@@ -140,13 +266,20 @@ def serialize_public_profile(record: Dict[str, Any]) -> Dict[str, Any]:
     """按白名单裁剪字段，防止过度暴露底层模型属性"""
     return {k: record[k] for k in PUBLIC_PROFILE_ALLOWLIST if k in record}
 
-def handle_profile_request_safe(user_id: str) -> Tuple[int, Dict[str, str], Dict[str, Any]]:
-    """生产级安全处理函数：白名单投影 + 统一异常兜底 + 响应头最小化"""
+def handle_profile_request_safe(
+    user_id: str,
+    simulate_db_fault: bool = False,
+) -> Tuple[int, Dict[str, str], Dict[str, Any]]:
+    """生产级安全处理函数：白名单投影 + 分层异常兜底（400 vs 500）+ 响应头最小化"""
     trace_id = str(uuid.uuid4())[:8]
     try:
         if not isinstance(user_id, str) or not user_id.startswith("u_"):
-            # 模拟底层内部校验或查询异常
+            # 客户端参数格式错误：抛出 ValueError，对外映射为 400 Bad Request
             raise ValueError(f"Invalid shard key format for table users_v2: {user_id!r}")
+
+        if simulate_db_fault:
+            # 模拟未预期的后端基础设施故障：对外映射为 500 Internal Server Error
+            raise RuntimeError("Connection pool exhausted on shard-ap-02.internal:5432")
 
         record = USER_DB.get(user_id)
         if record is None:
@@ -160,11 +293,18 @@ def handle_profile_request_safe(user_id: str) -> Tuple[int, Dict[str, str], Dict
             "data": serialize_public_profile(record),
             "trace_id": trace_id,
         }
-    except Exception as exc:
-        # 完整诊断上下文仅写入受控的服务端日志，绝不返回客户端
-        logging.error("trace_id=%s internal_exception=%s", trace_id, exc)
+    except ValueError as exc:
+        # 客户端参数校验错误：完整内部诊断上下文仅写入服务端日志，对外返回规范 400
+        logging.warning("trace_id=%s validation_error=%s", trace_id, exc)
         return 400, SAFE_RESPONSE_HEADERS, {
             "error": "Invalid request",
+            "trace_id": trace_id,
+        }
+    except Exception:
+        # 服务端未预期内部故障：完整堆栈仅记入受控服务端日志，对外返回规范 500 而非混同 400
+        logging.exception("trace_id=%s unhandled_internal_error", trace_id)
+        return 500, SAFE_RESPONSE_HEADERS, {
+            "error": "Internal server error",
             "trace_id": trace_id,
         }
 
@@ -173,36 +313,85 @@ if __name__ == "__main__":
     status, headers, body = handle_profile_request_safe("u_1001")
     print(f"  HTTP {status} | Headers={list(headers.keys())} | Body={body}")
 
-    print("[场景2-异常请求] 内部异常细节仅记入服务端日志，客户端仅收到脱敏响应与 trace_id:")
+    print("[场景2-客户端参数错误] 内部表名仅记入服务端日志，客户端收到规范 400 与 trace_id:")
     status, headers, body = handle_profile_request_safe("bad_input")
+    print(f"  HTTP {status} | Body={body}")
+
+    print("[场景3-服务端内部故障] 数据库分片与堆栈仅记入服务端日志，客户端收到规范 500 与 trace_id:")
+    status, headers, body = handle_profile_request_safe("u_1001", simulate_db_fault=True)
     print(f"  HTTP {status} | Body={body}")
 ```
 
-在本地终端执行 `python3 safe_response_guard_demo.py`，实际输出如下：
+在本地终端执行 `python3 safe_response_guard_demo.py`，实际输出如下（其中 `trace_id` 每次运行随机生成）：
 
 ```text
 [场景1-正常请求] 仅返回白名单字段与精简响应头:
-  HTTP 200 | Headers=['Content-Type', 'Cache-Control', 'X-Content-Type-Options'] | Body={'data': {'user_id': 'u_1001', 'display_name': 'Alice'}, 'trace_id': '5b81a09e'}
-[场景2-异常请求] 内部异常细节仅记入服务端日志，客户端仅收到脱敏响应与 trace_id:
-[SERVER_LOG] trace_id=01dcb443 internal_exception=Invalid shard key format for table users_v2: 'bad_input'
-  HTTP 400 | Body={'error': 'Invalid request', 'trace_id': '01dcb443'}
+  HTTP 200 | Headers=['Content-Type', 'Cache-Control', 'X-Content-Type-Options'] | Body={'data': {'user_id': 'u_1001', 'display_name': 'Alice'}, 'trace_id': '9d4bfa0d'}
+[场景2-客户端参数错误] 内部表名仅记入服务端日志，客户端收到规范 400 与 trace_id:
+[SERVER_LOG] trace_id=25e8eadb validation_error=Invalid shard key format for table users_v2: 'bad_input'
+  HTTP 400 | Body={'error': 'Invalid request', 'trace_id': '25e8eadb'}
+[场景3-服务端内部故障] 数据库分片与堆栈仅记入服务端日志，客户端收到规范 500 与 trace_id:
+[SERVER_LOG] trace_id=0fde82fa unhandled_internal_error
+Traceback (most recent call last):
+  File "safe_response_guard_demo.py", line 47, in handle_profile_request_safe
+    raise RuntimeError("Connection pool exhausted on shard-ap-02.internal:5432")
+RuntimeError: Connection pool exhausted on shard-ap-02.internal:5432
+  HTTP 500 | Body={'error': 'Internal server error', 'trace_id': '0fde82fa'}
 ```
 
-通过 `trace_id` 关联，研发与运维依然可以在内部日志系统中精准定位故障堆栈，而外部调用方既看不到数据库表名 `users_v2`，也不会接触到 `password_hash`、`db_shard` 等敏感模型字段。
+可以看到，该实现同时守住了**信息脱敏边界**与**规范 HTTP 状态语义**：
+- 客户端参数格式校验异常（`ValueError`）返回 `400 Bad Request`（`"Invalid request"`），服务端未预期内部故障（`Exception`）返回 `500 Internal Server Error`（`"Internal server error"`），不再用宽泛的 `except Exception` 将两类完全不同语义的故障混同返回；
+- 完整诊断信息（包括内部表名 `users_v2`、分片主机 `shard-ap-02.internal:5432` 与 Python 调用堆栈）均仅写入服务端受控日志并绑定同一 `trace_id`，外部调用方既看不到底层故障细节，也接触不到 `password_hash`、`db_shard` 等敏感模型字段。
 
 ---
 
-## 五、全链路防御治理与授权审计方法
+## 五、全链路防御治理与使用 Burp Suite 进行授权审计
 
-遵循 PortSwigger 的最佳实践，防范信息泄露需要把意识、架构与流水线控制结合起来：
+防范信息泄露需要把研发规范、基础设施配置加固与上线前自动化/人工流量审计结合成闭环。
 
-1. **安全开发规范与全员认知**：让研发与运维团队明确哪些数据属于受控信息，禁止在前端代码、注释或客户端配置文件中硬编码任何凭据与内网细节。
-2. **环境隔离与生产加固**：生产构建强制关闭调试模式与详细堆栈输出；全局统一配置泛化错误页面与错误 JSON 模板；按最小化原则裁剪冗余响应头。
-3. **数据输出白名单与部署净化**：所有对外 API 均通过显式 DTO 序列化响应；发布流水线自动过滤源码备份、版本控制目录、环境变量文件及内部 Source Map，并集成自动化密钥防提交检查。
-4. **被动流量审计（DevTools / Burp Suite）**：在合法授权的上线前安全验收中，可借助 Chrome DevTools 或 Burp Suite 的被动流量记录，系统复核所有 HTTP 响应头、JSON 字段结构、静态 JS 资源及各类边界错误响应，及时清理多余暴露面。
+### 5.1 全链路防御与服务器加固基线
+
+1. **安全开发规范与全员认知**：让研发与运维团队明确哪些数据属于受控信息，禁止在前端代码、HTML 注释或客户端配置文件中硬编码任何凭据与内网细节；在 CI/CD 流水线中强制集成密钥扫描（如 git pre-commit / 仓库历史扫描）防止机密进入版本库。
+2. **环境隔离与规范化异常处理**：生产构建强制关闭 `DEBUG` 模式、删除 `phpinfo()` 等调试页面；全局异常拦截器严格区分客户端参数错误（`400`）与服务端内部故障（`500`），二者均仅对外输出泛化提示与 `trace_id`，详尽堆栈写入受访问控制保护的服务端日志系统。
+3. **Web 边界配置净化与禁用诊断方法**：
+   - 采用纯净构建制品发布，严禁将 `.git`、编辑器备份文件（`~`、`.bak`、`.swp`）和内部 Source Map（`.map`）带入公网静态目录；
+   - 在反向代理 / Web 服务器边界配置双保险拦截隐藏目录、备份后缀、禁用目录浏览并关闭 `TRACE` 方法（以 Nginx 配置片段为例）：
+
+```nginx
+# 生产级防信息泄露 Nginx 边界加固示例
+server_tokens off;                  # 隐藏 Nginx 精确版本号
+autoindex off;                      # 全局禁用目录列表浏览
+
+# 拦截 .git 等隐藏点目录及编辑器备份后缀文件
+location ~ /\.(?!well-known) {
+    return 404;
+}
+location ~* \.(bak|old|orig|swp|sql|map)$|~$ {
+    return 404;
+}
+
+# 禁用诊断类 HTTP TRACE/TRACK 方法
+if ($request_method ~* ^(TRACE|TRACK)$) {
+    return 405;
+}
+```
+
+4. **DTO 字段白名单投影与响应头最小化**：所有对外 API 均通过显式 DTO 序列化响应，杜绝直接输出数据库 ORM 对象；收敛 `Server`、`X-Powered-By`、`X-AspNet-Version` 等泄露底层技术栈指纹的响应头。
+
+### 5.2 使用 Burp Suite 与 DevTools 进行授权信息泄露审计
+
+对应 PortSwigger 官网专题中的 `Find information disclosure vulnerabilities using Burp Suite` 章节，在获得合法授权的上线前安全验收或官方靶场练习中，可按以下五步系统排查潜在暴露面：
+
+| 审计步骤 | Burp Suite / DevTools 核心功能入口 | 重点排查对象与验证动作 |
+| :--- | :--- | :--- |
+| **1. 站点地图与元数据核查** | `Target -> Site map` 与 `Proxy -> HTTP history` | 正常浏览全站后，检查站点根目录是否存在 `robots.txt`、`sitemap.xml`、开放目录列表以及意外暴露的 `/.git/HEAD`、`/.git/config` 或调试路径（如 `/cgi-bin/phpinfo.php`） |
+| **2. 批量提取开发者注释** | `Target` 右键站点 -> `Engagement tools -> Find comments`（专业版）或 `Search` | 自动汇总所有页面与静态脚本中的 HTML/JS 注释，快速定位残留的测试账号、隐藏调试路径、内部 IP 或待修复逻辑说明 |
+| **3. 全局关键词与指纹检索** | `Burp Search`（支持正则筛选 HTTP history 与响应体） | 检索 `Server:`、`X-Powered-By:`、`Exception`、`StackTrace`、`TODO`、`password`、`.bak`、`.map` 等特征词，并审查所有 XHR/Fetch 响应 JSON 树是否存在冗余敏感字段 |
+| **4. 被动扫描自动告警** | `Dashboard -> Live passive crawl / Live audit` | 在常规人工功能测试的同时，由被动审计自动标记响应中的明文凭据、调试堆栈、版本指纹、备份文件引用及过度暴露的内部路径 |
+| **5. 主动边界异常与方法探测** | `Repeater` 与 `Intruder` | 向数字/枚举型参数提交非预期数据类型（如引号字符串、数组 `[]`、空值、超大整数）检验服务端是否泄露框架堆栈与版本号；向受代理保护路径发送 `TRACE` 方法验证是否反射内部代理头；对照核查关键脚本路径是否存在 `.bak` / `~` 备份残留 |
 
 > [!TIP]
-> **逆向视角衔接**：审查前后端分离项目时，不要只看 UI 界面显示了什么，应重点核对 `Network` 中每一条 XHR/Fetch 响应的完整 JSON 树。许多接口因为直接返回后端 ORM 查询结果，导致界面只渲染了两个字段，网络包里却附带了整条敏感记录。
+> **逆向视角衔接**：审查前后端分离项目时，不要只看 UI 界面显示了什么，应结合 Burp `HTTP history` 与 Chrome DevTools `Network` 面板逐条核对 XHR/Fetch 响应的完整 JSON 树，并检查 `Sources` 面板中是否暴露了生产环境 `.js.map` Source Map。许多接口因为直接序列化后端 ORM 查询结果，导致界面只渲染了两个字段，网络包里却附带了整条敏感记录。
 
 ---
 
@@ -215,7 +404,7 @@ if __name__ == "__main__":
 <details>
 <summary>点击查看参考答案与解析</summary>
 
-不应向客户端返回异常类名或底层查询片段，而应在服务端统一异常拦截器中为每次请求生成唯一的 `trace_id`。详细堆栈与上下文仅写入受访问控制保护的服务端日志系统，对外仅返回泛化错误文案与该 `trace_id`，用户反馈时只需提供编号即可实现精准排错。
+不应向客户端返回异常类名或底层查询片段，而应在服务端统一异常拦截器中为每次请求生成唯一的 `trace_id`，并准确区分客户端输入校验异常（返回 `400 Bad Request` 与泛化文案 `"Invalid request"`）和服务端未预期内部故障（返回 `500 Internal Server Error` 与泛化文案 `"Internal server error"`）。详细堆栈与上下文仅写入受访问控制保护的服务端日志系统，用户反馈时只需提供 `trace_id` 即可实现精准排错。
 
 </details>
 
@@ -226,7 +415,28 @@ if __name__ == "__main__":
 <details>
 <summary>点击查看参考答案与解析</summary>
 
-核心检查项包括：确认生产环境已关闭调试模式与目录浏览（防止堆栈和文件清单外泄）；核查构建制品与 Web 根目录不包含版本控制元数据、临时备份文件、硬编码密钥或公开 Source Map（防止源码与配置暴露）；核对对外 API 均采用字段白名单 DTO 输出且收敛冗余响应头（防止内部数据模型和基础设施指纹外泄）。
+核心检查项包括：确认生产环境已关闭调试模式、目录浏览与 HTTP `TRACE` 方法（防止堆栈、文件清单和内部代理头外泄）；核查构建制品与 Web 根目录不包含 `.git` 版本控制元数据、`.bak`/`~`/`.swp` 临时备份文件、硬编码密钥或公开 Source Map（防止源码与历史凭据暴露）；核对对外 API 均采用字段白名单 DTO 输出且收敛冗余响应头（防止内部数据模型和基础设施指纹外泄）。
+
+</details>
+
+### 练习 3：底层原理与 Burp Suite 审计分析——为什么 `.php~` 与 `.git` 会导致严重源码泄露？
+
+在授权安全验收中，你通过 Burp Suite 发现了以下三处异常：
+
+1. 请求 `GET /admin/config.php` 返回空白 `200 OK`，但请求 `GET /admin/config.php~` 却返回了包含数据库账号与密码的完整 PHP 代码；
+2. 请求 `GET /.git/HEAD` 返回 `ref: refs/heads/main`，尽管研发确认“上周已经把硬编码密钥从最新代码里删掉了”；
+3. 向后台路径发送 `TRACE /admin` 时，响应体回显了 `X-Custom-IP-Authorization: 192.0.2.10`。
+
+请分别解释三处现象的底层成因，并给出对应的根治修复措施。
+
+<details>
+<summary>点击查看参考答案与解析</summary>
+
+三处现象分别对应典型的服务端配置与发布治理漏洞：
+
+1. **编辑器备份文件绕过脚本解释器**：正常请求 `.php` 时 Web 服务器会交由 PHP 解释器执行并返回执行结果；而请求 `.php~` 时服务器无法识别 `~` 备份后缀，遂将其当作普通静态文本直接输出源码。**修复措施**：从服务器清理全部备份文件，改为纯净 CI/CD 制品部署，并在 Web 边界阻断 `~`/`.bak`/`.swp` 等后缀访问；同时立即轮换已泄露的数据库口令。
+2. **`.git` 目录暴露导致历史提交机密可还原**：Git 仓库的完整历史对象（commit/tree/blob）保存在 `.git/objects/` 与 `.git/logs/HEAD` 中，仅在最新提交中删除密钥并不会抹去历史记录，外部读取 `.git` 元数据即可重建旧版源码与密钥。**修复措施**：禁止在公网 Web 根目录保留 `.git` 目录并在服务器层拦截 `/.git` 访问，同时**必须立即吊销并轮换**曾出现在提交历史中的所有凭据。
+3. **HTTP `TRACE` 方法反射反向代理内部头**：开启 `TRACE` 诊断方法后，后端会将经过反向代理注入后的完整请求原文反射给客户端，暴露内部信任头 `X-Custom-IP-Authorization` 的名称与格式。**修复措施**：在反向代理与后端服务器全面禁用 `TRACE`/`TRACK` 方法（返回 `405`），并确保代理边界严格清洗并覆写客户端自行提交的同名内部头。
 
 </details>
 

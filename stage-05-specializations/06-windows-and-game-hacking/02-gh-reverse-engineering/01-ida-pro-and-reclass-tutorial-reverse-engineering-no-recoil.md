@@ -210,13 +210,15 @@ nm -C /tmp/recoil_layout_demo | grep -E "vtable|typeinfo|apply_recoil"
 
 ### 3. 反汇编核验：虚表动态派发与成员偏移访问
 
-使用 `objdump` 查看 `main` 中的虚函数调用点以及 `CarbineWeapon::apply_recoil` 的完整汇编实现：
+使用 `objdump` 分别提取 `<main>:` 与 `<CarbineWeapon::apply_recoil` 的反汇编，以便对照观察“调用方虚表间接派发”与“被调成员函数偏移访存”两段完整逻辑。
+
+首先提取 `main()` 的反汇编，定位其中的虚函数调用点：
 
 ```bash
-objdump -d -M intel -C /tmp/recoil_layout_demo | awk '/<CarbineWeapon::apply_recoil/,/^$/'
+objdump -d -M intel -C /tmp/recoil_layout_demo | awk '/<main>:/,/^$/'
 ```
 
-实测 `main` 中触发虚函数调用的核心汇编片段：
+实测 `main()` 中触发虚函数调用的核心汇编片段（`12b4`–`12d4`）：
 
 ```asm
 12b4: mov    rax, QWORD PTR [rbp-0x20]   ; 加载 player.active_weapon (WeaponBase* 指针)
@@ -231,24 +233,39 @@ objdump -d -M intel -C /tmp/recoil_layout_demo | awk '/<CarbineWeapon::apply_rec
 12d4: call   rdx                         ; 间接虚函数调用
 ```
 
-进入 `CarbineWeapon::apply_recoil(float&)` 后的核心指令：
+接着单独提取 `CarbineWeapon::apply_recoil(float&)` 的完整反汇编：
+
+```bash
+objdump -d -M intel -C /tmp/recoil_layout_demo | awk '/<CarbineWeapon::apply_recoil/,/^$/'
+```
+
+实测进入 `CarbineWeapon::apply_recoil(float&)` 后从参数入栈到函数返回的完整连续指令（`1458`–`149b`）：
 
 ```asm
-1458: mov    QWORD PTR [rbp-0x8], rdi    ; 保存 this 指针 (CarbineWeapon*)
-145c: mov    QWORD PTR [rbp-0x10], rsi   ; 保存 view_pitch 引用指针
+1458: mov    QWORD PTR [rbp-0x8], rdi    ; 保存 this 指针 (CarbineWeapon*) 到栈槽
+145c: mov    QWORD PTR [rbp-0x10], rsi   ; 保存 view_pitch 引用指针 (float&) 到栈槽
 1460: mov    rax, QWORD PTR [rbp-0x8]    ; rax = this
-1464: mov    eax, DWORD PTR [rax+0x8]    ; 读取 this->ammo (+0x08)
+1464: mov    eax, DWORD PTR [rax+0x8]    ; 读取 this->ammo (+0x08)（同时清零扩展覆盖 rax 高 32 位）
 1467: test   eax, eax                    ; 判断 ammo 是否大于 0
-1469: jle    1499                        ; 若 ammo <= 0 则直接跳过计算
-1472: lea    edx, [rax-0x1]              ; 计算 ammo - 1
-1479: mov    DWORD PTR [rax+0x8], edx    ; 写回更新后的 this->ammo
-147c: mov    rax, QWORD PTR [rbp-0x10]   ; 加载 view_pitch 指针
+1469: jle    1499                        ; 若 ammo <= 0 则跳过计算直达函数收尾
+146b: mov    rax, QWORD PTR [rbp-0x8]    ; -O0 下每次访存前重新从栈槽加载 this 指针
+146f: mov    eax, DWORD PTR [rax+0x8]    ; 重新读取 this->ammo 到 eax
+1472: lea    edx, [rax-0x1]              ; 计算 ammo - 1，存入 edx
+1475: mov    rax, QWORD PTR [rbp-0x8]    ; 再次从栈槽加载 this（因上一轮 rax 已被 ammo 数值覆写）
+1479: mov    DWORD PTR [rax+0x8], edx    ; 写回更新后的 this->ammo (+0x08)
+147c: mov    rax, QWORD PTR [rbp-0x10]   ; 从栈槽加载 view_pitch 指针
 1480: movss  xmm1, DWORD PTR [rax]       ; xmm1 = 当前 view_pitch（单精度浮点）
-1484: mov    rax, QWORD PTR [rbp-0x8]    ; rax = this
+1484: mov    rax, QWORD PTR [rbp-0x8]    ; 从栈槽加载 this 指针
 1488: movss  xmm0, DWORD PTR [rax+0xc]   ; xmm0 = this->recoil_kick (+0x0c)
 148d: addss  xmm0, xmm1                  ; 浮点加法：view_pitch + recoil_kick
+1491: mov    rax, QWORD PTR [rbp-0x10]   ; 写回前重新从栈槽加载 view_pitch 指针（避免误写入 this 首部）
 1495: movss  DWORD PTR [rax], xmm0       ; 写回更新后的 view_pitch
+1499: nop                                ; 分支汇合空操作
+149a: pop    rbp                         ; 恢复调用方栈帧基址
+149b: ret                                ; 返回调用方
 ```
+
+在 `-O0` 无优化编译模式下，编译器不会将 `this` 与 `view_pitch` 长期保留在不同寄存器中，而是反复复用 `rax` 作为临时寻址寄存器：当 `1464` 与 `146f` 用 32 位整型 `ammo` 覆盖 `eax`（进而清零扩展覆盖整个 64 位 `rax`）后，编译器必须在 `146b`、`1475` 与 `1491` 处重新从栈槽（`[rbp-0x8]` 或 `[rbp-0x10]`）加载正确的对象基址或目标指针，才能保证 `[rax+0x8]` 准确写回 `this->ammo`、`[rax]` 准确写回 `view_pitch`。
 
 > [!TIP]
 > **逆向视角衔接**：注意观察浮点运算指令 `movss` 与 `addss`（Scalar Single-Precision Floating-Point）。在分析游戏引擎、物理仿真或图形程序时，单精度浮点（`float`，32 位）几乎是视角、坐标、后坐力与速度参数的绝对主力。当你在 IDA 结构体中把 `+0x0c` 字段类型设为 `float` 并命名为 `recoil_kick` 后，反编译器就会直接输出可读性极高的 `(*view_pitch) += this->recoil_kick`。
@@ -257,11 +274,68 @@ objdump -d -M intel -C /tmp/recoil_layout_demo | awk '/<CarbineWeapon::apply_rec
 
 ## 四、在 IDA Pro 与 ReClass 间同步结构体定义
 
-在真实分析 Windows 32/64 位原生 C++ 客户端（如原视频中的离线单机教学环境）时，ReClass.NET 与 IDA Pro 的衔接非常顺滑：
+在真实分析 Windows 32/64 位原生 C++ 客户端（如原视频中基于离线单机靶标演示的 **Cheat Engine → ReClass.NET → Class Informer → IDA Pro** 四工具联动）时，关键在于将动态捕获的对象实例与静态 RTTI 虚表精确缝合。
 
-1. **在 ReClass 中导出 C/C++ 头文件**：当你在 ReClass 中逐字段标记完 `vptr`、`ammo`、`recoil_kick` 及中间未知区域的填充字节（`char pad_0010[...]`）后，可以直接生成标准 C 结构体定义代码。
-2. **在 IDA Pro 中导入局部类型（Local Types）**：按快捷键 `Shift+F1` 打开 Local Types，粘贴结构体定义；随后在伪代码视图中右键选中 `this` 参数，选择 **Convert to struct\***（或按 `Y` 修改函数签名）。
-3. **验证偏移闭合**：检查反编译视图里是否还残留 `*(float *)(a1 + 0x...)` 形式的裸指针解引用。如果所有关键访存都自然对齐为有意义的成员名，说明结构体重建已达到可信精度。
+### 1. 四工具联动衔接：从数据改写点交叉定位回后坐力虚函数
+
+1. **Cheat Engine 追踪改写指令并提取 `this` 基址**：在单机测试靶标中先通过数值变化扫描出弹药（`ammo`）或视角俯仰角（`view_pitch`）的运行时地址，右键启用 **Find out what writes to this address**。触发单次射击后，记录命中的写指令（例如 `mov [rax+0x08], edx` 或 32 位 MSVC 下的 `dec [esi+0x08]`）以及此刻基址寄存器（`rax` / `esi`）的值——该值即为武器对象实例的起始地址（`this` 指针），同时记录改写指令相对模块基址的 RVA，作为后续静态跳转的精确路标。
+2. **导入 ReClass.NET 还原对象骨架**：将上述 `this` 基址填入 ReClass.NET 新建类视图。观察偏移 `+0x00` 处会自动识别为一个指向模块只读段（Windows `.rdata`）的合法指针（即 `vptr`）；随后一边触发射击、切换武器，一边将跳动字段逐一标注为 `int32_t`、`float` 或嵌套指针，并用 `pad_XXXX` 补齐尚未确认或编译器对齐留出的空隙字节。
+3. **对照 Class Informer 虚表在 IDA Pro 中重命名虚函数**：在 IDA Pro 中运行 **Class Informer** 插件列出全部带 RTTI 的类及其 `vtable` 地址。将 ReClass `+0x00` 读出的 `vptr` 减去运行时模块加载基址得到 RVA，就能在 Class Informer 列表中一秒印证该对象究竟属于哪个派生武器类（例如 `CarbineWeapon`）。双击进入对应 `vtable`，结合第 1 步在 Cheat Engine 记录的写指令 RVA，即可迅速锁定虚表中哪一个槽位对应后坐力逻辑，并将其重命名为有语义的方法名（如 `CarbineWeapon::apply_recoil`）。
+
+### 2. ReClass.NET 导出的标准 C 结构体示例
+
+完成字段标定后，在 ReClass.NET 中点击 **Generate C/C++ Code**，即可导出包含 `vptr` 与显式对齐填充（`pad_XXXX`）的标准结构体定义（以下以本课 64 位模型 `CarbineWeapon` 与 `PlayerEntity` 为例，32 位目标下指针与对齐宽度相应减半为 4 字节）：
+
+```c
+// 由 ReClass.NET 导出的 C 结构体示例（64 位内存布局，已校验全部偏移与对齐填充）
+struct CarbineWeapon {
+    void*   vptr;           // +0x0000 (指向只读段中的 CarbineWeapon::vtable)
+    int32_t ammo;           // +0x0008 (当前弹匣余弹)
+    float   recoil_kick;    // +0x000C (单发垂直后坐力系数)
+    float   spread_angle;   // +0x0010 (散布角度)
+    char    pad_0014[4];    // +0x0014 (结构体尾部 8 字节对齐填充)
+}; // Size: 0x0018 (24 bytes)
+
+struct PlayerEntity {
+    int32_t entity_id;                    // +0x0000
+    int32_t health;                       // +0x0004
+    float   view_pitch;                   // +0x0008 (角色当前视角俯仰角)
+    char    pad_000C[4];                  // +0x000C (指针 8 字节对齐填充)
+    struct CarbineWeapon* active_weapon;  // +0x0010 (指向当前手持武器对象)
+}; // Size: 0x0018 (24 bytes)
+```
+
+### 3. 导入 IDA Pro Local Types 与反编译伪代码前后对比
+
+拿到上述 C 结构体定义后，按以下三步同步进 IDA Pro：
+
+1. **导入局部类型（Local Types）**：按快捷键 `Shift+F1` 打开 Local Types 窗口，按 `Insert`（或右键选择 `Add type...`）粘贴上述结构体定义并确认编译通过。
+2. **绑定函数参数类型**：跳转至已定位的后坐力虚函数，按 `F5` 打开 Hex-Rays 伪代码视图；右键选中第 1 个隐式参数 `a1`，选择 **Convert to struct\***（或直接按快捷键 `Y` 将函数签名修改为 `void __fastcall CarbineWeapon::apply_recoil(CarbineWeapon *this, float *view_pitch)`）。
+3. **验证偏移闭合**：观察伪代码是否仍残留裸指针算术。导入结构体前后的可读性对比一目了然：
+
+```c
+// 【导入结构体前】IDA 默认伪代码：充斥裸偏移算术与类型强转
+void __fastcall sub_1450(__int64 a1, float *a2)
+{
+    if ( *(int *)(a1 + 8) > 0 )
+    {
+        --*(_DWORD *)(a1 + 8);
+        *a2 = *(float *)(a1 + 12) + *a2;
+    }
+}
+
+// 【导入结构体并重命名后】IDA 伪代码：所有偏移均闭合为业务字段名
+void __fastcall CarbineWeapon::apply_recoil(CarbineWeapon *this, float *view_pitch)
+{
+    if ( this->ammo > 0 )
+    {
+        this->ammo -= 1;
+        *view_pitch = this->recoil_kick + *view_pitch;
+    }
+}
+```
+
+如果导入后函数内不再残留 `*(float *)(a1 + 0x...)` 或 `*(int *)(a1 + 0x...)` 形式的裸解引用，且所有访问均自然对齐到明确字段名，说明 ReClass 与 IDA 之间的结构体重建已形成闭环；进一步为虚表本身创建结构体类型后，连同调用方 `main` 中的间接虚调用也能清晰呈现出 `player->active_weapon->vptr->apply_recoil(...)` 的调用语义。
 
 ---
 

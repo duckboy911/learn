@@ -300,6 +300,8 @@ python3 canary_entropy_audit.py ./auxv_canary_lab
 > **逆向视角衔接：用 GDB 区分金丝雀触发与普通空指针崩溃**
 > 在排查线上 C/C++ 程序崩溃（Core Dump）时，看到进程因 `SIGABRT` 终止且调用栈顶端停留在 `__stack_chk_fail` / `__fortify_fail`，即可立刻定位到发生过栈缓冲越界写入，而不必误判为普通的 `SIGSEGV` 空指针解引用；同时需注意断点必须设在函数序言**之后**，才能看到已经写入 `[rbp-0x8]` 的有效金丝雀值。
 
+---
+
 > [!WARNING]
 > **常见坑点与工程防御警示**
 > 1. **绝不在业务代码中手写固定金丝雀**：自研固定哨兵既缺乏内核随机源，又容易引入逻辑漏洞；必须统一交由编译器 `-fstack-protector-strong` 或 `-fstack-protector-all` 处理。

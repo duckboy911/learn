@@ -149,7 +149,7 @@ Host: demo.internal\r\n
 Content-Length: 4\r\n
 Transfer-Encoding: chunked\r\n
 \r\n
-2c\r\n
+2a\r\n
 GET /health-check HTTP/1.1\r\n
 X-Note: demo\r\n
 \r\n
@@ -157,8 +157,8 @@ X-Note: demo\r\n
 \r\n
 ```
 
-- **前置代理（TE 优先）**：先读十六进制长度 `2c`（十进制 **44 字节**，精确覆盖 `GET /health-check HTTP/1.1\r\nX-Note: demo\r\n\r\n`，即 `28 + 14 + 2 = 44B`），再读终止块 `0\r\n\r\n`，认定单条分块请求合法并整段转发。
-- **后端服务器（CL 优先）**：忽略 TE，仅按 `Content-Length: 4` 读取开头的 `2c\r\n`（4 字节）便宣告请求 1 结束；随后的 `GET /health-check ...` 直接滞留在缓冲区中被当作下一条独立请求处理。
+- **前置代理（TE 优先）**：先读十六进制块长 `2a`（十进制 **42 字节**，精确覆盖 `GET /health-check HTTP/1.1\r\n` 28B + `X-Note: demo\r\n` 14B = 42B），再跳过 RFC 9112 §7.1 强制要求且**不计入块长**的分块结束符 `\r\n`（2B），随后读到终止块 `0\r\n\r\n`，认定单条分块请求完全合规并整段转发。
+- **后端服务器（CL 优先）**：忽略 TE，仅按 `Content-Length: 4` 读取开头的 `2a\r\n`（4 字节）便宣告请求 1 结束；随后的 `GET /health-check HTTP/1.1\r\nX-Note: demo\r\n` 连同紧跟的分块结束 `\r\n` 恰好构成一条完整请求头区块滞留在缓冲区中，被当作第 2 条独立请求解析（末尾剩余的 `0\r\n\r\n` 若未被前序夹带请求的 `Content-Length` 吸收，会滞留于连接并触发后续解析报错或断连）。
 
 ### 2.4 `TE.TE` 请求头混淆审计清单
 
@@ -399,7 +399,7 @@ backend app_h2_pool
 
 ```nginx
 http {
-    ignore_invalid_headers on;   # 拒绝含非法字符的请求头名
+    ignore_invalid_headers on;   # 默认开启：静默忽略并丢弃含非法字符的请求头，防止畸形头名透传至后端
     underscores_in_headers off;  # 禁用下划线头名歧义
 
     server {

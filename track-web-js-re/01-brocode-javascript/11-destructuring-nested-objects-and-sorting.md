@@ -477,7 +477,7 @@ JavaScript 内置的 `Date` 对象用于表示某个精确到毫秒的时间点�
 3. `new Date("2026-01-02T08:30:00Z")`：解析 ISO 8601 日期字符串（末尾 `Z` 明确声明为 UTC）；
 4. `new Date(timestampMs)`：根据毫秒级 Unix 时间戳还原日期对象（如 `new Date(0)` 即 1970 年纪元起点）。
 
-为了保证你在任何时区的电脑上运行都能得到完全一致的输出，下方示例使用 UTC 方法（`Date.UTC`、`getUTCFullYear`、`toISOString`）进行演示（实际本地时间只需去掉方法名里的 `UTC`，例如 `getFullYear()`、`getMonth()`）：
+为了保证你在任何时区的电脑上运行都能得到完全一致的输出，下方示例使用 UTC 方法（`Date.UTC`、`getUTCFullYear`、`setUTCFullYear`、`toISOString`）进行演示（实际本地时间只需去掉方法名里的 `UTC`，例如 `getFullYear()`、`setFullYear()`、`setMonth()`、`setDate()`）：
 
 ```javascript
 // 文件名：dates_demo.js
@@ -503,7 +503,14 @@ console.log("日期:", releaseDate.getUTCDate());
 console.log("星期(0=周日, 5=周五):", releaseDate.getUTCDay());
 console.log("毫秒时间戳:", releaseDate.getTime());
 
-// 4. 日期直接比较与计算时间差（底层自动调用 valueOf() 转为毫秒时间戳相减）
+// 4. 修改日期分量（原地更新 Date 对象；本地时区对应 setFullYear/setMonth/setDate/setHours）
+releaseDate.setUTCFullYear(2027);
+releaseDate.setUTCMonth(5);         // 月份索引 5 对应 6 月
+releaseDate.setUTCDate(15);
+releaseDate.setUTCHours(14, 45, 0); // 也可一次设置时、分、秒
+console.log("修改分量后的 UTC 日期:", releaseDate.toISOString());
+
+// 5. 日期直接比较与计算时间差（底层自动调用 valueOf() 转为毫秒时间戳相减）
 const d1 = new Date("2025-12-31T23:59:59Z");
 const d2 = new Date("2026-01-01T00:00:00Z");
 console.log("d2 > d1:", d2 > d1, "| 间隔毫秒:", d2 - d1);
@@ -519,8 +526,11 @@ Unix 纪元 (UTC): 1970-01-01T00:00:00.000Z
 日期: 2
 星期(0=周日, 5=周五): 5
 毫秒时间戳: 1767342600000
+修改分量后的 UTC 日期: 2027-06-15T14:45:00.000Z
 d2 > d1: true | 间隔毫秒: 1000
 ```
+
+其中，所有 `set*` 写方法（本地时区对应 `setFullYear()`、`setMonth()`、`setDate()`、`setHours()` 等）都会**原地修改**当前 `Date` 对象并返回更新后的毫秒时间戳，且支持**自动进位（Rollover）**特性——例如对 6 月（仅 30 天）调用 `setUTCDate(31)` 会自动进位为 `7 月 1 日`，因此常配合 `d.setUTCDate(d.getUTCDate() + 7)` 实现跨月/跨年的日期推移。
 
 > [!WARNING]
 > **常见坑点与避坑指南：`Date` 对象的三大高频陷阱**

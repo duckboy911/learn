@@ -104,7 +104,7 @@ flowchart LR
     RTTI --> NAME["typeinfo name 字符串: 12RotateEngine"]
 ```
 
-注意，上图左侧还画出了一个极易被初学者忽略的细节：**在 Itanium C++ ABI（GCC / Clang）中，`vptr` 指向的并非整个 `_ZTV` 符号的起始字节，而是 `_ZTV + 16`（跳过前 2 个 8 字节元信息槽位）！** 位于 `vptr - 0x08` 处的指针正好指向该类的 **RTTI `typeinfo` 对象**，而 `vptr - 0x10` 则是多重继承用的 `offset-to-top`。在 Windows MSVC 中同理，`vtable[-1]` 指向 `RTTICompleteObjectLocator` 结构。
+注意，上图右下方分支还画出了一个极易被初学者忽略的细节：**在 Itanium C++ ABI（GCC / Clang）中，`vptr` 指向的并非整个 `_ZTV` 符号的起始字节，而是 `_ZTV + 16`（跳过前 2 个 8 字节元信息槽位）！** 位于 `vptr - 0x08` 处的指针正好指向该类的 **RTTI `typeinfo` 对象**，而 `vptr - 0x10` 则是多重继承用的 `offset-to-top`。在 Windows MSVC 中同理，`vtable[-1]` 指向 `RTTICompleteObjectLocator` 结构。
 
 ## 四、可复现动手实验：从源码到汇编与 GDB 虚表解剖
 
@@ -337,7 +337,7 @@ strings cpp_re_demo_stripped | grep -E "11CheckEngine|12RotateEngine"
 > [!WARNING]
 > **常见坑点与安全机理警示**：
 > 1. **切勿混淆“基类构造”与“派生类覆写”**：你在派生类构造函数中看到同一个 `[this]` 地址被连续写入两次不同的常量地址时，并不是程序 Bug，而是 C++ 标准的“先构造基类（写基类 `vptr`），再升级为派生类（覆写派生类 `vptr`）”流程；析构时则严格按相反顺序还原 `vptr`。
-> 2. **警惕编译器内联与 `devirtualization`**：在 `-O2`/`-O3` 优化下，若编译器能在编译期确定对象的具体派生类型（如上例 `main` 中刚 `new` 出来就调用），往往会直接把虚函数调用优化成静态直接调用甚至彻底内联，导致 `vtable` 看似“没人调用”。
+> 2. **警惕编译器内联与 `devirtualization`**：在 `-O2`/`-O3` 优化下，若编译器能在编译期确定对象的具体派生类型且调用点处于可内联作用域（例如使用局部栈对象，或通过 `static` / 内联函数操作刚构造的对象），往往会直接把虚函数调用优化成静态直接调用、内联算术指令甚至编译期常量折叠，导致 `vtable` 看似“没人调用”。
 > 3. **多重继承与虚继承的 `this` 偏移调整**：当一个类继承自多个带虚函数的基类时，对象体内会出现多个 `vptr`，且虚表中可能出现 **Thunk 跳板函数**（先执行 `sub rdi, 0x10` 调整 `this` 指针再 `jmp` 到真实实现）。
 > 4. **防御视角——为什么虚表指针成为内存安全重点防护对象？** 在软件安全课程与漏洞分析中，如果 C++ 程序存在**释放后重用（Use-After-Free, UAF）**或**类型混淆（Type Confusion）**漏洞，受损的堆内存可能篡改对象头部的 `vptr`，从而在后续虚函数间接调用时劫持控制流。现代编译器与操作系统为此引入了 **CFI（Control Flow Integrity，控制流完整性）**、MSVC **CFG（Control Flow Guard）**、Clang **`-fsanitize=cfi-vcall`** 以及 **ASLR / DEP (NX)** 等纵深缓解机制，在每次间接调用前校验目标地址是否属于合法的虚表白名单；安全开发者也应优先使用智能指针（`std::unique_ptr` / `std::shared_ptr`）取代裸 `new` / `delete`，从根源消除悬垂指针风险。
 
@@ -383,23 +383,33 @@ strings cpp_re_demo_stripped | grep -E "11CheckEngine|12RotateEngine"
 
 ### 练习 2：实战动手验证 `-fno-rtti` 与 `-O2` 优化对 C++ 二进制的影响
 
-请将本课的 `cpp_re_demo.cpp` 复制到临时实验目录（如 `/tmp`），分别执行以下两组编译并对比差异：
+请将本课的 `cpp_re_demo.cpp` 复制到临时实验目录（如 `/tmp`），分别执行以下编译并对比反汇编差异（基于 Ubuntu 24.04 + GCC/G++ 13.3 工具链）：
 1. `g++ -O0 -fno-rtti cpp_re_demo.cpp -o demo_nortti && strip demo_nortti`
 2. `g++ -O2 -fno-pie -no-pie cpp_re_demo.cpp -o demo_o2`
+3. **进阶对照**：先将源码中的 `evaluate` 改为 `static uint32_t evaluate(...)` 再以 `-O2 -fno-pie -no-pie` 编译为 `demo_o2_static`；随后再把 `main` 中的堆对象改为栈上局部对象 `RotateEngine obj(0x13572468u, 5u);`（传入 `&obj` 并移除 `delete obj;`）编译为 `demo_o2_stack`。
 
 分别观察：
-- `strings demo_nortti | grep -E "11CheckEngine|12RotateEngine"` 还能看到类名吗？
-- 用 `objdump -d -M intel demo_o2` 查看 `main` 函数，是否还能看到 `call _Znwm`（`operator new`）与 `call rcx`（虚函数间接调用）？为什么？
+- `strings demo_nortti | grep -E "11CheckEngine|12RotateEngine"` 还能看到 RTTI 类名吗？
+- 用 `objdump -d -M intel` 分别查看 `demo_o2` 中的 `main` 与 `evaluate`（`_Z8evaluatePK11CheckEnginej`）：`main` 中的 `call _Znwm@plt`、独立构造函数调用与虚析构间接调用发生了什么变化？`evaluate` 中原本的 `get_seed()`、`engine_name()` 与 `compute()` 间接调用（`-O0` 下为 `call rcx`）各自变成了什么指令？
+- 对比 `demo_o2_static` 与 `demo_o2_stack` 的 `main` 反汇编，真正彻底的去虚化（Devirtualization）与常量折叠分别在什么条件下触发？
 
 <details>
 <summary>点击查看参考答案与解析</summary>
 
 1. **开启 `-fno-rtti` 并 `strip` 后**：
-   - `11CheckEngine` 与 `12RotateEngine` 这两条 RTTI 类型名字符串会从 `.rodata` 中**彻底消失**（注意：代码中手动写的业务字符串 `"RotateEngine"` 仍会保留，因为它属于程序逻辑常量而非 RTTI 元数据）。
-   - 这说明当商业软件或恶意样本显式禁用 RTTI 时，不能仅依赖字符串找类名，必须转而扫描只读数据段中“连续排列的合法代码段函数指针数组”来手动定位 `vtable`。
-2. **开启 `-O2` 优化后**：
-   - 在 `main` 中，GCC 会发现 `obj` 的完整生命周期和具体类型 `RotateEngine` 在编译期完全可见，因此可能触发**去虚化（Devirtualization）**、**常量折叠（Constant Folding）**甚至**堆分配消除**——原本的 `operator new`、构造函数和 `compute()` 运算可能被直接优化掉，只剩下直接打印常量结果 `0x3533dadb` 的 `printf` 调用！
-   - 若想在 `-O2` 下强制阻止编译器猜出具体类型以练习虚表分析，可以将 `evaluate` 标记为 `__attribute__((noinline))` 或根据运行时的命令行参数 `argc` 动态决定实例化 `CheckEngine` 还是 `RotateEngine`。
+   - `11CheckEngine` 与 `12RotateEngine` 这两条 RTTI 类型名字符串会从 `.rodata` 中**彻底消失**（注意：源码中硬编码的业务返回值字符串 `"BaseXorEngine"` 与 `"RotateEngine"` 仍会保留，因为它们属于程序逻辑常量而非 RTTI 元数据）。
+   - 这说明当商业软件或样本显式禁用 RTTI 时，不能仅依赖 RTTI 字符串找类名，必须转而扫描只读数据段中“连续排列的合法代码段函数指针数组”来手动定位 `vtable`。
+2. **默认非 `static` 的 `evaluate` 开启 `-O2`（`demo_o2`，GCC 13.3 实测）**：
+   - **`main` 函数的真实变化**：
+     - 独立构造函数调用 `_ZN12RotateEngineC1Ejj` **被彻底内联消除**，编译器直接在 `main` 中写回 `vptr`（`mov QWORD PTR [rax], 0x402090`），并把相邻的 4 字节 `seed_` 与 4 字节 `shift_` 合并成单条 8 字节写入（`mov QWORD PTR [rbx+0x8], rax`）。
+     - 但 **`call _Znwm@plt`**（申请 `0x10` 字节堆内存）、对外部链接函数 **`call <_Z8evaluatePK11CheckEnginej>`** 的直接调用，以及 `delete obj` 对应的**虚析构间接调用 `call QWORD PTR [rax+0x8]`** 均**依然保留**！
+   - **`evaluate` 函数的真实变化**：
+     - 非虚成员 `get_seed()` 被直接内联为 `mov r12d, DWORD PTR [rdi+0x8]`；
+     - `engine_name()` 仍保留间接虚调用 `call QWORD PTR [rax+0x18]`；
+     - `return eng->compute(value)` 不再是 `-O0` 下的 `call rcx` + `ret`，而是被优化为**间接尾调用（Tail Call）**：取出 `vtable[2]`（`mov rax, QWORD PTR [rax+0x10]`）并恢复被调用者保存寄存器后直接 **`jmp rax`**！
+3. **进阶对照：何时才触发真正的去虚化与常量折叠？**
+   - **`demo_o2_static`（仅将 `evaluate` 改为 `static`）**：因为 `evaluate` 变为本翻译单元内部链接，GCC 将其完整内联进 `main` 并看穿 `obj` 的实际类型为 `RotateEngine`，此时 `engine_name()` 与 `compute()` 发生**去虚化并内联**——`compute()` 直接化作 `xor edx, 0xcafebabe` 与 `rol edx, cl` 两条指令！（不过堆分配 `_Znwm@plt` 与虚析构 `call QWORD PTR [rax+0x8]` 仍保留。）
+   - **`demo_o2_stack`（`static evaluate` + 栈上局部对象 `RotateEngine obj(...)`）**：由于不再涉及堆分配与虚析构动态分发，GCC 将整个对象、构造函数、`vptr` 和位运算全部**常量折叠（Constant Folding）**，最终 `main` 中彻底消失一切类与虚表痕迹，只剩直接打印常量 `0x3533dadb`（`mov edx, 0x3533dadb`）的两次 `__printf_chk@plt` 调用！
 
 </details>
 

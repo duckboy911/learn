@@ -480,7 +480,7 @@ def main():
 
 
 def dollars_to_float(d):
-    # remove_prefix 或 strip/replace 均可；lstrip("$") 只移除开头符号更精准
+    # removeprefix("$") 仅移除开头单个 "$" 前缀（Python 3.9+），比 replace/lstrip 更精准
     return float(d.strip().removeprefix("$"))
 
 

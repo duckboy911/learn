@@ -5,7 +5,7 @@
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [补充支线：Web / JavaScript 逆向方向](../README.md) |
-> | **所属课程** | [W.5 Web 安全与逆向题解入门 — John Hammond PicoCTF 2022 Web](./README.md)（第 5 / 10 课） |
+> | **所属课程** | [W.4 Web 安全与逆向题解入门 — John Hammond PicoCTF 2022 Web](./README.md)（第 5 / 10 课） |
 > | **原视频 / 课程直达** | [Local File Inclusion (PicoCTF 2022 #33 'forbidden-paths') — John Hammond (YouTube)](https://www.youtube.com/watch?v=dwuC2TpzJ7k&list=PL1H1sBF1VAKXlstTqPdp9L-CfyGoAu80J&index=5) |
 > | **时长 / 章节范围** | 5:52（涵盖路径遍历与本地文件包含概念、前导斜杠过滤机制失效原理、HTTP 表单提交观测与目录边界防御） |
 > | **前置知识** | 完成 [04 Search Across Web Elements](./04-search-across-web-elements-picoctf-22-search-source.md)，熟悉 Linux 基础目录结构、HTTP GET/POST 请求格式与 Chrome DevTools `Network` 面板 |
@@ -160,7 +160,7 @@ filename=welcome.txt
 ```http
 HTTP/1.1 200 OK
 Content-Type: text/html; charset=utf-8
-Content-Length: 109
+Content-Length: 104
 
 <h3>读取成功：welcome.txt</h3><pre>Hello! 这是本地受控文档目录中的欢迎文件。</pre>
 ```

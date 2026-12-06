@@ -145,7 +145,7 @@ PortSwigger 将绝大多数逻辑漏洞的根因归结为一个词——**缺陷
 [原理 B：校验层与持久层的字符串截断语义分裂]
 内存校验层读取完整输入 (总长 267 字节):
   +----------------------------------------------------+---------------+
-  | "user_a..." (前缀填充至 243 字节) + "@corp.local"   | ".external.io"|
+  | "user_a..." (前缀填充至 244 字节) + "@corp.local"   | ".external.io"|
   | <------------------ 前 255 字节 ------------------> | <-- 第256+ --> |
   +----------------------------------------------------+---------------+
                                  |
@@ -153,7 +153,7 @@ PortSwigger 将绝大多数逻辑漏洞的根因归结为一个词——**缺陷
                                  v
 数据库持久层实际存储 (总长 255 字节，末尾被静默丢弃):
   +----------------------------------------------------+
-  | "user_a..." (243 字节) + "@corp.local"             |  -> 语义变成内部域！
+  | "user_a..." (244 字节) + "@corp.local"             |  -> 语义变成内部域！
   +----------------------------------------------------+
 ```
 
@@ -236,25 +236,47 @@ class SecureOrder:
     total_cents: int = 0
     payment_receipt_id: str = ""
 
-    def _assert_invariants(self) -> None:
-        """领域不变量断言：任何状态提交前必须全部成立"""
-        if self.subtotal_cents < 0 or self.discount_cents < 0 or self.total_cents < 0:
+    @staticmethod
+    def _validate_invariants(
+        *,
+        state: OrderState,
+        subtotal_cents: int,
+        discount_cents: int,
+        total_cents: int,
+        payment_receipt_id: str,
+    ) -> None:
+        """领域不变量校验：在提交任何状态或字段变更前先对候选快照验证"""
+        if subtotal_cents < 0 or discount_cents < 0 or total_cents < 0:
             raise ValueError("不变量违背：订单金额字段不允许为负数")
-        if self.discount_cents > self.subtotal_cents:
+        if discount_cents > subtotal_cents:
             raise ValueError("不变量违背：折扣总额不得超过商品小计")
-        if self.total_cents != self.subtotal_cents - self.discount_cents:
+        if total_cents != subtotal_cents - discount_cents:
             raise ValueError("不变量违背：应付总额与小计减折扣不一致")
-        if self.total_cents > MAX_ORDER_TOTAL_CENTS:
+        if total_cents > MAX_ORDER_TOTAL_CENTS:
             raise ValueError("不变量违背：订单金额超出系统安全阈值")
-        if self.state in {OrderState.PAID, OrderState.FULFILLED} and not self.payment_receipt_id:
+        if state in {OrderState.PAID, OrderState.FULFILLED} and not payment_receipt_id:
             raise ValueError("不变量违背：已支付或已履约状态缺少权威支付凭证")
 
-    def _transition_to(self, next_state: OrderState) -> None:
-        """受控状态跃迁：仅放行转移表内显式声明的合法边"""
+    def _assert_invariants(self) -> None:
+        """领域不变量断言：校验当前实例状态满足全部约束"""
+        self._validate_invariants(
+            state=self.state,
+            subtotal_cents=self.subtotal_cents,
+            discount_cents=self.discount_cents,
+            total_cents=self.total_cents,
+            payment_receipt_id=self.payment_receipt_id,
+        )
+
+    def _ensure_transition_allowed(self, next_state: OrderState) -> None:
+        """预检状态转移边是否合法（只校验、不修改实例状态）"""
         if next_state not in ALLOWED_TRANSITIONS[self.state]:
             raise PermissionError(
                 f"非法状态跳转：{self.state.value} -> {next_state.value}"
             )
+
+    def _transition_to(self, next_state: OrderState) -> None:
+        """受控状态跃迁：仅放行转移表内显式声明的合法边"""
+        self._ensure_transition_allowed(next_state)
         self.state = next_state
 
     def add_item(self, sku: str, quantity: int, client_unit_price_ignored: int = 0) -> None:
@@ -276,7 +298,8 @@ class SecureOrder:
         self.items[sku] = new_qty
 
     def lock_price(self, coupons: List[str]) -> None:
-        """服务端权威核价：按目录重算小计并保证优惠券幂等去重"""
+        """服务端权威核价：先校验状态转移与不变量，全部通过后再提交字段与状态"""
+        self._ensure_transition_allowed(OrderState.PRICED)
         if not self.items:
             raise ValueError("空订单无法核价")
 
@@ -295,27 +318,60 @@ class SecureOrder:
             discount += COUPON_TABLE_CENTS[code]
 
         # 折扣上限封顶，确保不会产生负额或倒贴余额
+        capped_discount = min(discount, subtotal)
+        total = subtotal - capped_discount
+
+        # 在修改任何实例属性之前先校验目标状态与候选金额不变量，杜绝异常时部分脏写
+        self._validate_invariants(
+            state=OrderState.PRICED,
+            subtotal_cents=subtotal,
+            discount_cents=capped_discount,
+            total_cents=total,
+            payment_receipt_id=self.payment_receipt_id,
+        )
+
         self.subtotal_cents = subtotal
-        self.discount_cents = min(discount, subtotal)
-        self.total_cents = self.subtotal_cents - self.discount_cents
+        self.discount_cents = capped_discount
+        self.total_cents = total
         self.applied_coupons = seen_coupons
         self._transition_to(OrderState.PRICED)
         self._assert_invariants()
 
     def confirm_payment(self, receipt_id: str, paid_cents: int) -> None:
-        """支付回调确认：严格校验实付金额与锁价总额完全一致"""
+        """支付回调确认：先校验状态转移、严格整数类型与金额一致，通过后再提交变更"""
+        self._ensure_transition_allowed(OrderState.PAID)
         if not receipt_id:
             raise ValueError("支付凭证不能为空")
+        if not isinstance(paid_cents, int) or isinstance(paid_cents, bool):
+            raise ValueError("实付金额必须为严格整数（分）")
         if paid_cents != self.total_cents:
             raise ValueError(
                 f"支付金额不匹配：实付 {paid_cents} 分 != 应付 {self.total_cents} 分"
             )
+
+        # 提交字段前先对目标状态与凭证做完整不变量校验
+        self._validate_invariants(
+            state=OrderState.PAID,
+            subtotal_cents=self.subtotal_cents,
+            discount_cents=self.discount_cents,
+            total_cents=self.total_cents,
+            payment_receipt_id=receipt_id,
+        )
+
         self.payment_receipt_id = receipt_id
         self._transition_to(OrderState.PAID)
         self._assert_invariants()
 
     def fulfill(self) -> None:
-        """完成履约：必须由 PAID 状态进入"""
+        """完成履约：必须由 PAID 状态进入，先校验再提交"""
+        self._ensure_transition_allowed(OrderState.FULFILLED)
+        self._validate_invariants(
+            state=OrderState.FULFILLED,
+            subtotal_cents=self.subtotal_cents,
+            discount_cents=self.discount_cents,
+            total_cents=self.total_cents,
+            payment_receipt_id=self.payment_receipt_id,
+        )
         self._transition_to(OrderState.FULFILLED)
         self._assert_invariants()
 

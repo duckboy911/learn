@@ -1,4 +1,4 @@
-# 局部变量悬疑清单 #3 揭秘（下）：混合类型自然对齐、栈空洞与多变量栈帧布局（Local Variables: Mystery Listery 3 Solved Part 2）
+# 局部变量悬疑清单 #3 揭秘（二）：混合类型自然对齐、栈空洞与多变量栈帧布局（Local Variables: Mystery Listery 3 Solved Part 2）
 
 > 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 14 / 69 课
 
@@ -18,8 +18,15 @@
 1. **吃透自然对齐与栈内空洞机制**：解释为什么有效数据仅 15 字节的混合类型局部变量（`char` + `long long` + `short` + `int`）在栈上可能占满 32 字节（`sub rsp, 0x20`），而编译器触发**变量重排（Variable Reordering）**后又只需 16 字节（`sub rsp, 0x10`）。
 2. **仅凭反汇编还原 C 局部变量的精确类型与符号性**：熟练识别 `BYTE/WORD/DWORD/QWORD PTR` 修饰符以及 `MOVZX`、`MOVSX`、`MOVSXD`、`MOVABS` 对 64/32/16/8 位寄存器和标志位（`ZF`/`SF`/`CF`/`OF`）的影响。
 3. **画出非叶函数的双平台完整栈帧全景图**：清晰区分当函数内部既包含局部变量又调用子函数时，**Windows x64 ABI**（`RCX/RDX/R8/R9` + 底部 32 字节 Shadow Space）与 **Linux System V AMD64 ABI**（`RDI/RSI/RDX/RCX/R8/R9` + 无 Shadow Space）下局部变量偏移位置的根本差异。
-4. **识别栈帧中的“隐形房客”**：在真实汇编中一眼认出栈保护金丝雀（Linux `fs:0x28` Stack Canary / Windows `__security_cookie`）及 Debug 模式填充区，避免把安全机制误读为业务局部变量。
+4. **初步识别栈帧中的“隐形房客”**：了解栈保护金丝雀（Linux `fs:0x28` Stack Canary / Windows `__security_cookie`）及 Debug 模式填充区会在栈上额外占位，避免把安全机制误读为业务局部变量（完整攻防实操留待第 16 课展开）。
 5. **动手通过 GDB 字节级内存转储验证栈布局**：能够在调试器中逐字节核对小端序数值、自然对齐空洞与栈偏移映射关系。
+
+> [!NOTE]
+> **Mystery Listery #3 四集分工与本课聚焦**
+> - **Part 1（第 13 课）**：以单类型 `int` 切入，确立 16 字节栈对齐律、阶梯式增长与 Linux Red Zone 基础；
+> - **Part 2（本课，第 14 课）**：聚焦**混合类型声明顺序引发的自然对齐空洞**、编译器对齐重排与 `PTR`/`MOVSX`/`MOVZX`/`MOVSXD` **逆向类型重构**，并建立非叶函数栈帧的宏观概念（对 Stack Canary 仅作简要引出）；
+> - **Part 3（第 15 课）**：使用 `-fomit-frame-pointer` 与 `-mabi=ms` 实测 **FPO（`[rsp+offset]` 寻址）**、32/16/8 位宽位寄存器写入铁律及 **Windows Shadow Space 跨帧写参（`[rsp+0x40]`/`[rsp+0x48]`）**；
+> - **Part 4（第 16 课）**：收官沉淀万能栈帧拆解公式，全面展开 **Stack Canary（`fs:0x28` / `__security_cookie`）**、局部数组安全重排、栈残留复用泄露与 `-O2` 优化消帧。
 
 ## 核心英文术语对照表
 
@@ -77,18 +84,18 @@ flowchart LR
 来看一个极易令逆向新手困惑的现象。假设 C 函数声明了以下 4 个混合类型局部变量：
 
 ```c
-char c      = 0x41;                 // 1 字节
-long long b = 0x1122334455667788LL; // 8 字节
-short s     = 0x1234;               // 2 字节
-int i       = 0xdeadbeef;           // 4 字节
+char c        = 0x41;                 // 1 字节
+long long big = 0x1122334455667788LL; // 8 字节
+short s       = 0x1234;               // 2 字节
+int i         = 0xdeadbeef;           // 4 字节
 ```
 
 把它们的大小加起来：$1 + 8 + 2 + 4 = \mathbf{15}$ **字节**，按理说完全塞得进 1 个 `sub rsp, 0x10`（16 字节）块！
 但如果在关闭栈重排的 `-O0` 编译模式下，编译器严格按照源码顺序从 `RBP` 向下（低地址方向）依次摆放它们，就会触发 CPU 的 **自然对齐（Natural Alignment）** 规则：
 - 1 字节 `char`：任意地址均可（偏移 `% 1 == 0`）→ 放 `[rbp-0x1]`；
-- 8 字节 `long long`：起始地址必须被 **8 整除**（偏移 `% 8 == 0`）→ `[rbp-0x2]` 到 `[rbp-0x8]` 均无法被 8 整除，被迫**空出 7 个字节空洞**，把 `b` 放到 **`[rbp-0x10]`**（占用 `[rbp-0x10 .. rbp-0x9]`）！
+- 8 字节 `long long`：起始地址必须被 **8 整除**（偏移 `% 8 == 0`）→ 因 `[rbp-0x1]` 已被 `char c` 占用，无法放入 `[rbp-0x8 .. rbp-0x1]`；紧贴其下方安放 8 字节的候选起始偏移为 `-0x1 - 8 = -0x9`（无法被 8 整除），因此必须向下对齐到 **`[rbp-0x10]`**（占用 `[rbp-0x10 .. rbp-0x9]`），在 `[rbp-0x8 .. rbp-0x2]` 留出 **7 字节空洞**！
 - 2 字节 `short`：起始地址必须被 **2 整除** → 紧挨着放 **`[rbp-0x12]`**（占用 `[rbp-0x12 .. rbp-0x11]`）；
-- 4 字节 `int`：起始地址必须被 **4 整除** → `-0x12 - 4 = -0x16` 不能被 4 整除，被迫再**空出 2 个字节空洞**（`[rbp-0x13 .. rbp-0x14]`），把 `i` 放到 **`[rbp-0x18]`**（占用 `[rbp-0x18 .. rbp-0x15]`）！
+- 4 字节 `int`：起始地址必须被 **4 整除** → `-0x12 - 4 = -0x16` 不能被 4 整除，被迫再**空出 2 个字节空洞**（`[rbp-0x14 .. rbp-0x13]`），把 `i` 放到 **`[rbp-0x18]`**（占用 `[rbp-0x18 .. rbp-0x15]`）！
 
 结果：最底端已经用到了 `[rbp-0x18]`（24 字节），再加上 16 字节栈帧整体对齐，编译器只能申请 **`sub rsp, 0x20`（32 字节）**——**整整浪费了 17 字节空洞**！
 
@@ -201,24 +208,23 @@ int i       = 0xdeadbeef;           // 4 字节
          (调用前装载参数: edi=local_a, esi=local_b, edx=3, ecx=4 -> call helper)
 ```
 
-看懂上面这张对比图，你就打通了整个 OST2 Arch1001 局部变量与函数调用单元的“任督二脉”！以后在 Windows 逆向中看到大量 `[rsp+0x20]`、`[rsp+0x28]` 的局部变量访问，你立刻就能反应过来：**并非编译器漏掉了 `0x00~0x1F`，而是低处的 32 字节被 Windows x64 ABI 划为给子函数使用的 Shadow Space 了**（这也为第 30 课彻底解开 Mystery Listery #1 埋下了最关键的伏笔）。
+看懂上面这张对比图，你就打通了整个 OST2 Arch1001 局部变量与函数调用单元的“任督二脉”！以后在 Windows 逆向中看到大量 `[rsp+0x20]`、`[rsp+0x28]` 的局部变量访问，你立刻就能反应过来：**并非编译器漏掉了 `0x00~0x1F`，而是低处的 32 字节被 Windows x64 ABI 划为给子函数使用的 Shadow Space 了**（这也为第 30 课彻底解开 Mystery Listery #1 埋下了最关键的伏笔）。本节先建立双平台非叶函数栈帧的宏观概念模型；在紧接的**下一课（第 15 课 Part 3）**中，我们还会直接在本地使用 `gcc -fomit-frame-pointer` 与 `gcc -mabi=ms` 实测生成真实的 FPO 与 Windows x64 机器码，亲眼验证被调函数跨帧把参数写入调用者 Shadow Space（`[rsp+0x40]`/`[rsp+0x48]`）的底层细节。
 
 ---
 
-## 四、本地实操实验：混合类型、变量重排、非叶函数与 Stack Canary 验证
+## 四、本地实操实验：声明顺序对齐空洞、编译器重排与 GDB 字节验尸
 
-下面我们用一个完整、可在任何 x86-64 Linux 机器上一键编译复现的 C 实验 `exp_part2.c`，亲手在 `objdump` 和 `GDB` 里同时验证：
-1. 混合类型按源码顺序摆放产生的对齐空洞（`sub rsp, 0x20`）；
-2. 开启 `-fstack-protector-strong` 触发变量重排后的极致压缩（`sub rsp, 0x10`）；
-3. 强制插入 Stack Canary（`-fstack-protector-all`）后出现的 `fs:0x28` 金丝雀槽位；
-4. 非叶函数 `non_leaf_demo()` 的寄存器传参和栈帧共存形态。
+下面我们用一个完整、可在任何 x86-64 Linux 机器上一键编译复现的 C 实验 `exp_part2.c`，亲手在 `objdump` 和 `GDB` 里验证本课核心内容：
+1. 混合类型按源码声明顺序摆放产生的对齐空洞（`sub rsp, 0x20`）与 `MOVSX`/`MOVSXD` 类型重构特征；
+2. 开启 `-fstack-protector-strong` 触发编译器对齐重排后的极致压缩（`sub rsp, 0x10`）；
+3. 非叶函数 `non_leaf_demo()` 在 Linux System V ABI 下的寄存器传参与栈帧共存形态（以及对栈保护“隐形房客”的简要识别）。
 
 ### 4.1 完整可复现的 C 实验源码
 
 将以下源码保存为 `exp_part2.c`：
 
 ```c
-// exp_part2.c —— 混合类型局部变量、自然对齐、非叶函数与 Stack Canary 综合实验
+// exp_part2.c —— 混合类型局部变量、自然对齐空洞、变量重排与非叶函数综合实验
 #include <stdio.h>
 #include <stdint.h>
 
@@ -262,16 +268,12 @@ gcc -O0 -g -mno-red-zone -fno-stack-protector exp_part2.c -o exp_part2_rbp
 # 编译版本 2：开启 -fstack-protector-strong（触发变量重排，栈帧减半！）
 gcc -O0 -g -mno-red-zone -fstack-protector-strong exp_part2.c -o exp_part2_reorder
 
-# 编译版本 3：开启 -fstack-protector-all（强制为所有函数插入 Stack Canary）
-gcc -O0 -g -mno-red-zone -fstack-protector-all exp_part2.c -o exp_part2_canary
-
 # 运行程序核验输出
 ./exp_part2_rbp
 
 # 分别查看反汇编（Intel 语法）
 objdump -d -M intel exp_part2_rbp     | awk '/<mixed_vars>:/,/^$/'
 objdump -d -M intel exp_part2_reorder | awk '/<mixed_vars>:/,/^$/'
-objdump -d -M intel exp_part2_canary  | awk '/<mixed_vars>:/,/^$/'
 objdump -d -M intel exp_part2_rbp     | awk '/<non_leaf_demo>:/,/^$/'
 ```
 
@@ -325,32 +327,7 @@ mixed=0x11223344341448ec non_leaf=71
     11ca:   ret
 ```
 
-#### 对比 3：`mixed_vars`（`-fstack-protector-all` —— 隐形房客 Stack Canary 占据 `[rbp-0x8]`！）
-
-```nasm
-00000000000011c4 <mixed_vars>:
-    11c4:   endbr64
-    11c8:   push   rbp
-    11c9:   mov    rbp,rsp
-    11cc:   sub    rsp,0x20                             ; 8B Canary + 15B 紧凑变量 = 23B -> 向上对齐 32B！
-    11d0:   mov    rax,QWORD PTR fs:0x28                ; [安全机制] 从线程局部存储 TLS 读取 8 字节随机 Canary
-    11d9:   mov    QWORD PTR [rbp-0x8],rax              ; [安全机制] 将 Canary 放在紧贴旧 RBP 的 [rbp-0x8]！
-    11dd:   xor    eax,eax                              ; 清零 EAX/RAX，避免把 Canary 值残留在寄存器中泄露
-    11df:   mov    BYTE PTR [rbp-0x17],0x41             ; 所有真实局部变量被整体往下推了 8 字节！
-    11e3:   movabs rax,0x1122334455667788
-    11ed:   mov    QWORD PTR [rbp-0x10],rax             ; big -> [rbp-0x10]
-    11f1:   mov    WORD PTR [rbp-0x16],0x1234           ; s   -> [rbp-0x16]
-    11f7:   mov    DWORD PTR [rbp-0x14],0xdeadbeef      ; i   -> [rbp-0x14]
-    ; ...（中间求和代码略）...
-    121b:   mov    rdx,QWORD PTR [rbp-0x8]              ; [安全校验] 取出栈上的 Canary
-    121f:   sub    rdx,QWORD PTR fs:0x28                ; 与 TLS 原始值相减（相同则 ZF=1！）
-    1228:   je     122f <mixed_vars+0x6b>               ; 若 ZF==1（未被溢出篡改），正常跳转到 leave/ret
-    122a:   call   1060 <__stack_chk_fail@plt>          ; 否则立刻触发崩溃保护，阻断栈溢出攻击！
-    122f:   leave
-    1230:   ret
-```
-
-#### 对比 4：非叶函数 `non_leaf_demo`（Linux System V 寄存器传参与局部变量共存）
+#### 对比 3：非叶函数 `non_leaf_demo`（Linux System V 寄存器传参与局部变量共存）
 
 ```nasm
 00000000000011cb <non_leaf_demo>:
@@ -377,8 +354,12 @@ mixed=0x11223344341448ec non_leaf=71
 
 （若用 AT&T 语法查看 `movsxd` 与 `movsx`，则分别写作 `cltq` / `movslq %eax, %rdx` 与 `movswq -0x12(%rbp), %rax`、`movsbq -0x1(%rbp), %rax`——可见 Intel 语法的 `WORD PTR` / `BYTE PTR` 对初学者辨识内存宽度要直观得多！）
 
+#### 延伸识别：警惕栈帧中的“隐形房客” Stack Canary（预告第 16 课）
+
+在实际生产环境的二进制中，你有时会发现即便变量已经紧凑排布，所有局部变量的偏移仍然被整体往下推了 **8 字节**（例如 `big` 从 `[rbp-0x8]` 移到 `[rbp-0x10]`），且函数开头多出一条 `mov rax, QWORD PTR fs:0x28; mov QWORD PTR [rbp-0x8], rax`、结尾多出与 `fs:0x28` 的比对及 `call __stack_chk_fail@plt`（Windows x64 对应 `__security_cookie`）。这是编译器自动插入的 **Stack Canary（栈金丝雀）**安全槽位，并非业务局部变量。关于 Canary 的完整汇编实测、与局部数组保护重排的联动机制，我们将在 **Part 4 收官篇（第 16 课）** 专题展开，此处只需先记住这一经典指纹、避免算错栈偏移即可。
+
 > [!TIP]
-> **逆向与漏洞利用视角衔接（栈溢出精确算偏移）**：在二进制漏洞挖掘（Pwn / 栈溢出利用）中，绝不能想当然地认为 `char buf[8];` 后面紧挨着第 9 个字节就是 Saved `RBP`！正如你在上面对比 1–3 中看到的，在 `buf` 与 Saved `RBP` 之间，可能横亘着：
+> **逆向与漏洞利用视角衔接（栈溢出精确算偏移）**：在二进制漏洞挖掘（Pwn / 栈溢出利用）中，绝不能想当然地认为 `char buf[8];` 后面紧挨着第 9 个字节就是 Saved `RBP`！正如你在上面对比 1–2 以及栈保护机制中看到的，在 `buf` 与 Saved `RBP` 之间，可能横亘着：
 > 1. 编译器为对齐或重排塞进去的其他局部变量与 **Padding 空洞**；
 > 2. 8 字节的 **Stack Canary（`[rbp-0x8]`）**；
 > 因此，计算栈溢出覆盖返回地址所需的精准填充长度，永远以反汇编中该缓冲区的真实偏移（例如 `[rbp-0x20]` 距返回地址 `[rbp+0x8]` 共 `0x20 + 0x8 = 40` 字节）为准，绝不能只凭 C 源码目测！
@@ -517,6 +498,11 @@ rm -f /tmp/test_order /tmp/test_order.c
 ```
 
 </details>
+
+> [!NOTE]
+> **下集衔接预告（Part 3 & Part 4 路线图）**
+> - **下一课（第 15 课 · Part 3）**：我们将使用 `gcc -fomit-frame-pointer` 与 `gcc -mabi=ms` 亲手实测**省略帧指针（FPO：`[rsp+offset]` 寻址）**、32/16/8 位宽位寄存器写入规则，以及 **Windows x64 Shadow Space 跨帧写参**（亲眼见证 `[rsp+0x40]`/`[rsp+0x48]` 合法写入调用者预留区）；
+> - **收官篇（第 16 课 · Part 4）**：全面展开本课简要引出的 **Stack Canary（`fs:0x28` / `__security_cookie`）**与局部数组保护重排，并实测函数退出不清空栈引发的**栈残留信息泄露**与 `-O2` 寄存器提升。
 
 <!-- NEXT_STEP_NAV_START -->
 ---

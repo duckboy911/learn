@@ -334,18 +334,22 @@ Bro Code 在 `03:44:32` 演示的**骰子投掷器**很好地综合了“循环 
             // 利用数组下标 (value - 1) 将点数 1..6 映射到对应骰子图形
             const diceFaces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
             const values = [];
-            const faces = [];
+            const faces = []; // 若改用本地图片，可将此数组改名为 images（或直接复用 faces）
 
             for (let i = 0; i < numOfDice; i++) {
                 const value = Math.floor(Math.random() * 6) + 1;
                 values.push(value);
                 faces.push(diceFaces[value - 1]);
-                // 若按原视频准备了 dice_images/1.png ~ 6.png，可改为：
-                // images.push(`<img src="dice_images/${value}.png" alt="Dice ${value}">`);
+                // 若按原视频准备了 dice_images/1.png ~ 6.png，需同步改动以下三处：
+                // 1) 将上方数组变量对齐为 const images = []（或直接复用 faces）；
+                // 2) 循环内改为 images.push(`<img src="dice_images/${value}.png" alt="Dice ${value}">`);
+                // 3) 下方渲染改为 diceImages.innerHTML = images.join("");
+                //    （更安全的做法：先 diceImages.replaceChildren()，再在循环中用 document.createElement("img") 逐个挂载节点）
             }
 
             diceResult.textContent = `投掷点数：${values.join(", ")}`;
-            // 使用 textContent 渲染纯文本图形，比拼接 innerHTML 更安全，天然杜绝 HTML 注入风险
+            // 使用 textContent 渲染纯文本图形，比拼接 innerHTML 更安全，天然杜绝 HTML 注入风险；
+            // 若上面改为 <img> 标签字符串，需把此行改为 diceImages.innerHTML = images.join("")（或用 createElement("img") 挂载节点）
             diceImages.textContent = faces.join(" ");
         }
     </script>

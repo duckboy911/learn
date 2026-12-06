@@ -68,7 +68,7 @@
 
 | 实现路线 | 典型写法示例 | Windows (MSVC x64) 支持度 | Linux (GCC / Clang x64) 支持度 | 逆向学习与工程定位 |
 | :--- | :--- | :---: | :---: | :--- |
-| **1. 内联汇编（Inline Assembly）** | MSVC(仅32位): `__asm { mov eax, 1 }`<br>GCC/Clang: `asm volatile("mov $1, %%eax");` | **仅 x86 (32 位) 支持；x64 彻底移除（报错 `C4235`）！** | 完整支持（但扩展内联汇编约束语法复杂，默认 AT&T 语法） | GCC 下适合嵌入 1–3 行特权/屏障指令；不适合跨平台或初学手写完整函数 |
+| **1. 内联汇编（Inline Assembly）** | MSVC(仅32位): `__asm { mov eax, 1 }`<br>GCC/Clang: `asm volatile("mov $1, %%eax" ::: "eax");` | **仅 x86 (32 位) 支持；x64 彻底移除（报错 `C4235`）！** | 完整支持（但扩展内联汇编约束语法复杂，默认 AT&T 语法） | GCC 下适合嵌入 1–3 行特权/屏障指令；不适合跨平台或初学手写完整函数 |
 | **2. 编译器内建函数（Compiler Intrinsics）** | `#include <intrin.h>`<br>`unsigned long long t = __rdtsc();` | 完整支持（微软官方主推的单指令替代方案） | 完整支持（`<x86intrin.h>` / `__builtin_*`） | 适合在 C 里直接调用 `CPUID`、`RDTSC`、`BSF`、SIMD (SSE/AVX) 等硬件指令，无需手管寄存器分配 |
 | **3. 独立汇编文件 + 链接器混合编译（External `.asm`/`.s`）** | 把函数写在独立的 `my_func.asm`（MASM）或 `my_func.s`（GAS）中，C 里用 `extern` 声明后由链接器合并 | **完整支持（通过 `ml64.exe` 原生集成于 Visual Studio）** | **完整支持（通过 GNU `as` / `gcc` 直接汇编链接）** | **OST2 Arch1001 第 61–64 课的绝对主线！** 最纯粹、完全掌控每条指令、直观体验编译-汇编-链接全链路 |
 
@@ -199,6 +199,7 @@ int64_t add_and_scale(int64_t a, int64_t b) {
 ```c
 #include <stdio.h>
 #include <stdint.h>
+#include <inttypes.h>
 
 // 声明外部汇编函数：告诉 C 编译器“这个函数定义在别的目标文件里，链接时再找它”
 // 注意：如果以后把文件改名成 main61.cpp（C++），这里必须写成 extern "C" int64_t ...
@@ -208,7 +209,8 @@ int main(void) {
     int64_t x = 10;
     int64_t y = 5;
     int64_t res = add_and_scale(x, y);
-    printf("add_and_scale(%ld, %ld) = %ld (0x%lx)\n", x, y, res, res);
+    printf("add_and_scale(%" PRId64 ", %" PRId64 ") = %" PRId64 " (0x%" PRIx64 ")\n",
+           x, y, res, (uint64_t)res);
     return 0;
 }
 ```
@@ -380,6 +382,8 @@ eflags         0x216               [ PF AF IF ]
 > 2. **把 C 调用文件改名为 `.cpp` 却忘加 `extern "C"`**：C++ 编译器会对函数名做 Name Mangling（名称修饰），导致链接器去 `.obj`/`.o` 里寻找 `?add_and_scale@@YA_J_J0@Z` 或 `_Z13add_and_scalell`，而你的汇编只导出了原始符号 `add_and_scale`，直接触发 `unresolved external symbol` / `undefined reference` 链接错误！解决办法：在 C++ 源码中一律写 `extern "C" int64_t add_and_scale(int64_t a, int64_t b);`。
 > 3. **Linux 汇编漏写 `.section .note.GNU-stack,"",@progbits`**：现代 GNU `ld` 链接器看到没有该元数据节的 `.o` 文件时，会弹出警告 `missing .note.GNU-stack section implies executable stack`，甚至把整个程序的栈降级成可执行（关闭 NX/DEP 保护）！养成写 `.s` 必加该行的专业习惯。
 > 4. **忘记 `RET` 导致“控制流跌落（Fall-through）”**：汇编函数没有 C 语言的大括号自动插 `ret`！一旦漏写 `ret`，CPU 会忠实地把代码段后面紧挨着的下一段函数字节甚至填充用的 `0xCC` (`INT3`) 当作你的指令继续往下跑，瞬间触发非法指令或断点异常！
+
+---
 
 > [!TIP]
 > **逆向视角衔接（用 `objdump` 和 `nm` 思维读懂闭源二进制的“边界”）**

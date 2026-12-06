@@ -239,7 +239,15 @@ TOKEN="$(./analyze_elf.sh ./run_demo --run)"
 printf 'STDOUT 捕获结果: %s\n' "$TOKEN"
 ```
 
-在 Ubuntu 24.04 x86-64 环境下的完整实测输出如下：
+两条命令在 Ubuntu 24.04 x86-64 环境下的输出边界对比如下：
+
+- **模式 A（默认只读静态初筛）**：依次输出权限、SHA-256、`file`、`readelf -h` 与 `strings` 抽样（与下方模式 B 的前 14 行完全一致）后即安全退出，既不会修改权限也不会运行 `./run_demo`，其输出末尾为：
+
+```text
+[INFO] 静态初筛完成（未执行目标文件；如需运行请附加 --run 参数）
+```
+
+- **模式 B（显式启用 `--run` 并捕获 `stdout`）**：完整实测输出如下（所有 `[INFO]` 诊断信息均输出到 `stderr`，最终令牌通过 `stdout` 干净地捕获进 `TOKEN` 变量）：
 
 ```text
 [INFO] 目标文件权限与大小:
@@ -284,11 +292,12 @@ STDOUT 捕获结果: DEMO_TOKEN{bash_pipeline_verified}
 
 ### 练习 1：理解 `set -euo pipefail` 的三项保护
 
-如果在脚本中仅写了 `set -e` 而没有加 `-o pipefail`，当执行 `false | true` 或 `strings missing_file | grep -E 'foo'` 时，管道的整体退出状态码会是多少？为什么分析脚本必须同时启用 `-o pipefail`？
+如果在脚本中仅写了 `set -e` 而没有加 `-o pipefail`，当执行 `false | true` 或 `strings missing_file | wc -l` 时，管道的整体退出状态码会是多少？为什么分析脚本必须同时启用 `-o pipefail`？
 
 <details><summary>点击查看参考答案与解析</summary>
 
-未启用 `-o pipefail` 时，Bash 默认仅以管道中最后一条命令的退出状态作为整条管道的结果，因此前序命令失败会被后续命令的成功码掩盖。启用 `-o pipefail` 后，只要管道内任意环节返回非零状态，整条管道就会立即报错，防止分析脚本基于残缺数据继续执行。
+- **未启用 `-o pipefail` 时，整条管道的退出状态码为 `0`**：Bash 默认只以管道中最后一条命令的退出状态作为整体结果。在 `false | true` 与 `strings missing_file | wc -l` 中，尽管前序命令（`false` 或读取不存在文件的 `strings`）均返回了非零错误码 `1`，但末尾的 `true` 以及在空输入下运行的 `wc -l` 都正常执行并返回 `0`，从而掩盖了前序错误，连 `set -e` 也不会触发中止。
+- **启用 `-o pipefail` 后，整条管道会返回非零错误码（上述两例均为 `1`）**：只要管道内任意环节返回非零状态，Bash 就会返回最右侧失败命令的退出码，配合 `set -e` 立即中止脚本，防止分析脚本基于残缺数据继续执行。
 
 </details>
 

@@ -121,7 +121,8 @@ reset_config none separate
 openocd -f stm32h7b0_homebrew.cfg \
   -c "init" \
   -c "halt" \
-  -c "reg pc sp" \
+  -c "reg pc" \
+  -c "reg sp" \
   -c "shutdown"
 
 # 示例 B：设备处于 RDP Level 0（已解锁状态）时，烧录裸机 ELF/BIN 并逐字节回读校验
@@ -330,7 +331,7 @@ ITCM_HOT_FUNC void emu_cpu_step_frame(uint16_t *back_fb, uint32_t pixels)
 在本课视频后半段，stacksmashing 重点演示了社区核心贡献者 **Konrad Beckmann** 开发的 **`game-and-watch-retro-go`**（初期率先实现了满帧 NES 模拟，随后迅速扩展至 Game Boy / GBC / SMS / Game Gear 等平台）。在原厂仅 **1 MB 外部 Flash** 的严苛条件下，想要做到 **60 FPS 满帧、音频无爆音、菜单可即时存档（Save States）**，离不开四项经典嵌入式优化技术：
 
 1. **RGB565 双缓冲与垂直同步（VSync Tear-Free Rendering）**：
-   - 屏幕分辨率为 `320 × 240`，若使用 24 位 RGB888，单帧需要 `230.4 KB`；改用 **16 位 RGB565**（5 位红 + 6 位绿 + 5 位蓝）后，单帧降至 **`320 × 240 × 2 = 153,600 字节（150 KB）`**。
+   - 屏幕分辨率为 `320 × 240`，若使用 24 位 RGB888，单帧需要 `230,400 字节（225 KB）`；改用 **16 位 RGB565**（5 位红 + 6 位绿 + 5 位蓝）后，单帧降至 **`320 × 240 × 2 = 153,600 字节（150 KB）`**。
    - 在 1 MB 的 `AXI_SRAM` 中开辟前后两块缓冲（共 `300 KB`）：LTDC 硬件持续扫描前台缓冲，CPU 在后台缓冲完成当前帧渲染并调用 `SCB_CleanDCache_by_Addr()` 冲刷缓存后，在垂直消隐中断（Line/VSync IRQ）瞬间原子切换显存基址寄存器，彻底杜绝画面撕裂。
 2. **D-Cache 缓存行对齐（32-Byte Alignment）防踩内存**：
    - ARM Cortex-M7 的数据缓存行（Cache Line）固定为 **32 字节**。如果一个 DMA 接收缓冲区没有按 32 字节对齐，调用 `SCB_InvalidateDCache_by_Addr()` 作废缓存行时，会连带把紧邻的普通变量一并清掉，造成极其隐蔽的“幽灵内存损坏”Bug！这就是前面链接脚本里刻意写 `ALIGN(32)` 的原因。

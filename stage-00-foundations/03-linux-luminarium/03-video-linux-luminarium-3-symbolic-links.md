@@ -49,16 +49,16 @@
 
 ## 一、Linux 文件的“真身”与“别名”：从文件系统树深入到 Inode
 
-在上一课（视频课 2 *The File System*）以及 pwn.college 的 **Pondering Paths** 模块中，我们建立了 Linux 文件系统的第一层认知：整个文件系统是一棵以根目录 `/` 为起点的倒挂树，目录下面嵌套目录和文件，例如 `/pwn` 或 `/challenge/run` 都是从 `/` 出发、用 `/` 分隔每一层目录名的**绝对路径（Absolute Path）**。
+在上一课（视频课 2 *The File System*，也是后续第 5 课 **Pondering Paths** 实战模块的前置导学）中，我们建立了 Linux 文件系统的第一层认知：整个文件系统是一棵以根目录 `/` 为起点的倒挂树，目录下面嵌套目录和文件，例如 `/pwn` 或 `/challenge/run` 都是从 `/` 出发、用 `/` 分隔每一层目录名的**绝对路径（Absolute Path）**。
 
-而在 **Perceiving Permissions** 模块中，我们也见到了用 `ls -l` 查看文件详情时的典型输出：
+同时，在上一课用 `ls -l` 查看文件详情时，我们已经见过了最常见的两类文件输出：
 
 ```text
 -rw-r--r-- 1 hacker hacker    0 May 22 13:42 college_file
 drwxr-xr-x 2 hacker hacker 4096 May 22 13:42 pwn_directory
 ```
 
-还记得当时官方讲义留下的伏笔吗？
+在后续第 14 课的 **Perceiving Permissions** 官方讲义中，也会特别针对这一输出埋下一个伏笔：
 
 > *"The first character of each line represents the file type. In `pwn_directory`'s case, the `d` indicates that it's a directory, and in `college_file`'s case, the `-` represents that it's a normal file. There are other types as well, and you will encounter some of them later in your pwn.college journey."*
 
@@ -497,7 +497,7 @@ Linux 内核 VFS (虚拟文件系统路径解析器)
 在 pwn.college 的 Linux Luminarium（如 *Comprehending Commands* 等模块）中，有一道专门考验符号链接理解的经典挑战关卡：
 
 - 场景设定：
-  - 系统根目录下的 `/flag` 存放着本关的 Flag，但它的文件权限只允许 `root` 读取（就像 *Perceiving Permissions* 模块里讲的那样，你当前的普通用户 `hacker` 直接运行 `cat /flag` 会收到 `Permission denied`）。
+  - 系统根目录下的 `/flag` 存放着本关的 Flag，但它的文件权限只允许 `root` 读取（你当前的普通用户 `hacker` 直接运行 `cat /flag` 会收到 `Permission denied`，完整的权限模型将在后续第 14 课 *Perceiving Permissions* 模块中展开细讲）。
   - 而在 `/challenge/` 目录下，官方放了一个拥有高权限（SetUID）的挑战程序（例如 `/challenge/catflag`）。当你运行它时，它不会让你自由指定路径，而是**硬编码（Hardcoded）去读取你家目录下的某个固定路径**，比如 `/home/hacker/not-the-flag`，然后把该文件的内容打印出来。
 - 破题思路：
   1. **观察现状**：先用 `ls -la /home/hacker` 检查 `/home/hacker/not-the-flag` 是否已经存在。如果已经存在一个普通的占位文件，直接 `ln -s` 会报错 `File exists`，需要先删除它。
@@ -606,10 +606,10 @@ python3 ~/symlink_lab/symlink_audit.py .
 > [!TIP]
 > **逆向视角衔接（用 `strace` 看穿二进制程序的路径访问）**：当你后续用 `strace ./unknown_binary` 动态追踪一个陌生的 Linux ELF 程序时，如果看到程序反复调用 `lstat()`、`readlink()` 或带有 `O_NOFOLLOW` 标志的 `openat()`，那通常意味着该程序正在主动防御符号链接攻击，或者正在通过 `readlink("/proc/self/exe", ...)` 获取自身可执行文件所在路径（常见于反调试自校验、资源定位或病毒自我复制到系统目录）。学会区分 `stat` 和 `lstat`，能让你读 `strace` 日志的速度提升一个档次！
 
-最后，别忘了清理掉刚才在 `~/symlink_lab` 里建的练习目录，保持环境整洁：
+最后，别忘了先切回安全目录，再清理掉刚才在 `~/symlink_lab` 里建的练习目录，保持环境整洁：
 
 ```bash
-rm -rf ~/symlink_lab
+cd ~ && rm -rf ~/symlink_lab
 ```
 
 ---
@@ -651,8 +651,8 @@ ls -li
 cat h_link.txt    # 输出旧数据：reverse engineering
 cat s_link.txt    # “起死回生”，输出新数据：new data
 
-# 清理练习目录
-rm -rf /tmp/link_ex1
+# 清理练习目录（先切出当前目录再删除）
+cd /tmp && rm -rf /tmp/link_ex1
 ```
 
 **核心原理解析（第 5 步是面试与逆向高频考题）**：
@@ -698,8 +698,8 @@ readlink /tmp/link_ex2/bin/latest_guide
 realpath /tmp/link_ex2/bin/latest_guide
 # 输出：/tmp/link_ex2/docs/guide.txt
 
-# 清理练习目录
-rm -rf /tmp/link_ex2
+# 清理练习目录（先切出当前目录再删除）
+cd /tmp && rm -rf /tmp/link_ex2
 ```
 
 3. **系统真实多跳链查看示例（以常见 Ubuntu/Debian x86_64 为例）**：
@@ -789,8 +789,8 @@ else:
 python3 safe_reader.py
 # 输出：[BLOCKED] Refusing to follow symbolic link: /tmp/link_ex3/public_note.txt
 
-# 实验完毕清理目录
-rm -rf /tmp/link_ex3
+# 实验完毕先切出当前目录再清理
+cd /tmp && rm -rf /tmp/link_ex3
 ```
 
 **要点解析**：

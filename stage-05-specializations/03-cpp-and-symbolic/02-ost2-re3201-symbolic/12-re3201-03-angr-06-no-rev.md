@@ -269,8 +269,8 @@ def solve_minimal(binary_path: str) -> None:
     方式一：极简 No-Rev 写法（演示 angr 默认无约束 stdin 探索能力）
     """
     proj = angr.Project(binary_path, auto_load_libs=False)
-    # 启用 LAZY_SOLVES 减少浅层分叉时的求解器开销
-    state = proj.factory.entry_state(add_options={angr.options.LAZY_SOLVES})
+    # 浅分支配合 stdout 谓词探索时保持默认即时剪枝，避免不可满足（UNSAT）路径触发谓词误判或异常
+    state = proj.factory.entry_state()
     simgr = proj.factory.simulation_manager(state)
 
     simgr.explore(find=is_successful, avoid=should_abort)
@@ -296,10 +296,7 @@ def solve_constrained(binary_path: str, token_len: int = 12) -> None:
 
     # 将符号位向量封装为 SimFileStream 作为标准输入
     sim_stdin = angr.SimFileStream(name="stdin", content=stdin_bv, has_end=True)
-    state = proj.factory.entry_state(
-        stdin=sim_stdin,
-        add_options={angr.options.LAZY_SOLVES},
-    )
+    state = proj.factory.entry_state(stdin=sim_stdin)
 
     # 约束每个口令字节均落在可见 ASCII 字符区间 [0x20, 0x7E]
     for ch in chars:
@@ -417,8 +414,12 @@ def main() -> None:
 
     print(f"[*] 探索完成，共收集 {len(simgr.deadended)} 条已终止路径。")
 
-    # 5. 在所有终止状态中筛选 stdout 包含目标提示词的合法路径
+    # 5. 在所有终止状态中筛选可满足且 stdout 包含目标提示词的合法路径
     for idx, state in enumerate(simgr.deadended):
+        # 开启 LAZY_SOLVES 后，分叉阶段未剔除的 UNSAT 路径也会落入 deadended，
+        # 对状态执行 dumps / eval 前必须先验证 state.satisfiable()，防止 SimUnsatError 或误认不可达路径
+        if not state.satisfiable():
+            continue
         stdout_data = state.posix.dumps(1)
         if b"UNLOCKED" in stdout_data:
             solved_key = state.solver.eval(sym_arg, cast_to=bytes)
@@ -436,10 +437,12 @@ if __name__ == "__main__":
 预期 angr 运行输出示例与真实二进制验证：
 
 ```text
-[*] 探索完成，共收集 7 条已终止路径。
-[+] 在 deadended[5] 发现合法解：ANGR06
+[*] 探索完成，共收集 8 条已终止路径。
+[+] 在 deadended[6] 发现合法解：ANGR06
 [+] 对应 stdout：UNLOCKED: argv verified!
 ```
+
+> 注：按 `gcc -O2 -fPIE -pie` 编译后，`main()` 对 6 字节符号化 `argv[1]` 共包含 7 处条件分支判断，产生 7 条失败路径与 1 条成功路径（共 8 条已终止路径）；实际终止路径条数与命中的 `deadended` 下标会随编译器版本、优化选项与状态调度顺序略有变化。
 
 ```bash
 ./norev_argv_lab ANGR06
@@ -484,6 +487,7 @@ SMT 求解器不是破解密码学的万能钥匙。如果目标程序先把用�
 > 1. **`str` 与 `bytes` 类型混用导致 `TypeError`**：在 Python 3 下，`state.posix.dumps(1)` 返回的是 **`bytes`** 对象！在谓词里必须写 `b"ACCESS_OK" in state.posix.dumps(1)`，千万不能漏掉前缀 `b`。
 > 2. **输出进了 `stderr`（fd 2）而不是 `stdout`（fd 1）**：不少命令行工具习惯用 `fprintf(stderr, "Error...")` 打印报错信息。如果你只监听 `dumps(1)`，会发现 `avoid` 谓词永远不触发！遇到异常时请同时检查 `state.posix.dumps(2)`。
 > 3. **未排除 `\x00` 导致 `argv` 或字符串被提前截断**：如果给 `argv[1]` 分配了 16 字节符号向量却不限制不能出现 `\x00` 字节，Z3 可能会在中间位置填入 `\x00`，导致程序里的 `strlen()` 只算到一半，或者求出的输入无法通过终端命令行参数正常传递。养成对字符型输入显式添加 `0x20 <= byte <= 0x7e`（或至少 `byte != 0`）约束的好习惯！
+> 4. **开启 `LAZY_SOLVES` 后未校验 `state.satisfiable()`**：启用 `LAZY_SOLVES` 后，`angr` 在分支处不会立即调用 Z3 剔除逻辑矛盾（`UNSAT`）路径，导致不可达路径也会进入 `deadended` 或流向后续谓词（例如 `norev_gatekeeper.c` 经 `-O2` 编译后，`check_stage_a` 末尾多余约束的失败分支已为 `UNSAT` 却仍会进入 `deadended`）。因此**只要开启了 `LAZY_SOLVES`，对任何 `found` / `deadended` 状态执行 `posix.dumps()` 或 `solver.eval()` 前都必须先检查 `state.satisfiable()`**，避免在含符号输出或复杂路径汇聚场景中抛出 `SimUnsatError` 或误认不可达路径。
 
 ---
 
@@ -520,6 +524,9 @@ simgr = proj.factory.simulation_manager(state)
 simgr.run()  # 跑至所有分支全部终止
 
 for s in simgr.deadended:
+    # 开启 LAZY_SOLVES 后，UNSAT 路径也会落入 deadended，取值前必须先校验可满足性
+    if not s.satisfiable():
+        continue
     if b"RESULT: ACCESS_OK" in s.posix.dumps(1):
         ans = s.solver.eval(claripy.Concat(*chars), cast_to=bytes)
         print("Solved:", ans.decode("ascii"))

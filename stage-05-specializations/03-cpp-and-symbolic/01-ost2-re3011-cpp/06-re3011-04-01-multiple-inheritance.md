@@ -114,7 +114,7 @@ flowchart TD
 | **主/次虚表组织方式** | 合并存储在同一个 `_ZTV` 符号中，主表在 `+0x10`，次表在后续偏移（如 `+0x48`） | 拆分为多个独立只读符号：`MediaStream::'vftable'{for 'AudioSource'}` 与 `MediaStream::'vftable'{for 'VideoSource'}` |
 | **次基类回溯偏移标识** | 次表头部 `vptr - 0x10` 存放**负整数** `offset-to-top`（如 `-16`，补码 `0xfffffffffffffff0`） | 次表关联的 `RTTI Complete Object Locator` 中 `offset` 字段存放**正整数**（如 `+0x10`） |
 | **派生类新增虚函数放哪** | 追加在**主虚表**末尾（`sync_av` 位于主表 `+0x30`），次虚表仅保留次基类的槽位 | 同样追加在**第一个基类的主虚表**末尾，次基类 `vftable` 仅包含次基类声明的虚函数 |
-| **非虚基类排在最前时** | 若 `Base1` 无虚函数而 `Base2` 有虚函数，Itanium ABI 会**优先把第一个有虚函数的基类提升为主基类**放到 `+0x00`（前提是允许重排，即非首基类为空/无虚表时的 primary base 选取规则） | MSVC 同样可能调整含 `vfptr` 基类的位置或插入独立 `vfptr`，具体以构造函数写入偏移为准 |
+| **非虚基类排在最前时** | 若 `Base1` 无虚函数而 `Base2` 有虚函数，Itanium ABI 会**优先把第一个有虚函数的基类提升为主基类**放到 `+0x00`（即首基类无虚表、后续直接非虚基类拥有虚表时的 Itanium ABI primary base 选取规则） | MSVC 同样可能调整含 `vfptr` 基类的位置或插入独立 `vfptr`，具体以构造函数写入偏移为准 |
 
 > [!TIP]
 > **逆向视角衔接：用 `offset-to-top` 和共享 RTTI 一秒锁定多重继承！**
@@ -564,7 +564,7 @@ sub_402100:
 </details>
 
 ### 练习 2：手写实测“无虚函数第一基类 + 有虚函数第二基类”的布局反转现象
-修改本文 3.1 节的 `mi_demo.cpp`，删除 `AudioSource` 中的所有 `virtual` 关键字（使其成为纯数据非多态基类），同时保留 `VideoSource` 的虚函数。使用 `g++ -O0 -g -fdump-lang-class` 重新编译并运行，观察：
+修改本文 3.1 节的 `mi_demo.cpp`，删除 `AudioSource` 中的所有 `virtual` 关键字（使其成为纯数据非多态基类，并同步移除 `MediaStream::play_audio()` 后的 `override` 关键字），同时保留 `VideoSource` 的虚函数。使用 `g++ -O0 -g -fdump-lang-class` 重新编译并运行，观察：
 1. `AudioSource*` 与 `VideoSource*` 相对 `MediaStream*` 的偏移量（`delta`）发生了什么意想不到的变化？
 2. 为什么 GCC 会做出这样的布局决策？
 

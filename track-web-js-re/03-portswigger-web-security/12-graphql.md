@@ -267,10 +267,11 @@ def inspect_graphql_document(document: str) -> QueryMetrics:
     field_count = 0
 
     for idx, (kind, val) in enumerate(tokens):
-        if kind == "LBRACE":
+        if kind == "LBRACE" and paren_depth == 0:
+            # 仅统计选择集花括号，忽略参数圆括号内的 Input Object 字面量
             depth += 1
             max_depth = max(max_depth, depth)
-        elif kind == "RBRACE":
+        elif kind == "RBRACE" and paren_depth == 0:
             depth = max(0, depth - 1)
         elif kind == "LPAREN":
             paren_depth += 1
@@ -570,7 +571,7 @@ query BatchLookup {
 
 ---
 
-### 练习 3：扩展第四节的 Python 策略引擎以检测嵌套片段与高开销字段
+### 练习 3：扩展第四节的 Python 策略引擎以实现高开销字段加权计费
 
 基于第四节的 `inspect_graphql_document` 与 `evaluate_graphql_gateway_policy`，思考并编写一个补充校验函数 `calculate_weighted_cost(document: str, field_weights: Dict[str, int], max_cost: int) -> Tuple[bool, int]`：
 - 默认每个普通字段权重为 `1`；
@@ -595,9 +596,10 @@ def calculate_weighted_cost(
     total_cost = 0
 
     for idx, (kind, val) in enumerate(tokens):
-        if kind == "LBRACE":
+        if kind == "LBRACE" and paren_depth == 0:
+            # 仅统计选择集花括号，忽略参数圆括号内的 Input Object 字面量
             depth += 1
-        elif kind == "RBRACE":
+        elif kind == "RBRACE" and paren_depth == 0:
             depth = max(0, depth - 1)
         elif kind == "LPAREN":
             paren_depth += 1

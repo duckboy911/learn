@@ -122,7 +122,8 @@ compute(displayFormatted, 12, 8);
 `forEach()` 的标准签名如下：
 
 ```javascript
-array.forEach(callback(element, index, array));
+// 传入回调函数引用（不加括号）；回调定义形式：function callback(element, index, array) { ... }
+array.forEach(callback);
 ```
 
 每次迭代时，JS 引擎会自动向你的回调函数按固定顺序注入 **3 个实参**（不需要的尾部参数可以不声明）：
@@ -180,7 +181,8 @@ forEach 的返回值: undefined
 如果你希望把数组里的每个元素按同一套规则“加工成另一种形态”，同时**保留原数组不被破坏**，那么 `map()` 就是最精准的工具。
 
 ```javascript
-const newArray = array.map(callback(element, index, array));
+// 传入回调函数引用（不加括号）；回调定义形式：function callback(element, index, array) { return newElement; }
+const newArray = array.map(callback);
 ```
 
 `map()` 与 `forEach()` 接收完全相同的三个参数 `(element, index, array)`，但二者在语义上截然不同：
@@ -236,7 +238,8 @@ console.log("拼接结果:", decodedChars.join(""));
 `filter()` 用于从原数组中挑选出符合特定条件的子集，返回一个**新数组**（原数组保持不变）：
 
 ```javascript
-const filteredArray = array.filter(callback(element, index, array));
+// 传入谓词回调函数引用（不加括号）；回调定义形式：function callback(element, index, array) { return booleanCondition; }
+const filteredArray = array.filter(callback);
 ```
 
 传给 `filter()` 的回调函数在计算机科学中被称为**谓词函数（Predicate）**：
@@ -295,7 +298,8 @@ console.log("清洗后的有效参数:", validParams);
 ### 1. 参数签名与 `initialValue` 的决定性作用
 
 ```javascript
-const result = array.reduce(callback(accumulator, element, index, array), initialValue);
+// 传入归约回调函数引用（不加括号）；回调定义形式：function callback(accumulator, element, index, array) { return nextAccumulator; }
+const result = array.reduce(callback, initialValue);
 ```
 
 注意与前三个方法最大的区别：`reduce()` 回调的**第 1 个参数是 `accumulator`（累加器）**，**第 2 个参数才是当前元素 `element`**！每轮回调必须 `return` 更新后的累加器值，交给下一轮继续使用。

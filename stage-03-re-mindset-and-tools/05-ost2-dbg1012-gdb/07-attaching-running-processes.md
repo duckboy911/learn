@@ -276,7 +276,7 @@ warning: 78	../sysdeps/unix/sysv/linux/clock_nanosleep.c: No such file or direct
 #0  0x0000776c9c0eca7a in __GI___clock_nanosleep (...) at ../sysdeps/unix/sysv/linux/clock_nanosleep.c:78
 #1  0x0000776c9c0f9a27 in __GI___nanosleep (...) at ../sysdeps/unix/sysv/linux/nanosleep.c:25
 #2  0x0000776c9c10ec63 in __sleep (seconds=0) at ../sysdeps/posix/sleep.c:55
-#3  0x00005daf9fba036c in main (argc=2, argv=0x7fff3943ee38) at heartbeat_worker.c:38
+#3  0x00005daf9fba036c in main (argc=2, argv=0x7fff3943ee38) at heartbeat_worker.c:40
 
 # 检查进程当前的线程列表与全局状态变量
 (gdb) info threads
@@ -291,13 +291,13 @@ $3 = 0x1012
 
 # 在我们关心的业务逻辑函数 process_heartbeat 下断点，然后放行继续运行
 (gdb) b process_heartbeat
-Breakpoint 1 at 0x5daf9fba021b: file heartbeat_worker.c, line 15.
+Breakpoint 1 at 0x5daf9fba021b: file heartbeat_worker.c, line 16.
 (gdb) c
 Continuing.
 
 # 当 sleep 返回进入下一轮循环时，精准命中我们关心的业务断点！
-Breakpoint 1, process_heartbeat (tick_num=2) at heartbeat_worker.c:15
-15	    int local_check = tick_num * 10 + g_interval;
+Breakpoint 1, process_heartbeat (tick_num=2) at heartbeat_worker.c:16
+16	    int local_check = tick_num * 10 + g_interval;
 
 # 查看参数，并在线热修改全局变量（把心跳间隔改为 1 秒，把标签改为 0x2026）
 (gdb) p tick_num
@@ -408,10 +408,10 @@ main 的相对偏移 (RVA = 运行时地址 - PIE 基址)      : 0x5caa7d2d0285 
 哪怕目标程序完全剥离了符号表（`#3 ... in ?? ()`），你依然可以用下面这条通用公式完成动静态对齐：
 
 ```text
-动态断点地址 = PIE 运行基址（info proc mappings 首行） + 静态文件偏移（Ghidra 地址 - Image Base 0x100000）
+动态断点地址 = PIE 运行基址（info proc mappings 首行） + 相对虚拟偏移 RVA（Ghidra 地址 - Image Base 0x100000）
 ```
 
-精确算出任意未命名函数在内存中的真实地址，然后执行 `b *(0x5caa7d2cf000 + 0x1209)` 直接命中目标！
+例如，假设在 Ghidra 中查到目标函数（本例中对应剥离前的 `process_heartbeat`）位于 `0x101209`，即相对虚拟偏移 RVA = `0x1209`，就能精确算出它在内存中的真实地址，直接执行 `b *(0x5caa7d2cf000 + 0x1209)` 命中目标！
 
 ### 4.3 常见附加排错与安全收尾习惯清单
 

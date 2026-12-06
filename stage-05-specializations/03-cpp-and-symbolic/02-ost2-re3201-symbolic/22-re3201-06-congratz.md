@@ -150,7 +150,10 @@ def analyze_elf(binary: str) -> None:
     # 1. 检查 ELF 类型与基础安全缓解（PIE / NX / Stack Canary）
     hdr = run_cmd(["readelf", "-h", binary])
     segs = run_cmd(["readelf", "-lW", binary])
-    undef_syms = run_cmd(["nm", "-u", binary])
+    # 优先读取动态符号表 .dynsym（对 stripped 与未剥离动态链接 ELF 均有效）；静态链接无动态表时回退 nm -u
+    undef_syms = run_cmd(["nm", "-D", "-u", binary])
+    if not undef_syms.strip():
+        undef_syms = run_cmd(["nm", "-u", binary])
 
     elf_type = "未知"
     for line in hdr.splitlines():
@@ -204,8 +207,8 @@ def analyze_elf(binary: str) -> None:
 
     # 3. 统计间接跳转与间接调用密度（Jump Table / 函数指针 / C++ 虚表信号）
     disasm = run_cmd(["objdump", "-d", "-M", "intel", binary])
-    indirect_jmps = len(re.findall(r"\bjmp\s+(?:QWORD PTR|DWORD PTR|r[a-z0-9]{2}\b)", disasm))
-    indirect_calls = len(re.findall(r"\bcall\s+(?:QWORD PTR|DWORD PTR|r[a-z0-9]{2}\b)", disasm))
+    indirect_jmps = len(re.findall(r"\bjmp\s+(?:QWORD PTR|DWORD PTR|r[a-z0-9]{1,2}\b)", disasm))
+    indirect_calls = len(re.findall(r"\bcall\s+(?:QWORD PTR|DWORD PTR|r[a-z0-9]{1,2}\b)", disasm))
 
     print("\n[4] 控制流间接寻址统计:")
     print(f"    - 间接跳转 (jmp reg/[mem]) : {indirect_jmps} 处")
@@ -290,6 +293,7 @@ def run_function_audit(
     avoid_addrs: list[int],
     buf_len: int = 32,
     use_dfs: bool = True,
+    lazy_solves: bool = False,
     max_steps: int = 500,
     max_seconds: float = 30.0,
 ) -> None:
@@ -302,14 +306,20 @@ def run_function_audit(
     sym_buf = claripy.Concat(*sym_chars, claripy.BVV(0, 8))
 
     # 3. 使用 call_state 按目标架构 ABI 自动压入返回地址并绑定指针参数
+    # 注意：默认不开启 LAZY_SOLVES，避免与 DFS 组合时延迟剪枝不可满足分支，
+    #       在含符号上限循环或严格前置校验的目标上白白耗尽 max_steps 触发虚假 timeout；
+    #       仅在确认无符号循环爆炸风险时再按需传入 lazy_solves=True
+    state_options = {
+        angr.options.ZERO_FILL_UNCONSTRAINED_MEMORY,
+        angr.options.ZERO_FILL_UNCONSTRAINED_REGISTERS,
+    }
+    if lazy_solves:
+        state_options.add(angr.options.LAZY_SOLVES)
+
     state = proj.factory.call_state(
         func_addr,
         angr.PointerWrapper(sym_buf, buffer=True),
-        add_options={
-            angr.options.ZERO_FILL_UNCONSTRAINED_MEMORY,
-            angr.options.ZERO_FILL_UNCONSTRAINED_REGISTERS,
-            angr.options.LAZY_SOLVES,
-        },
+        add_options=state_options,
     )
 
     # 4. 输入域收敛：约束为常见可打印 ASCII 或提前截断的 0x00

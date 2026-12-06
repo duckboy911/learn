@@ -874,7 +874,7 @@ bool __fastcall FixedRingBuffer_u32_4_push(FixedRingBuffer_u32_4 *this, uint32_t
    - `?$FixedRingBuffer@I$03@@`：类模板 `FixedRingBuffer`：
      - `I` = `unsigned int`；
      - **`$03`** = 非类型整型常量 **`4`**（记住 MSVC 单数字编码为 `数字 + 1`，`'3' - '0' + 1 = 4`，千万别误读成 `3`！）；
-   - `QEAA`：`public`（`Q`）、64 位指针（`E`）、`__cdecl`（`A`）、非 `const` 成员（`A`）；
+   - `QEAA`：`public`（`Q`）、64 位指针（`E`）、非 `const` 成员（`A`，若为 `const` 成员则为 `B` 即 `QEBA`）、`__cdecl`（`A`）；
    - `_N`：返回类型 `bool`；
    - `I`：第 1 个参数 `unsigned int`；
    - `@Z`：参数表结束。

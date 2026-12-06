@@ -465,10 +465,14 @@ gcc -Wall -Wextra -O2 -fno-stack-protector -mno-red-zone ShiftExample3Signed.c -
 > 1. **对有符号负数执行右移（`(-7) >> 1`）**：在 C99/C11/C17 标准中属于 **实现定义行为（Implementation-Defined Behavior）**。虽然 GCC、Clang 和 MSVC 在 x86-64 上**全都**将其编译为 `sar`（算术右移），但严格来说 C 语言标准并未强制要求所有架构都如此；在 C++20 才正式将有符号右移标准化为算术右移。
 > 2. **对有符号负数执行左移（`(-1) << 2`）或正数左移溢出进符号位（`1 << 31`）**：在 C 标准中是**明确的未定义行为（Undefined Behavior, UB）**！开启 `-O2` 优化后，编译器有权假设它绝不会发生并做出激进的代码删减。需要构造高位掩码时，务必写成 **`1u << 31`**（加上无符号后缀 `u`）！
 
+---
+
 > [!WARNING]
 > **避坑指南 2：切勿混淆 `CDQ` 与 `CQO`，以及 Intel 语法与 AT&T 语法的诡异改名！**
 > - 在 64 位代码里看到 **`cdq`** 时，千万别以为它把 `RAX` 符号扩展到了 `RDX`！`cdq` **只管 32 位 `EAX → EDX`**，并且会把 `RDX` 高 32 位清零；处理 64 位 `int64_t` 除法偏置的是 **`cqo`**（`48 99`）！
 > - 如果你用默认 AT&T 语法的 `objdump -d` 或 GDB，会突然冒出 **`cltd`** 和 **`cqto`** 两个陌生助记符——别慌，它们就是 Intel 语法下的 **`cdq`**（Convert Long to Double-long）和 **`cqo`**（Convert Quad to Octa），连机器码 `99` / `48 99` 都一模一样！
+
+---
 
 > [!TIP]
 > **逆向视角衔接 2：安全审计中的“有符号/无符号混淆”漏洞定位法**

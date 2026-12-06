@@ -371,12 +371,12 @@ calc_ms:
    - 若函数结尾是 `ret N`（`N > 0`），必为被调者平栈（`stdcall`、`fastcall` 或 `thiscall`）；
    - 若函数结尾是裸 `ret`，且多个调用点紧跟着 `add esp, N`，基本锁定为 `cdecl`。
 3. **看函数入口处是否“先读后写” `ECX` / `EDX`**：
-   - 若函数一进来还没给 `ECX` 赋值就直接拿 `[ecx+0x14]` 取成员变量，但从未未初始化读取 `EDX` -> **极可能是 C++ `thiscall`**（`ECX` 即对象指针 `this`）；
+   - 若函数一进来还没给 `ECX` 赋值就直接拿 `[ecx+0x14]` 取成员变量，但从未直接读取未初始化的 `EDX` -> **极可能是 C++ `thiscall`**（`ECX` 即对象指针 `this`）；
    - 若函数一进来同时读取 `ECX` 和 `EDX` -> **`fastcall`**；
    - 若函数只从 `[ebp+8]`、`[ebp+0Ch]` 读参数 -> **`cdecl` 或 `stdcall`**。
 
 > [!TIP]
-> **逆向视角衔接（修复反编译器“伪代码乱码”）**：IDA Hex-Rays 或 Ghidra Decompiler 偶尔会把优化后的 32 位函数误判成错误的参数个数，甚至标成非标准的 `__usercall`，导致伪代码里凭空多出一堆 `v1`, `a5` 或丢失关键参数。一旦你通过上述三步法确认了真实调用约定，只需在 IDA 中将光标放在函数名上按 **`Y`**（Set Type，Ghidra 中按 **`Ctrl+L`** / Edit Function Signature），手动输入正确原型（如 `int __thiscall Player::TakeDamage(void *this, int amount)`），反编译器会瞬间把零散的寄存器读写还原为清爽可读的高级代码！
+> **逆向视角衔接（修复反编译器“伪代码乱码”）**：IDA Hex-Rays 或 Ghidra Decompiler 偶尔会把优化后的 32 位函数误判成错误的参数个数，甚至标成非标准的 `__usercall`，导致伪代码里凭空多出一堆 `v1`, `a5` 或丢失关键参数。一旦你通过上述三步法确认了真实调用约定，只需在 IDA 中将光标放在函数名上按 **`Y`**（Set Type；Ghidra 中右键函数名选择 **Edit Function Signature**，若仅修改单个变量或返回值类型可按 **`Ctrl+L`** 执行 Retype），手动输入正确原型（如 `int __thiscall Player::TakeDamage(void *this, int amount)`），反编译器会瞬间把零散的寄存器读写还原为清爽可读的高级代码！
 
 ### 5.2 开发与逆向中的高频避坑要点
 

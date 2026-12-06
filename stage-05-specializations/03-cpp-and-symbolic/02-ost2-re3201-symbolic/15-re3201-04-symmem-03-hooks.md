@@ -82,7 +82,7 @@ flowchart TD
 | Hook 方式 | 核心 API 写法 | 适用位置 | 是否自动处理 `ret` 返回 | 典型用途 |
 | :--- | :--- | :--- | :---: | :--- |
 | **内联地址钩子** | `@proj.hook(addr, length=N)` | 任意指令地址（如某条 `call`、条件跳转或基本块中间） | 否（仅将 `RIP += N`） | 跳过单条干扰调用、强制覆写寄存器、在循环关键点打印调试日志 |
-| **无返回替换钩子** | `proj.hook(addr, hook=SimProc())` | 独立函数入口地址（即使二进制已 `strip` 无符号名） | 是（由 `SimProcedure` 自动 `ret`） | 用自定义模型替换无符号内部函数、挂接内置 libc `SimProcedure` |
+| **地址级函数钩子（SimProcedure）** | `proj.hook(addr, hook=SimProc())` | 独立函数入口地址（即使二进制已 `strip` 无符号名） | 是（由 `SimProcedure` 自动 `ret`） | 用自定义模型替换无符号内部函数、挂接内置 libc `SimProcedure` |
 | **符号级函数钩子** | `proj.hook_symbol("func", SimProc())` | 带符号表的导入/导出函数名 | 是（由 `SimProcedure` 自动 `ret`） | 拦截 `rand`、`time`、`ptrace` 或自定义输入读取接口，免去手算 PIE 偏移 |
 
 ### 1. 内联地址钩子：`@proj.hook(addr, length=N)` 的精确控制流

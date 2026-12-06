@@ -93,7 +93,7 @@ objdump -d -M intel j2m_os | sed -n '/<copy_packet_struct>:/,/<_fini>:/p'
 
 把这 3 个函数放在一起对照，简直把第 57 课全部理论变成了眼见为实的铁证：
 - **对比函数 1 与函数 2**：`copy_packet_struct` 返回 `void`，所以压根不需要 `mov rax, rdi`；而 `journey_memcpy` 必须返回原始 `dst`，因此紧贴函数入口多出一条 `mov rax, rdi`（3 字节 `48 89 f8`）。同时，因为 `Packet256` 是已知的 256 字节且按 4 字节对齐，编译器果断选用 4 字节步长的 **`rep movsd`（`f3 a5`，`ECX = 0x40`）**；而 `journey_memcpy` 面对运行期未知长度 `n`，只能选用通用 1 字节步长的 **`rep movsb`（`f3 a4`，`RCX = n`）**。
-- **对比函数 2 与函数 3**：同样的 C 函数体 `return memcpy(dst, src, n);`，Linux System V 只需要 **4 条核心指令（12 字节）**，而 Windows x64 需要 **10 条指令（23 字节）**，不仅多了 `push rdi / push rsi / pop rsi / pop rdi` 保护非易失寄存器，而且在搬运 `RCX`（`dst`）和 `R8`（`n`）时必须先腾空 `RCX` 再把 `R8` 装入 `RCX`！
+- **对比函数 2 与函数 3**：同样的 C 函数体 `return memcpy(dst, src, n);`，不含 `endbr64` 时，Linux System V 只需要 **4 条核心指令（9 字节，含 `endbr64` 共 13 字节）**，而 Windows x64 需要 **10 条核心指令（19 字节，含 `endbr64` 共 23 字节）**，不仅多了 `push rdi / push rsi / pop rsi / pop rdi` 保护非易失寄存器，而且在搬运 `RCX`（`dst`）和 `R8`（`n`）时必须先腾空 `RCX` 再把 `R8` 装入 `RCX`！
 
 顺便附上前两个函数在 **AT&T 语法（默认 `objdump -d j2m_os`）** 中的对应形态，方便你在 GDB 默认视图或类 Unix 文档里一秒切换：
 

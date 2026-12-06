@@ -351,6 +351,11 @@ objdump -d -M intel demo_O2 | awk '/<digest_secret_safe>:/,/^$/' | tail -n 16
     121e: 89 c8                 mov    eax,ecx                ; 返回值 eax = acc
     1220: 48 83 c4 18           add    rsp,0x18               ; 仅抬高栈指针释放栈空间，栈里的 "S3cr3tPass" 原封不动！
     1224: c3                    ret                           ; 直接返回！memset 已被完全删除！
+    1225: 0f 1f 00              nop    DWORD PTR [rax]        ; 对齐填充（使下方跳转目标 1228 按 8 字节对齐）
+    1228: 31 c9                 xor    ecx,ecx                ; 空串快速返回路径（je 1228 目标）：acc = 0
+    122a: 48 83 c4 18           add    rsp,0x18               ; 同样仅抬高栈指针释放栈帧，无 memset 调用
+    122e: 89 c8                 mov    eax,ecx                ; 返回值 eax = 0
+    1230: c3                    ret                           ; 返回
 ```
 
 看到了吗？GCC 经过数据流分析认为：`buf` 是一个局部变量，`memset(buf, 0, 16)` 之后函数立刻 `return`，没人再读 `buf`——于是触发**死存储消除（Dead Store Elimination）**，直接把 `memset` 整行抹除！而 `add rsp, 0x18` **只会修改栈指针寄存器 `RSP` 的数值，并不会清空内存里原本的字节**，明文密码 `"S3cr3tPass"` 就这样赤裸裸地残留在栈内存上，随时可能被后续未初始化变量或内存泄露漏洞（类似 Heartbleed 原理）读走！

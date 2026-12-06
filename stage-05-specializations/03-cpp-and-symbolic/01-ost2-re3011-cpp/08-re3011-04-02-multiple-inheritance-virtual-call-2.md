@@ -464,6 +464,8 @@ void __fastcall call_network_from_derived(struct SmartSpeaker *spk) {
 > [!TIP]
 > **逆向视角衔接（大型 C++ 软件的批量自动化扫描技巧）**：面对浏览器（Chromium Blink）、游戏引擎或大型桌面客户端这种包含数万个类的巨型二进制，手工一个个找 Thunk 太耗时。你可以在 IDAPython 或 Ghidra Script 中扫描所有长度在 8–20 字节以内、仅由 `sub/add rdi|rcx, imm` + `jmp target` 构成的微型函数，自动提取 `(thunk_ea, delta, target_ea)` 三元组并回查数据 XREF——短短几秒就能绘制出整座二进制的**多继承关系骨架图**（这也正是 OST2 RE3011 讲师 Gal Zaban 研发的开源插件 *Virtuailor* 等现代 C++ 逆向辅助工具的核心思想之一）。
 
+---
+
 > [!WARNING]
 > **常见坑点与避坑指南**：
 > 1. **切勿给 Thunk 与目标本体设错参数类型**：Thunk 入口处的 `rdi`/`rcx` 是 **`NetworkDevice*`**，经 `sub rdi, 0x10` 跳入本体后才变成 **`SmartSpeaker*`**。若在 IDA/Ghidra 误把本体首参设成 `NetworkDevice*`，反编译器会吐出混乱的负偏移访问（如 `*(a1 - 16)`）。

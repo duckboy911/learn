@@ -257,7 +257,7 @@ call  compute_win64 (07FF7xxxx10F5h)      ; 跳往 ILT 增量链接跳转表！
 
 > [!TIP]
 > **逆向视角衔接（ILT 跳板是识别 MSVC Debug 编译样本的绝佳指纹！）**
-> 当你在 IDA Pro / Ghidra / WinDbg 中分析一个来路不明的 Windows `.exe` 时，如果发现 `.text` 节的最前面排着成百上千条连续的 5 字节 `jmp sub_xxxxxx`（全都是 `E9 xx xx xx xx`），而且业务代码里所有 `call` 都先跳向这片区域——你立刻就能断定：**这是一个未经 Release 优化、开启了 `/INCREMENTAL` 的 MSVC Debug 构建样本！**（顺便一提：这通常意味着程序里很可能还留着大量调试检查如 `_RTC_CheckEsp`/未优化栈帧，分析难度会大幅下降！）
+> 当你在 IDA Pro / Ghidra / WinDbg 中分析一个来路不明的 Windows `.exe` 时，如果发现 `.text` 节的最前面排着成百上千条连续的 5 字节 `jmp sub_xxxxxx`（全都是 `E9 xx xx xx xx`），而且业务代码里所有 `call` 都先跳向这片区域——你立刻就能断定：**这是一个未经 Release 优化、开启了 `/INCREMENTAL` 的 MSVC Debug 构建样本！**（顺便一提：这通常意味着程序里很可能还留着大量运行期调试检查与未优化栈帧——例如 x64 Debug 常见的 `_RTC_CheckStackVars` 与 `__CheckForDebuggerJustMyCode`，而 32 位 x86 Debug 中还会见到 `_RTC_CheckEsp`——分析难度会大幅下降！）
 
 ### 2. 手头没有 Windows / Visual Studio？在 Linux 上用 GCC `__attribute__((ms_abi))` 原汁原味实测 Windows x64 ABI！
 
@@ -417,12 +417,14 @@ eflags         0x212               [ AF IF ]      # 0x8c = 0b10001100 (3 个 1 -
 | **`error A2006: undefined symbol : CAFEh`** | MASM 词法分析器要求**数字字面量必须以十进制数字 `0–9` 开头**！以 `A–F` 开头的 `CAFEh` 会被当成变量名/标号 | 在所有以 `A–F` 开头的十六进制常量前补一个 **`0`**，写作 **`0CAFEh`**、**`0FFh`**、**`0DEADBEEFh`**！ |
 | **`error A2088: END directive required at end of file`** | `.asm` 文件末尾漏写了 `END` 伪指令（或者不小心把 `END` 注释掉了） | 在 `.asm` 文件最后一行补上单独的 `END` |
 | **`error LNK2019: unresolved external symbol compute_win64 referenced in function main`** | 常见三个原因：① 没启用 `Build Customizations -> masm`；② `.asm` 文件的 `Item Type` 没设为 `Microsoft Macro Assembler`；③ `.asm` 里函数名拼错或写了 `PROC PRIVATE` | 逐项核对第 2 节步骤 2 与步骤 3；若是 `.cpp` 文件报错带问号乱码（如 `?compute_win64@@...`），在声明前加 **`extern "C"`** |
-| **F11 调试直接跨过汇编函数，无法进入 `.asm` 源码** | `.asm` 属性里关闭了调试信息，或处于 `Release` 模式函数被优化/无行号 | 确认项目处于 **`Debug | x64`**，且 `.asm` 属性 `Microsoft Macro Assembler -> General -> Generate Debug Information` 为 **`Yes (/Zi)`** |
+| **F11 调试直接跨过汇编函数，无法进入 `.asm` 源码** | `.asm` 属性里关闭了调试信息，或处于 `Release` 模式函数被优化/无行号 | 确认项目处于 **`Debug \| x64`**，且 `.asm` 属性 `Microsoft Macro Assembler -> General -> Generate Debug Information` 为 **`Yes (/Zi)`** |
 
 > [!WARNING]
 > **切记两个最隐蔽的 Visual Studio MASM 语法与配置陷阱！**
 > 1. **“改了文件名却没改 Item Type”陷阱**：如果你先创建了 `foo.asm`、**之后**才去勾选 `Build Customizations -> masm`，Visual Studio **不会**自动把之前已加入项目的 `foo.asm` 的 `Item Type` 改成 `Microsoft Macro Assembler`——它会一直停在 `Does not participate in build`（不参与生成）！你必须手动右键该 `.asm` 文件进属性改一次 `Item Type`，或者勾选 `masm` 后再添加 `.asm` 文件！
 > 2. **“默认十六进制后缀与 C 写法混用”陷阱**：MASM 默认不支持 C 语言的 `0x1337` 写法，写 `mov eax, 0x1337` 会直接语法报错！必须写成 `1337h`（字母开头必写 `0ABCDh`）。顺带一提：千万不要随便在文件顶部加 `OPTION DOTNAME` 或把默认基数 `.RADIX 16` 乱改，否则连十进制 `10` 都会被当成 `0x10 (16)`，埋下灾难级 Bug！
+
+---
 
 > [!TIP]
 > **逆向视角衔接（从 Visual Studio Part 1 到 Part 2/3 与 Binary Bomb 的知识桥梁）**

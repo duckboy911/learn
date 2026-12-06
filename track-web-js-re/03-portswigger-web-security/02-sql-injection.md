@@ -337,12 +337,21 @@ const sql = "SELECT id, name FROM products WHERE category = $1 AND released = 1"
 const { rows } = await pool.query(sql, [req.query.category]);
 ```
 
-**3. Python（`sqlite3` / `psycopg` 参数化元组）**
+**3. Python（`sqlite3` / `psycopg` / `PyMySQL` 参数化元组）**
 
 ```python
-# 安全做法：将 SQL 模板与参数元组分开传递，切勿使用 f-string 或 % 格式化 SQL！
-cursor.execute(
+# 安全做法：将 SQL 模板与参数元组分开传递，切勿使用 f-string 或 Python % 字符串格式化拼接 SQL！
+# 注意不同 DB-API 2.0 驱动的占位符风格差异：
+
+# 1) sqlite3（qmark 风格：使用 ? 占位符）
+sqlite_cursor.execute(
     "SELECT id, name FROM products WHERE category = ? AND released = 1",
+    (user_category,),
+)
+
+# 2) psycopg (PostgreSQL) / PyMySQL（format 风格：使用 %s 占位符，仍以元组传给 execute 绑定，切勿使用 "... %s ..." % user_category）
+pg_cursor.execute(
+    "SELECT id, name FROM products WHERE category = %s AND released = 1",
     (user_category,),
 )
 ```

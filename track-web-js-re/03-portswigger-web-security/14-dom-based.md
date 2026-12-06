@@ -322,7 +322,7 @@ initPageFromSearch(`?name=${CANARY}`);
 > })();
 > ```
 >
-> 配合 DevTools 的 **Event Listener Breakpoints → Control / Load / Message**（勾选 `message` 断点可直接断在每一个 `postMessage` 监听器入口），无需逐行通读打包代码即可迅速定位污点链路！
+> 若需进一步追踪 `postMessage` 跨窗口通信，可在 DevTools **Console** 中执行 `getEventListeners(window).message`（定位并跳转至监听器源码打断点）或 `monitorEvents(window, 'message')` 实时打印收到的消息，也可在 **Elements → Event Listeners** 中勾选 `Ancestors` 查找 `message` 监听器并跳转源码打断点；若需追踪 `location.hash` 路由变化，则可在 **Sources → Event Listener Breakpoints → Load** 下勾选 `hashchange`，无需逐行通读打包代码即可迅速定位污点链路！
 
 ---
 

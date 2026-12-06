@@ -389,6 +389,8 @@ objdump -d -M intel --disassemble=format_tag frames_lab
 > [!TIP]
 > **逆向视角衔接**：以后在 Ghidra 或 `objdump` 里，只要看到函数开头出现 `mov rax, QWORD PTR fs:0x28; mov [rbp-0x8], rax` 且结尾配套 `call __stack_chk_fail`，立刻就能得出两个高质量结论：第一，这段指令是编译器生成的**防越界安全护栏**，不是业务逻辑，读代码时可以直接忽略；第二，该函数栈帧内几乎必然声明了**局部数组（如 `char buf[]`）或取过地址的局部变量**，帮你瞬间定位核心数据结构的位置！
 
+---
+
 > [!WARNING]
 > **常见坑点与避坑指南**
 >

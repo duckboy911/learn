@@ -15,10 +15,10 @@
 
 学完这一课，你将能够：
 
-1. 在理解单变量栈分配（Mystery Listery 3 Part 1–2）的基础上，准确推导**多类型局部变量**（`char` / `short` / `int` / `long long`）在栈上的**自然对齐（Natural Alignment）**规则与**填充空洞（Padding）**产生原因。
-2. 读懂同一段 C 代码在 **帧指针寻址（`[rbp - offset]`）** 与 **省略帧指针直接用栈顶寻址（FPO：`[rsp + offset]`）** 两种模式下的汇编映射关系。
-3. 精确掌握 x86-64 **64/32/16/8 位寄存器别名**（如 `RAX/EAX/AX/AL`）的写入副作用（写 32 位自动清零高 32 位，写 16/8 位保留高位），以及常用栈帧与算术指令对标志位（`ZF/SF/CF/OF`）的影响。
-4. 能够对照同一函数的反汇编，一眼区分 **Windows x64（`RCX/RDX/R8/R9` + 32 字节 Shadow Space）** 与 **System V AMD64 Linux（`RDI/RSI/RDX/RCX/R8/R9` + 128 字节 Red Zone）** 两种调用约定在栈帧大小与参数落盘位置上的核心差异。
+1. 在承接第 14 课自然对齐与栈空洞结论的基础上，识别 Linux System V 叶函数借助 **128 字节 Red Zone 省略 `sub rsp`** 的真实反汇编形态。
+2. 读懂同一段 C 代码在 **帧指针寻址（`[rbp - offset]`）** 与 **省略帧指针直接用栈顶寻址（FPO：`[rsp + offset]`）** 两种模式下的偏移换算与指令编码差异。
+3. 牢记 x86-64 **64/32/16/8 位寄存器别名**（如 `RAX/EAX/AX/AL`）的写入副作用（写 32 位自动清零高 32 位，写 16/8 位保留高位），以及常用栈帧与算术指令对标志位（`ZF/SF/CF/OF`）的影响。
+4. 通过 `gcc` 与 `gcc -mabi=ms` 实测同一非叶函数，一眼区分 **Windows x64（`RCX/RDX/R8/R9` + 跨帧写入调用者 Shadow Space `[rsp+0x40]/[rsp+0x48]`）** 与 **System V AMD64 Linux（`RDI/RSI/RDX/RCX/R8/R9` + 无 Shadow Space）** 的栈帧全景差异。
 
 ## 核心英文术语对照表
 
@@ -44,7 +44,7 @@
 2. **`CALL` 自动压栈 8 字节返回地址**：每次 `CALL` 执行时，CPU 自动把下一条指令地址（`RIP`）压入栈中，导致刚进入被调用函数时 `RSP % 16 == 8`（末位为 `8`）。
 3. **跨平台 ABI 额外开销**：Windows x64 要求非叶函数预留 32 字节（`0x20`）Shadow Space；Linux System V AMD64 则允许叶函数借用 `RSP` 下方 128 字节 Red Zone。
 
-到了 **Mystery Listery 3 Part 3**，我们需要把视角从“单个 `int` 变量”推进到真实逆向工程里每天都会遇到的场景：**当一个函数同时声明多种不同宽度的局部变量，且处于不同寻址模式（`RBP` vs `RSP`）或不同操作系统 ABI（Linux vs Windows）时，编译器究竟是如何一步步算出栈帧总大小和每个变量精确偏移的？**
+到了 **Mystery Listery 3 Part 3**，我们在第 14 课已经吃透自然对齐、栈空洞与基础符号扩展的基础上，将重心推进到真实逆向工程里最关键的两场硬核对决：**（1）同一函数在帧指针寻址（`[rbp - offset]`）与省略帧指针（FPO：`[rsp + offset]`）之间如何一一映射；（2）同一段非叶 C 代码在 Linux System V AMD64 与 Windows x64（`gcc -mabi=ms`）下编译出的栈帧差异，尤其是被调函数为何会“越过返回地址”跨帧写入调用者的 Shadow Space（`[rsp+0x40]`/`[rsp+0x48]`）！**
 
 下面这张流程图总结了编译器为局部变量排布栈帧时的完整决策链：
 
@@ -62,13 +62,15 @@ flowchart TD
     G -- "Windows x64 非叶函数" --> J["叠加 0x20 字节 Shadow Space 并补齐 16 字节对齐"]
 ```
 
-## 二、C → 汇编精读：多类型局部变量的自然对齐、小端序与填充空洞
+## 二、承接复核：叶函数 Red Zone 免 `sub rsp` 与实验脚手架搭建
 
-为了把多类型局部变量在栈上的每一个字节看得清清楚楚，我们编写一段等价可复现的 C 实验代码，在 Linux x86-64 上使用 `gcc` 编译并反汇编验证。
+在第 14 课（Part 2）中，我们通过 `-mno-red-zone` 实测并逐字节解剖了 `char`/`short`/`int`/`long long` 的自然对齐规则与填充空洞（例如 `1 + 8 + 2 + 4 = 15B` 按源码顺序排布会撑出 `0x20` 字节，开启 `-fstack-protector-strong` 重排后压回 `0x10` 字节）。
 
-### 2.1 实验源码（完整可复现）
+本节不再重复自然对齐的基础推导，而是搭建本课通用的双函数实验脚手架（包含叶函数 `multi_types` 与非叶函数 `caller_ext`），先快速验证一个第 14 课刻意关闭 `-mno-red-zone` 时没看到的细节——**Linux System V AMD64 叶函数如何直接借用 `RSP` 下方的 128 字节 Red Zone，做到彻底不生成 `sub rsp`！**
 
-将以下两份源码分别保存为 `l15_main.c` 和 `ext_helper.c`（把 `ext_helper` 放在独立编译单元中，可以防止编译器跨函数偷窥其内部细节，从而忠实触发标准 ABI 栈对齐）：
+### 2.1 实验源码（完整可复现，供本节与第四节共用）
+
+将以下两份源码分别保存为 `ext_helper.c` 和 `l15_main.c`（把 `ext_helper` 放在独立编译单元中，可以防止编译器跨函数偷窥其内部细节，从而忠实触发第四节的标准非叶函数 ABI 栈对齐）：
 
 ```c
 // 文件 1: ext_helper.c
@@ -111,7 +113,7 @@ int main(void) {
 }
 ```
 
-在终端使用关闭优化（`-O0`）、关闭栈保护（`-fno-stack-protector`）和关闭 CET 垫片（`-fcf-protection=none`，减少无关 `endbr64` 干扰）的参数编译并运行：
+在终端使用关闭优化（`-O0`）、关闭栈保护（`-fno-stack-protector`）和关闭 CET 垫片（`-fcf-protection=none`，减少无关 `endbr64` 干扰），且**保留 Linux 默认 Red Zone** 编译并查看 `multi_types` 反汇编：
 
 ```bash
 gcc -O0 -g -fno-stack-protector -fcf-protection=none l15_main.c ext_helper.c -o l15_full
@@ -123,101 +125,40 @@ gcc -O0 -g -fno-stack-protector -fcf-protection=none l15_main.c ext_helper.c -o 
 objdump -d -M intel l15_full | awk '/<multi_types>:/,/^$/'
 ```
 
-### 2.2 `multi_types` 反汇编逐行注释（Intel 语法）
-
-下面是实测生成的 `multi_types` 反汇编（保留机器码与地址偏移，附逐行中文注释）：
+### 2.2 Red Zone 叶函数速读与 GDB 一行核验
 
 ```nasm
 0000000000001153 <multi_types>:
-    1153: 55                            push   rbp                        ; 保存调用者帧指针，RSP -= 8（此时 RSP % 16 == 0）
-    1154: 48 89 e5                      mov    rbp, rsp                   ; 建立当前函数帧基准 RBP = RSP（注意：未执行 sub rsp！）
-    1157: c6 45 ff 41                   mov    BYTE PTR [rbp-0x1], 0x41   ; 写入 1 字节局部变量 c = 0x41（占用 RBP-0x1）
-    115b: 66 c7 45 fc 34 12             mov    WORD PTR [rbp-0x4], 0x1234 ; 写入 2 字节局部变量 s = 0x1234（占用 RBP-0x4..-0x3，跳过 RBP-0x2！）
-    1161: c7 45 f8 44 33 22 11          mov    DWORD PTR [rbp-0x8], 0x11223344 ; 写入 4 字节局部变量 i（占用 RBP-0x8..-0x5）
-    1168: 48 b8 80 70 60 50 40 30 20 10 movabs rax, 0x1020304050607080    ; x86-64 无法直接把 64 位立即数 mov 进内存，须先加载到 RAX
-    1172: 48 89 45 f0                   mov    QWORD PTR [rbp-0x10], rax  ; 写入 8 字节局部变量 q（占用 RBP-0x10..-0x9）
-    1176: 8b 45 f8                      mov    eax, DWORD PTR [rbp-0x8]   ; 读取 32 位 int i 到 EAX（自动清零 RAX 高 32 位）
-    1179: 48 63 d0                      movsxd rdx, eax                   ; 将 32 位有符号 EAX 符号扩展为 64 位存入 RDX
-    117c: 48 8b 45 f0                   mov    rax, QWORD PTR [rbp-0x10]  ; 读取 64 位 long long q 到 RAX
-    1180: 48 01 c2                      add    rdx, rax                   ; RDX = (long long)i + q（更新 ZF/SF/CF/OF）
-    1183: 48 0f bf 45 fc                movsx  rax, WORD PTR [rbp-0x4]    ; 读取 16 位有符号 short s 并符号扩展为 64 位存入 RAX
-    1188: 48 01 c2                      add    rdx, rax                   ; RDX += (long long)s
-    118b: 48 0f be 45 ff                movsx  rax, BYTE PTR [rbp-0x1]    ; 读取 8 位有符号 char c 并符号扩展为 64 位存入 RAX
-    1190: 48 01 d0                      add    rax, rdx                   ; RAX = RDX + (long long)c，结果存入返回值寄存器 RAX
-    1193: 5d                            pop    rbp                        ; 恢复调用者 RBP，RSP += 8（无需 add rsp，因为之前没减）
-    1194: c3                            ret                               ; 弹出返回地址到 RIP，返回 main
+    1153: 55                            push   rbp                        ; 保存调用者帧指针（此时 RSP % 16 == 0）
+    1154: 48 89 e5                      mov    rbp, rsp                   ; 建立 RBP = RSP —— 注意：全程无 sub rsp！
+    1157: c6 45 ff 41                   mov    BYTE PTR [rbp-0x1], 0x41   ; c  -> [rbp-0x1] (1B)
+    115b: 66 c7 45 fc 34 12             mov    WORD PTR [rbp-0x4], 0x1234 ; s  -> [rbp-0x4..-0x3]（为 2B 对齐跳过 [rbp-0x2]）
+    1161: c7 45 f8 44 33 22 11          mov    DWORD PTR [rbp-0x8], 0x11223344 ; i -> [rbp-0x8..-0x5] (4B)
+    1168: 48 b8 80 70 60 50 40 30 20 10 movabs rax, 0x1020304050607080
+    1172: 48 89 45 f0                   mov    QWORD PTR [rbp-0x10], rax  ; q  -> [rbp-0x10..-0x9] (8B)
+    1176: 8b 45 f8                      mov    eax, DWORD PTR [rbp-0x8]   ; 读 32 位 i（清零 RAX 高 32 位）
+    1179: 48 63 d0                      movsxd rdx, eax                   ; 32->64 符号扩展
+    117c: 48 8b 45 f0                   mov    rax, QWORD PTR [rbp-0x10]
+    1180: 48 01 c2                      add    rdx, rax
+    1183: 48 0f bf 45 fc                movsx  rax, WORD PTR [rbp-0x4]    ; 16->64 符号扩展
+    1188: 48 01 c2                      add    rdx, rax
+    118b: 48 0f be 45 ff                movsx  rax, BYTE PTR [rbp-0x1]    ; 8->64 符号扩展
+    1190: 48 01 d0                      add    rax, rdx
+    1193: 5d                            pop    rbp                        ; 直接恢复 RBP（无需 add rsp / leave）
+    1194: c3                            ret
 ```
 
-请重点观察这段反汇编中**两个极易被初学者忽略的细节**：
+与第 14 课加了 `-mno-red-zone` 的版本对比，这里只多了两条新结论：
+1. **零 `sub rsp` 分配**：`multi_types` 是叶函数且 16 字节局部空间远小于 128 字节 **Red Zone**，GCC 合法地把数据写进 `RSP` 下方的 `[rbp-0x10 .. rbp-0x1]`，从而省去 `sub rsp` 与 `add rsp`（Windows x64 禁止 Red Zone，永远不会这样生成）。
+2. **GDB 8 字节紧凑核验**：在 `multi_types+35`（`q` 写完后）执行 `x/2gx $rbp-0x10`，可直接看到两块 8 字节：`0x1020304050607080`（`q`）与 `0x4100123411223344`（从高字节到低字节依次是 `41`[`c`] | `00`[`[rbp-0x2]` 1B 空洞] | `1234`[`s`] | `11223344`[`i`]），与第 14 课的自然对齐规律完全吻合。
 
-1. **根本没有 `sub rsp`！** 因为 `multi_types` 是 Linux System V AMD64 下的**叶函数**，所有局部变量总计占用 16 字节（远小于 128 字节的 **Red Zone**），GCC 直接合法地往 `[rbp-0x1]` 到 `[rbp-0x10]`（也就是 `RSP` 之下！）写数据，省去了开头 `sub rsp` 和结尾 `add rsp` 两条指令。
-2. **`[rbp-0x2]` 凭空消失了！** `c` 占了 `[rbp-0x1]`（1 字节），按理说下一个变量 `s`（2 字节）可以紧挨着放在 `[rbp-0x3..-0x2]`，但为什么编译器偏偏把 `s` 放到了 `[rbp-0x4..-0x3]`？
-   因为 `RBP` 是 16 字节对齐的（末位 `0`），`RBP - 0x3` 是奇数地址，不符合 `short`（2 字节）的**自然对齐要求**！于是编译器宁可空出 `[rbp-0x2]` 这 1 个字节作为 **Stack Padding（填充字节）**，也要让 `s` 落在偶数地址 `RBP - 0x4` 上。同理，`i` 落在 4 字节对齐的 `RBP - 0x8`，`q` 落在 8 字节对齐的 `RBP - 0x10`。原本 `1 + 2 + 4 + 8 = 15` 字节的数据，最终对齐成整整 **16 字节（`0x10`）**！
+## 三、关键前置速查：宽位寄存器写入铁律与高频指令标志位
 
-### 2.3 栈内存逐字节 ASCII 图解与 GDB 实测核验
+在切入第四节的双 ABI 与 FPO 硬核实测前，我们用两张紧凑速查表锁定阅读栈帧汇编时最容易踩雷的硬件细节（Intel 与 AT&T 语法互译规则已于第 13–14 课详述，后文全部实测统一采用 `objdump -d -M intel` Intel 语法）。
 
-当指令 `1172: mov QWORD PTR [rbp-0x10], rax` 执行完毕后，高地址在上、低地址在下的栈帧精确字节排布如下（假设本轮 GDB 实测 `RBP = 0x7fffffffd540`）：
+### 3.1 x86-64 宽位写入核心铁律（32 位清零 vs 8/16 位保留脏高位）
 
-```text
-高地址 (High Address)
-+-------------------------------------------------------------------------+
-| 地址偏移     | 实际地址(示例) | 低 -> 高 字节内容 (Little-Endian)        | 归属与说明
-+--------------+----------------+------------------------------------------+---------------------------
-| [rbp + 0x08] | 0x7fffffffd548 | <8 bytes Return Address>                 | CALL 压入的返回地址
-+--------------+----------------+------------------------------------------+---------------------------
-| [rbp + 0x00] | 0x7fffffffd540 | <8 bytes Saved RBP>                      | push rbp 保存的旧帧指针 (RBP/RSP 均指此处)
-+==============+================+==========================================+===========================
-| [rbp - 0x01] | 0x7fffffffd53f | 41                                       | char c = 0x41 (1B)
-| [rbp - 0x02] | 0x7fffffffd53e | 00  <-- [Alignment Padding 空洞!]        | 为保证 short 2 字节对齐插入的 1B 填充
-| [rbp - 0x04] | 0x7fffffffd53c | 34  12                                   | short s = 0x1234 (2B, 小端存储)
-| [rbp - 0x08] | 0x7fffffffd538 | 44  33  22  11                           | int i = 0x11223344 (4B, 小端存储)
-| [rbp - 0x10] | 0x7fffffffd530 | 80  70  60  50  40  30  20  10           | long long q = 0x1020304050607080 (8B)
-+--------------+----------------+------------------------------------------+---------------------------
-低地址 (Low Address, 位于 RSP 下方 128B Red Zone 内)
-```
-
-我们在 GDB 中对 `multi_types+35`（即 `q` 刚写入栈之后）打断点并直接转储这 16 字节内存，实测输出与上面的手绘内存图**一字节不差**：
-
-```text
-(gdb) set disassembly-flavor intel
-(gdb) b *multi_types+35
-(gdb) run
-Breakpoint 1, multi_types () at l15_main.c:16
-16          return q + i + s + c;
-
-(gdb) x/16bx $rbp-0x10
-0x7fffffffd530: 0x80  0x70  0x60  0x50  0x40  0x30  0x20  0x10
-0x7fffffffd538: 0x44  0x33  0x22  0x11  0x34  0x12  0x00  0x41
-
-(gdb) x/2gx $rbp-0x10
-0x7fffffffd530: 0x1020304050607080      0x4100123411223344
-```
-
-仔细看最后一行按 8 字节合并打印的 `0x4100123411223344`：从高字节到低字节拆开恰好是 `41`（`c`）| `00`（对齐空洞）| `1234`（`s`）| `11223344`（`i`）！
-
-> [!TIP]
-> **逆向视角衔接（Ghidra / IDA 反编译器如何“猜”出变量类型？）**
-> 当你把没有调试符号（stripped）的二进制拖进 Ghidra 或 IDA 时，反编译器并不知道源码里的变量名。它判断栈上变量类型与边界的核心线索正是刚才看到的**指针宽度修饰符与对齐偏移**：
-> - 看到 `mov BYTE PTR [rbp-0x1], ...` 且后面配合 `movsx rax, BYTE PTR [rbp-0x1]` → 推断为有符号 `char`（若用 `movzx` 则偏向 `unsigned char`）；
-> - 看到 `WORD PTR [rbp-0x4]` 与 `DWORD PTR [rbp-0x8]` 之间紧密相邻，而 `[rbp-0x2]` 从未被任何指令引用 → 自动识别 `[rbp-0x2]` 是编译器对齐空洞，而不是一个独立的变量！
-
-## 三、寄存器宽位别名、标志位变化与 Intel/AT&T 语法速查
-
-阅读局部变量反汇编时，CPU 寄存器在不同位宽下的行为差异是最容易埋雷的地方。以 `RAX` 为例，它的 64 / 32 / 16 / 8 位别名共享同一块物理寄存器的低位切片：
-
-```text
-位宽索引: 63                          32 31            16 15     8 7      0
-         +------------------------------+----------------+--------+--------+
-RAX (64) |        高 32 位 (Bits 63..32) |    Bits 31..16 |   AH   |   AL   |
-         +------------------------------+----------------+--------+--------+
-                                        |<----------- EAX (32) ----------->|
-                                                         |<--- AX (16) --->|
-                                                         |<-AH(8)->|<-AL(8)->|
-```
-
-### 3.1 x86-64 宽位写入核心铁律（必须背熟）
-
-假设执行指令前 `RAX = 0x1122334455667788`，分别执行以下 4 条写入指令后的结果截然不同：
+假设指令执行前 `RAX = 0x1122334455667788`，分别执行以下 4 条写入指令的结果截然不同：
 
 | 指令（Intel 语法） | 操作位宽 | 执行后 `RAX` 的精确值 | 底层硬件规则 |
 | :--- | :---: | :--- | :--- |
@@ -226,36 +167,22 @@ RAX (64) |        高 32 位 (Bits 63..32) |    Bits 31..16 |   AH   |   AL   |
 | `mov ax, 0x99` | **16 位** | **`0x1122334455660099`** | **仅改写低 16 位，高 48 位原封不动保留！** |
 | `mov al, 0x99` | **8 位** | **`0x1122334455667799`** | **仅改写低 8 位，高 56 位原封不动保留！** |
 
-这就是为什么你在刚才 `multi_types` 的 `1176` 行看到 `mov eax, DWORD PTR [rbp-0x8]` 后，紧接着用 `movsxd rdx, eax` 做有符号 64 位扩展——如果 `i` 是负数（比如 `-1 = 0xffffffff`），`mov eax, ...` 只会把 `RAX` 变成无符号的 `0x00000000ffffffff`（4294967295），**必须**借助 `movsxd` 把符号位 `1` 扩散到高 32 位，才能得到真正的 64 位 `-1`（`0xffffffffffffffff`）。
+正因如此，当 `i` 是有符号 32 位 `int` 时，仅执行 `mov eax, DWORD PTR [rbp-0x8]` 会把负数的高 32 位清零成正数，必须紧跟 `movsxd rdx, eax` 才能正确符号扩展为 64 位。
 
-### 3.2 本课高频指令对寄存器、栈帧与标志位（`EFLAGS`）的影响
+### 3.2 栈帧与算术高频指令对标志位（`EFLAGS`）的影响
 
 | 指令 | 对 `RSP` / `RBP` 的影响 | 对通用寄存器的影响 | 对标志位（`ZF/SF/CF/OF`）的影响 |
 | :--- | :--- | :--- | :--- |
-| `push rbp` | `RSP -= 8`，再写入旧 `RBP` | 无 | **不修改任何标志位** |
-| `mov rbp, rsp` | `RBP = RSP` | 无 | **不修改任何标志位** |
-| `sub rsp, 0x20` | `RSP -= 0x20` | 无 | **修改 `ZF/SF/CF/OF/PF/AF`**（正常栈空间减法结果非零且无借位/溢出，通常 `ZF=0, SF=0, CF=0, OF=0`） |
-| `movsxd rdx, eax` | 无 | `RDX = SignExtend64(EAX)` | **不修改任何标志位** |
-| `movsx rax, WORD PTR [rbp-0x4]` | 无 | `RAX = SignExtend64(mem16)` | **不修改任何标志位** |
-| `add rdx, rax` | 无 | `RDX = RDX + RAX` | **修改 `ZF/SF/CF/OF/PF/AF`**（`ZF=1` 表示和为 0，`SF` 取结果最高位，`CF` 无符号进位，`OF` 有符号溢出） |
-| `leave` | 等价于 `mov rsp, rbp` 后 `pop rbp` | 无 | **不修改任何标志位** |
-| `ret` | 弹出栈顶 8 字节到 `RIP`，`RSP += 8` | 仅修改 `RIP` | **不修改任何标志位** |
-
-### 3.3 Intel 语法与 AT&T 语法快速对照
-
-OST2 Architecture 1001、Visual Studio、IDA Pro、x64dbg 均使用 **Intel 语法**，而 Linux 下直接运行 `objdump -d`（不加 `-M intel`）或旧版 GDB 默认输出的是 **AT&T 语法**，二者对应关系如下：
-
-| 对比维度 | Intel 语法（本教程标准） | AT&T 语法（GNU 默认） |
-| :--- | :--- | :--- |
-| **操作数顺序** | `dest, src`（目的在前，源在后） | `src, dest`（源在前，目的在后） |
-| **寄存器与立即数前缀** | 无前缀：`mov eax, 0x10` | 寄存器加 `%`，立即数加 `$`：`movl $0x10, %eax` |
-| **内存寻址写法** | `DWORD PTR [rbp-0x8]` | `-0x8(%rbp)`（宽度通过指令后缀 `b/w/l/q` 体现） |
-| **有符号扩展指令** | `movsx rax, WORD PTR [rbp-0x4]` | `movswq -0x4(%rbp), %rax` |
+| `push rbp` / `mov rbp, rsp` | `RSP -= 8` / `RBP = RSP` | 无 | **不修改任何标志位** |
+| `sub rsp, 0x20` / `add rsp, 0x38` | `RSP -= 0x20` / `RSP += 0x38` | 无 | **修改 `ZF/SF/CF/OF/PF/AF`**（FPO 尾声的 `add rsp` 会改写标志位！） |
+| `movsxd` / `movsx` | 无 | 符号扩展至目标寄存器 | **不修改任何标志位** |
+| `add rdx, rax` | 无 | `RDX = RDX + RAX` | **修改 `ZF/SF/CF/OF/PF/AF`**（和为 0 则 `ZF=1`） |
+| `leave` / `ret` | `mov rsp, rbp; pop rbp` / 弹返回地址 | 仅 `ret` 改 `RIP` | **不修改任何标志位** |
 
 > [!WARNING]
 > **常见坑点与避坑指南**
-> 1. **千万别把 `sub rsp, N` 中的 `N` 当成“局部变量总大小”！** 实际 `N` 往往混杂了 16 字节对齐填充、寄存器参数溢出槽、Windows 32 字节 Shadow Space 甚至 Stack Canary。逆向分析栈溢出时，必须逐个核对变量相对于 `RBP` 或返回地址的精确偏移，绝不能靠 `N` 拍脑袋估算。
-> 2. **警惕 8/16 位寄存器写入造成的“脏高位”误判**：如果在动态调试中只盯着 `AL` 或 `AX` 变化，很容易忽略 `RAX` 高 48/56 位残留的旧数值；而在 `mov eax, ...` 后，则要记住整个 `RAX` 高 32 位已被硬件强制清零。
+> 1. **千万别把 `sub rsp, N` 中的 `N` 当成“局部变量总大小”！** 实际 `N` 往往混杂了 16 字节对齐填充、参数溢出槽、Windows 32 字节 Shadow Space 甚至 Stack Canary。
+> 2. **警惕 8/16 位寄存器写入的“脏高位”与 `add rsp` 的标志位副作用**：动态调试中看到 `mov ax`/`mov al` 时切记高 48/56 位仍保留旧值；而在 FPO 模式下用 `add rsp, X` 回收栈帧与 `leave` 不同，前者会刷新 `EFLAGS`。
 
 ## 四、双 ABI 硬核对照：System V AMD64（Linux）vs Windows x64（MSVC）
 
@@ -364,7 +291,22 @@ eflags         0x202               [ IF ]                            <-- ZF=0, S
   43: c3                      ret
 ```
 
-### 4.3 双 ABI 栈帧并排 ASCII 全景图（一图看透 `0x20` 与 `0x38` 的真相）
+### 4.3 三模式偏移映射表与双 ABI 栈帧并排全景图
+
+先用一张精确的**三版本变量定位对照表**，一眼看穿 `RBP` 寻址、FPO `RSP` 寻址与 Windows x64 `-mabi=ms` 跨帧寻址之间的数学关系：
+
+| 变量 / 栈帧要素 | 版本 A：SysV + RBP（`push rbp; sub rsp, 0x20`） | 版本 B：SysV + FPO（`sub rsp, 0x28`） | 版本 C：Win64 `-mabi=ms` + FPO（`sub rsp, 0x38`） |
+| :--- | :--- | :--- | :--- |
+| **返回地址位置** | `[rbp+0x08]` | `[rsp+0x28]` | `[rsp+0x38]` |
+| **第 1 参数 `p1`** | 落本帧 `[rbp-0x14]`（自 `EDI`） | 落本帧 `[rsp+0x0c]`（自 `EDI`） | **跨帧写调用者影子区 `[rsp+0x40]`**（自 `ECX`） |
+| **第 2 参数 `p2`** | 落本帧 `[rbp-0x18]`（自 `ESI`） | 落本帧 `[rsp+0x08]`（自 `ESI`） | **跨帧写调用者影子区 `[rsp+0x48]`**（自 `EDX`） |
+| **局部 `local_a` / `local_b` / `res`** | `[rbp-0x04]` / `-0x08` / `-0x0c` | `[rsp+0x1c]` / `+0x18` / `+0x14` | `[rsp+0x2c]` / `+0x28` / `+0x24`（全避开低 `0x20`B！） |
+| **栈底预留给子函数的空间** | 无（0 字节） | 无（0 字节） | **`[rsp+0x00..0x1f]`（32B Shadow Space）** |
+| **寻址编码与尾声差异** | `[rbp-off]` 无需 SIB 字节（短 1B），尾声用 `leave`（不改标志位） | `[rsp+off]` 须带 SIB 字节 `0x24`，释放了 `RBP`，尾声用 `add rsp, 0x28` | 同 FPO（`add rsp, 0x38`），且参数直存返回地址之上 |
+
+仔细对比版本 A 与版本 B 的偏移数字会发现一条极其优雅的换算规律：**版本 B 中 `rsp + 0x20` 恰好对应版本 A 的 `rbp` 基准位置**（`local_a`：`0x20 - 0x04 = 0x1c`；`p1`：`0x20 - 0x14 = 0x0c`），多出来的顶部 8 字节 `[rsp+0x20..0x27]` 正是因省略 `push rbp` 而补出的 16 字节对齐空间！
+
+再结合下面这张左右并排 ASCII 全景图，彻底看透 `0x20` 与 `0x38` 的真相：
 
 ```text
       【版本 A: Linux SysV (RBP 帧指针)】                  【版本 C: Windows x64 (-mabi=ms, FPO)】
@@ -447,21 +389,40 @@ eflags         0x202               [ IF ]                            <-- ZF=0, S
 
 </details>
 
-### 练习 3：动手实测变量声明顺序与填充空洞变化
+### 练习 3：动手对比 `-fno-stack-protector` 与 `-fstack-protector-strong` 对变量排布的影响
 
-在本地 Linux 终端复制本文第二节的 `l15_main.c`，尝试把 `multi_types()` 中的变量声明改为 `char c1 = 0x41; int i = 0x11223344; char c2 = 0x42;`，重新用 `gcc -O0 -fno-stack-protector -fcf-protection=none` 编译，并用 `objdump -d -M intel` 检查 GCC 为这三个变量分配了哪些 `[rbp - offset]` 偏移，观察编译器是否为了节省空洞而自动重排了局部变量位置。
+在本地 Linux 终端复制本文第二节的 `l15_main.c`，把 `multi_types()` 中的变量声明改为 `char c1 = 0x41; int i = 0x11223344; char c2 = 0x42;`（返回 `c1 + i + c2`），分别使用 **`-fno-stack-protector`** 与 **`-fstack-protector-strong`**（均搭配 `-O0 -fcf-protection=none`）编译两个版本，并用 `objdump -d -M intel` 检查 GCC 为这三个变量分配的 `[rbp - offset]` 偏移：
+1. 关闭栈保护（`-fno-stack-protector`）时，GCC 是否会自动把两个 `char` 打包重排，还是按源码声明顺序留下空洞？
+2. 开启 `-fstack-protector-strong` 后，三个变量的栈槽顺序与总占用字节发生了什么变化？
 
 <details>
 <summary>点击查看参考答案与解析</summary>
 
-1. 编译命令示例（建议在 `/tmp` 目录测试）：
+1. **对照编译与反汇编命令（在 `/tmp` 目录测试，完成后清理）**：
    ```bash
-   gcc -O0 -fno-stack-protector -fcf-protection=none /tmp/test_pad.c -o /tmp/test_pad
-   objdump -d -M intel /tmp/test_pad | awk '/<multi_types>:/,/^$/'
+   gcc -O0 -fno-stack-protector -fcf-protection=none /tmp/test_pad.c -o /tmp/test_pad_nosp
+   gcc -O0 -fstack-protector-strong -fcf-protection=none /tmp/test_pad.c -o /tmp/test_pad_sp
+   objdump -d -M intel /tmp/test_pad_nosp | awk '/<multi_types>:/,/^$/'
+   objdump -d -M intel /tmp/test_pad_sp   | awk '/<multi_types>:/,/^$/'
+   rm -f /tmp/test_pad.c /tmp/test_pad_nosp /tmp/test_pad_sp
    ```
-2. **典型观察现象**：
-   - 在现代 GCC（即使开启 `-O0`）中，编译器常常会把两个 `char`（`c1`、`c2`）打包放在相邻的 1 字节槽位（例如 `[rbp-0x1]` 和 `[rbp-0x2]`），而把 4 字节的 `int i` 放到 4 字节对齐的 `[rbp-0x8]`，从而避免在 `c1` 和 `i` 之间浪费 3 字节空洞。
-   - **逆向启示**：C 源码里局部变量的声明顺序，**并不一定等于**栈内存从高到低的物理顺序！编译器有权按对齐效率（以及下一课将学到的 Stack Canary 安全策略）重新排布栈槽。
+2. **GCC 13.3.0 实测对照结果**：
+   - **版本 1（`-O0 -fno-stack-protector`，严格按源码声明顺序，不重排）**：
+     ```nasm
+     mov BYTE PTR  [rbp-0x1], 0x41        ; c1 占 [rbp-0x1]（1B）
+                                          ; [rbp-0x4 .. rbp-0x2] 空出 3 字节自然对齐空洞！
+     mov DWORD PTR [rbp-0x8], 0x11223344  ; i  占 [rbp-0x8 .. rbp-0x5]（4B，4 字节对齐）
+     mov BYTE PTR  [rbp-0x9], 0x42        ; c2 占 [rbp-0x9]（1B）
+     ```
+     总共跨度 9 字节（`[rbp-0x9 .. rbp-0x1]`），在 `c1` 与 `i` 之间白白浪费了 **3 字节对齐空洞**。
+   - **版本 2（`-O0 -fstack-protector-strong`，触发编译器按对齐粒度从大到小重排）**：
+     ```nasm
+     mov BYTE PTR  [rbp-0x6], 0x41        ; c1 被挪到 [rbp-0x6]（1B）
+     mov DWORD PTR [rbp-0x4], 0x11223344  ; 4 字节的 i 被提至最上方 [rbp-0x4 .. rbp-0x1]！
+     mov BYTE PTR  [rbp-0x5], 0x42        ; c2 紧凑排在 [rbp-0x5]（1B）
+     ```
+     总共仅占 **6 字节（`[rbp-0x6 .. rbp-0x1]`）**，内部对齐空洞彻底归零！这与第 14 课中 `-fstack-protector-strong` 触发按对齐降序重排的实验结论完全一致。
+   - **逆向启示**：在 `-O0 -fno-stack-protector` 下 GCC 仍倾向按声明顺序落槽；但一旦开启栈保护（Ubuntu GCC 默认即开启 `-fstack-protector-strong`）或开启优化，编译器就会把大对齐变量提到高地址、小变量紧凑下压，因此逆向分析时**绝不能按 C 源码声明顺序臆测栈偏移**。
 
 </details>
 

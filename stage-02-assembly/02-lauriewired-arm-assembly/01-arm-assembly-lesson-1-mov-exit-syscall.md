@@ -451,10 +451,10 @@ _start:
 
 <details><summary>点击查看参考答案与解析</summary>
 
-1. **x86-64 Linux（Intel 语法）**：系统调用号放 `RAX`（`sys_exit = 60`），第 1 参数放 `RDI`，用 `syscall` 触发：
+1. **x86-64 Linux（GNU `as` Intel 语法）**：系统调用号放 `RAX`（`sys_exit = 60`），第 1 参数放 `RDI`，用 `syscall` 触发：
 
-```nasm
-; x86-64 Linux (Intel 语法，可用 nasm 或 gas .intel_syntax noprefix)
+```asm
+# x86-64 Linux (GNU as Intel 语法，可用 as + ld 汇编链接)
 .intel_syntax noprefix
 .global _start
 .text

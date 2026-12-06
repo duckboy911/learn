@@ -250,6 +250,7 @@ eflags         0x282          [ SF IF ]           <-- mov 同样不修改 RFLAGS
 // BooleanParams.c — 验证 -O2 下的编译器布尔惯用法与运行时参数位运算
 #include <stdint.h>
 
+__attribute__((noinline))
 uint32_t transform_bits(uint32_t a, uint32_t b, uint32_t mask, uint32_t key) {
     uint32_t c = a & b;
     c = c | mask;
@@ -258,19 +259,27 @@ uint32_t transform_bits(uint32_t a, uint32_t b, uint32_t mask, uint32_t key) {
     return c;
 }
 
+__attribute__((noinline))
 uint32_t return_zero(void) {
     return 0;               // 源码没写 ^，却会生成 xor eax, eax！
 }
 
+__attribute__((noinline))
 uint32_t mod_16(uint32_t x) {
     return x % 16;          // 源码写的是取模 %，却会生成 and eax, 0xf！
 }
 
+__attribute__((noinline))
 uint32_t check_zero(uint32_t x) {
     if (x == 0) {           // 源码写的是 == 0，却会生成 xor + test！
         return 0;
     }
     return 1;
+}
+
+// 最小入口函数，供直接链接为独立可执行文件（4 个非 static 函数均保留独立符号供反汇编观察）
+int main(void) {
+    return 0;
 }
 ```
 
@@ -496,7 +505,7 @@ mystery_bool:
 
 ---
 
-### 练习 2：为什么把 `mov eax, 0` 补丁成 `xor eax, eax` 导致程序崩溃？
+### 练习 2：为什么把 `mov eax, 0` 补丁成 `xor eax, eax` 会导致认证绕过（逻辑彻底失效）？
 
 某逆向学习者在调试一段检查密码是否匹配的函数时，看到下面 5 行原始汇编：
 

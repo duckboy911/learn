@@ -63,11 +63,11 @@
 flowchart TD
     A["C 源码整数乘除运算: a * b / a / b / a % b"] --> B{"除数或乘数是否为编译期常量?"}
     B -- "是, 且为 2 的幂" --> C["强度削减: 转为 SHL / SHR / SAR / AND"]
-    B -- "是, 非 2 的幂" --> D{"开启优化或 GCC 常量除法?"}
+    B -- "是, 非 2 的幂" --> D{"具体运算类型?"}
     D -- "乘法" --> E["多操作数 IMUL 或 LEA+SHL+SUB 组合"]
     D -- "除法或取余" --> F["魔数乘法优化: IMUL 魔数 + SAR/SHR + 符号修正"]
-    B -- "否, 运行期变量" --> G{"数据类型是有符号还是无符号?"}
-    G -- "有符号乘法" --> H["2/3 操作数 IMUL (低位截断与无符号一致)"]
+    B -- "否, 运行期变量" --> G{"运算类型与符号性?"}
+    G -- "乘法 (有符号/无符号)" --> H["2/3 操作数 IMUL (低位截断与无符号一致)"]
     G -- "有符号除法/取余" --> I["CDQ/CQO 符号扩展至 RDX:RAX 后执行 IDIV"]
     G -- "无符号除法/取余" --> J["XOR EDX, EDX 清零高半部后执行 DIV"]
     I --> K["结果提取: 商在 EAX/RAX, 余数在 EDX/RDX"]
@@ -508,7 +508,7 @@ div ecx
 
 ### 练习 2：反汇编破案——还原这段 `-O2` 函数的 C 源码
 
-在一次逆向分析中，你在 Linux x86-64 ELF 文件里看到了如下短短 8 条指令的无符号函数（Intel 语法）：
+在一次逆向分析中，你在 Linux x86-64 ELF 文件里看到了如下短短 9 条指令（8 条运算指令 + `ret`）的无符号函数（Intel 语法）：
 
 ```nasm
 mystery_func:
@@ -573,14 +573,14 @@ int main(void) {
 }
 EOF
 gcc -O0 -g /tmp/test_de.c -o /tmp/test_de
-gdb -batch -q /tmp/test_de -ex "set disassembly-flavor intel" -ex "run" -ex "x/2i \$rip" -ex "i r eax edx"
+gdb -batch -q /tmp/test_de -ex "set disassembly-flavor intel" -ex "run" -ex "x/2i \$rip" -ex "i r eax edx ecx"
 rm -f /tmp/test_de.c /tmp/test_de
 ```
 
 2. **预期观察到的核心现象**：
    - GDB 会报告 **`Program received signal SIGFPE, Arithmetic exception.`**；
-   - `$rip` 精确停在 **`idiv DWORD PTR [rbp-...]`** 这一条指令本身（因为 `#DE` 属于 Fault 类型异常，异常发生时指令未完成提交，保存的 `RIP` 指向触发故障的 `idiv`）；
-   - 此时 `EAX = 0x80000000`（`INT_MIN`），`EDX = 0xffffffff`（由前一条 `cdq` 符号扩展得到），除数内存中为 `0xffffffff`（`-1`）。尽管除数并不为 0，硬件依然因商溢出抛出 `#DE`！
+   - `$rip` 精确停在 **`idiv ecx`**（或 `idiv DWORD PTR [rbp-...]`，视编译器是否先将 `volatile` 除数载入寄存器而定；因为 `#DE` 属于 Fault 类型异常，异常发生时指令未完成提交，保存的 `RIP` 指向触发故障的 `idiv`）；
+   - 此时用 `i r eax edx ecx` 可看到 `EAX = 0x80000000`（`INT_MIN`），`EDX = 0xffffffff`（由前一条 `cdq` 符号扩展得到），除数寄存器 `ECX`（若生成的是内存操作数则对应栈内存）为 `0xffffffff`（`-1`）。尽管除数并不为 0，硬件依然因商溢出抛出 `#DE`！
 
 </details>
 

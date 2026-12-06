@@ -323,13 +323,14 @@ if __name__ == "__main__":
 ### 5.1 边缘代理层：Nginx 防缓存欺骗加固配置
 
 ```nginx
-# 1. 上游真实 Content-Type 静态白名单（拒绝缓存 HTML/JSON 动态正文）
-map $upstream_http_content_type $is_static_mime {
-    default                                    0;
-    "~*^text/css"                              1;
-    "~*^application/javascript"                1;
-    "~*^image/(png|jpeg|webp|x-icon|svg\+xml)" 1;
-    "~*^font/(woff2|woff)"                     1;
+# 1. 上游真实 Content-Type 非静态标记（白名单返回 0 允许缓存，其余默认返回 1 跳过落盘）
+# 注意：切勿在 rewrite 阶段的 if/set 中提前读取 $upstream_http_*，应交由 proxy_no_cache 在收到上游响应头后延迟求值
+map $upstream_http_content_type $skip_non_static_mime {
+    default                                            1;
+    "~*^text/css(\s*;|$)"                              0;
+    "~*^(text|application)/javascript(\s*;|$)"         0;
+    "~*^image/(png|jpeg|webp|x-icon|svg\+xml)(\s*;|$)" 0;
+    "~*^font/(woff2|woff)(\s*;|$)"                     0;
 }
 
 # 2. 携带会话 Cookie 或 Authorization 头时跳过共享缓存
@@ -344,8 +345,8 @@ server {
     listen 443 ssl http2;
     server_name app.example.test;
 
-    # 3. 拦截点段遍历、编码斜杠与矩阵分号等歧义 URI
-    if ($request_uri ~* "(\.\.|%2e|%2f|%5c|;|%3b|%00)") {
+    # 3. 仅校验 '?' 之前的原始路径段，拦截点段遍历、编码斜杠与矩阵分号等歧义 URI（避免误杀查询参数如 ?next=%2Fhome）
+    if ($request_uri ~* "^[^?]*(\.\.|%2e|%2f|%5c|;|%3b|%00)") {
         return 400;
     }
 
@@ -365,10 +366,8 @@ server {
         proxy_cache_valid 200 1h; # 绝不使用 proxy_ignore_headers 忽略 Cache-Control / Set-Cookie
 
         proxy_cache_bypass $has_auth;
-        set $skip_store 0;
-        if ($has_auth = 1)       { set $skip_store 1; }
-        if ($is_static_mime = 0) { set $skip_store 1; }
-        proxy_no_cache $skip_store;
+        # proxy_no_cache 在收到上游响应头后延迟求值，任一参数非空且非 0 即跳过落盘
+        proxy_no_cache $has_auth $skip_non_static_mime;
         add_header X-Cache-Status $upstream_cache_status always;
     }
 }

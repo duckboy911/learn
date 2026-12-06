@@ -485,7 +485,7 @@ if s.check() == sat:
     print(f"唯一解 x = {hex(ans)}")  # 输出: 唯一解 x = 0x12345678
 ```
 
-（验证：`0x12345678 * 0x01000193 mod 2^32 = 0x20798038`，异或 `0x811C9DC5` 得 `0xA1651DFD`，再与逻辑右移 11 位的结果 `0x00142CA3` 异或，正好得到 `0xA16CAC3D`；由于奇数乘数模 $2^{32}$ 乘法、常量异或与 `v ^ (v >>> 11)` 均为双射，解 `0x12345678` 在全 32 位空间唯一。）
+（验证：`0x12345678 * 0x01000193 mod 2^32 = 0x20641EE8`，异或 `0x811C9DC5` 得 `0xA178832D`，再与逻辑右移 11 位的结果 `0x00142F10` 异或，正好得到 `0xA16CAC3D`；由于奇数乘数模 $2^{32}$ 乘法、常量异或与 `v ^ (v >>> 11)` 均为双射，解 `0x12345678` 在全 32 位空间唯一。）
 
 2. **两类典型错误解析**：
    - **误用 `Int("x")`**：Z3 的 `Int` 不支持按位异或 `^` 与右移运算，会在脚本构造阶段直接抛出 `TypeError`；此外即使没有位运算，`Int` 也不会按 $2^{32}$ 溢出回绕，无法模拟 `uint32_t` 乘法截断。
@@ -499,15 +499,18 @@ if s.check() == sat:
 
 <details><summary>点击查看参考答案与解析</summary>
 
-1. **手工推导全部触发集合**：
-   - 无符号 32 位整数空间最大值为 $2^{32} - 1 = \text{0xFFFFFFFF}$。
-   - 当不发生回绕时，由于 `count >= 1`，`count * 16 + 32 >= 48`，绝不可能小于 32。
-   - 要使回绕后的结果落入 $[0, 31]$，必须满足 $2^{32} \le 16 \cdot \text{count} + 32 < 2^{32} + 32$（仅考虑第一次回绕，同理高倍回绕也可以）。
-   - 解得 $2^{32} - 32 \le 16 \cdot \text{count} < 2^{32}$，即 $\text{0xFFFFFFE0} \le 16 \cdot \text{count} \le \text{0xFFFFFFFF}$。
-   - 两边除以 16，得到第一次回绕区间内仅有的两个精确取值：
-     - `count = 0x0FFFFFFE`（268,435,454） $\implies$ `alloc_size = 0`；
-     - `count = 0x0FFFFFFF`（268,435,455） $\implies$ `alloc_size = 16`。
-   - 当 `count = 0x10000000` 时，`alloc_size = 32`，不再小于 32（但仍然远小于实际所需元素字节数 `0x10000000 * 16`！更严格的安全规约应当检查 `alloc_size < count * 16` 或直接用 64 位 `ZeroExt(32, count) * 16 + 32 != ZeroExt(32, alloc_size)` 捕获**任意**溢出）。
+1. **手工推导全部触发集合（完整通项解集）**：
+   - 无符号 32 位整数范围为 $1 \le \text{count} \le 2^{32} - 1 = \text{0xFFFFFFFF}$，因此不截断时的真值 $16 \cdot \text{count} + 32$ 落在区间 $[48,\; 16 \cdot 2^{32} + 16]$ 内。
+   - 当不发生回绕（$k = 0$）时，由于 `count >= 1`，`count * 16 + 32 >= 48`，绝不可能小于 32。
+   - 要使模 $2^{32}$ 回绕后的 `alloc_size` 落入 $[0, 31]$，必须存在正整数回绕倍数 $k$，满足：
+     $$k \cdot 2^{32} \le 16 \cdot \text{count} + 32 < k \cdot 2^{32} + 32$$
+   - 两边减 32 再除以 16（注意 $2^{32} / 16 = 2^{28} = \text{0x10000000}$），得到：
+     $$k \cdot \text{0x10000000} - 2 \le \text{count} < k \cdot \text{0x10000000}$$
+   - 结合 `count <= 0xFFFFFFFF` 可确定回绕倍数 $k \in \{1, 2, \dots, 16\}$。对每一个 $k$ 恰好对应 2 个精确整数解，因此 `uint32_t` 范围内满足条件的**全部解共有 $16 \times 2 = 32$ 个**：
+     - $\text{count} = k \cdot \text{0x10000000} - 2 \implies \text{alloc\_size} = 0$；
+     - $\text{count} = k \cdot \text{0x10000000} - 1 \implies \text{alloc\_size} = 16$。
+   - 完整解集按升序展开为：`0x0FFFFFFE`、`0x0FFFFFFF`、`0x1FFFFFFE`、`0x1FFFFFFF`、……、直至 `0xFFFFFFFE`、`0xFFFFFFFF`（即所有低 28 位为 `0xFFFFFFE` 或 `0xFFFFFFF` 的 32 位无符号整数）。其中最小反例即为第一次回绕（$k = 1$）的 `count = 0x0FFFFFFE`（268,435,454，`alloc_size = 0`）与 `count = 0x0FFFFFFF`（268,435,455，`alloc_size = 16`）。
+   - 此外注意：当 `count = 0x10000000` 时，`alloc_size = 32`，虽不再小于 32，但仍远小于实际所需元素字节数 `0x10000000 * 16`！更严格的安全规约应当检查 `alloc_size < count * 16` 或直接用 64 位 `ZeroExt(32, count) * 16 + 32 != ZeroExt(32, alloc_size)` 捕获**任意**溢出。
 
 2. **补丁后的 Z3 形式化证明脚本**：
 

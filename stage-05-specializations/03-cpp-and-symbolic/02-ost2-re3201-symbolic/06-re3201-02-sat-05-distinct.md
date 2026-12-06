@@ -113,7 +113,7 @@ c4 = Distinct(nums[0] ^ 0x11, nums[1] ^ 0x22, nums[2] ^ 0x33)
 > [!TIP]
 > **逆向视角衔接：在反汇编中一眼认出 `Distinct` 的两种高频机器码指纹**
 > 当你在 IDA Pro / Ghidra 或 `objdump` 中分析未知二进制时，只要看到下面两种模式之一，就可以毫不犹豫地把整段逻辑抽象为一行 **`s.add(Distinct(arr))`**：
-> 1. **经典双层比较循环（Nested Pairwise Loop）**：外层索引 `i` 从 `0` 到 `n-2`，内层索引 `j` 从 `i+1` 到 `n-1`，循环体核心就是一条 `cmp [rdi + rdx*4], [rdi + rcx*4]; je fail`（OST2 RE3201 第 5 模块的 Binary Bomb Phase 6 正是这种经典结构！）。
+> 1. **经典双层比较循环（Nested Pairwise Loop）**：外层索引 `i` 从 `0` 到 `n-2`，内层索引 `j` 从 `i+1` 到 `n-1`，循环体核心就是一组 `mov r8d, [rdi + rdx*4]; cmp r8d, [rdi + rcx*4]; je fail`（因 x86-64 不支持双内存操作数 `cmp`，编译器会先将外层元素载入寄存器再与内层元素比较；OST2 RE3201 第 5 模块的 Binary Bomb Phase 6 正是这种经典结构！）。
 > 2. **位图/哈希表判重（Seen Bitmask / Lookup Array）**：用寄存器 `mask = 0`（或栈上 `bool seen[N]` 数组），遍历输入元素 `x` 时先执行 `bt mask, x; jc fail`（测试对应比特位是否已置 1），未置位则 `bts mask, x`（或 `or mask, (1 << x)`）。在数学意义上，这与 `Distinct(arr)` 完全等价！
 
 ---
@@ -225,6 +225,7 @@ objdump -d -M intel perm_gate | sed -n '/<verify_sequence>:/,/^$/p'
     123f: add    edx, DWORD PTR [rdi+0x4]   ; edx = a[1] + a[2]
     1242: xor    eax, ecx                   ; eax = a[0] ^ a[3]
     1244: add    edx, eax                   ; edx = (a[0] ^ a[3]) + a[1] + a[2]
+    1246: mov    eax, 0x1                   ; 预置校验通过返回值 1
     124b: cmp    edx, 0x8                   ; 检查结果是否等于 8
     124e: je     122d                       ; 全部通过，返回 1
 ```

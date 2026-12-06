@@ -102,7 +102,7 @@ flowchart LR
   > | **`CF`** (Carry Flag) | **`CY`** | 无符号运算发生**进位或借位** |
   > | **`OF`** (Overflow Flag) | **`OV`** | 有符号运算发生**算术溢出** |
   > | **`PF`** (Parity Flag) | **`PE`** | 结果最低字节中 `1` 的个数为偶数 |
-  > | **`DF`** (Direction Flag) | **`UP`** | 字符串指令（`REP MOVS`/`STOS`）方向位 |
+  > | **`DF`** (Direction Flag) | **`UP`** | 字符串指令（`REP MOVS`/`STOS`）方向为递减（`DF=1`，从高地址向低地址；`UP=0` 时为递增） |
 
 ### 3. 内存窗口（Memory 1：`Alt + 6` 或 `Debug → Windows → Memory → Memory 1`）
 
@@ -143,9 +143,9 @@ flowchart LR
 
 ```text
 +--- Disassembly (Alt+8) ----------------------------------------+--- Registers (Alt+5) -------------------+
-|  main:                                                         | RAX = 00000112233445566                 |
-|    00007FF6A12B1010  48 83 EC 28     sub  rsp,28h              | RBX = 00000000000000000                 |
-| ==>00007FF6A12B1014  E8 E7 FF FF FF  call func (7FF6A12B1000h) | RCX = 00000000000000001                 |
+|  main:                                                         | RAX = 0000112233445566                  |
+|    00007FF6A12B1010  48 83 EC 28     sub  rsp,28h              | RBX = 0000000000000000                  |
+| ==>00007FF6A12B1014  E8 E7 FF FF FF  call func (7FF6A12B1000h) | RCX = 0000000000000001                  |
 |    00007FF6A12B1019  B8 0D F0 00 00  mov  eax,0F00Dh           | RSP = 000000D419EFFA50  [RED] (16B对齐) |
 |    00007FF6A12B101E  48 83 C4 28     add  rsp,28h              | RIP = 00007FF6A12B1014  [RED]           |
 |    00007FF6A12B1022  C3              ret                       | EFL = 00000206  OV=0 PL=0 ZR=0 CY=0     |
@@ -166,9 +166,9 @@ flowchart LR
 
 ```text
 +--- Disassembly (Alt+8) ----------------------------------------+--- Registers (Alt+5) -------------------+
-|  func:                                                         | RAX = 00000112233445566                 |
-| ==>00007FF6A12B1000  B8 EF BE 00 00  mov  eax,0BEEFh           | RBX = 00000000000000000                 |
-|    00007FF6A12B1005  C3              ret                       | RCX = 00000000000000001                 |
+|  func:                                                         | RAX = 0000112233445566                  |
+| ==>00007FF6A12B1000  B8 EF BE 00 00  mov  eax,0BEEFh           | RBX = 0000000000000000                  |
+|    00007FF6A12B1005  C3              ret                       | RCX = 0000000000000001                  |
 |                                                                | RSP = 000000D419EFFA48  [RED] (减8!)    |
 |                                                                | RIP = 00007FF6A12B1000  [RED] (进func!) |
 |                                                                | EFL = 00000206  OV=0 PL=0 ZR=0 CY=0     |
@@ -184,7 +184,7 @@ flowchart LR
 
 #### 快照 C：再按一次 `F11` 执行完 `mov eax, 0BEEFh`，再按一次 `F11` 执行 `ret`
 
-- 执行 `mov eax, 0BEEFh` 后：`Registers` 中 **`RAX` 立刻整行变红为 `000000000000BEEF`**（原本的高 32 位 `00000112` 被当场清零！），`RIP` 变红指向 `00007FF6A12B1005`（`ret`），`RSP` 不变。
+- 执行 `mov eax, 0BEEFh` 后：`Registers` 中 **`RAX` 立刻整行变红为 `000000000000BEEF`**（原本的高 32 位 `00001122` 被当场清零！），`RIP` 变红指向 `00007FF6A12B1005`（`ret`），`RSP` 不变。
 - 执行 `ret` 后：`RIP` 变红跳回 `00007FF6A12B1019`（`main` 中的 `mov eax, 0F00Dh`），`RSP` 变红加 8 回到 `000000D419EFFA50`。如果你此刻手动在 Memory 1 地址栏输入 **`rsp-8`**，就会亲眼抓包到第 9 课讲过的“幽灵栈残值”——`00007FF6A12B1019` 依然原封不动躺在 `0x000000D419EFFA48` 里！
 
 ---

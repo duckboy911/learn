@@ -107,7 +107,33 @@ email=wiener@normal-user.com
 - **凭证形态**：仅通过 `Cookie: session=...` 识别身份，浏览器跨站发起表单请求时可能自动附带；
 - **请求体格式与参数**：使用标准表单编码 `application/x-www-form-urlencoded`（属于 HTML 表单原生支持发送的类型，无需触发 CORS 预检），且唯一的业务参数 `email` 完全由外部可控，不存在任何不可预测的防伪造令牌。
 
-从跨站传播链路的抽象视角看，任何支持触发跨站导航或自动提交的载体（例如用户点击的外部链接、嵌套页面或站内其他交互点），只要能促使受害者浏览器在登录有效期内发出结构一致的请求，服务端就无法仅靠这份报文分辨“这是用户自己点的保存按钮，还是外部页面诱导浏览器自动发出的请求”。
+### 跨站触发机理、投递载体与 `SameSite=Lax` 的对应关系
+
+为了看清浏览器在跨站请求中的行为差异（以及后文 `SameSite=Lax` 为何能拦住一部分、却放行另一部分请求），可以从防御验证视角对比三类典型跨站触发模型：
+
+1. **跨站 `POST` 自动提交表单（表单写操作）**：
+   对于上述 `POST /email/change` 接口，外部页面无需使用 `fetch`（也就不会触发 JSON 预检），只需构造一个标准 HTML `<form>` 并在页面加载后自动提交，即可令受害者浏览器发出结构完全一致的 `application/x-www-form-urlencoded` 请求：
+
+   ```html
+   <!-- 跨站 POST 表单触发机理教学模型（仅限本地 127.0.0.1 授权靶场演示） -->
+   <form action="http://127.0.0.1:8001/email/change" method="POST">
+     <input type="hidden" name="email" value="demo-verify@example.local">
+   </form>
+   <script>
+     // 文档加载后自动提交表单，属于浏览器原生支持的简单请求（不触发 CORS 预检）
+     document.forms[0].submit();
+   </script>
+   ```
+
+2. **跨站 `GET` 触发的两种浏览器上下文（子资源加载 vs 顶层导航）**：
+   如果目标应用错误地允许通过 `GET /email/change?email=demo-verify@example.local` 执行状态变更，浏览器存在两种截然不同的跨站触发路径：
+   - **子资源请求（Subresource Request）**：例如在外部网页或允许外链图片的论坛帖子中嵌入 `<img src="http://127.0.0.1:8001/email/change?email=demo-verify@example.local">`，浏览器在后台静默加载该资源（`Sec-Fetch-Dest: image`、`Sec-Fetch-Mode: no-cors`），不属于页面主文档跳转；
+   - **顶层导航请求（Top-level Navigation）**：例如诱导用户点击外部超链接 `<a href="http://127.0.0.1:8001/email/change?email=...">查看详情</a>` 或由页面脚本触发 `window.location = "..."`，浏览器主地址栏发生切换（`Sec-Fetch-Mode: navigate`、`Sec-Fetch-Dest: document`）。
+
+3. **分发投递路径与 `SameSite=Lax` 防护边界的精确对应**：
+   在真实场景中，跨站触发页通常经由外部链接、第三方站点页面，或借助站内允许嵌入外链标签（如 `<img>`）的交互区送达受害者浏览器。上述三种浏览器行为与第四节 **`SameSite=Lax`** 的 Cookie 发送规则一一对应：
+   - **`SameSite=Lax` 会阻断携带 Cookie**：跨站自动提交 `<form method="POST">` 以及跨站 `<img>` 子资源 `GET` 请求；
+   - **`SameSite=Lax` 仍允许携带 Cookie**：跨站**顶层 `GET` 导航**（如外链点击或 `window.location` 跳转）！这正是为何即便浏览器默认启用了 `SameSite=Lax`，工程上依然严禁使用 `GET` 执行状态变更、且必须配合 CSRF Token 纵深防御的根本原因。
 
 > [!TIP]
 > **逆向与抓包视角衔接**：在 Chrome DevTools 的 **Network** 面板或 **Burp Proxy** 中分析一个 Web 应用时，第一眼就能快速做 CSRF 风险初筛：勾选 `Fetch/XHR` 或 `Doc`，过滤出所有 `POST` / `PUT` / `DELETE` 状态变更请求，立即观察三处位置：
@@ -439,7 +465,8 @@ flowchart LR
    - **方法一致性校验**：尝试将 `POST` 请求转换为 `GET` 请求重放，确认路由层与 CSRF 中间件一致拒绝方法降级。
    - **会话绑定校验**：准备两个自有测试账号 A 与 B，将账号 B 的合法 Token 替换进账号 A 的请求中重放，确认服务端严格校验“Token 与当前会话一一对应”。
    - **来源头严格性校验**：确认服务端是否校验了 `Origin` / `Sec-Fetch-Site`，以及删除 `Referer` 头后是否仍由 CSRF Token 兜底阻断。
-4. **借助 Burp Scanner 辅助排查**：在具备明确书面授权的企业自研测试环境中，Burp Suite Professional 的主动/被动扫描器会自动标记缺少防伪造令牌或 `SameSite` 属性薄弱的表单提交端点，辅助安全工程师快速收敛审计范围。
+4. **使用 Burp `Generate CSRF PoC` 验证跨站防御有效性（授权评估专用）**：在获得明确授权的靶场或自有测试环境中，在 Burp Suite Professional 的 Proxy / Repeater 面板中选中目标状态变更请求，右键选择 **`Engagement tools → Generate CSRF PoC`**，工具会根据原始报文自动生成标准的跨站表单 HTML 验证页面（可在 `Options` 中按需勾选自动提交等选项）。随后点击 **`Test in browser`** 并在内置浏览器（已登录自有测试账号）中访问该验证页，即可端到端检验 `SameSite` Cookie、CSRF Token 与 `Origin`/`Sec-Fetch-Site` 中间件在真实浏览器上下文下是否能够可靠阻断跨站请求。
+5. **借助 Burp Scanner 辅助排查**：在具备明确书面授权的企业自研测试环境中，Burp Suite Professional 的主动/被动扫描器会自动标记缺少防伪造令牌或 `SameSite` 属性薄弱的表单提交端点，辅助安全工程师快速收敛审计范围。
 
 > [!TIP]
 > **逆向分析实战提醒**：在现代前后端分离应用中，抓包时有时会发现某个 POST 接口既没有表单 `csrf_token` 也没有 `X-CSRF-Token` 头，先别急着下“存在 CSRF 漏洞”的结论——请立刻核对请求头：
@@ -503,6 +530,13 @@ flowchart LR
 
 ```python
 import secrets
+from typing import Optional, Tuple
+
+ALLOWED_CONTENT_TYPES = frozenset({
+    "application/json",
+    "application/x-www-form-urlencoded",
+})
+
 
 # 1. 在 SessionStore 类中新增令牌轮换方法
 def rotate_csrf_token(self, session_id: str) -> str:
@@ -513,13 +547,102 @@ def rotate_csrf_token(self, session_id: str) -> str:
     session["csrf_token"] = new_token
     return new_token
 
-# 2. 在 change_email_protected 中增加严格 Content-Type 校验（仅接受纯 JSON 接口示例）
-def is_valid_json_content_type(content_type: str) -> bool:
+
+# 2. Content-Type 白名单校验（仅允许 application/json 或 application/x-www-form-urlencoded，拒绝 text/plain）
+def is_allowed_content_type(content_type: Optional[str]) -> bool:
     if not content_type:
         return False
-    # 提取分号前的主 MIME 类型（兼容 "application/json; charset=utf-8"）
+    # 提取分号前的主 MIME 类型（兼容 "application/json; charset=utf-8" 等参数）
     media_type = content_type.split(";", 1)[0].strip().lower()
-    return media_type == "application/json"
+    return media_type in ALLOWED_CONTENT_TYPES
+
+
+# 3. 增强版校验入口：前置检查 Content-Type，并在敏感操作成功后轮换 CSRF Token
+def change_email_protected_v2(
+    store: SessionStore,
+    method: str,
+    content_type: Optional[str],
+    cookie_session_id: Optional[str],
+    origin_header: Optional[str],
+    sec_fetch_site: Optional[str],
+    submitted_csrf_token: Optional[str],
+    new_email: str,
+) -> Tuple[int, str]:
+    if not is_allowed_content_type(content_type):
+        return 415, f"拦截：不支持的 Content-Type（{content_type}）"
+
+    code, detail = change_email_protected(
+        store,
+        method,
+        cookie_session_id,
+        origin_header,
+        sec_fetch_site,
+        submitted_csrf_token,
+        new_email,
+    )
+    if code == 200 and cookie_session_id:
+        store.rotate_csrf_token(cookie_session_id)
+    return code, detail
+
+
+# 4. 对照测试用例（需先将 rotate_csrf_token 添加为 SessionStore 的实例方法）
+def run_enhanced_tests() -> None:
+    store = SessionStore()
+    sid, old_token = store.create_session("alice", "alice@example.local")
+
+    # 拒绝 text/plain，返回 415 Unsupported Media Type
+    code_plain, msg_plain = change_email_protected_v2(
+        store,
+        "POST",
+        "text/plain",
+        sid,
+        "https://app.example.local",
+        "same-origin",
+        old_token,
+        "alice-v2@example.local",
+    )
+    assert code_plain == 415, f"预期返回 415，实际: {code_plain} -> {msg_plain}"
+
+    # 放行白名单内的 application/x-www-form-urlencoded，并自动轮换 CSRF Token
+    code_form, _ = change_email_protected_v2(
+        store,
+        "POST",
+        "application/x-www-form-urlencoded; charset=utf-8",
+        sid,
+        "https://app.example.local",
+        "same-origin",
+        old_token,
+        "alice-v2@example.local",
+    )
+    assert code_form == 200
+
+    # 旧 Token 已因轮换失效，再次提交应返回 403；使用新 Token + application/json 应返回 200
+    code_stale, _ = change_email_protected_v2(
+        store,
+        "POST",
+        "application/json",
+        sid,
+        "https://app.example.local",
+        "same-origin",
+        old_token,
+        "alice-v3@example.local",
+    )
+    assert code_stale == 403
+
+    new_token = store.get(sid)["csrf_token"]
+    code_json, _ = change_email_protected_v2(
+        store,
+        "POST",
+        "application/json; charset=utf-8",
+        sid,
+        "https://app.example.local",
+        "same-origin",
+        new_token,
+        "alice-v3@example.local",
+    )
+    assert code_json == 200
+    print(f"[Content-Type=text/plain] HTTP {code_plain} -> {msg_plain}")
+    print("[白名单 Content-Type 与 Token 轮换对照测试] 全部通过")
 ```
 
 **工程思考**：在单页应用多标签页同时打开的场景中，“每次请求都轮换 Token（Per-request Token）”可能导致用户在标签页 A 操作后，标签页 B 表单里的旧 Token 失效从而引发误拦截；因此工程实践中最常见的是**会话级令牌（Per-session Token）+ 登录/提权时强制轮换**，既保证安全性又兼顾多标签页可用性。

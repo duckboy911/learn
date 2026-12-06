@@ -5,7 +5,7 @@
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [补充支线：Web / JavaScript 逆向方向](../README.md) |
-> | **所属课程** | [W.5 Web 安全与逆向题解入门 — John Hammond PicoCTF 2022 Web](./README.md)（第 1 / 10 课） |
+> | **所属课程** | [W.4 Web 安全与逆向题解入门 — John Hammond PicoCTF 2022 Web](./README.md)（第 1 / 10 课） |
 > | **原视频 / 课程直达链接** | [HTML, CSS & JavaScript (PicoCTF 2022 #12 'includes')](https://www.youtube.com/watch?v=GMCn-XB1k0M&list=PL1H1sBF1VAKXlstTqPdp9L-CfyGoAu80J&index=1) |
 > | **时长 / 章节范围** | 7:10（PicoCTF 2022 Web 入门专题 `#12 'includes'` 核心前端机制与静态资源审计） |
 > | **前置知识** | HTML / CSS / JavaScript 基础（建议先修 W.1）、Chrome DevTools 面板基础（建议先修 W.2） |
@@ -69,10 +69,9 @@ flowchart LR
 
 ### 1. 创建本地教学演示页面（HTML + CSS + JS）
 
-首先创建入口文档 `index.html`，通过 `<link>` 与 `<script>` 显式引入外部资源：
+首先将以下入口文档保存为 `/tmp/web_includes_lab/index.html`，通过 `<link>` 与 `<script>` 显式引入外部资源：
 
 ```html
-<!-- 文件路径：/tmp/web_includes_lab/index.html -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -94,10 +93,9 @@ flowchart LR
 </html>
 ```
 
-接着创建被引入的外部样式表 `style.css` 与交互脚本 `script.js`（以下标记仅作为本地教学占位示例）：
+接着将以下被引入的外部样式表保存为 `/tmp/web_includes_lab/style.css`（以下标记仅作为本地教学占位示例）：
 
 ```css
-/* 文件路径：/tmp/web_includes_lab/style.css */
 /* 基础卡片布局样式 */
 body {
   font-family: system-ui, sans-serif;
@@ -117,8 +115,9 @@ body {
 /* [教学示例] 开发者误留在样式表中的内部标记：DEMO_TOKEN_PART_1_CSS */
 ```
 
+再将以下交互脚本保存为 `/tmp/web_includes_lab/script.js`：
+
 ```javascript
-// 文件路径：/tmp/web_includes_lab/script.js
 // 页面交互脚本：为按钮绑定点击事件
 document.addEventListener("DOMContentLoaded", () => {
   const btn = document.getElementById("greetingBtn");
@@ -201,7 +200,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 > [!WARNING]
 > **安全红线与常见坑点：静态分析优先，切勿在宿主机直接执行未知 JS！**
-> 1. **禁止直接 `node` 或 `eval` 未知脚本**：当分析来历不明的外部网页样本时，应始终通过 `curl` 下载到本地文本后以静态方式阅读（或采用后续 W.4 课程介绍的离线 AST 解析），切忌直接把未知前端脚本丢进宿主机 Node.js 环境中运行，以免触发恶意系统调用或外联行为。
+> 1. **禁止直接 `node` 或 `eval` 未知脚本**：当分析来历不明的外部网页样本时，应始终通过 `curl` 下载到本地文本后以静态方式阅读（或参考前置 W.3 混淆 JS 课程介绍的离线静态解码与后续进阶 AST 分析），切忌直接把未知前端脚本丢进宿主机 Node.js 环境中运行，以免触发恶意系统调用或外联行为。
 > 2. **留意相对路径与根路径差异**：`href="style.css"` 相对当前页面目录解析，而 `href="/assets/style.css"` 从站点根目录解析；若页面存在 `<base href="...">` 标签，所有相对路径的基准都会被统一改写。
 
 ---
@@ -338,7 +337,9 @@ for (const relPath of filesToCheck) {
 
 <details><summary>点击查看参考答案与解析</summary>
 
-由于 `path.resolve(targetDir, relPath)` 解析远程 URL 字符串后通常无法命中本地目标目录前缀或对应本地文件，脚本会安全跳过或提示缺失而不会发起外联请求。加入目录边界检查（校验 `fullPath.startsWith(path.resolve(targetDir) + path.sep)`）能防止恶意构造的相对路径（如 `../../etc/...`）诱导审计脚本越界读取宿主机敏感文件，是编写本地安全分析工具的基本防御规范。
+由于 `https://cdn.example.com/lib.css` 不以 `/` 开头，Node.js 的 `path.resolve("/tmp/web_includes_lab", "https://cdn.example.com/lib.css")` 会将其按**相对路径**拼接为 `/tmp/web_includes_lab/https:/cdn.example.com/lib.css`。该路径依然命中 `startsWith(path.resolve(targetDir) + path.sep)` 前缀校验，因此**不会被前缀检查拦下**，而是会继续走到 `fs.existsSync(fullPath)` 处因本地不存在对应文件而输出 `[缺失]`（全过程同样不会发起外联请求）；真正会被前缀校验拦截并输出 `[跳过]` 的，是以 `/` 开头的根路径（如 `/etc/passwd` 或协议相对外链 `//cdn.example.com/lib.css`）以及 `../../etc/...` 这类目录穿越路径。
+
+在工程改进上，建议在调用 `path.resolve(targetDir, relPath)` 之前先显式过滤外部协议头（例如使用 `/^(?:https?:)?\/\//i.test(relPath)` 识别并单独输出 `[外链跳过]`），以清晰区分“第三方远程资源”与“本地缺失文件”。同时，保留目录边界检查（校验 `fullPath.startsWith(path.resolve(targetDir) + path.sep)`）能防止恶意构造的相对路径（如 `../../etc/...`）诱导审计脚本越界读取宿主机敏感文件，是编写本地安全分析工具的基本防御规范。
 
 </details>
 

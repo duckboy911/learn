@@ -63,16 +63,16 @@ flowchart LR
     F -->|"通过 JNIEnv* 回调 Java 类/字符串/方法"| B
 ```
 
-### 2. APK 内部结构与 `lib/` 文件夹详解
+### 2. 打开样本、APK 内部结构与 `lib/` 文件夹详解（00:46 / 01:30 / 02:26）
 
-APK 文件本质上是一个标准的 **ZIP 压缩包**。在安全隔离环境中，我们可以先用 `unzip -l` 预览包内目录，而不急着盲目解压所有资源文件：
+对照原视频 **00:46（`Opening Sample`）** 与 **01:30（`APK Contents`）**，APK 文件本质上是一个标准的 **ZIP 压缩包**。在安全隔离环境中，我们可以先用 `unzip -l` 预览包内目录，而不急着盲目解压所有资源文件：
 
 ```bash
 # 仅列出 APK 目录结构，筛选出所有 .so 原生库文件（示例命令）
 unzip -l sample.apk | grep -E "AndroidManifest|classes.*\.dex|lib/"
 ```
 
-典型包含 Native 代码的 APK 目录布局如下：
+随后原视频在 **02:26（`What is the Lib folder?`）** 专门介绍了 `lib/` 文件夹的作用——典型包含 Native 代码的 APK 目录布局如下：
 
 ```text
 sample.apk (ZIP)
@@ -262,7 +262,7 @@ Symbol table '.dynsym' contains 9 entries:
 3. **核对架构与格式**：在弹出窗口中确认：
    - **Format**：`Executable and Linking Format (ELF)`
    - **Language**：根据实际 `.so` 架构自动识别（例如真机常见 `AARCH64:LE:64:v8A:default` 或 `ARM:LE:32:v8:default`；本机示例为 `x86:LE:64:default:gcc`）。
-4. **打开 CodeBrowser 并运行自动分析**：双击导入的文件启动 CodeBrowser，在提示 *"...has not been analyzed. Would you like to analyze it now?"* 时点击 **Yes**，保持默认分析器勾选（若目标为 ARM/AArch64，确保 ARM/ELF 相关分析器已启用），点击 **Analyze**，等待右下角进度条归零。
+4. **打开 CodeBrowser 并运行自动分析（05:32 `Analyzing`）**：双击导入的文件启动 CodeBrowser，在提示 *"...has not been analyzed. Would you like to analyze it now?"* 时点击 **Yes**，保持默认分析器勾选（若目标为 ARM/AArch64，确保 ARM/ELF 相关分析器已启用），点击 **Analyze**，等待右下角进度条归零。
 
 ---
 
@@ -303,7 +303,7 @@ Java_  com_example_secapp_ NativeBridge_ verifyToken
 > [!TIP]
 > **逆向视角衔接（特殊字符转义规则）**：如果 Java 包名、类名或方法名本身就包含下划线 `_`，JNI 规范会将其转义为 **`_1`**（例如方法名 `check_key` 在符号表中会变成 `..._check_1key`）；遇到方法重载（Overloading）时，函数名末尾还会拼接双下划线 `__` 加上参数类型签名编码。在 JADX 中定位到 `native` 声明后，按此规则去 Ghidra 符号树搜索几乎百发百中。
 
-### 2. 关键词二：`JNI_OnLoad`（动态注册入口）
+### 2. 关键词二：`JNI_OnLoad`（动态注册入口，07:38 `JNI Onloading`）
 
 如果你在 `Exports` 中搜索 `Java_` 却颗粒无收，或者只看到寥寥几个无关函数，**99% 的情况是开发者或恶意软件作者采用了动态注册**（这正是 XLoader 等现代 Android 恶意软件隐藏核心函数的惯用手法）。
 
@@ -316,7 +316,7 @@ Java_  com_example_secapp_ NativeBridge_ verifyToken
 
 ## 四、读懂 JNI 底层：为什么反编译全是晦涩的指针偏移？（07:54–10:11）
 
-打开刚刚在 Ghidra 中找到的 `Java_com_example_secapp_NativeBridge_verifyToken` 或 `JNI_OnLoad`，初学者的第一反应往往是“满头问号”。
+在原视频 **08:07（`What is the JNI?`）** 中，LaurieWired 先从整体架构回顾了 JNI 的定位：JNI（Java Native Interface）正是 JVM / Android ART 虚拟机与底层 C/C++ 原生代码之间的标准桥接规范。但打开刚刚在 Ghidra 中找到的 `Java_com_example_secapp_NativeBridge_verifyToken` 或 `JNI_OnLoad` 时，初学者的第一反应往往是“满头问号”。
 
 先看看刚才用 `objdump -d -M intel libnative_demo.so` 实测得到的真实机器指令片段：
 
@@ -374,9 +374,9 @@ ulong Java_com_example_secapp_NativeBridge_verifyToken
 }
 ```
 
-### 彻底看穿 `JNIEnv *` 的双重指针内存模型
+### 彻底看穿 `JNIEnv *` 的双重指针内存模型（08:46 / 09:20）
 
-为什么一定是 `(**(code **)(*param_1 + 0x548))`？因为按照 [Oracle 官方 JNI Functions Reference](https://docs.oracle.com/javase/7/docs/technotes/guides/jni/spec/functions.html) 规范，`JNIEnv` 在内存中采用经典的双重间接跳转表（类似 C++ 对象的虚函数表 `vtable`）：
+为什么一定是 `(**(code **)(*param_1 + 0x548))`？对照原视频 **08:46（`Oracle JNI Reference`）** 查阅 [Oracle 官方 JNI Functions Reference](https://docs.oracle.com/javase/7/docs/technotes/guides/jni/spec/functions.html) 规范，并结合 **09:20（`Native Pointer to the JNI Env`）** 对原生 `JNIEnv` 指针的拆解，可以看到 `JNIEnv` 在内存中采用经典的双重间接跳转表（类似 C++ 对象的虚函数表 `vtable`）：
 
 ```text
   栈/寄存器中的 param_1
@@ -457,7 +457,7 @@ jboolean Java_com_example_secapp_NativeBridge_verifyToken
 }
 ```
 
-### 3. 串联 Java 与 Native 的双向追踪方法（11:50–12:25）
+### 3. 串联 Java 与 Native 的双向追踪与已定义方法定位（11:50–13:11）
 
 还原 JNI 符号后，你会频繁在 Native 代码里看到 Native 反向调用 Java 的经典组合拳：
 
@@ -469,7 +469,7 @@ jstring   url = (jstring)(*env)->CallStaticObjectMethod(env, cls, mid, 1);
 const char *s = (*env)->GetStringUTFChars(env, url, NULL);
 ```
 
-顺着这组模式，你可以轻松完成 **Java ↔ Native 双向闭环分析**：
+对照原视频 **12:25（`Defined Methods`）** 对已定义方法的梳理，顺着这组模式，你可以轻松完成 **Java ↔ Native 双向闭环分析**：
 - **Java → Native**：在 JADX 搜索 `System.loadLibrary` 与 `native` 关键字 → 找到对应 `.so` 与方法名 → 到 Ghidra 查 `Java_*` 或 `JNI_OnLoad` 中的 `RegisterNatives` 表。
 - **Native → Java**：在 Ghidra 的 **Defined Strings** 中或反编译后的 `FindClass` / `GetMethodID` / `GetFieldID` 调用处，读取字符串参数里的 Java 类路径与方法签名（如 `"(Ljava/lang/String;)Z"` 表示接收 1 个 `String` 并返回 `boolean`）→ 切回 JADX 精准定位被 Native 秘密操控的 Java 方法！
 

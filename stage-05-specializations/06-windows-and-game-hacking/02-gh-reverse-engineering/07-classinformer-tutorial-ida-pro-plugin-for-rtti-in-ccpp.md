@@ -276,10 +276,10 @@ $ strings rtti_off_stripped | grep -E "Entity|SensorNode|CameraNode"
 
 ### 3. 理解 ClassInformer 幕后扫描逻辑（简化版 IDAPython 原理脚本）
 
-下面这段极简 IDAPython 脚本（适用于 IDA Pro 7.x/8.x/9.x）演示了扫描 MSVC RTTI `TypeDescriptor` 装饰名字符串的基本思路，帮助你把插件“黑盒”彻底变成透明玻璃箱：
+下面这段极简 IDAPython 脚本（适用于 IDA Pro 7.4+/8.x/9.x，附带对 IDA 7.0–7.3 的兼容回退）演示了扫描 MSVC RTTI `TypeDescriptor` 装饰名字符串的基本思路，帮助你把插件“黑盒”彻底变成透明玻璃箱：
 
 ```python
-# rtti_quick_scan.py - 演示如何在 IDA Pro 中定位 MSVC RTTI 类型名字符串与 TypeDescriptor 首址
+# rtti_quick_scan.py - 演示如何在 IDA Pro 7.4+/8.x/9.x 中定位 MSVC RTTI 类型名字符串与 TypeDescriptor 首址
 import ida_ida
 import ida_segment
 import idautils
@@ -287,7 +287,13 @@ import idautils
 def scan_msvc_rtti_names():
     """扫描只读/数据段中以 '.?AV' (class) 或 '.?AU' (struct) 开头的装饰名"""
     # 判断当前二进制是否为 64 位，计算 TypeDescriptor 头部 (pVFTable + spare) 字节偏移
-    ptr_size = 8 if ida_ida.inf_is_64bit() else 4
+    # 注：ida_ida.inf_is_64bit() 自 IDA 7.4 引入；IDA 7.0–7.3 需回退使用 ida_ida.cvar.inf.is_64bit()
+    is_64bit = (
+        ida_ida.inf_is_64bit()
+        if hasattr(ida_ida, "inf_is_64bit")
+        else ida_ida.cvar.inf.is_64bit()
+    )
+    ptr_size = 8 if is_64bit else 4
     td_header_size = ptr_size * 2
     hits = []
 
@@ -332,28 +338,31 @@ if __name__ == "__main__":
 
 ### 阶段 2：运行 ClassInformer 并配置选项
 
-在 IDA 顶部菜单选择 `Edit -> Plugins -> ClassInformer`（不同版本亦可配置自定义快捷键）。弹出对话框后，常用核心选项含义如下：
+在 IDA 顶部菜单选择 `Edit -> Plugins -> ClassInformer`（不同版本亦可配置自定义快捷键）。弹出经典 Sirmabus ClassInformer 对话框后，4 个核心复选框选项含义如下：
 
-- **Place structures / Overwrite names**：在 `.rdata` 中为识别到的 COL/CHD/BCD 应用结构体定义，并自动把 `off_XXXX` 重命名为类似 `const PlayerController::'vftable'` 的清晰符号。
-- **Audio / Logging**：完成后在 IDA Output 窗口打印扫描统计（共找到多少个 TypeDescriptor、COL 以及完整虚表）。
-- **Overwrite existing comments**：在每个虚表顶部自动插入单行注释，标明该类的完整继承层级与是否为多继承/虚继承。
+- **`Place structures`**：在 `.rdata` 中为识别到的 COL/CHD/BCD/TypeDescriptor 等 RTTI 元数据应用标准 IDA 结构体定义；同时扫描过程会自动把识别到的虚表 `off_XXXX` 重命名为类似 `const PlayerController::'vftable'` 的清晰符号。
+- **`Process static initializers & terminators`**：同步扫描并标注 PE 中的静态构造与析构函数指针表（如 `.CRT$XCA`–`.CRT$XCZ`、`.CRT$XPA`–`.CRT$XPZ`），帮助分析全局静态对象的初始化流程。
+- **`Overwrite comments`**：覆盖虚表与 RTTI 地址处已有注释，统一在虚表顶部自动插入标明该类完整继承层级及单/多/虚继承属性的注释。
+- **`Audio on completion`**：扫描完成后播放提示音（无论是否勾选，插件均会在 IDA Output 窗口打印本次扫描统计，包括发现的 TypeDescriptor、COL 与完整虚表数量）。
 
 ### 阶段 3：解读结果窗口并执行“四步逆向闭环”
 
-扫描完成后，IDA 会打开一个名为 **`[Class Informer]`** 的独立标签页，呈现如下结构的列表（以下为教学示意格式，实际地址随具体样本而定）：
+扫描完成后，IDA 会打开一个名为 **`[Class Informer]`** 的独立标签页。经典 Sirmabus 版本通常呈现如下 5 列结构（以下为教学示意格式，实际地址随具体样本而定；部分针对 IDA 8.x/9.x 的社区维护分支在列命名或合并方式上可能略有差异）：
 
 ```text
-Vftable             Methods  Flags  Type
-0x000000014018A420  14       0000   RenderEngine::CameraNode: RenderEngine::Entity
-0x000000014018A510  18       0000   RenderEngine::SensorNode: RenderEngine::Entity
-0x000000014018B200  22       0001   Audio::MixerChannel: Audio::IAudioSource, Core::RefCounted
+Vftable             Methods  Flags  Type    Hierarchy
+0x000000014018A420  14       SI     class   RenderEngine::CameraNode: RenderEngine::Entity
+0x000000014018A510  18       SI     class   RenderEngine::SensorNode: RenderEngine::Entity
+0x000000014018B200  22       MI     class   Audio::MixerChannel: Audio::IAudioSource, Core::RefCounted
+0x000000014018C100  6        SI     struct  Config::RenderOptions: Config::BaseOptions
 ```
 
 各列的核心判读技巧如下：
 - **`Vftable`**：该类虚表首项（`vtable[0]`）的虚拟地址，双击即可直达反汇编视图中的函数指针表。
 - **`Methods`**：ClassInformer 探测出的虚函数槽位总数。通常数值越大，代表该类承担的核心业务逻辑越复杂。
-- **`Flags`**：继承标志位（例如位标志非 0 往往提示存在**多继承 MI** 或**虚继承 VI**，分析时需格外留意次级虚表与 `this` 指针偏移调整）。
-- **`Type`**：已自动还原（Demangled）的完整类名及继承链，冒号右侧依次列出其父类。
+- **`Flags`**：继承属性标志，常见以 `SI`（单继承，Single Inheritance）、`MI`（多继承，Multiple Inheritance）、`VI`（虚继承，Virtual Inheritance）或其组合标识呈现；看到 `MI`/`VI` 时需格外留意次级虚表与 `this` 指针偏移调整。
+- **`Type`**：该符号在 MSVC RTTI 中对应的 C++ 类型类别，通常为 `class`（对应装饰名前缀 `.?AV`）或 `struct`（对应装饰名前缀 `.?AU`）。
+- **`Hierarchy`**：已自动还原（Demangled）的完整类名及继承链，冒号右侧依次列出其父类（部分社区维护版会将 `Type`、`Flags` 中的 `SI`/`MI`/`VI` 标识直接并入 `Hierarchy` 列或仅展示 4 列，核心语义完全一致）。
 
 拿到这份“类地图”后，严格按照以下 **四步闭环** 即可将静态逆向效率提升一个量级：
 
@@ -364,6 +373,8 @@ Vftable             Methods  Flags  Type
 
 > [!TIP]
 > **逆向视角衔接**：如何一眼区分对同一个虚表产生引用的**构造函数**与**析构函数**？观察虚表指针覆写顺序即可：C++ 对象构造遵循“先基类后派生类”，因此函数体中会先调用基类构造（写入基类虚表），再将当前派生类虚表写入 `[this]`；而析构顺序严格相反，函数会先写入派生类虚表执行清理，最后恢复基类虚表并可能伴随 `operator delete` 释放堆内存。
+
+---
 
 > [!WARNING]
 > **常见坑点与避坑指南**

@@ -18,7 +18,7 @@
 完成本模块学习与环境搭建后，你将能够：
 
 1. **理清 OST2 Dbg1102 的课程定位与 Ghidra 多组件架构**：理解为什么 OpenSecurityTraining2 将 Ghidra 归入 `Debuggers` 系列课程，能清晰区分 Java 前端界面、本地 C++ 反编译引擎与外部调试后端（GDB / WinDbg）之间的协作边界。
-2. **完成跨平台 JDK 匹配与 Ghidra 运行时调优**：能够根据 Ghidra 11.x 版本准确安装 64 位 OpenJDK（JDK 17 / JDK 21），使用 `support/launch.properties` 精准配置 `JAVA_HOME_OVERRIDE` 与 `MAXMEM`，排查常见启动失败与高分屏缩放问题。
+2. **完成跨平台 JDK 匹配与 Ghidra 运行时调优**：能够根据 Ghidra 11.x 版本准确安装 64 位 OpenJDK（JDK 17 / JDK 21），在 `support/launch.properties` 中精准配置 `JAVA_HOME_OVERRIDE` 与 `VMARGS`（如高分屏缩放），并在根目录启动脚本 `ghidraRun` / `ghidraRun.bat` 中调整 `MAXMEM` 最大堆内存，排查常见启动失败问题。
 3. **掌握 Ghidra Project Manager 的工程模型与磁盘结构**：能够区分 **Non-Shared Project（本地单机项目）** 与 **Shared Project（服务端团队协作项目）**，看懂 `.gpr`、`.rep/` 与 `.gzf` 的用途，建立安全备份与分享习惯。
 4. **亲手编译无害教学靶标并完成首次规范导入**：学会在导入前先用 `file` / `readelf` 核实目标二进制架构，看懂 Ghidra 导入对话框中的 `Language / Compiler Spec`（如 `x86:LE:64:default:gcc`）和 PIE 默认基址映射，为模块 2 的 CodeBrowser 深入分析做好准备。
 
@@ -30,7 +30,7 @@
 | :--- | :--- | :--- |
 | **SRE (Software Reverse Engineering)** | 软件逆向工程 | 在缺少源代码的情况下，通过静态与动态手段还原二进制程序逻辑的工程学科，Ghidra 是 NSA 开源的 SRE 套件 |
 | **JDK (Java Development Kit)** | Java 开发工具包 | 运行 Ghidra 所必需的底层运行与编译环境；必须安装 **64 位 JDK**（含 `javac`），仅装 JRE 会导致脚本与扩展受限 |
-| **JVM Heap (`MAXMEM`)** | JVM 最大堆内存 | 通过 `support/launch.properties` 设置的 Java 虚拟机内存上限，决定 Ghidra 能流畅加载多大的二进制数据库 |
+| **JVM Heap (`MAXMEM`)** | JVM 最大堆内存 | 在根目录启动脚本 `ghidraRun` / `ghidraRun.bat`（或同名环境变量）中设置的 Java 虚拟机内存上限，决定 Ghidra 能流畅加载多大的二进制数据库 |
 | **`JAVA_HOME_OVERRIDE`** | Java 路径覆盖配置 | 在多 JDK 共存主机上强制指定 Ghidra 使用某个特定 JDK 目录的配置项，避免污染全局系统环境变量 |
 | **Project Manager** | 项目管理器 | Ghidra 启动后出现的首个主控窗口，负责创建/打开项目、组织二进制文件目录以及启动 CodeBrowser/Debugger 等工具 |
 | **Tool Chest** | 工具箱 | Project Manager 顶部的一排工具图标区（如绿龙图标 CodeBrowser、调试虫图标 Debugger），可将导入的程序拖入启动 |
@@ -117,7 +117,7 @@ fi
 
 echo "=== 3. 检查环境变量与内存 ==="
 echo "JAVA_HOME=${JAVA_HOME:-<未显式设置>}"
-# 查看物理总内存与可用内存，便于后续评估 launch.properties 的 MAXMEM
+# 查看物理总内存与可用内存，便于后续评估启动脚本（ghidraRun）中的 MAXMEM
 free -h | awk 'NR==1 || NR==2 {print}'
 
 echo "=== 4. 检查本地辅助分析/调试工具（供后续模块联动） ==="
@@ -204,9 +204,14 @@ cd C:\Tools\ghidra_11.*_PUBLIC
 .\ghidraRun.bat
 ```
 
-### 2.5 关键配置文件调优：`support/launch.properties`
+### 2.5 关键启动配置调优：`support/launch.properties` 与 `ghidraRun` 的 `MAXMEM`
 
-Ghidra 根目录的 `support/launch.properties` 是控制启动行为的核心配置文件。很多机器上同时装有多个版本的 Java（比如开发项目需要 JDK 11，而 Ghidra 需要 JDK 21），或者在 4K 屏幕上字体小得看不清，都可以通过编辑该文件优雅解决，而**不需要修改系统全局环境变量**：
+很多机器上同时装有多个版本的 Java（比如开发项目需要 JDK 11，而 Ghidra 需要 JDK 21），或者在 4K 屏幕上字体小得看不清，又或者需要调大 JVM 堆内存。在 Ghidra 11.x 的启动框架中，**两类配置文件各司其职，切勿混写**：
+
+1. **`<Ghidra安装目录>/support/launch.properties`**：由启动脚本读取，仅识别 **`JAVA_HOME_OVERRIDE`**（独立指定 JDK 路径）与 **`VMARGS` / `VMARGS_<OS>`**（如 `VMARGS_LINUX`、`VMARGS_WINDOWS`，用于附加 JVM 参数与高分屏缩放），**它并不解析 `MAXMEM` 属性**（如果直接把 `MAXMEM=4G` 写进 `launch.properties` 会被静默忽略，不会生效）。
+2. **根目录启动脚本 `ghidraRun`（Linux/macOS）与 `ghidraRun.bat`（Windows）**：负责通过脚本变量 **`MAXMEM`**（或命令行传入同名环境变量）设置 JVM 最大堆内存上限。
+
+先配置 `support/launch.properties`（指定专用 JDK 与附加 JVM 参数，无需修改系统全局环境变量）：
 
 ```properties
 # 文件路径：<Ghidra安装目录>/support/launch.properties
@@ -217,12 +222,29 @@ JAVA_HOME_OVERRIDE=/usr/lib/jvm/java-21-openjdk-amd64
 # Windows 示例（取消注释并按实际路径修改，路径斜杠注意保持一致）：
 # JAVA_HOME_OVERRIDE=C:\Program Files\Eclipse Adoptium\jdk-21.0.5.11-hotspot
 
-# 2. 设置 JVM 最大堆内存（默认约为物理内存的 1/4；对于 8GB 内存的虚拟机建议设为 3G–4G）
-# 注意：不要设得接近物理内存上限，必须给操作系统和原生 C++ 反编译器进程留出足够空间
+# 2. 高分屏（HiDPI）界面缩放调优（按需取消注释，1.25 或 1.5 适合 2K/4K 屏幕）
+# VMARGS=-Dsun.java2d.uiScale=1.5
+
+# 3. 备选方式：若希望在此文件直接指定堆上限，应使用 VMARGS=-Xmx4G（而非 MAXMEM=4G），
+#    且须确保根目录 ghidraRun / ghidraRun.bat 与环境中未设置 MAXMEM 覆盖该参数：
+# VMARGS=-Xmx4G
+```
+
+如需按官方推荐方式调整 JVM 最大堆内存（默认约为物理内存的 1/4；对于 8GB 内存的虚拟机建议设为 `3G`–`4G`，必须给操作系统和原生 C++ 反编译器进程留出足够空间），直接编辑根目录对应的启动脚本：
+
+```bash
+# Linux / macOS：编辑 <Ghidra安装目录>/ghidraRun
+# 找到被注释的 #MAXMEM=2G，取消注释并修改为：
 MAXMEM=4G
 
-# 3. 高分屏（HiDPI）界面缩放调优（按需取消注释，1.25 或 1.5 适合 2K/4K 屏幕）
-# VMARGS=-Dsun.java2d.uiScale=1.5
+# 或者不改文件，仅对本次启动通过环境变量临时生效：
+MAXMEM=4G ./ghidraRun
+```
+
+```bat
+:: Windows：编辑 <Ghidra安装目录>\ghidraRun.bat
+:: 找到被注释的 ::set MAXMEM=2G，取消注释并修改为：
+set MAXMEM=4G
 ```
 
 修改保存后，重新运行 `./ghidraRun`（或 `ghidraRun.bat`），Ghidra 就会自动按新参数启动。若命令行未立刻弹出窗口，且你希望在终端直接观察启动日志排查报错，可以改用 `support/ghidraDebug` 或查看前台输出，而不是后台静默吞掉异常信息。
@@ -231,7 +253,7 @@ MAXMEM=4G
 > **常见坑点与避坑指南**：
 > 1. **JDK 版本不匹配报 `UnsupportedClassVersionError`**：如果启动脚本提示 `Java runtime can not be found` 或类文件主版本号不兼容（如 class file version 65.0 对应 JDK 21，而当前环境是 JDK 17），请立即检查 `java -version` 并在 `support/launch.properties` 中显式设置 `JAVA_HOME_OVERRIDE`。
 > 2. **路径包含中文字符、空格或位于 OneDrive 同步目录**：在 Windows 下把 Ghidra 解压到 `C:\Users\张三\Desktop\新建文件夹` 或 OneDrive 目录，极易导致后续模块调用 Python/GDB 调试桥接脚本失败或 `.rep` 工程锁文件损坏。务必使用类似 `C:\Tools\ghidra` 或 `~/tools/ghidra` 的纯英文短路径。
-> 3. **给 `MAXMEM` 分配过多内存反致卡顿**：如前所述，反编译器 `decompile` 是独立于 JVM 的原生 C++ 进程。在 8GB 内存的 Linux 虚拟机中，如果把 `MAXMEM` 设成 `7G`，一旦分析大型二进制触发深度反编译，反而会触发 Linux OOM Killer 杀掉进程。将 `MAXMEM` 控制在可用物理内存的 `40%–50%` 是最稳妥的经验值。
+> 3. **给 `MAXMEM` 分配过多内存反致卡顿**：如前所述，反编译器 `decompile` 是独立于 JVM 的原生 C++ 进程。在 8GB 内存的 Linux 虚拟机中，如果在 `ghidraRun` / `ghidraRun.bat` 中把 `MAXMEM` 设成 `7G`，一旦分析大型二进制触发深度反编译，反而会触发 Linux OOM Killer 杀掉进程。将 `MAXMEM` 控制在可用物理内存的 `40%–50%` 是最稳妥的经验值。
 
 ---
 
@@ -381,7 +403,7 @@ nm: probe_stripped: no symbols
 3. **点击 `Options...` 了解 3 个实战高频导入开关**（首次练习可保持默认，但必须知道它们的位置与意义）：
    - **`Load External Libraries`**：默认关闭。若勾选并配置了库搜索路径，Ghidra 会把目标依赖的 `.so` / `.dll` 一并导入，方便跨模块追踪调用。分析小型实验程序时保持关闭即可，避免一次性导入庞大的 `libc` 拖慢分析。
    - **`Image Base`（加载基址）**：对于上面 `Type: DYN` 的 64 位 PIE 程序，Ghidra 默认将其映射到 **`0x00100000`**（这样不会把合法代码地址映射在 `0x0` 空指针附近，避免干扰空指针检测）。因此，前面 `readelf` 看到的入口点偏移 `0x10e0`，在 Ghidra 中将会显示为 **`0x001010e0`**！
-   - **`Anchor Unmanaged Functions` / `Apply Relocations`**：保持默认勾选，确保重定位表（Relocations）和动态符号引用被正确修复。
+   - **`Perform Symbol Relocations`**（以及 **`Apply Processor Defined Labels`** / **`Anchor Processor Defined Labels`**）：保持默认勾选，确保 ELF 重定位表（Relocations）与动态符号引用被正确修复，并保留处理器预定义标签。
 4. **点击 `OK` 完成导入并查看 Import Results Summary**：
    导入完成后会弹出摘要弹窗，列出识别出的文件格式、SHA-256 哈希、节区数量、导入/导出符号数以及编译器信息。确认无报错后点击 `OK`，你就能在 Project Manager 文件列表中看到刚刚导入的 `probe_debug` 和 `probe_stripped`。
 
@@ -416,20 +438,25 @@ nm: probe_stripped: no symbols
 
 <details><summary>点击查看参考答案与解析</summary>
 
-最优雅的做法是直接修改 Ghidra 安装目录下的 `support/launch.properties`，而不改动系统的 `update-alternatives` 或全局 `JAVA_HOME`：
+最优雅、最小侵入的做法是按职责分别配置 `support/launch.properties` 与根目录启动脚本 `ghidraRun`，而不改动系统的 `update-alternatives` 或全局 `JAVA_HOME`：
 
-1. 打开 `<Ghidra安装目录>/support/launch.properties`。
-2. 找到并取消注释（或新增）以下两行配置：
+1. **指定专用 JDK 21**：打开 `<Ghidra安装目录>/support/launch.properties`，找到并取消注释（或新增）以下配置（注意：该文件只识别 `JAVA_HOME_OVERRIDE`、`VMARGS` / `VMARGS_<OS>` 等键，**不要**在此处写 `MAXMEM=4G`，否则不会生效）：
 
-```properties
-# 强制 Ghidra 使用 64 位 OpenJDK 21，不影响系统其他依赖 JDK 17 的软件
-JAVA_HOME_OVERRIDE=/usr/lib/jvm/java-21-openjdk-amd64
+   ```properties
+   # 强制 Ghidra 使用 64 位 OpenJDK 21，不影响系统其他依赖 JDK 17 的软件
+   JAVA_HOME_OVERRIDE=/usr/lib/jvm/java-21-openjdk-amd64
+   ```
 
-# 将 JVM 最大堆内存上限设为 4GB
-MAXMEM=4G
-```
+2. **将 JVM 最大堆内存调整为 `4G`**：打开根目录启动脚本 `<Ghidra安装目录>/ghidraRun`（Windows 为 `ghidraRun.bat`），找到被注释的 `#MAXMEM=2G`（Windows 为 `::set MAXMEM=2G`），取消注释并修改为：
 
-3. 保存文件并重新执行 `./ghidraRun`。如果此前终端启动时提示过输入 JDK 路径，也可以顺手检查 `~/.ghidra/.ghidra_*/preferences` 中是否缓存了旧路径。
+   ```bash
+   # Linux / macOS 的 ghidraRun 中：
+   MAXMEM=4G
+   ```
+
+   若不修改启动脚本，也可以在命令行通过环境变量临时传入 `MAXMEM=4G ./ghidraRun`；或在确认启动脚本未设置 `MAXMEM` 覆盖的前提下，在 `support/launch.properties` 中改为写入 `VMARGS=-Xmx4G`。
+
+3. **保存并排查旧 JDK 路径缓存**：保存文件后重新执行 `./ghidraRun`。如果此前交互式启动时手动输入过旧版 JDK 路径，可顺手检查并删除 Ghidra 11.x 在 Linux 下的 XDG 配置缓存文件 `~/.config/ghidra/ghidra_11.*_PUBLIC/java_home.save`（旧版 Ghidra 10.x 及以前位于 `~/.ghidra/.ghidra_*/java_home.save`）。
 
 </details>
 

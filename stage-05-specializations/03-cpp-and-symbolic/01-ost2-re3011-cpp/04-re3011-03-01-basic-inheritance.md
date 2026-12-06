@@ -513,14 +513,18 @@ sub_401500:
     ret
 
 sub_401540:
+    push    r12
     push    rbx
+    sub     rsp, 0x8                   ; 保持 call 前 16 字节栈对齐
     mov     rbx, rdi
     mov     r12d, edx
     call    sub_401500
     lea     rax, [rip + 0x2020]        ; 指向地址 0x403568
     mov     QWORD PTR [rbx], rax
     mov     DWORD PTR [rbx+0xc], r12d
+    add     rsp, 0x8
     pop     rbx
+    pop     r12
     ret
 ```
 

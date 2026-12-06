@@ -142,7 +142,7 @@ x86-64 指令编码中内置了一个专门的 **SIB 字节**，允许 CPU 在�
 | C 数组元素类型 | `sizeof(T)` | 典型 x86-64 SIB 读取指令（`rdi=基址`, `rsi=下标`） | 逆向解码结论 |
 | :--- | :---: | :--- | :--- |
 | `uint8_t[]` / `char[]` | 1 字节 | `movzx eax, BYTE PTR [rdi + rsi*1]` | 1 字节无符号数组（有符号用 `movsx`） |
-| `int16_t[]` / `wchar_t[]` | 2 字节 | `movsx eax, WORD PTR [rdi + rsi*2]` | 2 字节整型或 UTF-16 宽字符数组 |
+| `int16_t[]` / `uint16_t[]` | 2 字节 | `movsx eax, WORD PTR [rdi + rsi*2]` | 2 字节有符号整型用 `movsx`；无符号 `uint16_t` / `char16_t` 及 Windows 下 2 字节 UTF-16 `wchar_t` 用零扩展 `movzx`（注：Linux/macOS 下 `wchar_t` 为 4 字节 UTF-32） |
 | `int32_t[]` / `uint32_t[]` | 4 字节 | `mov eax, DWORD PTR [rdi + rsi*4]` | 4 字节整型数组 |
 | `float[]` | 4 字节 | `movss xmm0, DWORD PTR [rdi + rsi*4]` | 4 字节单精度浮点数组 |
 | `int64_t[]` / `void*[]` | 8 字节 | `mov rax, QWORD PTR [rdi + rsi*8]` | 8 字节整型或 64 位指针数组 |

@@ -295,10 +295,12 @@ server {
     listen 443 ssl http2;
     server_name portal.example.test;
 
-    # 1. 拒绝携带非零 Content-Length 的 Fat GET / HEAD 请求
-    if ($request_method ~* "^(GET|HEAD)$") { set $fat_get "A"; }
-    if ($http_content_length ~* "^[1-9]")  { set $fat_get "${fat_get}B"; }
-    if ($fat_get = "AB") { return 400; }
+    # 1. 拒绝携带非零 Content-Length（含前导零写法）或 Transfer-Encoding 的 Fat GET / HEAD 请求
+    set $fat_get "";
+    if ($request_method ~* "^(GET|HEAD)$")  { set $fat_get "A"; }
+    if ($http_content_length ~ "^0*[1-9]")  { set $fat_get "${fat_get}B"; }
+    if ($http_transfer_encoding != "")      { set $fat_get "${fat_get}B"; }
+    if ($fat_get ~ "^AB")                   { return 400; }
 
     # 2. 动态与认证态 API：彻底关闭共享缓存并清洗覆盖头
     location /api/ {
@@ -343,9 +345,15 @@ server {
 const CANONICAL_ORIGIN = process.env.APP_CANONICAL_ORIGIN || "https://portal.example.test";
 const ALLOWED_LANGS = new Set(["zh-CN", "en-US"]);
 
-// 1. 边界守卫中间件：拦截 Fat GET，清除客户端可能伪造的代理覆盖头
+// 1. 边界守卫中间件：拦截携带 Content-Length 或 Transfer-Encoding 的 Fat GET/HEAD，并清除代理覆盖头
 function cacheBoundaryGuard(req, res, next) {
-  if ((req.method === "GET" || req.method === "HEAD") && Number(req.headers["content-length"] || 0) > 0) {
+  const isGetOrHead = req.method === "GET" || req.method === "HEAD";
+  const contentLength = Number(req.headers["content-length"] || 0);
+  const hasBody =
+    Number.isNaN(contentLength) ||
+    contentLength !== 0 ||
+    Boolean(req.headers["transfer-encoding"]);
+  if (isGetOrHead && hasBody) {
     res.set("Cache-Control", "no-store");
     return res.status(400).json({ error: "GET/HEAD body not allowed" });
   }

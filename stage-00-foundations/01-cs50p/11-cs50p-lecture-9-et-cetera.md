@@ -36,7 +36,7 @@
 | **Global Variable** | 全局变量 | 定义在所有函数外部、理论上可被整个模块访问的变量，修改需声明 `global` |
 | **`UnboundLocalError`** | 未绑定局部变量错误 | 在函数内未声明 `global` 却试图重新赋值同名全局变量时触发的异常 |
 | **Constant** | 常量 | 约定程序运行期间不应被修改的值；Python 中通过全大写命名靠“君子协定”约束 |
-| **Type Hints** | 类型提示（类型注解） | 为变量、参数和返回值标注预期类型（如 `n: int -> str`），不强制影响运行时 |
+| **Type Hints** | 类型提示（类型注解） | 为变量、参数和返回值标注预期类型（如 `def meow(n: int) -> str:`），不强制影响运行时 |
 | **Static Type Checker** | 静态类型检查器 | 在不执行代码的情况下扫描类型注解并提前报错的工具，代表为 `mypy` |
 | **Docstring** | 文档字符串 | 紧跟在函数/类/模块定义行下的三引号说明文本，可被工具自动生成文档 |
 | **CLI Flag / Option** | 命令行标志 / 选项 | 如 `-n 3`、`--help`，用于控制命令行工具行为的参数开关，常由 `argparse` 解析 |
@@ -171,11 +171,11 @@ if __name__ == "__main__":
 ```text
 Balance: 0
 Traceback (most recent call last):
-  File "bank_bug.py", line 18, in <module>
+  File "bank_bug.py", line 22, in <module>
     main()
-  File "bank_bug.py", line 6, in main
+  File "bank_bug.py", line 7, in main
     deposit(100)
-  File "bank_bug.py", line 11, in deposit
+  File "bank_bug.py", line 14, in deposit
     balance += n
     ^^^^^^^
 UnboundLocalError: cannot access local variable 'balance' where it is not associated with a value

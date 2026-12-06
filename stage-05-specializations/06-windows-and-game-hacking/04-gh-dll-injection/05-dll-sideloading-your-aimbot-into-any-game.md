@@ -217,6 +217,10 @@ int main() {
         std::printf("[Host] Failed to resolve exports!\n");
     }
 
+    // 暂停等待按键，方便在 DebugView 与 Process Explorer 中观察已加载模块与诊断日志
+    std::printf("[Host] Press Enter to unload calc_core.dll and exit...\n");
+    std::getchar();
+
     FreeLibrary(hMod);
     return 0;
 }
@@ -294,16 +298,20 @@ def generate_def(dll_path: str, orig_stem: str) -> str:
         struct.unpack_from("<IIIIII", data, exp_off + 16)
     )
 
-    funcs_off = rva_to_offset(addr_funcs, sections)
-    names_off = rva_to_offset(addr_names, sections)
-    ords_off = rva_to_offset(addr_ords, sections)
+    if num_funcs == 0 or addr_funcs == 0:
+        return "EXPORTS"
 
-    # 5. 建立“序号索引 -> 函数名”映射表，同时兼容仅按序号导出的函数
+    funcs_off = rva_to_offset(addr_funcs, sections)
+
+    # 5. 建立“序号索引 -> 函数名”映射表；仅在存在按名导出时解析名称表，兼容纯序号导出（num_names == 0）的 DLL
     idx_to_name = {}
-    for i in range(num_names):
-        name_rva = struct.unpack_from("<I", data, names_off + i * 4)[0]
-        ord_idx = struct.unpack_from("<H", data, ords_off + i * 2)[0]
-        idx_to_name[ord_idx] = read_cstr(data, rva_to_offset(name_rva, sections))
+    if num_names > 0 and addr_names != 0 and addr_ords != 0:
+        names_off = rva_to_offset(addr_names, sections)
+        ords_off = rva_to_offset(addr_ords, sections)
+        for i in range(num_names):
+            name_rva = struct.unpack_from("<I", data, names_off + i * 4)[0]
+            ord_idx = struct.unpack_from("<H", data, ords_off + i * 2)[0]
+            idx_to_name[ord_idx] = read_cstr(data, rva_to_offset(name_rva, sections))
 
     # 6. 生成标准 EXPORTS 转发清单
     lines = ["EXPORTS"]
@@ -343,28 +351,41 @@ EXPORTS
 
 ```cpp
 // 文件名: proxy_calc_core.cpp
-// 编译命令: cl /LD /EHsc proxy_calc_core.cpp /link /DEF:proxy.def /OUT:calc_core.dll
+// 编译命令 (调用 DisableThreadLibraryCalls 必须配合动态 CRT /MD，/utf-8 确保编码兼容):
+// cl /utf-8 /LD /MD /EHsc proxy_calc_core.cpp /link /DEF:proxy.def /OUT:calc_core.dll
 
 #include <windows.h>
 
-// 独立的无害诊断工作线程：避免在 DllMain 持有 Loader Lock 时执行复杂操作
+// 独立的无害诊断工作线程：持有本模块额外引用计数，防止宿主提前 FreeLibrary 引发访问违例
 DWORD WINAPI DiagnosticWorker(LPVOID lpParam) {
-    (void)lpParam;
+    HMODULE hSelf = static_cast<HMODULE>(lpParam);
     // 仅输出一条调试诊断日志（可用 Sysinternals DebugView 实时查看）
     OutputDebugStringA("[AuditProxy] Proxy DLL loaded cleanly; exports forwarded to calc_core_orig.dll\n");
+    // 原子地归还本模块引用计数并安全退出线程，避免返回地址落入已卸载内存
+    FreeLibraryAndExitThread(hSelf, 0);
     return 0;
 }
 
 BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpReserved) {
     (void)lpReserved;
     if (fdwReason == DLL_PROCESS_ATTACH) {
-        // 禁用线程附加/分离通知，减少不必要的锁竞争与性能开销
+        // 禁用线程附加/分离通知，减少不必要的锁竞争（微软官方文档要求必须使用动态 CRT /MD）
         DisableThreadLibraryCalls(hinstDLL);
 
-        // 将非必要诊断任务移出 DllMain，避免触发 Loader Lock 死锁
-        HANDLE hThread = CreateThread(nullptr, 0, DiagnosticWorker, nullptr, 0, nullptr);
-        if (hThread) {
-            CloseHandle(hThread);
+        // 在创建工作线程前为自身增加引用计数，避免新线程等待 Loader Lock 期间模块被宿主提前卸载
+        HMODULE hSelf = nullptr;
+        if (GetModuleHandleExA(
+                GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS,
+                reinterpret_cast<LPCSTR>(&DiagnosticWorker),
+                &hSelf)) {
+            // 将非必要诊断任务移出 DllMain，避免触发 Loader Lock 死锁
+            HANDLE hThread = CreateThread(nullptr, 0, DiagnosticWorker, hSelf, 0, nullptr);
+            if (hThread) {
+                CloseHandle(hThread);
+            } else {
+                // 线程创建失败时归还额外引用计数（外层 LoadLibrary 仍持有初始计数，此处不会触发卸载）
+                FreeLibrary(hSelf);
+            }
         }
     }
     return TRUE;
@@ -380,9 +401,10 @@ C:\LabDemo> demo_app.exe
 [Host] Loaded module path: C:\LabDemo\calc_core.dll
 [Host] CalcAdd(12, 30) = 42
 [Host] CalcMul(6, 7)   = 42
+[Host] Press Enter to unload calc_core.dll and exit...
 ```
 
-与此同时，在 DebugView 中可见 `[AuditProxy] Proxy DLL loaded cleanly; exports forwarded to calc_core_orig.dll`，在 Process Explorer 中查看 `demo_app.exe` 的模块列表，会发现 `calc_core.dll` 与 `calc_core_orig.dll` **同时**以正常 `MEM_IMAGE` 形式出现在合法模块链表中——宿主全程无报错、计算结果完全一致，且没有任何跨进程注入行为发生。
+趁程序暂停等待回车期间，在 DebugView 中可见 `[AuditProxy] Proxy DLL loaded cleanly; exports forwarded to calc_core_orig.dll`，在 Process Explorer 中查看 `demo_app.exe` 的模块列表，会发现 `calc_core.dll` 与 `calc_core_orig.dll` **同时**以正常 `MEM_IMAGE` 形式出现在合法模块链表中——宿主全程无报错、计算结果完全一致，且没有任何跨进程注入行为发生；随后按下回车即可安全卸载并退出。
 
 > [!WARNING]
 > **常见坑点与避坑指南**：

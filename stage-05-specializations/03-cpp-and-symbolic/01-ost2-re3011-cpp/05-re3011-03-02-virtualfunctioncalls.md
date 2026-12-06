@@ -354,15 +354,17 @@ call   qword ptr [rax + 0x08]    ; 3. MSVC 虚析构仅占 1 槽 (+0x00)，故 p
     14e9: lea    rdx, [rip+0x2818]                                 ; 加载 <vtable for HttpHandler+0x10>
     14f0: mov    rax, QWORD PTR [rbp-0x18]                         ; 取回 this
     14f4: mov    QWORD PTR [rax], rdx                              ; 覆写 [this+0x00] 为 HttpHandler 的 vptr！
-    14ff: mov    WORD PTR [rax+0x10], dx                           ; 随后才初始化 default_port
+    14f7: mov    rax, QWORD PTR [rbp-0x18]                         ; 重新取回 this 指针
+    14fb: movzx  edx, WORD PTR [rbp-0x20]                          ; 从栈帧加载构造参数 port 到 edx
+    14ff: mov    WORD PTR [rax+0x10], dx                           ; 随后才初始化 default_port (+0x10)
 ```
 
 我们用 GDB 在基类构造、派生类构造和 `dispatch_packet` 三个时刻打断点，亲眼见证 `vptr` 的动态演化：
 
 ```bash
 gdb -q -batch \
-  -ex "b vcall_demo.cpp:11" \
-  -ex "b vcall_demo.cpp:42" \
+  -ex "b vcall_demo.cpp:12" \
+  -ex "b vcall_demo.cpp:43" \
   -ex "b dispatch_packet" \
   -ex "run" \
   -ex "x/3gx this" \

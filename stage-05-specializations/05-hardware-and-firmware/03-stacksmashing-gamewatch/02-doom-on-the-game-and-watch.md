@@ -111,6 +111,18 @@ MEMORY
 
 SECTIONS
 {
+    /* 体积最大的只读 WAD 镜像段强制映射至外部 1 MB Octo-SPI Flash
+     * 注意：GNU ld 按先到先得（first-match-wins）规则匹配输入段，必须将本段置于 .text 之前
+     * （并优先使用独立段名 .extflash_wad*），防止 .rodata.doom_wad 被 .text 中的 *(.rodata*) 吞并进 128 KB 内部 FLASH */
+    .extflash_wad :
+    {
+        . = ALIGN(4);
+        _wad_start = .;
+        KEEP(*(.extflash_wad*))
+        KEEP(*(.rodata.doom_wad))
+        _wad_end = .;
+    } > EXTFLASH
+
     /* 中断向量表与核心启动/外设代码放入 128 KB 内部 Flash */
     .text :
     {
@@ -118,15 +130,6 @@ SECTIONS
         *(.text*)
         *(.rodata*)
     } > FLASH
-
-    /* 体积最大的只读 WAD 镜像段强制映射至外部 1 MB Octo-SPI Flash */
-    .extflash_wad :
-    {
-        . = ALIGN(4);
-        _wad_start = .;
-        KEEP(*(.rodata.doom_wad))
-        _wad_end = .;
-    } > EXTFLASH
 
     /* LTDC 显存与 DOOM Zone 内存池划入 1 MB AXI SRAM */
     .axi_buffers (NOLOAD) :
@@ -281,7 +284,8 @@ gcc -Wall -Wextra -std=c11 doom_clut_mem_sim.c -o doom_clut_mem_sim && ./doom_cl
 |  [0x08..0x0B] infotableofs   : 4B int32 (目录表起始文件偏移)            |
 +-----------------------------------------------------------------------+
 |  Raw Lump Data Payload (紧随文件头之后的原始资源数据区)                 |
-|  [0x000C ...] PLAYPAL (768 B) | COLORMAP (8704 B) | 贴图 | 地图 | 音效 |
+|  [0x000C ...] PLAYPAL (单组 768 B，原版 14 组 10,752 B)               |
+|               | COLORMAP (8704 B) | 贴图 | 地图 | 音效                |
 +-----------------------------------------------------------------------+
 |  Directory / Info Table (位于 infotableofs, 共 N 项, 每项固定 16 字节) |
 |  Item 0 : [filepos (4B)] [size (4B)] [name (8B ASCII, 不足补 0x00)]   |
@@ -404,7 +408,7 @@ def wadptr_lump_merge(raw: bytes) -> bytes:
 
 def build_demo_mini_iwad() -> bytes:
     """构造一个模拟 miniwad 裁剪前后的教学用 IWAD（含调色板、地图、重复贴图与音效）"""
-    # PLAYPAL: 256 色 RGB 调色板 (768 B)
+    # PLAYPAL: 单组 256 色 RGB 调色板 (768 B；原版 DOOM 含 14 组共 10,752 B)
     playpal = bytes((i * 3 + c) & 0xFF for i in range(256) for c in range(3))
     # COLORMAP: 34 级光照查找表 (34 * 256 = 8704 B)
     colormap = bytes((i + lvl) & 0xFF for lvl in range(34) for i in range(256))

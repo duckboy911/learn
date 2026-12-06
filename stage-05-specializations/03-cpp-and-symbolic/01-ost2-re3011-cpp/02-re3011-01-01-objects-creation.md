@@ -379,8 +379,9 @@ C++11 标准要求函数内部的局部 `static` 对象（常用于懒汉式单�
 ```nasm
 0000000000001289 <_Z17get_cached_packetv>:
     1294: movzx  eax, BYTE PTR [rip+0x2de5]   ; 读取 1 字节守卫标志 (0x4080 _ZGVZ...cached)
-    129b: test   al, al                       ; 快速路径检查：最低位为 1 说明早已构造过
-    ...
+    129b: test   al, al                       ; 快速路径检查：非 0（最低位为 1）说明早已构造过
+    129d: sete   al                           ; 逻辑取反：尚未初始化 (al==0) 时置 al=1，已初始化则置 al=0
+    12a0: test   al, al                       ; 测试取反后的结果（al==0 表示已完成初始化）
     12a2: je     131f                         ; 若已初始化，直接跳到 131f 返回对象引用
     12a4: lea    rax, [rip+0x2dd5]            ; 尚未初始化：取守卫变量地址 (0x4080)
     12ab: mov    rdi, rax
@@ -447,6 +448,8 @@ C++11 标准要求函数内部的局部 `static` 对象（常用于懒汉式单�
 > [!TIP]
 > **逆向视角衔接（动态与静态互补）**：当遇到大型类（例如 `sizeof` 高达 `0x280` 字节）且静态代码里字段初始化分散在多个内联分支中时，可以先在静态分析中锁定 `operator new` 返回地址，再用 GDB/x64dbg 在构造函数结束处断下，执行 `x/80gx $rax` 检查整块内存哪些区域被写入了非零值、哪些偏移存放了指向 `.rodata` 的虚表指针或 ASCII 字符串，再回到 IDA 中完善结构体定义。
 
+---
+
 > [!WARNING]
 > **常见坑点与避坑指南**：
 > 1. **警惕 `new T[N]` 的 8 字节数组计数 Cookie（Array Cookie）陷阱**：在 64 位 Linux GCC 下，如果类 `Item`（大小 `0x20` 字节）拥有非平凡析构函数，执行 `new Item[3]` 时编译器**不会**向 `operator new[]` (`_Znam`) 申请 `3 * 0x20 = 0x60` 字节，而是申请 **`0x68` 字节（多了 8 字节）**！实测反汇编会显示：
@@ -503,13 +506,14 @@ public:
 假设你在逆向一个无符号的 Linux x86-64 ELF 程序时，在某个函数内部看到如下汇编片段：
 
 ```nasm
+mov    r12, rsi
 mov    edi, 0x18
 call   <_Znwm@plt>
 mov    rbx, rax
 mov    DWORD PTR [rax], 0x1f90
 mov    BYTE PTR [rax+0x4], 0x1
 mov    QWORD PTR [rax+0x8], 0x0
-mov    QWORD PTR [rax+0x10], rsi
+mov    QWORD PTR [rax+0x10], r12
 ```
 
 请推断并写出与之对应的等价 C++ 类成员布局（标注每个字段的偏移、宽度与推测用途），并指出哪里存在对齐填充。
@@ -522,7 +526,7 @@ mov    QWORD PTR [rax+0x10], rsi
    - `+0x04`（`BYTE PTR`，1 字节）：初值 `0x1`（大概率为 `bool` 标志位或 `uint8_t` 状态码）；
    - `+0x05 ~ +0x07`（3 字节未写入）：典型 8 字节对齐填充（Padding）；
    - `+0x08`（`QWORD PTR`，8 字节）：初值 `0x0`（常见空指针 `void*` 或 64 位计数器/时间戳）；
-   - `+0x10`（`QWORD PTR`，8 字节）：接收来自调用者的第 2 个参数 `rsi`（64 位指针或 `uint64_t` 数值）。
+   - `+0x10`（`QWORD PTR`，8 字节）：接收经由被调用者保存寄存器 `r12` 暂存的调用者第 2 参数 `rsi`（64 位指针或 `uint64_t` 数值；在 `call <_Znwm@plt>` 前暂存是为了避免 caller-saved 寄存器 `rsi` 在函数调用中被破坏）。
 3. **还原后的初步 C++ 结构体草稿**：
 
 ```cpp

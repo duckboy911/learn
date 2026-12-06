@@ -1,4 +1,4 @@
-# 局部变量悬疑清单 #3 揭秘（上）：为什么 4 字节 `int` 要分配 24 字节栈空间？（Local Variables: Mystery Listery 3 Solved Part 1）
+# 局部变量悬疑清单 #3 揭秘（一）：为什么 4 字节 `int` 要分配 24 字节栈空间？（Local Variables: Mystery Listery 3 Solved Part 1）
 
 > 📍 **当前位置**：[首页](../../README.md) › [🧭 通关向导](../../LEARNING-PATH.md) › [阶段 2](../README.md) › [2.1 x86-64 汇编主课（OST2 Arch1001）](./README.md) › 第 13 / 69 课
 

@@ -55,7 +55,7 @@
 | **函数传参方式** | `cdecl`：参数自右向左压入栈中 | System V AMD64：前 6 参依次为 `RDI/RSI/RDX/RCX/R8/R9` |
 | **栈金丝雀存储来源** | `gs:0x14`（4 字节） | `fs:0x28`（8 字节） |
 | **非 PIE 代码段典型基址** | `0x08048000` 附近 | `0x0000000000400000` 附近 |
-| **PIE 代码段典型运行基址** | 32 位地址空间（熵较低） | `0x0000555555554000` 附近（高熵 ASLR 地址空间） |
+| **PIE 代码段典型运行基址** | 32 位地址空间（熵较低） | GDB 默认关闭 ASLR 时典型为 `0x0000555555554000`；启用 ASLR 后随机落在 `0x55...`/`0x56...` 高熵区间 |
 | **栈对齐敏感度** | 4 字节（部分 SSE 场景 16 字节） | **严格 16 字节对齐**（`call` 前 `RSP % 16 == 0`） |
 
 观察标准 64 位 x86-64 函数栈帧布局（开启 Stack Canary 时）：
@@ -67,9 +67,11 @@
 +--------------------------------------------------+
 | 保存的旧栈基址 (Saved RBP, 8 字节)                |  [RBP + 0x00]  <-- 当前 RBP 指向此处 (16 字节对齐)
 +--------------------------------------------------+
-| 64 位栈金丝雀 (Stack Canary from fs:0x28, 8 字节) |  [RBP - 0x08]  <-- 保护元数据与局部数组之间的哨兵
+| 64 位栈金丝雀 (Stack Canary from fs:0x28, 8 字节) |  [RBP - 0x08] .. [RBP - 0x01]  <-- 保护元数据与局部数组之间的哨兵
 +--------------------------------------------------+
-| 对齐填充与局部缓冲区 (例如 char profile[64])      |  [RBP - 0x50] .. [RBP - 0x11]
+| 8 字节栈对齐填充 (维持 RSP % 16 == 0)             |  [RBP - 0x10] .. [RBP - 0x09]
++--------------------------------------------------+
+| 局部缓冲区 (例如 char profile[64], 64 字节)       |  [RBP - 0x50] .. [RBP - 0x11]
 |   数据写入方向：从低地址向高地址增长  ↑           |
 +--------------------------------------------------+  <-- 当前 RSP (保持 RSP % 16 == 0)
 低地址 (Low Memory Address，栈整体向下分配 ↓)
@@ -147,7 +149,7 @@ Profile name: [alice_x64] accepted 9 bytes
 ### 2. 反汇编对照：基线版（非 PIE、无金丝雀）
 
 ```bash
-objdump -d -M intel x64_baseline | awk '/<read_profile>:/,/^$/'
+objdump -d -M intel -w x64_baseline | awk '/<read_profile>:/,/^$/'
 ```
 
 实测反汇编输出（节选关键指令并附逐行中文注释）：
@@ -158,7 +160,9 @@ objdump -d -M intel x64_baseline | awk '/<read_profile>:/,/^$/'
   4011cb:  55                   push   rbp                   ; 压入 8 字节旧 RBP，使 RSP 恢复 16 字节对齐
   4011cc:  48 89 e5             mov    rbp,rsp               ; 建立当前栈帧基址
   4011cf:  48 83 ec 40          sub    rsp,0x40              ; 分配 64 字节 (0x40) 栈空间，保持 16 字节对齐
-  ...
+  4011d3:  bf 1d 20 40 00       mov    edi,0x40201d          ; 非 PIE 绝对地址加载 "Profile name: "
+  4011d8:  b8 00 00 00 00       mov    eax,0x0               ; 可变参数函数约定：向量寄存器实参数为 0
+  4011dd:  e8 9e fe ff ff       call   401080 <printf@plt>   ; 调用 printf 打印提示语
   4011e2:  48 8b 15 47 2e 00 00 mov    rdx,QWORD PTR [rip+0x2e47] ; 参数 3 (RDX) = stdin
   4011e9:  48 8d 45 c0          lea    rax,[rbp-0x40]        ; 计算 profile[64] 首地址 [rbp-0x40]
   4011ed:  be 40 00 00 00       mov    esi,0x40              ; 参数 2 (ESI) = 缓冲区容量 64
@@ -178,32 +182,36 @@ objdump -d -M intel x64_baseline | awk '/<read_profile>:/,/^$/'
 ### 3. 反汇编对照：现代加固版（PIE + 64 位金丝雀）
 
 ```bash
-objdump -d -M intel x64_hardened | awk '/<read_profile>:/,/^$/'
+objdump -d -M intel -w x64_hardened | awk '/<read_profile>:/,/^$/'
 ```
 
 实测反汇编输出（重点观察头尾变化）：
 
 ```nasm
 00000000000011ff <read_profile>:
-    11ff:  f3 0f 1e fa             endbr64
-    1203:  55                      push   rbp
-    1204:  48 89 e5                mov    rbp,rsp
-    1207:  48 83 ec 50             sub    rsp,0x50                  ; 扩充至 0x50 字节：容纳金丝雀并保持 16 字节对齐
-    120b:  64 48 8b 04 25 28 00 00 mov    rax,QWORD PTR fs:0x28     ; 从 TLS 读取 8 字节随机 64 位金丝雀
-    1214:  48 89 45 f8             mov    QWORD PTR [rbp-0x8],rax   ; 将金丝雀安放在 [rbp-0x8]
-    1218:  31 c0                   xor    eax,eax                   ; 清零 EAX，防止寄存器残留金丝雀值
+    11ff:  f3 0f 1e fa                endbr64
+    1203:  55                         push   rbp
+    1204:  48 89 e5                   mov    rbp,rsp
+    1207:  48 83 ec 50                sub    rsp,0x50                  ; 扩充至 0x50 字节：容纳金丝雀并保持 16 字节对齐
+    120b:  64 48 8b 04 25 28 00 00 00 mov    rax,QWORD PTR fs:0x28     ; 从 TLS 读取 8 字节随机 64 位金丝雀
+    1214:  48 89 45 f8                mov    QWORD PTR [rbp-0x8],rax   ; 将金丝雀安放在 [rbp-0x8]
+    1218:  31 c0                      xor    eax,eax                   ; 清零 EAX，防止寄存器残留金丝雀值
+    121a:  48 8d 05 fc 0d 00 00       lea    rax,[rip+0xdfc]           ; PIE 下 RIP 相对寻址加载 "Profile name: "
+    1221:  48 89 c7                   mov    rdi,rax
+    1224:  b8 00 00 00 00             mov    eax,0x0
+    1229:  e8 82 fe ff ff             call   10b0 <printf@plt>
+    122e:  48 8b 15 db 2d 00 00       mov    rdx,QWORD PTR [rip+0x2ddb] ; 参数 3 (RDX) = stdin
+    1235:  48 8d 45 b0                lea    rax,[rbp-0x50]            ; profile 下移至 [rbp-0x50]
+    1239:  be 40 00 00 00             mov    esi,0x40
+    123e:  48 89 c7                   mov    rdi,rax
+    1241:  e8 8a fe ff ff             call   10d0 <fgets@plt>
     ...
-    1235:  48 8d 45 b0             lea    rax,[rbp-0x50]            ; profile 下移至 [rbp-0x50]
-    1239:  be 40 00 00 00          mov    esi,0x40
-    123e:  48 89 c7                mov    rdi,rax
-    1241:  e8 8a fe ff ff          call   10d0 <fgets@plt>
-    ...
-    1285:  48 8b 45 f8             mov    rax,QWORD PTR [rbp-0x8]   ; 返回前取出栈上金丝雀
-    1289:  64 48 2b 04 25 28 00 00 sub    rax,QWORD PTR fs:0x28     ; 与 TLS 原始随机值比对
-    1292:  74 05                   je     1299 <read_profile+0x9a>  ; 一致则允许正常返回
-    1294:  e8 07 fe ff ff          call   10a0 <__stack_chk_fail@plt> ; 被篡改则安全中止
-    1299:  c9                      leave
-    129a:  c3                      ret
+    1285:  48 8b 45 f8                mov    rax,QWORD PTR [rbp-0x8]   ; 返回前取出栈上金丝雀
+    1289:  64 48 2b 04 25 28 00 00 00 sub    rax,QWORD PTR fs:0x28     ; 与 TLS 原始随机值比对
+    1292:  74 05                      je     1299 <read_profile+0x9a>  ; 一致则允许正常返回
+    1294:  e8 07 fe ff ff             call   10a0 <__stack_chk_fail@plt> ; 被篡改则安全中止
+    1299:  c9                         leave
+    129a:  c3                         ret
 ```
 
 > [!TIP]
@@ -221,7 +229,8 @@ objdump -d -M intel x64_hardened | awk '/<read_profile>:/,/^$/'
 ```bash
 readelf -h x64_baseline | grep -E "Class:|Machine:|Type:"
 readelf -h x64_hardened | grep -E "Class:|Machine:|Type:"
-readelf -l x64_hardened | grep -E "GNU_STACK|GNU_RELRO"
+readelf -lW x64_hardened | grep -E "GNU_STACK|GNU_RELRO"
+readelf -d x64_hardened | grep -E "BIND_NOW|FLAGS"
 nm -u x64_hardened | grep stack_chk
 ```
 
@@ -229,15 +238,19 @@ nm -u x64_hardened | grep stack_chk
 
 ```text
   Class:                             ELF64
-  Machine:                           Advanced Micro Devices X86-64
   Type:                              EXEC (Executable file)
-  Class:                             ELF64
   Machine:                           Advanced Micro Devices X86-64
+  Class:                             ELF64
   Type:                              DYN (Position-Independent Executable file)
-  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000
-  GNU_RELRO      0x0000000000002d98 0x0000000000003d98 0x0000000000003d98
+  Machine:                           Advanced Micro Devices X86-64
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x002d98 0x0000000000003d98 0x0000000000003d98 0x000268 0x000268 R   0x1
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE
                  U __stack_chk_fail@GLIBC_2.4
 ```
+
+输出解读：`x64_baseline` 为非 PIE 的 `EXEC` 可执行文件，而 `x64_hardened` 为开启 **PIE** 的 `DYN` 文件；`readelf -lW` 单行宽输出明确展示 `GNU_STACK` 权限列为 `RW`（不含可执行位 `E`，即已开启 **NX**；注意不可省略 `-W`，否则 ELF64 折行输出会被 `grep` 丢弃权限列）；同时存在 `GNU_RELRO` 与动态段 `BIND_NOW` / `FLAGS_1: NOW`（仅查 `GNU_RELRO` 只能确认 Partial RELRO），证实已开启 **Full RELRO**；导入 `__stack_chk_fail` 则表明 **Stack Canary** 已启用。
 
 ### 2. 在 GDB 中实测 `RSP % 16` 栈对齐与 8 字节栈帧元数据
 
@@ -291,7 +304,9 @@ Profile name: [alice_x64] accepted 9 bytes
 
 > [!TIP]
 > **逆向视角衔接：在 GDB 中排查莫名其妙的 `movaps` 段错误**
-> 无论是编写内联汇编、调试手写汇编程序，还是分析二进制运行期崩溃，如果在 glibc 的 `printf`/`puts`/`scanf` 内部停在 `movaps xmmword ptr [rsp+...], xmm0` 处报错，第一步就在 GDB 执行 `p/x $rsp` 检查末尾十六进制数字是否为 `0`（即 16 字节对齐）。在 64 位 Linux 上，栈地址末尾若为 `8` 则必然违背 `movaps` 硬件对齐约束。
+> 无论是编写内联汇编、调试手写汇编程序，还是分析二进制运行期崩溃，如果在 glibc 的 `printf`/`puts`/`scanf` 内部停在 `movaps xmmword ptr [rsp+offset], xmm0` 处报错，第一步应在 GDB 中核对**崩溃指令实际访问的有效内存地址**（例如执行 `p/x $rsp + offset`）末尾十六进制数字是否为 `0`（即 16 字节对齐）。需要区分的是：System V AMD64 ABI 规定的是 `call` 执行前满足 `$rsp % 16 == 0`（进入函数第一条指令时因 `call` 压入 8 字节返回地址，`$rsp` 末尾本应为 `8`）；而 `movaps` 硬件校验的是操作数有效地址 `$rsp + offset` 是否为 16 的倍数（例如 `$rsp` 末尾为 `8` 但指令访问 `[rsp+0x08]` 时同样对齐），因此排查时务必将指令偏移一并计入。
+
+---
 
 > [!WARNING]
 > **64 位逆向与安全开发常见坑点**

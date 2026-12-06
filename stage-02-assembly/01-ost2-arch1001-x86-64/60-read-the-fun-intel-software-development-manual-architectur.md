@@ -29,8 +29,8 @@
 | **RTFM ("Read The Fun Manual")** | 善读官方文档（课程幽默化表述） | OST2 Arch1001 的核心自学习惯：不必死记上千条指令，但必须拥有 2 分钟内精准查阅权威手册的能力 |
 | **Opcode** | 操作码 | 机器码中决定“执行什么操作”的核心字节（1–3 字节），常与前缀和 ModR/M 扩展位共同唯一确定一条指令 |
 | **REX Prefix (`0x40`–`0x4F`)** | 64 位寄存器扩展前缀 | x86-64 专属单字节前缀 `0100 W R X B`：`W=1` 启用 64 位操作数，`R/X/B` 扩展访问 `R8–R15`，纯 `0x40` 解锁 `SPL/BPL/SIL/DIL` |
-| **ModR/M Byte** | 寻址模式/寄存器/内存字节 | 紧跟 Opcode 的 1 字节（`Mod 2b | Reg 3b | R/M 3b`），用于编码寄存器操作数、内存寻址方式，或充当 `/0`–`/7` 操作码扩展 |
-| **SIB Byte (Scale-Index-Base)** | 比例-变址-基址字节 | 当 ModR/M 的 `R/M=100` 时紧跟的 1 字节（`Scale 2b | Index 3b | Base 3b`），实现 `[base + index*scale + disp]` 复杂寻址 |
+| **ModR/M Byte** | 寻址模式/寄存器/内存字节 | 紧跟 Opcode 的 1 字节（`Mod 2b \| Reg 3b \| R/M 3b`），用于编码寄存器操作数、内存寻址方式，或充当 `/0`–`/7` 操作码扩展 |
+| **SIB Byte (Scale-Index-Base)** | 比例-变址-基址字节 | 当 ModR/M 的 `R/M=100` 时紧跟的 1 字节（`Scale 2b \| Index 3b \| Base 3b`），实现 `[base + index*scale + disp]` 复杂寻址 |
 | **Op/En (Operand Encoding)** | 操作数编码表 | Intel SDM 中连接指令总表与底层比特位的桥梁（如 `MR`、`RM`、`MI`、`OI`），指明每个操作数藏在 ModR/M 还是立即数字段中 |
 | **`r/m64` / `imm32` / `rel32`** | 寄存器或内存 / 立即数 / 相对偏移 | SDM 标准操作数记号：`r/m64` 表示 64 位寄存器或内存；`imm32` 为 32 位常量；`rel32` 为相对下条 `RIP` 的 32 位有符号偏移 |
 | **Opcode Extension (`/0`–`/7`)** | 操作码扩展斜杠记号 | 多个指令共用同一 Opcode（如 `0x83`）时，借用 ModR/M 中间 3 位 `Reg` 区分具体指令（`/0=ADD`、`/5=SUB`、`/7=CMP`） |
@@ -466,7 +466,7 @@ FI;
 
 > [!TIP]
 > **逆向视角衔接（为什么从第 60 课之后，你就可以自信地挑战 Binary Bomb 与真实 Malware 了？）**
-> 1. **在 IDA Pro / Ghidra 中联动查手册**：IDA Pro 按 `Ctrl+Shift+H` 或安装 `Instruction Reference` 插件即可侧边栏实时显示 Intel SDM 词条摘要；当反编译器（Hex-Rays / Ghidra Decompiler）遇到 `BSF`、`ROL`、`LOCK CMPXCHG`、`XADD` 或内联 SIMD 指令时，伪代码常会吐出奇怪的内建函数名（如 `_BitScanForward`、`_InterlockedCompareExchange`、`__ROL4__`）。只要切回汇编视图对照 Intel SDM 的 `Operation` 伪代码，30 秒就能彻底还原原始 C 逻辑！
+> 1. **在 IDA Pro / Ghidra 中联动查手册**：在 IDA Pro 中可开启 `Options -> General -> Disassembly -> Auto comments` 查看行内简短指令说明，或安装第三方插件 `IdaRef`（Instruction Reference）在侧边栏实时查阅 Intel SDM 词条摘要；当反编译器（Hex-Rays / Ghidra Decompiler）遇到 `BSF`、`ROL`、`LOCK CMPXCHG`、`XADD` 或内联 SIMD 指令时，伪代码常会吐出奇怪的内建函数名（如 `_BitScanForward`、`_InterlockedCompareExchange`、`__ROL4__`）。只要切回汇编视图对照 Intel SDM 的 `Operation` 伪代码，30 秒就能彻底还原原始 C 逻辑！
 > 2. **识破花指令与反反汇编混淆**：恶意软件常在死分支插入半截机器码（比如一个孤立的 `0xE8` `call` 字节）干扰线性反汇编器。懂了 Volume 2 Chapter 2 的 `Prefix + Opcode + ModR/M + SIB + Disp/Imm` 指令定长计算法后，你一眼就能算出真实指令边界，手动在 IDA 按 `U`（Undefine）和 `C`（Code）修正出真正的载荷指令！
 
 ---
@@ -539,7 +539,7 @@ xchg   eax, ebx
      - **`RAX = 0x00000000_00000002`**
      - **`RBX = 0x00000000_00000001`**
      - **`ZF = 1`**（依然保持不变！）
-   - *顺带彩蛋*：在 Intel SDM 里，单字节机器码 `0x90`（`NOP`）其实就是 `xchg eax, eax` 的特殊编码——唯独 `0x90`（`NOP`）是特例，它**不会**清零 `RAX` 高 32 位，但 `48 90` / `87 c0`（带 ModR/M 的 `xchg eax, eax`）则会清零高 32 位！
+   - *顺带彩蛋*：在 Intel SDM 里，单字节机器码 `90`（`NOP`）虽源自 `90+ rd`（`XCHG r32, EAX`）的编码位置，但规范明确规定 `90`、`40 90`（`rex nop`）与 `48 90`（`REX.W + 90`，即 64 位 `NOP` / `xchg rax, rax`，不带 ModR/M）均**不会**清零 `RAX` 高 32 位；唯独带 ModR/M 的 32 位编码 `87 c0`（`xchg eax, eax`）才会真正触发 32 位写操作并清零 `RAX` 高 32 位（而 `41 90` 因 `REX.B=1` 变为 `xchg r8d, eax`，会交换两者低 32 位并同时清零 `RAX` 与 `R8` 的高 32 位）！
 
 </details>
 

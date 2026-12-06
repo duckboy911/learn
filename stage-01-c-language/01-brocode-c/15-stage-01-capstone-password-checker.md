@@ -437,7 +437,7 @@ objdump -d -M intel --disassemble=main crackme_xor
     12c4:  mov    rbp,rsp                       ; 建立当前函数栈帧
     12c7:  sub    rsp,0x70                      ; 在栈上开辟 112 字节局部变量空间
     12cb:  mov    rax,QWORD PTR fs:0x28         ; 读取线程栈保护金丝雀 (Stack Canary)
-    12d4:  mov    QWORD PTR [rbp-0x8],rax       ; 将金丝雀存放在栈顶防溢出位置
+    12d4:  mov    QWORD PTR [rbp-0x8],rax       ; 将金丝雀存放在栈帧高地址端（紧邻旧 rbp 与返回地址下方，防止缓冲区向上溢出篡改返回地址）
     12d8:  xor    eax,eax                       ; eax 清零（经典优化：比 mov eax, 0 更短）
 
     ; --- 重点 1：在栈上 [rbp-0x70] 处初始化 VaultConfig 结构体！ ---
@@ -672,6 +672,8 @@ nm: crackme_xor_stripped: no symbols
     112f:  lea    rbx,[rsp+0x20]
     1134:  mov    QWORD PTR [rsp+0x8],0x12
     113d:  mov    QWORD PTR [rsp],rax
+    1141:  xor    eax,eax
+    1143:  call   10e0 <__printf_chk@plt>
 ```
 
 对比两个版本，立刻就能明白**阶段 2 与阶段 3 存在的意义**：

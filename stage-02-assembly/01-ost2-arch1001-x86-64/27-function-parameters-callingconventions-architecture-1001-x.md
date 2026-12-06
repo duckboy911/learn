@@ -143,15 +143,15 @@ long sum8_ms(long a, long b, long c, long d, long e, long f, long g, long h) {
 // 函数 3 & 4：故意使用 RSI 寄存器，验证 RSI 在两种 ABI 中“易失 vs 非易失”的截然相反规则
 __attribute__((sysv_abi, noinline))
 long clobber_sysv(long x) {
-    register long t asm("rsi") = x + 1;
-    asm volatile("" : "+r"(t));   // 阻止编译器优化掉对 rsi 的赋值
+    register long t __asm__("rsi") = x + 1;
+    __asm__ volatile("" : "+r"(t));   // 阻止编译器优化掉对 rsi 的赋值
     return t;
 }
 
 __attribute__((ms_abi, noinline))
 long clobber_ms(long x) {
-    register long t asm("rsi") = x + 1;
-    asm volatile("" : "+r"(t));   // 阻止编译器优化掉对 rsi 的赋值
+    register long t __asm__("rsi") = x + 1;
+    __asm__ volatile("" : "+r"(t));   // 阻止编译器优化掉对 rsi 的赋值
     return t;
 }
 
@@ -438,7 +438,7 @@ complex_func:
 
 > [!TIP]
 > **逆向视角衔接（从寄存器保存与传参一眼识别恶意代码、修复反编译伪代码与构造 ROP）**
-> 1. **修复 IDA Pro / Ghidra 失真的反编译原型**：反编译器有时会因为手写汇编、混淆或优化（如 LTO 内部自定义调用约定）误判函数参数个数或 ABI（例如把 `ms_abi` 的 UEFI 模块按 Linux 规则解译）。在 IDA 中光标停在函数名上按 `Y`（Set Type），可以手动指定 `__fastcall`（Windows x64 默认记法）或 `__usercall`；在 Ghidra 中按 `F`（Edit Function Signature）可切换 `Calling Convention` 下拉框，反编译伪代码会瞬间从一堆 `in_RCX`/`unaff_RSI` 变成清晰可读的 C 参数！
+> 1. **修复 IDA Pro / Ghidra 失真的反编译原型**：反编译器有时会因为手写汇编、混淆或优化（如 LTO 内部自定义调用约定）误判函数参数个数或 ABI（例如把 `ms_abi` 的 UEFI 模块按 Linux 规则解译）。在 IDA 中光标停在函数名上按 `Y`（Set Type），可以手动指定 `__fastcall`（Windows x64 默认记法）或 `__usercall`；在 Ghidra 中右键函数名/函数签名选择 `Edit Function Signature`（或 Listing 窗口右键 `Edit Function`）即可切换 `Calling Convention` 下拉框，反编译伪代码会瞬间从一堆 `in_RCX`/`unaff_RSI` 变成清晰可读的 C 参数！
 > 2. **快速排查跨调用存活变量**：逆向复杂循环时，若看到某个值被存进 `RBX`、`R12`–`R15`（Windows 还包括 `RSI`/`RDI`），说明这个变量**一定需要跨越函数内部的子 `call` 调用长期存活**（比如结构体指针、循环计数器或文件句柄）。
 > 3. **漏洞利用（ROP 链）与 Frida Hook 的直接指引**：
 >    - 在 Linux x86-64 写 ROP 调用 `system("/bin/sh")` 时，你需要找 `pop rdi; ret` gadget；而在 Windows x64 上，你需要找的是 `pop rcx; ret` gadget，并且还要记得预留 32 字节 Shadow Space 和对齐 `RSP`！
@@ -502,7 +502,7 @@ complex_func:
 假设有如下 C 函数声明：
 
 ```c
-double calc(int a, double x, long b, float y, int c);
+double calc(int a, double x, long long b, float y, int c);
 ```
 
 请分别写出在 **Linux System V AMD64 ABI** 与 **Windows Microsoft x64 ABI** 下，调用 `calc(1, 2.5, 3, 4.5f, 5)` 时，这 5 个参数各自存放在哪个寄存器或栈槽中？返回值存放在哪个寄存器？
@@ -514,7 +514,7 @@ double calc(int a, double x, long b, float y, int c);
 1. **Linux System V AMD64 ABI（整数与浮点寄存器各自独立计数）**：
    - 第 1 参 `int a`（第 1 个整数）→ **`EDI`**
    - 第 2 参 `double x`（第 1 个浮点）→ **`XMM0`**
-   - 第 3 参 `long b`（第 2 个整数）→ **`RSI`**
+   - 第 3 参 `long long b`（第 2 个整数）→ **`RSI`**
    - 第 4 参 `float y`（第 2 个浮点）→ **`XMM1`**
    - 第 5 参 `int c`（第 3 个整数）→ **`EDX`**
    - **全部 5 个参数都通过寄存器传递，无需压栈！**
@@ -523,7 +523,7 @@ double calc(int a, double x, long b, float y, int c);
 2. **Windows Microsoft x64 ABI（前 4 个槽位由整数与浮点共享编号，第 5 参必走栈！）**：
    - 第 1 参 `int a`（槽位 1，整数）→ **`ECX`**（此时 `XMM0` 被占用跳过）
    - 第 2 参 `double x`（槽位 2，浮点）→ **`XMM1`**（注意不是 `XMM0`！此时 `RDX` 被占用跳过）
-   - 第 3 参 `long b`（槽位 3，整数）→ **`R8`**（此时 `XMM2` 被占用跳过）
+   - 第 3 参 `long long b`（槽位 3，64 位整数）→ **`R8`**（此时 `XMM2` 被占用跳过；注意：若原型写 `long b`，在 Windows LLP64 模型下 `sizeof(long) == 4`，实际会使用 32 位寄存器 `R8D`）
    - 第 4 参 `float y`（槽位 4，浮点）→ **`XMM3`**（此时 `R9` 被占用跳过）
    - 第 5 参 `int c`（超出前 4 槽！）→ **栈上 `[rsp+0x20]`**（Shadow Space 正上方）
    - 返回值 `double` → **`XMM0`**

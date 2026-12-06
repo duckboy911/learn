@@ -26,7 +26,7 @@
 | 英文术语 | 中文含义 | 本课核心理解 |
 | :--- | :--- | :--- |
 | **Sources Panel** | 源代码调试面板 | Chrome DevTools 的核心前端调试器，集资源浏览、断点管理、调用栈与本地替换于一体 |
-| **Pretty-print (`{}`)** | 代码格式化 | 将压缩成单行的 `.min.js` 自动缩进展开并生成映射副本，支持直接在格式化行号上下断点 |
+| **Pretty-print (`{}`)** | 代码格式化 | 将压缩成单行的 `.min.js` 原地缩进展开（Chrome 110+ 支持原地格式化，新版默认自动展开），支持直接在格式化行号上下断点 |
 | **XHR/fetch Breakpoint** | 网络请求断点 | 按 URL 子串设置触发条件，只要页面即将发出匹配请求就在发包瞬间自动断下 |
 | **DOM Breakpoint** | DOM 变更断点 | 在 Elements 面板挂在具体节点上，子树/属性被任意 JS 修改时自动停在修改语句处 |
 | **Conditional Breakpoint** | 条件断点 | 仅当自定义 JS 表达式求值为真时才中断执行，避免高频循环里反复手动按恢复 |
@@ -46,7 +46,7 @@
 
 先看清 Sources 面板经典的三栏分工：
 - **左栏（Navigator 导航树）**：包含 `Page`（站点加载的 HTML/JS/CSS 文件树）、`Overrides`（本地替换目录）、`Snippets`（可重复运行的调试代码片段）。
-- **中栏（Editor 源码编辑器）**：展示源码、设置行号断点；遇到压缩成一行的脚本（如本例的 `/utils.min.js`）时，点击编辑器左下角的 **`{}`（Pretty-print）** 按钮，Chrome 会立即将其展开为带正常缩进的 `utils.min.js:formatted` 视图并保持行号准确映射。快捷导航请牢记：**`Ctrl+P`** 按文件名速开，**`Ctrl+Shift+F`** 在全站已加载源码中全局搜关键词（如搜 `X-Demo-Token`）。
+- **中栏（Editor 源码编辑器）**：展示源码、设置行号断点；遇到压缩成一行的脚本（如本例的 `/utils.min.js`）时，自 Chrome 110 起 DevTools 支持**原地格式化（in-place pretty-printing）**（新版 Chrome 通常会默认自动展开，不再生成单独的 `:formatted` 标签页），点击编辑器左下角的 **`{}`（Pretty-print）** 按钮即可随时在格式化视图与原始压缩视图间切换并保持行号准确映射。快捷导航请牢记：**`Ctrl+P`** 按文件名速开，**`Ctrl+Shift+F`** 在全站已加载源码中全局搜关键词（如搜 `X-Demo-Token`）。
 - **右栏（Debugger 调试器侧栏）**：从上到下依次是步进控制栏、`Watch`、`Breakpoints`、`Scope`、`Call Stack`、`XHR/fetch Breakpoints`、`DOM Breakpoints` 与 `Event Listener Breakpoints`。
 
 下面这张流程图串联了第 1 课与第 2 课的完整闭环：
@@ -125,32 +125,31 @@ const tag = window.DemoUtils.computeIntegrityTag(payload.keyword, payload.page, 
 1. 在 **`app.js` 第 15 行**左侧行号处左键点击，打上一颗蓝色**行断点**。
 2. 按 **`F8`** 放行本次请求，随后再次点击页面的“**查询笔记**”按钮，调试器稳稳停在 **`app.js` 第 15 行**。
 3. 此时**不要按 `F10`**（`F10` 会直接越过 `computeIntegrityTag`），而是按下 **`F11`（Step into）**！编辑区自动跳入 `utils.min.js` 内部。
-4. 此时 `utils.min.js` 挤在单行里难以阅读，立刻点击编辑器左下角的 **`{}`（Pretty-print）**。Chrome 立即将其格式化为如下清晰代码，停在函数 `f(q, p, t)` 的第一条语句上：
+4. 若 `utils.min.js` 仍显示为压缩单行，点击编辑器左下角的 **`{}`（Pretty-print）** 按钮（Chrome 110+ 会直接在原 `utils.min.js` 编辑器内**原地展开格式化**，新版 Chrome 默认通常已自动展开，随时可再次点击 `{}` 切回原始压缩视图）。展开后的清晰代码如下，刚步入时调试器停在函数 `f(q, p, t)` 的第一条语句（第 4 行）上：
 
 ```javascript
-// utils.min.js:formatted —— 经 DevTools Pretty-print 展开后的清晰代码
-window.DemoUtils = (function () {
-  const s = "notes-v1"; // <-- 藏在立即执行函数闭包（Closure）中的盐值！
-  function f(q, p, t) {
-    const r = q + ":" + p + ":" + t + ":" + s; // 1. 拼接关键词、页码、时间戳与盐值
-    let h = 0x811c9dc5; // 2. FNV-1a 32-bit 初始偏移基值（十进制 2166136261）
-    for (let i = 0; i < r.length; i++) {
-      h ^= r.charCodeAt(i); // 3. 当前字节码与状态值异或
-      h = Math.imul(h, 0x01000193); // 4. 32 位整型乘法（FNV 质数 16777619）
+window.DemoUtils = (function () {                // 第 1 行：经 DevTools 原地 Pretty-print 展开
+  const s = "notes-v1";                          // 第 2 行：藏在立即执行函数闭包（Closure）中的盐值！
+  function f(q, p, t) {                          // 第 3 行
+    const r = q + ":" + p + ":" + t + ":" + s;   // 第 4 行：拼接关键词、页码、时间戳与盐值
+    let h = 0x811c9dc5;                          // 第 5 行：FNV-1a 32-bit 初始偏移基值（十进制 2166136261）
+    for (let i = 0; i < r.length; i++) {         // 第 6 行：连按两次 F10 后停在此处
+      h ^= r.charCodeAt(i);                      // 第 7 行：当前字节码与状态值异或
+      h = Math.imul(h, 0x01000193);              // 第 8 行：32 位整型乘法（FNV 质数 16777619）
     }
-    return (h >>> 0).toString(16).padStart(8, "0"); // 5. 无符号右移转 8 位小写十六进制
+    return (h >>> 0).toString(16).padStart(8, "0"); // 第 10 行：无符号右移转 8 位小写十六进制
   }
   return { computeIntegrityTag: f };
 })();
 ```
 
-此时观察右侧的 **`Call Stack` 与 `Scope` 面板**，内部运行时状态一览无余：
+注意：刚停在第 4 行尚未执行初始化语句时，`const r` 与 `let h` 仍处于暂时性死区（TDZ），`Scope` 面板会显示 `<value unavailable>`。按两次 **`F10`** 执行完 `r` 与 `h` 的初始化语句，停在第 6 行的 `for` 循环行，此时观察右侧的 **`Call Stack` 与 `Scope` 面板**，内部运行时状态一览无余：
 
 ```text
 +----------------------------------+----------------------------------------------+
 |           Call Stack             |              Scope (当前选中帧 f)           |
 +----------------------------------+----------------------------------------------+
-| -> f       (utils.min.js:form:4) | ▼ Local                                      |
+| -> f            (utils.min.js:6) | ▼ Local                                      |
 |    sendSearchRequest (app.js:15) |     q: "devtools"                          |
 |    onSearchClick     (app.js:49) |     p: 1                                   |
 |                                  |     t: 1700000000000                       |
@@ -361,14 +360,14 @@ function buildQueryPayload(keyword, page) {
 标准 4 步实操路径如下：
 1. **设置网络断点**：在 `Sources -> XHR/fetch Breakpoints` 点击 `+`，填入 `/api/notes/search`；点击页面“查询笔记”，调试器自动停在 `app.js` 第 21 行的 `fetch(url, ...)`。
 2. **定位上游计算点**：向上扫一眼第 15 行发现 `tag` 由 `window.DemoUtils.computeIntegrityTag(...)` 返回，于是直接在 `app.js` 第 15 行打上行断点，按 `F8` 放行并再次点击“查询笔记”，停在第 15 行。
-3. **步入并格式化压缩源码**：按 **`F11`（Step into）** 钻入 `utils.min.js`，点击编辑器左下角 **`{}`（Pretty-print）** 将单行代码展开为可读多行。
+3. **步入并格式化压缩源码**：按 **`F11`（Step into）** 钻入 `utils.min.js`，若尚未自动展开则点击编辑器左下角 **`{}`（Pretty-print）** 在原文件内原地格式化为可读多行。
 4. **读取 Closure 作用域**：在右侧 **`Scope`** 面板中展开 **`Closure`** 分组，即可直接读取外层 IIFE 捕获的自由变量 `s: "notes-v1"`（也可直接按 `Esc` 在暂停态 Console 中输入 `s` 回车验证）。
 
 </details>
 
 ### 练习 2：条件断点 vs Logpoint 的精准选型
 
-在 `utils.min.js:formatted` 的循环体内部（`h ^= r.charCodeAt(i);` 这一行），假设字符串 `r` 长度为 1000。现在有两个需求：
+在原地格式化后的 `utils.min.js` 循环体内部（`h ^= r.charCodeAt(i);` 这一行），假设字符串 `r` 长度为 1000。现在有两个需求：
 1. 你希望代码一路高速跑过前 500 个字符，**只在第 501 个字符（`i === 500`）时停下来**，让你检查此刻的 `h` 和 `r[i]`；
 2. 你希望程序**完全不暂停**，但在循环结束时能在 Console 里完整看到每 100 步（或每一步）的 `i` 与无符号十六进制 `h`。
 
@@ -381,11 +380,16 @@ function buildQueryPayload(keyword, page) {
    i === 500
    ```
    这样前 500 次迭代都不会打断你，命中 `i === 500` 时立即暂停供你查看 `Scope` 或单步调试。
-2. **需求 2（无停顿采集轨迹）**：使用 **日志点（Logpoint）**。右键该行号 -> `Add logpoint...` -> 输入日志表达式（多个参数用英文逗号分隔）：
-   ```javascript
-   "[step]", i, "char=", r[i], "h_hex=", (h >>> 0).toString(16).padStart(8, "0")
-   ```
-   （若只想每 100 步输出一次以减少刷屏，可改为三元表达式或直接在条件断点中利用副作用，不过最干净的工程实践还是用 Logpoint 配合短输入做全量轨迹采集。）
+2. **需求 2（无停顿采集轨迹）**：
+   - **每一步全量输出**：使用 **日志点（Logpoint）**。右键该行号 -> `Add logpoint...` -> 输入日志表达式（多个参数用英文逗号分隔）：
+     ```javascript
+     "[step]", i, "char=", r[i], "h_hex=", (h >>> 0).toString(16).padStart(8, "0")
+     ```
+   - **仅每 100 步输出一次且不暂停**：注意 Logpoint **每次命中该行都会调用一次 `console.log(...)`**，无法靠条件跳过打印；若需仅在 `i % 100 === 0` 时输出且不中断执行，应使用**条件断点（Conditional Breakpoint）**，借助逗号运算符输出日志并显式返回 `false`：
+     ```javascript
+     i % 100 === 0 && (console.log("[step]", i, (h >>> 0).toString(16).padStart(8, "0")), false)
+     ```
+     由于整个表达式最终恒求值为 `false`，程序不会暂停，且只在满足 `i % 100 === 0` 的迭代打印一条日志，避免其余 99 步刷屏。
 
 </details>
 

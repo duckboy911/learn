@@ -79,7 +79,7 @@ flowchart TD
 | 对比维度 | `CreateRemoteThread` | `CreateRemoteThreadEx` | `NtCreateThreadEx` |
 | :--- | :--- | :--- | :--- |
 | **所在 DLL** | `kernel32.dll` | `KernelBase.dll` / `kernel32.dll` | `ntdll.dll` |
-| **官方文档状态** | 官方完整公开（稳定 ABI） | 官方完整公开（Vista+ 引入） | 未正式公开（内部原生原语） |
+| **官方文档状态** | 官方完整公开（稳定 ABI） | 官方完整公开（Windows 7 / Server 2008 R2+ 引入） | 未正式公开（内部原生原语，Windows Vista+ 引入） |
 | **返回值类型** | `HANDLE`（失败返回 `NULL`，查 `GetLastError`） | `HANDLE`（失败返回 `NULL`） | `NTSTATUS`（如 `STATUS_SUCCESS = 0`），句柄由出参返回 |
 | **扩展属性支持** | 无（仅基础安全属性与栈大小） | 支持 `LPPROC_THREAD_ATTRIBUTE_LIST` | 原生支持 `PS_ATTRIBUTE_LIST` 与底层内核创建标志 |
 | **典型静态链接方式** | 直接写入 PE 导入地址表（IAT） | 直接写入 PE 导入地址表（IAT） | 常通过 `GetProcAddress(GetModuleHandle("ntdll.dll"), ...)` 动态获取 |
@@ -237,7 +237,7 @@ g++ -std=c++17 -O2 -Wall -Wextra -pthread /tmp/api_layer_dispatch_lab.cpp -o /tm
 3. **导入特征与动态解析审计（Static & Runtime API Auditing）**：在静态分析阶段重点审查 `GetProcAddress` 对 `ntdll.dll` 原生原语的动态查找模式，配合运行时调用栈检查判断系统调用是否源自合法 `ntdll.dll` 地址空间。
 
 > [!TIP]
-> **逆向视角衔接**：使用 **x64dbg** 调试疑似采用动态解析 Native API 的合法研究样本时，直接在 `kernel32!CreateRemoteThread` 下断点可能会完全不命中；改为直接对 **`ntdll!NtCreateThreadEx`** 下断点，往往能第一时间在所有线程创建路径的必经咽喉处断下，并直接查看寄存器参数中的目标句柄与 `StartAddress`。
+> **逆向视角衔接**：使用 **x64dbg** 调试疑似采用动态解析 Native API 的合法研究样本时，直接在 `kernel32!CreateRemoteThread` 下断点可能会完全不命中；改为直接对 **`ntdll!NtCreateThreadEx`** 下断点，往往能第一时间在所有线程创建路径的必经咽喉处断下；在 x64 下可直接从第 4 参数 `R9` 读取目标进程句柄 `ProcessHandle`，并从栈参数 `[RSP+0x28]`（第 5 参数）读取线程入口 `StartRoutine`（`StartAddress`）。
 
 ### 3.1 动手复现：静态解析特征与内核线程事件联合审计脚本
 

@@ -252,6 +252,8 @@ int main(void) {
 > [!TIP]
 > **逆向视角衔接**：在 IDA Pro 或 Ghidra 中打开一个未知二进制文件时，如果发现它的静态导入表（Imports 窗口）极其干净，几乎只有 `LoadLibraryA` 和 `GetProcAddress` 两个函数，请务必顺着交叉引用（Xrefs）检查其调用点——这往往意味着程序在运行时自行解析导入表，或是包含手工映射/自加载逻辑。
 
+---
+
 > [!WARNING]
 > **常见底层坑点与安全合规警示**：
 > 1. **架构位数不匹配**：32 位（x86）与 64 位（x64）PE 的 `IMAGE_OPTIONAL_HEADER` 结构体布局（32 位比 64 位多 `BaseOfData` 字段且指针宽度为 4 字节 vs 8 字节）及重定位类型（`HIGHLOW` vs `DIR64`）完全不同，混用将导致结构偏移错位与进程崩溃。

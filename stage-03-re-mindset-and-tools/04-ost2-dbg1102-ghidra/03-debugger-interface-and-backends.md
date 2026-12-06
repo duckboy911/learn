@@ -144,18 +144,19 @@ flowchart TB
 ```text
   [Ghidra 静态程序数据库 (Program DB)]                  [运行中目标进程虚拟内存 (Live Trace)]
   默认 PIE Image Base = 0x00100000                      运行时加载基址 Base = 0x555555554000
-  +-----------------------------------+                +----------------------------------------+
-  | 0x00100000  ELF Header / .interp  |                | 0x555555554000  r--p  fibber_bin       |
-  | 0x00101000  .text (可执行代码段)   |                | 0x555555555000  r-xp  fibber_bin       |
-  |   0x00101189  calc_fib()          | <============> |   0x555555555189  calc_fib()           |
-  |   0x001011f8  main()              |  Static Mapping|   0x5555555551f8  main()  <-- RIP 暂停 |
-  | 0x00102000  .rodata (只读常量)     |  动态偏移差值   | 0x555555556000  r--p  fibber_bin       |
-  | 0x00103000  .data / .bss          |  +0x555555454000| 0x555555558000  rw-p  fibber_bin       |
-  +-----------------------------------+                +----------------------------------------+
-                                                       | 0x7ffff7c00000  libc.so.6 (若未导入则   |
-                                                       |                 仅在 Dynamic 视图可见)  |
-                                                       | 0x7ffffffdd000  [stack] 线程调用栈      |
-                                                       +----------------------------------------+
+  +-----------------------------------+                 +----------------------------------------+
+  | 0x00100000  ELF Header / .interp  |                 | 0x555555554000  r--p  fibber_bin       |
+  | 0x00101000  .text (可执行代码段)   |                 | 0x555555555000  r-xp  fibber_bin       |
+  |   0x00101189  calc_fib()          | <=============> |   0x555555555189  calc_fib()           |
+  |   0x001011f8  main()              | Static Mapping  |   0x5555555551f8  main()  <-- RIP 暂停 |
+  | 0x00102000  .rodata (只读常量)     |  动态偏移差值    | 0x555555556000  r--p  fibber_bin       |
+  | 0x00103000  .dynamic / .got       | +0x555555454000 | 0x555555557000  r--p  fibber_bin       |
+  | 0x00104000  .data / .bss          |                 | 0x555555558000  rw-p  fibber_bin       |
+  +-----------------------------------+                 +----------------------------------------+
+                                                        | 0x7ffff7c00000  libc.so.6 (若未导入则   |
+                                                        |                 仅在 Dynamic 视图可见)  |
+                                                        | 0x7ffffffdd000  [stack] 线程调用栈      |
+                                                        +----------------------------------------+
 ```
 
 ### Static Mapping 带来的三大直接能力
@@ -336,7 +337,7 @@ Get-ChildItem -Path "C:\Program Files (x86)\Windows Kits\10\Debuggers\x64" -Filt
 
 > [!TIP]
 > **逆向视角衔接：一套前端通吃多平台**
-> 正是因为 TraceRmi 把后端差异全部屏蔽在第四层之下，无论你在 Linux 下调试 ELF、在 Windows 下调试 PE，还是未来进阶学习通过 GDB Stub 调试 **QEMU 模拟的 ARM / RISC-V 固件**，你在 Ghidra Debugger 前端的窗口布局、Static Mapping 逻辑、快捷键操作（如 `K` 下断点、`F8` 单步）与 Decompiler 联动体验都是**完全统一**的。这正是 OST2 将 Ghidra Debugger 作为跨架构通用工具教学的深层原因。
+> 正是因为 TraceRmi 把后端差异全部屏蔽在第四层之下，无论你在 Linux 下调试 ELF、在 Windows 下调试 PE，还是未来进阶学习通过 GDB Stub 调试 **QEMU 模拟的 ARM / RISC-V 固件**，你在 Ghidra Debugger 前端的窗口布局、Static Mapping 逻辑、核心交互操作（如 `K` 切换断点、统一的工具栏单步控制及可自定义绑定的快捷键）与 Decompiler 联动体验都是**完全统一**的。这正是 OST2 将 Ghidra Debugger 作为跨架构通用工具教学的深层原因。
 
 ---
 

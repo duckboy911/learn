@@ -189,13 +189,23 @@ namespace PInvokeInteropLab
             IntPtr hKernel32 = NativeMethods.GetModuleHandleW("kernel32.dll");
             if (hKernel32 == IntPtr.Zero)
             {
-                Console.WriteLine($"[错误] GetModuleHandleW 失败，Win32 错误码: {Marshal.GetLastWin32Error()}");
+                int modErr = Marshal.GetLastWin32Error();
+                Console.WriteLine($"[错误] GetModuleHandleW 失败，Win32 错误码: {modErr}");
                 return;
             }
 
             IntPtr fnAddr = NativeMethods.GetProcAddress(hKernel32, "LoadLibraryW");
+            // 必须在任何 Console.WriteLine 等可能触发内部 P/Invoke 的调用之前捕获错误码，
+            // 且 Win32 成功时不会清零 LastError，仅在返回 IntPtr.Zero 失败时读取才有效
+            int procErr = (fnAddr == IntPtr.Zero) ? Marshal.GetLastWin32Error() : 0;
+
             Console.WriteLine($"[导出] kernel32.dll 基址 = 0x{hKernel32.ToInt64():X16}");
-            Console.WriteLine($"[导出] LoadLibraryW 地址 = 0x{fnAddr.ToInt64():X16} (Err={Marshal.GetLastWin32Error()})");
+            if (fnAddr == IntPtr.Zero)
+            {
+                Console.WriteLine($"[错误] GetProcAddress 失败，Win32 错误码: {procErr}");
+                return;
+            }
+            Console.WriteLine($"[导出] LoadLibraryW 地址 = 0x{fnAddr.ToInt64():X16}");
 
             // 演示托管字符串 -> 本进程非托管堆 ANSI 字节缓冲区的完整生命周期管理
             string demoText = @"C:\Lab\demo_module.dll";
@@ -227,7 +237,7 @@ namespace PInvokeInteropLab
 [自检] P/Invoke 获取当前 PID: 14280
 [检索] 匹配到 explorer 实例数: 1 (首个 PID=5112)
 [导出] kernel32.dll 基址 = 0x00007FFB8A120000
-[导出] LoadLibraryW 地址 = 0x00007FFB8A141A60 (Err=0)
+[导出] LoadLibraryW 地址 = 0x00007FFB8A141A60
 [封送] 非托管 ANSI 缓冲地址 = 0x0000021C408A1C30, 长度 = 22, 末尾空字节 = 0x00
 [清理] 本地非托管缓冲区已安全释放。
 ```

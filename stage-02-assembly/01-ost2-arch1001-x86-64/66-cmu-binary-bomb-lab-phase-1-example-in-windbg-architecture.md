@@ -90,7 +90,7 @@ sequenceDiagram
 | **继续运行（Go）** | `g`（快捷键 `F5`） | `c`（首次启动为 `r` / `run`） | 放行程序直到撞上下一个断点 |
 | **单步步过（Step Over）** | `p`（快捷键 `F10`） | `ni`（汇编级）/ `n`（源码级） | 跨过 `CALL`（如 `puts`/`fgets`），不钻进库函数内部 |
 | **单步步入（Step Into）** | `t`（快捷键 `F11`） | `si`（汇编级）/ `s`（源码级） | 钻进 `CALL` 目标函数（如 `strings_not_equal`）细看 |
-| **运行至当前函数返回** | `pt`（Step to Next Return） | `finish` | 验证完子函数后一键跳到 `RET` 处 |
+| **运行至当前函数返回** | `gu`（Go Up，返回调用方，严格等价于 `finish`）；`pt`（运行并停在当前函数 `RET` 指令处） | `finish` | 验证完子函数后一键返回调用点（或用 `pt` 停在 `RET` 前核对返回值） |
 | **反汇编整个函数** | `uf bomb!phase_1` | `disas phase_1` | 一次性看清关卡完整控制流 |
 | **反汇编当前 `RIP` 附近** | `u @rip L10` | `x/10i $rip` | 查看接下来即将执行的 16 条（WinDbg `L10`=16！）或 10 条指令 |
 | **查看全部通用寄存器与标志位** | `r`（查看单个：`r rcx, rdx, rax, zf`） | `info reg`（单个：`i r rcx rdx rax eflags`） | 核对参数寄存器、返回值与 `ZF` 状态 |
@@ -256,14 +256,15 @@ gcc -O1 -fno-asynchronous-unwind-tables -no-pie -o /tmp/phase1_winabi /tmp/phase
 
 先预告一下下一节 `strings_not_equal` 的序言：它压入了 3 个非易失寄存器（`push rdi; push rsi; push rbx`），然后竟然只执行了 `sub rsp, 0x20`！为什么两者的栈偏移差了 8 字节？一张对齐的 **ASCII 栈帧演化图**瞬间让你彻底悟透 Windows x64 ABI 的栈对齐数学！
 
-假设 `main` 在执行 `0x40139a: sub rsp, 0x20` 之前，`RSP = 0x7FFFFFFFCEB8`（假设 `main` 此时已完成 16 字节对齐，为了清晰演算，我们直接使用后文实测 GDB 快照中的精确栈顶地址逆推：`call strings_not_equal` 时 `RSP = 0x7FFFFFFFCE90`！）：
+假设 `main` 在执行 `0x40139a: sub rsp, 0x20` 之前，`RSP = 0x7FFFFFFFCEE0`（末位为 `0`，已完成 16 字节对齐；为了清晰演算，我们直接使用后文实测 GDB 快照中的精确栈顶地址逆推：`call strings_not_equal` 时 `RSP = 0x7FFFFFFFCE90`！）：
 
 ```text
 ==================== Windows x64 ABI 栈帧精确演化图 (实测 RSP 坐标) ====================
 高地址
-+------------------------------------------------------+  0x7FFFFFFFCEE0  <-- buf[0..127] (用户输入 "wrong guess")
-|  main 栈上的局部缓冲区 buf[128]                       |                     RCX 正指向这里!
-+------------------------------------------------------+  0x7FFFFFFFCEE0
++------------------------------------------------------+  0x7FFFFFFFCF60  <-- buf[128] 上边界 (0x7FFFFFFFCEE0 + 0x80)
+|  main 栈上的局部缓冲区 buf[128]                       |  (用户输入 "wrong guess")
+|  [0x7FFFFFFFCEE0 .. 0x7FFFFFFFCF5F]  (共 0x80 字节)   |
++------------------------------------------------------+  0x7FFFFFFFCEE0  <-- buf[0] 起始地址，RCX 正指向这里!
 |  main 为 phase_1 预留的 32B Shadow Space              |  (由 40139a: sub rsp, 0x20 划出)
 |  [0x7FFFFFFFCEC0 .. 0x7FFFFFFFCEDF]  (共 0x20 字节)   |  <-- CALL phase_1 前 RSP = 0x...CEC0 (末位 0, 16B对齐!)
 +------------------------------------------------------+  0x7FFFFFFFCEC0
@@ -542,6 +543,8 @@ Phase 1 defused! Great job!
 > 在我们的本地教学实验里，为了方便核对地址特意加了 `-no-pie`，所以 `phase_1` 每次都在 `0x40130a`。但在真实的 Windows 10/11 和现代 Linux（默认开启 PIE + ASLR）上，每次重启程序时 `bomb.exe` 的加载基址都会随机变化（例如本次在 `0x00007ff7_a1b20000`，下次可能在 `0x00007ff6_48100000`）。这就是为什么：
 > 1. x86-64 广泛使用 `lea rdx, [rip+disp32]` 这种**相对寻址**——无论模块被 ASLR 搬到哪里，代码段和 `.rdata` 之间的相对距离 `disp32` 永远不变！
 > 2. 在 WinDbg 里记笔记、写断点时，永远优先用 **符号名**（`bp bomb!phase_1`）或 **模块基址 + 偏移**（`bp bomb+0x1319`），千万不要硬记绝对虚拟地址！
+
+---
 
 > [!WARNING]
 > **常见坑点与避坑指南：WinDbg 新手最容易踩中的 4 个隐形地雷**

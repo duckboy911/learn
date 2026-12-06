@@ -224,8 +224,10 @@ d -> RCX   e -> R8    f -> R9
 > [!WARNING]
 > **常见坑点与避坑指南**
 > 1. **跨平台死记错 `RDI` 和 `RSI` 的易失性**：这是从 Linux 转去逆向 Windows（或反之）最容易翻车的地方！在 **Linux** 上 `RDI`、`RSI` 是**易失的**（传第 1、2 参数，随便覆盖）；而在 **Windows x64** 上 `RDI`、`RSI` 是**非易失的**！如果你在写 Windows x64 汇编或内联 Hook 补丁时顺手改写了 `RDI`/`RSI` 却忘了 `push`/`pop` 恢复，外层调用者返回后就会莫名其妙崩溃。
-> 2. **Windows x64 调用 API 漏掉 32 字节 Shadow Space**：即使你调用一个无参函数（如 `GetCurrentProcessId()`），在 Windows x64 中依然必须在 `call` 之前确保栈上预留了 32 字节 Shadow Space 且 `RSP` 16 字节对齐，否则被调 Windows 系统函数内部可能会直接把寄存器写入 `[rsp+8]`~`[rsp+28]`，瞬间破坏你自己的返回地址或局部变量！
+> 2. **Windows x64 调用 API 漏掉 32 字节 Shadow Space**：即使你调用一个无参函数（如 `GetCurrentProcessId()`），在 Windows x64 中依然必须在 `call` 之前确保栈上预留了 32 字节 Shadow Space 且 `RSP` 16 字节对齐，否则被调 Windows 系统函数内部可能会直接把寄存器写入 `[rsp+0x08]`~`[rsp+0x27]`（对应 4 个 8 字节归属槽 `[rsp+0x08]`、`[rsp+0x10]`、`[rsp+0x18]`、`[rsp+0x20]`），瞬间破坏你自己的返回地址或局部变量！
 > 3. **编译器内部函数可以“打破约定”**：ABI 契约只强制约束跨模块/导出的函数边界。对于带 `static` 关键字的内部私有函数，编译器在 `-O2` / LTO 优化下可能会执行过程间优化（IPA），故意改用非标准寄存器传参甚至把函数完全内联。分析高度优化的二进制时切忌机械套用模板，务必结合上下文验证。
+
+---
 
 > [!TIP]
 > **逆向视角衔接（3 秒盲测未知二进制切片的所属平台）**
@@ -419,7 +421,7 @@ win64 = 24
 
 > [!TIP]
 > **逆向视角衔接（修复反编译器“参数错乱”的终极武器）**
-> 当你用 IDA Pro 或 Ghidra 逆向 **UEFI BIOS 固件**（虽然在 ELF/PE 混合环境，但统一采用 Microsoft x64 ABI）、**Wine 兼容层** 或手工编写的跨平台壳代码时，如果反编译器错误地套用了另一套 ABI，你会看到生成的伪代码里参数数量对不上、甚至凭空冒出很多未初始化变量（如 `v3 = a1;` 却找不到 `a1` 来源）。此时只需在 IDA 中按 `Y` 键（Set Type）显式指定正确的调用约定（如 `__msabi` 或 `__sysv_abi`），或者在 Ghidra 中通过 `Edit Function Signature` 切换 Calling Convention，整段反编译伪代码往往会瞬间恢复清晰！
+> 当你用 IDA Pro 或 Ghidra 逆向 **UEFI BIOS 固件**（虽然在 ELF/PE 混合环境，但统一采用 Microsoft x64 ABI）、**Wine 兼容层** 或手工编写的跨平台壳代码时，如果反编译器错误地套用了另一套 ABI，你会看到生成的伪代码里参数数量对不上、甚至凭空冒出很多未初始化变量（如 `v3 = a1;` 却找不到 `a1` 来源）。此时在 IDA 中可通过 `Options → Compiler` 选择对应编译器与 ABI 配置（如 Visual C++ / GNU C++）进行全局切换，针对单个跨 ABI 函数则可在 `Y`（Set Type）中使用 `__usercall` 显式标注寄存器位置（如 `arg1@<rcx>` 或 `arg1@<rdi>`）；在 Ghidra 中可通过 `Edit Function Signature` 切换 Calling Convention，整段反编译伪代码往往会瞬间恢复清晰！
 
 ---
 

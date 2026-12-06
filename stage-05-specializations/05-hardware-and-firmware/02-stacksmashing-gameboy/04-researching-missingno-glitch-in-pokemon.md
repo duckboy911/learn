@@ -191,7 +191,7 @@ WRAM 地址范围       视图 A：地图野生遇敌结构（常态使用）   
 0xD888 (1 B)       wGrassMons[0].Level   （槽位 0 等级）             wLinkEnemyTrainerName[1]  -> 'S' (0x92 = 146)
 0xD889 (1 B)       wGrassMons[0].Species （槽位 0 物种 ID）          wLinkEnemyTrainerName[2]  -> 'H' (0x87 = MissingNo.)
 0xD88A (1 B)       wGrassMons[1].Level   （槽位 1 等级）             wLinkEnemyTrainerName[3]  -> <END> (0x50 = 80)
-0xD88B (1 B)       wGrassMons[1].Species （槽位 1 物种 ID）          wLinkEnemyTrainerName[4]  -> <END> (0x50 = Machoke)
+0xD88B (1 B)       wGrassMons[1].Species （槽位 1 物种 ID）          wLinkEnemyTrainerName[4]  -> <END> (0x50 = MissingNo.)
 0xD88C - 0xD891    wGrassMons[2..4]      （槽位 2..4，共 6 B）       wLinkEnemyTrainerName[5..10]（剩余 6 字节）
 -------------------------------------------------------------------------------------------------------------
 0xD892 - 0xD89B    wGrassMons[5..9]      （槽位 5..9，共 10 B）      （未被 11 字节姓名覆盖，仍残留上一个草地区域的怪！）
@@ -217,7 +217,7 @@ WRAM 地址范围       视图 A：地图野生遇敌结构（常态使用）   
 | :---: | :---: | :--- | :--- | :--- |
 | 头部 | `0xD887` | `'A'` = `0x80`（128） | `wGrassRate`（进无草地图后被置 `0`） | 不直接作为槽位物种（故第 1 个字母不影响刷怪物种） |
 | **Slot 0** | `0xD888` / `0xD889` | `'S'` = `0x92` / `'H'` = `0x87` | `Level = 146` / `Species = 0x87` | **Lv.146 MissingNo.**（`0x87` 恰为空缺编号槽！） |
-| **Slot 1** | `0xD88A` / `0xD88B` | `0x50`（结束符）/ `0x50`（填充） | `Level = 80` / `Species = 0x50` | **Lv.80 豪力（Machoke）**（或依据尾部残留字节变化） |
+| **Slot 1** | `0xD88A` / `0xD88B` | `0x50`（结束符）/ `0x50`（填充） | `Level = 80` / `Species = 0x50` | **Lv.80 MissingNo.**（`0x50` 同样是空缺编号槽 `#0x50`，或依据尾部残留字节变化） |
 | Slot 2–4 | `0xD88C`–`0xD891` | 主角名第 6–11 字节 | `[Level, Species]` 对 | 对应姓名字符映射的野生或故障宝可梦 |
 | Slot 5–9 | `0xD892`–`0xD89B` | 未被 11 字节覆盖 | 保留上一草地区域旧数据 | 若之前去过狩猎地带，甚至能刷出原本的狩猎地带怪！ |
 
@@ -226,7 +226,7 @@ WRAM 地址范围       视图 A：地图野生遇敌结构（常态使用）   
 > [!WARNING]
 > **常见坑点与避坑指南（动态追踪与 Gen 1 数据分析必防）**
 > 1. **Trace 采样窗口切忌过大或污染背景集**：用差分集合公式 $(W \cap R) \setminus \text{BG}$ 排查问题时，有两个极易翻车的坑：第一，如果采集 `BG` 背景噪音时不小心顺手触发了目标功能，差集运算会把真正的核心地址一并减去（假阴性）；第二，如果在 `R_shore` 窗口里混入了打开菜单或切换地图，就会引入大量无关 UI 共享缓冲（假阳性）。**务必让每次 Trace 紧贴单一动作的起止瞬间！**
-> 2. **切勿把 Gen 1 内部编号（Internal Index）等同于全国图鉴编号（Pokédex ID）**：第一世代 ROM 中的物种 ID 按早期开发顺序排布，例如 `0x87`（十进制 135）不是图鉴 135 号雷伊布，而是 39 个空缺填充槽位中的 **MissingNo.**；`0x50`（十进制 80）也不是图鉴 80 号呆壳兽，而是 **豪力（Machoke）**。分析复古 ROM 数据表前务必先核对真实的内部索引映射表。
+> 2. **切勿把 Gen 1 内部编号（Internal Index）等同于全国图鉴编号（Pokédex ID）**：第一世代 ROM 中的物种 ID 按早期开发顺序排布，例如 `0x87`（十进制 135）不是图鉴 135 号雷伊布、`0x50`（十进制 80）也不是图鉴 80 号呆壳兽，两者均属于 39 个未分配空缺槽位中的 **MissingNo.**（而真正的豪力 `MACHOKE` 内部编号为 `0x29`，哥达鸭 `GOLDUCK` 为 `0x80`）。分析复古 ROM 数据表前务必先核对 `pret/pokered`（`constants/pokemon_constants.asm`）中的真实内部索引映射表。
 
 ---
 
@@ -248,15 +248,15 @@ GEN1_ENCODE[" "] = 0x7F
 GEN1_DECODE = {v: k for k, v in GEN1_ENCODE.items()}
 GEN1_DECODE[0x50] = "<END>"
 
-# 部分 Gen 1 内部编号 -> 物种名称对照（依据 Bulbapedia / pokered 公开索引表）
+# 部分 Gen 1 内部编号 -> 物种名称对照（依据 pret/pokered constants/pokemon_constants.asm）
 GEN1_SPECIES = {
     0x24: "Pidgey (波波)",
     0xA5: "Rattata (小拉达)",
     0x18: "Tentacool (玛瑙水母)",
     0x87: "MissingNo. (空缺编号故障怪 #0x87)",
-    0x50: "Machoke (豪力)",
-    0x80: "Ponyta (小火马)",
-    0x92: "Krabby (大钳蟹)",
+    0x50: "MissingNo. (空缺编号故障怪 #0x50)",
+    0x80: "Golduck (哥达鸭)",
+    0x92: "MissingNo. (空缺编号故障怪 #0x92)",
 }
 
 # 关键 WRAM 符号地址（依据 pret/pokered ram/wram.asm）
@@ -434,7 +434,7 @@ if __name__ == "__main__":
 
 [视角切换：将残留姓名缓冲 0xD888..0xD88B 强行解释为 wGrassMons 遇敌表]
   Slot 0: Level = 0x92 (Lv.146), Species = 0x87 -> MissingNo. (空缺编号故障怪 #0x87)
-  Slot 1: Level = 0x50 (Lv.80), Species = 0x50 -> Machoke (豪力)
+  Slot 1: Level = 0x50 (Lv.80), Species = 0x50 -> MissingNo. (空缺编号故障怪 #0x50)
 ```
 
 ---
@@ -476,7 +476,7 @@ if __name__ == "__main__":
    - `0xD888`（**Slot 0 Level**）：`0x84` → 十进制 **132 级（Lv.132）**
    - `0xD889`（**Slot 0 Species ID**）：**`0x83` → 超梦（Mewtwo）**！因此起名 `"RED"` 的玩家在红莲镇东岸可以直接遭遇 **Lv.132 的野生超梦**！
    - `0xD88A`（Slot 1 Level）：`0x50` → **Lv.80**
-   - `0xD88B`（Slot 1 Species ID）：`0x50` → **豪力（Machoke）**
+   - `0xD88B`（Slot 1 Species ID）：`0x50` → **MissingNo.（空缺编号故障怪 `#0x50`）**
 
 </details>
 

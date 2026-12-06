@@ -78,7 +78,7 @@ flowchart LR
 | 导出函数符号 | `PUBLIC my_func` 或直接写 `my_func PROC` | `PUBLIC _my_func`（注意 32 位 `cdecl` 有前导下划线！） | **x64 Windows 不再给 C 符号加前导下划线**！C 里的 `asm_mix7` 在 `.asm` 里就叫 `asm_mix7` |
 | 导入外部 C 函数 | `EXTERN c_helper:PROC` | `PROTO` + `INVOKE` | **`ml64` 不支持 `INVOKE` 高级宏！** 所有跨函数调用都必须手写传参 + 栈对齐 + `CALL` |
 | 函数起止边界 | `my_func PROC` … `my_func ENDP` | 同左（可选参数列表） | `PROC` 默认将符号设为全局 `PUBLIC`（亦可显式加 `PUBLIC` 增强可读性） |
-| 文件结束标记 | `END`（**必须放在文件最后一行**） | `END` 或 `END main` | `ml64` 遇到 `END` 即停止汇编，漏写会报错 `A1010: unmatched block nesting` |
+| 文件结束标记 | `END`（**必须放在文件最后一行**） | `END` 或 `END main` | `ml64` 遇到 `END` 即停止汇编，漏写会报错 `error A2088: END directive required at end of file`（缺少 `ENDP` 等块闭合才会报 `A1010`） |
 | 十六进制字面量 | `20h`、`0FFh`（字母开头必加前导 `0`！） | 同左 | MASM 默认后缀 `h` 表示十六进制（而非 C/GAS 的 `0x` 前缀） |
 
 ---
@@ -313,7 +313,7 @@ END                             ; MASM 必需的文件结束伪指令
 
 > [!TIP]
 > **逆向视角衔接（工业级进阶：`PROC FRAME` 与 Windows 异常展开表）**
-> 在上面教学版的 `my_funcs.asm` 里，我们用了最简洁的 `asm_mix7 PROC`。但在真实的 Windows 驱动或商业软件（如 OpenSSL 加密汇编模块）里，手写非叶子函数（内部有 `CALL` 的函数）通常写成 `asm_mix7 PROC FRAME`，并在序言后配 `.PUSHREG rbx`、`.ALLOCSTACK 20h`、`.ENDPROLOG` 伪指令。这样 `ml64.exe` 会自动在 PE 文件的 `.pdata` / `.xdata` 节写入 **RUNTIME_FUNCTION 展开信息**——不仅能让 C++ 异常和 SEH 安全穿过你的汇编函数，也是 **IDA Pro / Ghidra / x64dbg 识别函数起止边界与栈帧大小的重要依据**！
+> 在上面教学版的 `my_funcs.asm` 里，我们用了最简洁的 `asm_mix7 PROC`。但在真实的 Windows 驱动或商业软件（如 OpenSSL 加密汇编模块）里，手写非叶子函数（内部有 `CALL` 的函数）通常写成 `asm_mix7 PROC FRAME`，并在序言中每条栈操作指令后紧跟对应的 `.PUSHREG rbx`、`.ALLOCSTACK 20h`（若有帧指针则加 `.SETFRAME`），最后用 `.ENDPROLOG` 结束序言。这样 `ml64.exe` 会自动在 PE 文件的 `.pdata` / `.xdata` 节写入 **RUNTIME_FUNCTION 展开信息**——不仅能让 C++ 异常和 SEH 安全穿过你的汇编函数，也是 **IDA Pro / Ghidra / x64dbg 识别函数起止边界与栈帧大小的重要依据**！
 
 ---
 
@@ -475,11 +475,15 @@ rbp = 0x7fffffffcba0                  <-- 调用者 RBP 已完好还原！
 >    - `ml64.exe` 不支持 `.386`、`.MODEL FLAT`、`INVOKE` 和 `pushad`/`popad`；
 >    - 十六进制数若以 `A–F` 开头（如 `FFh`、`A0h`），MASM 会当成标识符报错 `A2006: undefined symbol`，**必须加前导 `0` 写成 `0FFh`、`0A0h`**！
 
+---
+
 > [!TIP]
 > **逆向视角衔接（1）：在 IDA Pro / Ghidra 中一眼识破“手写汇编函数”与“编译器生成函数”**
 > 当你亲手写过 MASM / GAS 函数后，再去 IDA / Ghidra 看真实恶意软件或商业加壳程序，会产生极强的“逆向直觉”：
 > - **编译器生成的代码**往往高度规整：统一的函数序言、固定保留的对齐字节、重复出现的局部栈槽读写、Debug 版满屏的 `mov [rsp+8], rcx`（Shadow Space 落盘）或 `rep stos`（`0xCC` 填充）；
 > - **手写汇编代码**（常见于加密库如 OpenSSL/ChaCha20、反调试桩、Shellcode、系统调用存根 Syscall Stub）则往往极其精炼、几乎不建 `RBP` 栈帧、把所有可用寄存器塞满避免访存、甚至会使用编译器从不生成的奇特指令序列或非标准调用约定（自定义参数寄存器）。当你熟悉了亲手写汇编时的权衡，反过来读这些“手写硬骨头”时会倍感亲切！
+
+---
 
 > [!TIP]
 > **逆向视角衔接（2）：为什么“会写汇编”能让你彻底搞懂反编译器的误判？**
@@ -491,7 +495,7 @@ rbp = 0x7fffffffcba0                  <-- 调用者 RBP 已完好还原！
 
 ### 练习 1：Windows x64 栈帧偏移与对齐排错诊断
 
-下面是一位初学者在 Visual Studio x64（MASM `ml64.exe`）中写的外部汇编函数，意图读取第 5 个整型参数 `e`（位于调用者栈帧）并加上 `RCX`，然后调用外部 C 函数 `void log_val(int64_t v)` 打印，最后返回该和值。**这段代码里藏着 4 处致命错误**，请全部找出来并给出修复后的正确版本！
+下面是一位初学者在 Visual Studio x64（MASM `ml64.exe`）中写的外部汇编函数，意图读取第 5 个整型参数 `e`（位于调用者栈帧）并加上 `RCX`，然后调用外部 C 函数 `void log_val(int64_t v)` 打印，最后返回该和值。**这段代码里藏着 3 处致命错误**，请全部找出来并给出修复后的正确版本！
 
 ```asm
 EXTERN log_val:PROC
@@ -512,17 +516,16 @@ END
 
 <details><summary>点击查看参考答案与解析</summary>
 
-这段短短 10 行的代码集齐了 Windows x64 MASM 的 **4 大高频崩溃坑**：
+这段短短 10 行的代码集齐了 Windows x64 MASM 的 **3 大高频崩溃坑**：
 
 1. **错误 1：未保存非易失寄存器 `RDI`！**
    - 在 **Windows x64 ABI** 下，`RDI` 是**非易失寄存器**（不同于 Linux System V！），`mov rdi, rcx` 直接破坏了调用者的 `RDI` 值却未 `push/pop` 还原。实际上这里根本不需要 `RDI`，直接 `add rbx, rcx` 或保存 `RDI` 即可。
 2. **错误 2：第 5 参数栈偏移算错！**
    - 进入函数瞬间，第 5 参数在 `[RSP + 28h]`（8 字节返回地址 + 32 字节 Shadow Space）；
    - 执行完 `push rbx`（`RSP -= 8`）后，第 5 参数的正确位置应为 **`[RSP + 30h]`**（`28h + 8h = 30h`），而不是 `[RSP + 10h]`（`[RSP + 10h]` 读到的是调用者 Shadow Space 里未初始化的垃圾值！）。
-3. **错误 3：调用 `log_val` 前既未开辟 32 字节 Shadow Space，也没有恢复 16 字节栈对齐！**
-   - 进入函数瞬间 `RSP % 16 == 8`；
-   - `push rbx` 后 `RSP % 16 == 0`（对齐了），但还必须 `sub rsp, 20h` 为 `log_val` 开辟 32 字节 Shadow Space（`20h` 为 16 的倍数，减完后依然满足 `RSP % 16 == 0`！）；若少了 `sub rsp, 20h`，`log_val` 内部向 Shadow Space 写参时会直接踩爆保存的 `RBX` 和返回地址！
-4. **错误 4：漏写尾声对应的 `add rsp, 20h`**（配合修复 3 使用）。
+3. **错误 3：调用 `log_val` 前未开辟 32 字节 Shadow Space！**
+   - 进入函数瞬间 `RSP % 16 == 8`，执行 `push rbx` 后 `RSP % 16 == 0`（其实已完成 16 字节栈对齐）；
+   - 真正缺失的是 Windows x64 ABI 强制要求的 **32 字节（`20h`）Shadow Space**：必须在 `call log_val` 前执行 `sub rsp, 20h`（`20h` 为 16 的倍数，减完后依然保持 `RSP % 16 == 0`！），并在尾声 `pop rbx` 之前成对补上 `add rsp, 20h` 归还栈空间。若少了 `sub rsp, 20h`，`log_val` 内部向 Shadow Space 写参时会直接踩爆保存的 `RBX` 和返回地址！（注意：若把 `sub rsp, 20h` 放在读取第 5 参数之前，读取偏移也要随之再加 `20h`，即 `28h + 8h + 20h = 50h`。）
 
 **修复后的标准 Windows x64 MASM 代码：**
 

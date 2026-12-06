@@ -143,20 +143,20 @@ x86 指令集提供了 4 个位移助记符：`SHL`、`SAL`、`SHR`、`SAR`。�
 我们可以在本地汇编器里直接验证 `SHL` 与 `SAL` 确实产出 100% 相同的机器码字节：
 
 ```asm
-; sal_vs_shl.s — 验证 SHL 与 SAL 生成完全相同的 x86-64 机器码
+# sal_vs_shl.s — 验证 SHL 与 SAL 生成完全相同的 x86-64 机器码
 .intel_syntax noprefix
 .text
 .global demo_sal_shl
 demo_sal_shl:
-    shl eax, 1          ; 汇编产出：d1 e0
-    sal eax, 1          ; 汇编产出：d1 e0  <-- 字节一模一样！
-    shl eax, 4          ; 汇编产出：c1 e0 04
-    sal eax, 4          ; 汇编产出：c1 e0 04 <-- 字节一模一样！
-    shl eax, cl         ; 汇编产出：d3 e0
-    sal eax, cl         ; 汇编产出：d3 e0  <-- 字节一模一样！
-    shr eax, 1          ; 汇编产出：d1 e8
-    shr eax, 4          ; 汇编产出：c1 e8 04
-    shr eax, cl         ; 汇编产出：d3 e8
+    shl eax, 1          # 汇编产出：d1 e0
+    sal eax, 1          # 汇编产出：d1 e0  <-- 字节一模一样！
+    shl eax, 4          # 汇编产出：c1 e0 04
+    sal eax, 4          # 汇编产出：c1 e0 04 <-- 字节一模一样！
+    shl eax, cl         # 汇编产出：d3 e0
+    sal eax, cl         # 汇编产出：d3 e0  <-- 字节一模一样！
+    shr eax, 1          # 汇编产出：d1 e8
+    shr eax, 4          # 汇编产出：c1 e8 04
+    shr eax, cl         # 汇编产出：d3 e8
     ret
 ```
 
@@ -260,7 +260,7 @@ int main(void) {
         "shll %%cl, %[v]\n\t"   // AT&T 语法：等价于 Intel 的 shl v32, cl
         "pushfq\n\t"
         "pop %[fa]\n\t"         // 保存移位后的完整 RFLAGS
-        : [v] "+r" (v32), [fb] "=r" (flags_before), [fa] "=r" (flags_after)
+        : [v] "+r" (v32), [fb] "=&r" (flags_before), [fa] "=r" (flags_after)
         : "c" ((uint8_t)32)
         : "cc"
     );
@@ -337,7 +337,7 @@ int main(void) {
 
 ### 1. 动手推演：四步逐比特手算与 `RFLAGS` 精准预测
 
-先把初始值 `a = 0x50000005` 展开为 32 位二进制（中间 24 个 `0` 折叠简写，重点盯住最高 4 位和最低 8 位）：
+先把初始值 `a = 0x50000005` 展开为 32 位二进制（中间 `b27..b8` 的 20 个 `0` 折叠简写，重点盯住最高 4 位和最低 8 位）：
 
 ```text
 位编号:    b31..b28   b27..b8     b7..b4   b3..b0

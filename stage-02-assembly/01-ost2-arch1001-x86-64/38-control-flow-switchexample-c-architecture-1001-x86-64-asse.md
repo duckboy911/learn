@@ -301,7 +301,7 @@ mov    DWORD PTR [rsp+0x20], eax    ; 保存局部变量 a
       108d:   add    rsp, 0x8
       1091:   ret
   ```
-  这段仅 13 条指令的 `-O2` 汇编，把 `case 1` 和 `default` 的跳转彻底消灭，用 `sub` + `sete` + `add` 算出了 `2` 或 `0`——这就是现代编译器为避免 CPU 分支预测失败惩罚所施展的魔法！
+  这段仅 16 条指令的 `-O2` 汇编，把 `case 1` 和 `default` 的跳转彻底消灭，用 `sub` + `sete` + `add` 算出了 `2` 或 `0`——这就是现代编译器为避免 CPU 分支预测失败惩罚所施展的魔法！
 
 ---
 
@@ -526,10 +526,10 @@ GCC 13 `-O2` 实测反汇编核心片段：
     1206:   ja     1250 <dispatch+0x50>     ; default 分支
     1208:   mov    eax, edi
     120a:   lea    rdx, [rax*4+0x0]
-    1212:   lea    rax, [rip+0xdeb]         ; 加载跳转表基址 0x3004 (1219 + deb = 3004)
+    1212:   lea    rax, [rip+0x1deb]        ; 加载跳转表基址 0x3004 (1219 + 1deb = 3004)
     1219:   mov    eax, DWORD PTR [rdx+rax]
     121c:   cdqe
-    121e:   lea    rdx, [rip+0xddf]         ; 加载跳转表基址 0x3004 (1225 + ddf = 3004)
+    121e:   lea    rdx, [rip+0x1ddf]        ; 加载跳转表基址 0x3004 (1225 + 1ddf = 3004)
     1225:   add    rax, rdx
     1228:   notrack jmp rax
 ```
@@ -574,34 +574,30 @@ GCC 13 `-O2` 实测反汇编核心片段：
 
 ```asm
 0000000000001129 <mystery_switch>:
-    push   rbp
-    mov    rbp, rsp
-    mov    DWORD PTR [rbp-0x14], edi       ; 参数 x
-    mov    DWORD PTR [rbp-0x4], 0x0        ; 局部变量 res = 0
-    cmp    DWORD PTR [rbp-0x14], 0x1
-    je     1142 <mystery_switch+0x19>
-    cmp    DWORD PTR [rbp-0x14], 0x2
-    je     1146 <mystery_switch+0x1d>
-    jmp    114c <mystery_switch+0x23>
-1142:
-    add    DWORD PTR [rbp-0x4], 0xa        ; case 1: res += 10; (注意后面没有 jmp！)
-1146:
-    add    DWORD PTR [rbp-0x4], 0x14       ; case 2: res += 20;
-    jmp    1153 <mystery_switch+0x2a>      ; break;
-114c:
-    mov    DWORD PTR [rbp-0x4], 0xffffffff ; default: res = -1;
-1153:
-    mov    eax, DWORD PTR [rbp-0x4]
-    pop    rbp
-    ret
+    1129:   push   rbp
+    112a:   mov    rbp, rsp
+    112d:   mov    DWORD PTR [rbp-0x14], edi       ; 参数 x
+    1130:   mov    DWORD PTR [rbp-0x4], 0x0        ; 局部变量 res = 0
+    1137:   cmp    DWORD PTR [rbp-0x14], 0x1
+    113b:   je     1145 <mystery_switch+0x1c>
+    113d:   cmp    DWORD PTR [rbp-0x14], 0x2
+    1141:   je     1149 <mystery_switch+0x20>
+    1143:   jmp    114f <mystery_switch+0x26>
+    1145:   add    DWORD PTR [rbp-0x4], 0xa        ; case 1: res += 10; (注意后面没有 jmp！)
+    1149:   add    DWORD PTR [rbp-0x4], 0x14       ; case 2: res += 20;
+    114d:   jmp    1156 <mystery_switch+0x2d>      ; break;
+    114f:   mov    DWORD PTR [rbp-0x4], 0xffffffff ; default: res = -1;
+    1156:   mov    eax, DWORD PTR [rbp-0x4]
+    1159:   pop    rbp
+    115a:   ret
 ```
 
 <details>
 <summary>点击查看参考答案与解析</summary>
 
 1. **关键识别点**：
-   - `1142`（`case 1`）执行 `res += 10` 后**没有 `jmp 1153`**，直接顺序落入 `1146`（`case 2`）继续执行 `res += 20`！这是教科书级的 **Fall-Through（贯穿执行）** 汇编特征；
-   - `1146`（`case 2`）末尾有 `jmp 1153`，说明有 `break;` 跳出了 `switch`。
+   - `1145`（`case 1`）执行 `res += 10` 后**没有 `jmp 1156`**，直接顺序落入 `1149`（`case 2`）继续执行 `res += 20`！这是教科书级的 **Fall-Through（贯穿执行）** 汇编特征；
+   - `1149`（`case 2`）末尾有 `jmp 1156`，说明有 `break;` 跳出了 `switch`。
 
 2. **等价 C 语言源码**：
 ```c
@@ -616,7 +612,6 @@ int mystery_switch(int x) {
             break;
         default:
             res = -1;
-            break;
     }
     return res;
 }

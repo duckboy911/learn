@@ -102,7 +102,7 @@ flowchart TD
 
 许多刚接触 Windows x64 ABI 的学习者会产生一个非常合理的质疑：“我明明知道 `func(void)` 一个参数都不要，为什么 `main()` 还要白白给它开辟 32 字节（`4 × 8` 字节）的 Shadow Space（微软官方文档亦称 *Home Space* 或 *Parameter Homing Area*）？”
 
-原因有四层，层层紧扣：
+原因有三层，层层紧扣：
 
 1. **ABI 契约的绝对统一性（不依赖调用点猜测被调函数实现）**：
    Windows x64 ABI 白纸黑字规定：**只要一个函数准备执行 `CALL`，调用者就必须在 `CALL` 之前把栈顶最低的 32 字节 `[rsp+0x00 .. rsp+0x1F]` 完整划拨给被调用者**，不管被调用者在 C 语言原型里写了 0 个、1 个、2 个还是 10 个参数。
@@ -488,7 +488,7 @@ rm -f /tmp/abi_diff.c /tmp/abi_sysv.o /tmp/abi_ms.o \
 
 > [!TIP]
 > **逆向与漏洞开发实战价值：`sub rsp, 28h` 是 Windows x64 恶意软件与 Shellcode 的“生命线”**
-> 1. **静态逆向秒读函数画像**：在 IDA Pro 或 Ghidra 中打开一个 64 位 Windows PE 文件，如果看到某函数一上来就是 `sub rsp, 28h` 且没有 `push`，你还没往下读一行代码就已经知道了四条高价值信息：它是**非叶函数**、**没有保存任何非易失寄存器**、**没有使用栈局部变量**、且它内部调用的所有子函数**实参都不超过 4 个**（因为 40 字节刚好被 32B Shadow Space + 8B 对齐占满，没有给局部变量或第 5 参留位置！）。
+> 1. **静态逆向快速勾勒函数画像**：在 IDA Pro 或 Ghidra 中打开一个 64 位 Windows PE 文件，如果看到某函数一上来就是 `sub rsp, 28h` 且没有 `push`，你立刻可以推断出两点高价值信息：它是**非叶函数**，且**自身局部栈帧极小**（除调用子函数必需的 32B Shadow Space `[rsp+0x00..0x1F]` 外，仅余 8 字节槽位 `[rsp+0x20..0x27]`）。在未优化（`/Od`）或 GCC 常见布局下，这类函数往往没有栈局部变量且内部调用实参不超过 4 个；但在 `/O2` 优化编译的真实 Windows PE 中**切忌一概而论**——仍需进一步检查函数体是否借用了调用方预留的 Shadow Space（`sub rsp` 之前的 `[rsp+0x08..0x20]`，或 `sub rsp, 28h` 之后的 `[rsp+0x30..0x48]`）保存 `RBX`/`RSI`/`RDI` 等非易失寄存器或暂存局部变量，以及是否将 `[rsp+0x20..0x27]` 复用为单个 ≤8 字节局部变量或传给子函数的第 5 个栈参数（代入 3.1 节公式，$N_{\text{push}}=0, K=1, L=0$ 时同样恰好对齐到 `0x28`）。
 > 2. **编写 Windows x64 Shellcode / API Hook 必守铁律**：无数初学者写 64 位 Windows Shellcode 调用 `WinExec` 或 `MessageBoxA` 时一跑就崩，90% 都是因为忘了两件事——**没在 `call` 前预留 `0x20` Shadow Space**（导致 Windows DLL 覆写你自己的栈数据），或者**没让 `RSP % 16 == 0`**（导致 `kernel32`/`ntdll` 内部的 `movaps` SIMD 指令直接触发 `EXCEPTION_ACCESS_VIOLATION` 崩溃）。记住口诀：**调用任何 Win64 API 前，先确保 `RSP` 16 字节对齐，再空出 32 字节 Shadow Space（或直接 `and rsp, -16; sub rsp, 0x20`）！**
 
 ### 4.4 Windows x64 栈帧与 Shadow Space 常见避坑指南

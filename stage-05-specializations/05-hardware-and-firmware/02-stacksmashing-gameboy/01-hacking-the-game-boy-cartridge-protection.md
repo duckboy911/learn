@@ -191,7 +191,7 @@ Game Boy 卡带金手指共有 32 个引脚，与 ROM 读取最直接相关的�
 
 ### 4.2 FPGA 核心状态机教学版 Verilog 模型
 
-下面是一段与本课原理对应的教学简化版 Verilog HDL 核心模块（参考 stacksmashing 公开的 `gameboy-fpga-cartridge` 设计思路重构为可读教学模型），展示 FPGA 如何用不到 45 行硬件逻辑实现“第一轮给自定义 Logo、第二轮给校验参考 Logo”：
+下面是一段与本课原理对应的教学简化版 Verilog HDL 核心模块（参考 stacksmashing 公开的 `gameboy-fpga-cartridge` 设计思路重构为可读教学模型），展示 FPGA 如何用简短的同步硬件逻辑实现“第一轮给自定义 Logo、第二轮给校验参考 Logo”：
 
 ```verilog
 // 教学概念模型：Game Boy FPGA 主动式卡带状态机核心（Verilog-2001）
@@ -204,15 +204,27 @@ module gb_cart_fsm (
     inout  wire [7:0]  gb_data      // Game Boy 8 位双向数据总线 D7..D0
 );
 
-    // 1. 对异步 /RD 信号做两级触发器同步，防止跨时钟域亚稳态，并检测上升沿
-    reg [2:0] rd_sync;
+    // 1. 对异步 /RD 与地址总线同步打拍对齐，防止跨时钟域亚稳态与多比特偏斜，并检测 /RD 上升沿
+    reg [2:0]  rd_sync;
+    reg [15:0] addr_sync0;
+    reg [15:0] addr_sync1;
+    reg [15:0] addr_latched;
     always @(posedge clk_100m or negedge gb_rst_n) begin
-        if (!gb_rst_n)
-            rd_sync <= 3'b111;
-        else
-            rd_sync <= {rd_sync[1:0], gb_rd_n};
+        if (!gb_rst_n) begin
+            rd_sync      <= 3'b111;
+            addr_sync0   <= 16'h0000;
+            addr_sync1   <= 16'h0000;
+            addr_latched <= 16'h0000;
+        end else begin
+            rd_sync    <= {rd_sync[1:0], gb_rd_n};
+            addr_sync0 <= gb_addr;
+            addr_sync1 <= addr_sync0;
+            // 在 /RD 有效期间锁存已同步稳定的地址，避免 /RD 拉高后外部地址立刻跳变导致误判
+            if (rd_sync[1] == 1'b0)
+                addr_latched <= addr_sync1;
+        end
     end
-    wire rd_active  = (rd_sync[1] == 1'b0);                 // 当前处于有效读周期
+    wire rd_active  = (rd_sync[1] == 1'b0);                       // 当前处于有效读周期
     wire rd_posedge = (rd_sync[2] == 1'b0 && rd_sync[1] == 1'b1); // 读周期刚结束
 
     // 2. 状态标志位：记录 0x0104..0x0133 的第 1 轮读取是否已完成
@@ -220,15 +232,15 @@ module gb_cart_fsm (
     always @(posedge clk_100m or negedge gb_rst_n) begin
         if (!gb_rst_n) begin
             logo_first_pass_done <= 1'b0;                   // 上电复位后回到第 1 轮状态
-        end else if (rd_posedge && gb_addr == 16'h0133) begin
-            // 当 CPU 读完 Logo 最后一个字节 0x0133 时，立即翻转为第 2 轮状态
+        end else if (rd_posedge && addr_latched == 16'h0133) begin
+            // 当 CPU 读完 Logo 最后一个字节 0x0133 时，依据锁存地址翻转为第 2 轮状态
             logo_first_pass_done <= 1'b1;
         end
     end
 
-    // 3. 根据当前地址与状态位选择输出字节（占位函数代表片上 BRAM 查表）
-    wire in_rom_range  = (gb_addr[15] == 1'b0);             // 0x0000..0x7FFF 属于卡带 ROM
-    wire in_logo_range = (gb_addr >= 16'h0104) && (gb_addr <= 16'h0133);
+    // 3. 根据同步后的地址与状态位选择输出字节（占位常量代表片上 BRAM 查表）
+    wire in_rom_range  = (addr_sync1[15] == 1'b0);          // 0x0000..0x7FFF 属于卡带 ROM
+    wire in_logo_range = (addr_sync1 >= 16'h0104) && (addr_sync1 <= 16'h0133);
 
     wire [7:0] custom_logo_byte = 8'hAA;                    // 实际工程接入自定义 Logo BRAM
     wire [7:0] ref_logo_byte    = 8'h55;                    // 实际工程接入参考校验 Logo BRAM
@@ -248,7 +260,7 @@ module gb_cart_fsm (
 endmodule
 ```
 
-请重点品味第 2 段 `always` 块中的核心逻辑：**只要监测到 CPU 读完 Logo 末尾地址 `0x0133` 的上升沿，`logo_first_pass_done` 立刻置为 `1`**。于是几秒后当 Boot ROM 播完动画、重新回头读取 `0x0104–0x0133` 做校验时，多路选择器已经悄无声息地把输出切换到了参考 Logo！
+请重点品味第 1、2 段 `always` 块中的核心逻辑：先把异步的 `/RD` 与 `gb_addr` 同步打拍对齐，并在读周期有效期间将稳定地址锁存到 `addr_latched`；**只要监测到 `/RD` 上升沿且锁存地址 `addr_latched` 为 Logo 末尾 `0x0133`，`logo_first_pass_done` 便立刻置为 `1`**（不受 `/RD` 拉高后外部地址总线迅速切往下一周期的干扰）。于是几秒后当 Boot ROM 播完动画、重新回头读取 `0x0104–0x0133` 做校验时，多路选择器已经悄无声息地把输出切换到了参考 Logo！
 
 ---
 
@@ -485,7 +497,7 @@ if __name__ == "__main__":
 
 ### 练习 2：为什么 FPGA 只需要监测 `0x0133` 而无需单独为 `0x0104–0x0132` 设 48 个计数器？
 
-在我们的 Verilog 状态机中，切换条件写的是 `rd_posedge && gb_addr == 16'h0133`。请思考：如果某次开机时 Boot ROM 读取顺序被修改成“从 `0x0133` 倒序读到 `0x0104`”，或者程序在启动后某处又顺手读了一次 `0x0104`，这个简单状态机会发生什么？你会如何改进它以提高鲁棒性？
+在我们的 Verilog 状态机中，切换条件写的是 `rd_posedge && addr_latched == 16'h0133`。请思考：如果某次开机时 Boot ROM 读取顺序被修改成“从 `0x0133` 倒序读到 `0x0104`”，或者程序在启动后某处又顺手读了一次 `0x0104`，这个简单状态机会发生什么？你会如何改进它以提高鲁棒性？
 
 <details>
 <summary>点击查看参考答案与解析</summary>
@@ -493,7 +505,7 @@ if __name__ == "__main__":
 1. **倒序读取的风险**：
    - 若 Boot ROM 从 `0x0133` 倒序读取，那么刚读完第 1 个字节 `0x0133`，`logo_first_pass_done` 就立刻被置为 `1`，导致剩余的 47 个字节（`0x0132..0x0104`）全都在第一轮就提前切成了参考 Logo，屏幕上会显示出拼接错乱的图案！
 2. **改进思路（字节计数器法）**：
-   - 改为使用一个 6 位计数器 `logo_read_cnt`（范围 0..63），每当 `rd_posedge && (gb_addr >= 16'h0104 && gb_addr <= 16'h0133)` 时执行 `logo_read_cnt <= logo_read_cnt + 1`。
+   - 改为使用一个 6 位计数器 `logo_read_cnt`（范围 0..63），每当 `rd_posedge && (addr_latched >= 16'h0104 && addr_latched <= 16'h0133)` 时执行 `logo_read_cnt <= logo_read_cnt + 1`。
    - 当且仅当累计读取次数达到 **48 次**（`logo_read_cnt == 6'd48`）后才将 `logo_first_pass_done` 锁存为 `1`（且达到 48 后停止累加防止溢出回绕）。这样无论 Boot ROM 是正序、倒序还是乱序读取这 48 字节，状态机都会精准在第 1 轮完整结束后再切换，同时游戏进入主循环后也不会因额外读取导致溢出翻转。
 
 </details>

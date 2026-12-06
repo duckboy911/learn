@@ -8,7 +8,7 @@
 > | **所属课程** | [0.3 Linux 命令行实操 — pwn.college Linux Luminarium](./README.md)（第 12 / 20 课） |
 > | **原视频 / 课程链接** | [Linux Luminarium Dojo Module 9: Processes and Jobs（在线靶场模块）](https://pwn.college/linux-luminarium/processes/) |
 > | **官方参考资料** | [pwn.college Linux Luminarium 总入口](https://pwn.college/linux-luminarium/) ｜ [Linux man-pages: ps(1) / kill(1) / signal(7)](https://man7.org/linux/man-pages/) ｜ [GNU Bash Manual: Job Control](https://www.gnu.org/software/bash/manual/html_node/Job-Control.html) |
-> | **前置知识** | 已完成 [模块 6：Practicing Piping](./09-dojo-practicing-piping.md)、[模块 7：Shell Variables](./10-dojo-shell-variables.md) 与 [模块 8：Data Manipulation](./11-dojo-data-manipulation.md)，了解管道 `|`、Shell 变量 `$VAR` 及 `grep` 过滤的基本用法 |
+> | **前置知识** | 已完成 [模块 6：Practicing Piping](./09-dojo-practicing-piping.md)、[模块 7：Shell Variables](./10-dojo-shell-variables.md) 与 [模块 8：Data Manipulation](./11-dojo-data-manipulation.md)，了解管道 `\|`、Shell 变量 `$VAR` 及 `grep` 过滤的基本用法 |
 > | **资料溯源** | 基于 pwn.college Linux Luminarium 官方模块《Processes and Jobs》全部 10 个实操关卡正文、官方 `ps` 输出示例与 POSIX 进程/信号/作业控制标准编写 |
 
 ---
@@ -255,7 +255,7 @@ hacker    1172  0.0  0.0   5892  2924 pts/0    R+   05:38   0:00 ps aux
 | **`SIGKILL`** | `9` | `kill -9 <PID>` | 由内核**强制立即杀死**进程 | **绝对不能！** |
 | **`SIGSEGV`** | `11` | 非法内存访问（空指针/越界） | 立即崩溃终止（Segmentation Fault） | 可捕获（极少这么做） |
 | **`SIGTERM`** | `15` | **`kill <PID>`**（不加参数默认） | 礼貌地请求进程清理现场后终止 | 可以 |
-| **`SIGCONT`** | `18` | `fg` / `bg` / `kill -CONT <PID>` | 唤醒已挂起暂停的进程继续运行 | 可以 |
+| **`SIGCONT`** | `18` | `fg` / `bg` / `kill -CONT <PID>` | 唤醒已挂起暂停的进程继续运行 | 可捕获（但无法阻止唤醒） |
 | **`SIGTSTP`** | `20` | 终端按 **`Ctrl + Z`** | 挂起（暂停）前台进程（状态变 `T`） | 可以 |
 
 ### 3.1 第 2 关 `Killing Processes`：用 `kill <PID>` 终结指定进程
@@ -621,7 +621,7 @@ pwn.college{...}
 
 ### 5.3 底层揭秘：为什么退出码最大只能是 255？
 
-在前面的 CS50x C 语言课程中，你写过无数次 `int main(void) { return 0; }`。那个 `return` 后面的整数，就是进程退出码的直接来源！但 Linux 内核的 `waitpid()` 系统调用只保留了退出码的**最低 8 个比特位（`status & 0xFF`，即对 256 取模）**，所以不管你在 C 语言里 `return 256;` 还是 `return -1;`，传到 Shell 里都会被截断成 `0` 到 `255` 之间的无符号数（`256 % 256 = 0`，`-1 & 0xFF = 255`）。
+在前面的 CS50x C 语言课程中，你写过无数次 `int main(void) { return 0; }`。那个 `return` 后面的整数，就是进程退出码的直接来源！进程通过 `return` 或 `_exit(code)` 退出时，Linux 内核只保留退出码的**最低 8 个比特位（`code & 0xFF`，即对 256 取模）**；父进程再通过 `waitpid()` 配合 `WEXITSTATUS(wstatus)` 宏取出这 8 位无符号整数（`0`–`255`）。所以不管你在 C 语言里 `return 256;` 还是 `return -1;`，传到 Shell 里都会被截断成 `0` 到 `255` 之间的无符号数（`256 % 256 = 0`，`-1 & 0xFF = 255`）。
 
 我们可以写一个 10 行的 C 小程序亲手验证这一点：
 

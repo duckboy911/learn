@@ -206,8 +206,9 @@ Content-Type: application/json
 
 | 常见错误校验写法 | 看似合理的预期 | 实际隐藏的绕过风险示例 |
 | :--- | :--- | :--- |
-| **前缀匹配** `uri.startswith("https://client.example/cb")` | 允许带自定义路径参数 | 放行 `https://client.example/cb.untrusted.example` 或 `https://client.example/cb/../redirect` |
-| **包含/正则未锚定** `client.example` | 匹配主域 | 放行 `https://client.example.untrusted.example/cb` 或利用 `user@host` 语义差异 |
+| **源站前缀匹配（无尾部 `/`）** `uri.startswith("https://client.example")` | 限制在合法主站域名下 | **外部域名后缀绕过**：放行 `https://client.example.untrusted.example/cb`（主机名已变为外部域名 `client.example.untrusted.example`） |
+| **路径前缀匹配** `uri.startswith("https://client.example/cb")` | 允许带自定义路径参数 | **同域兄弟路径 / 目录穿越绕过**：因 `/` 已结束主机名段，解析出的主机仍为 `client.example`，但会放行同域下的 `https://client.example/cb-legacy` 或 `https://client.example/cb/../open-redirect?next=...`（可串联站内中转页外泄令牌） |
+| **包含/正则未锚定** `client.example` | 匹配主域 | 放行 `https://untrusted.example/?next=client.example` 或利用 `https://client.example@untrusted.example/cb` 的 `user@host` 语义差异 |
 | **允许任意子域** `*.client.example` | 方便多业务复用 | 任一边缘子域存在历史静态页、开放重定向或子域接管，整个主站 OAuth 令牌全线失守 |
 | **参数污染 / 重复 `redirect_uri`** | 只取第一个校验 | 校验层读第 1 个 `redirect_uri`，真正发重定向时框架读第 2 个 `redirect_uri` |
 
@@ -248,7 +249,7 @@ Content-Type: application/json
 ## 六、动手实验：本地验证 `redirect_uri` 精确匹配与 PKCE + `state` 防护闭环
 
 为了把抽象的协议条款转化为真正落地的代码防御直觉，下面我们使用纯 Python 标准库编写一个零依赖的本地教学实验。该脚本完全在内存中模拟授权服务器与客户端的校验逻辑，直观对比：
-1. **实验 A**：脆弱前缀校验（`startswith`）与严格精确白名单校验（Exact Match + 结构检查）在面对后缀拼接、目录穿越、Fragment 注入时的行为差异；
+1. **实验 A**：区分演示两类脆弱前缀校验——**源站前缀校验**（无尾部 `/` 时遭遇外部域名后缀绕过）与**路径前缀校验**（主机名仍在同域，但遭遇同域兄弟路径、目录穿越与 Fragment 注入），并与严格精确白名单校验（Exact Match + 结构检查）逐项对比；
 2. **实验 B**：完整的 **Authorization Code Flow + 会话级 `state` + PKCE (`S256`)** 安全闭环，验证如何一站式拦截登录 CSRF、被窃取的授权码兑换以及授权码重放。
 
 ```python
@@ -259,13 +260,19 @@ import secrets
 from urllib.parse import urlparse
 
 # =====================================================================
-# 实验 A：redirect_uri 校验策略对比（脆弱前缀匹配 vs 严格精确匹配）
+# 实验 A：redirect_uri 校验策略对比（源站前缀 / 路径前缀 vs 严格精确匹配）
 # =====================================================================
+ALLOWED_ORIGIN_PREFIX = "https://client.example.com"
 ALLOWED_REDIRECT_URI = "https://client.example.com/oauth/callback"
 
 
-def vulnerable_validate_redirect(uri: str) -> bool:
-    """反面示例：仅使用 startswith 前缀匹配，极易被域名后缀或路径穿越绕过"""
+def vulnerable_origin_prefix_check(uri: str) -> bool:
+    """反面示例 1：不带尾部 '/' 的源站前缀匹配，可被外部域名后缀拼接绕过"""
+    return uri.startswith(ALLOWED_ORIGIN_PREFIX)
+
+
+def vulnerable_path_prefix_check(uri: str) -> bool:
+    """反面示例 2：带路径的前缀匹配，虽主机名仍为 client.example.com，但会放行同域兄弟路径与目录穿越"""
     return uri.startswith(ALLOWED_REDIRECT_URI)
 
 
@@ -283,18 +290,25 @@ def secure_validate_redirect(uri: str, allowlist: set[str]) -> bool:
 
 
 test_uris = [
-    "https://client.example.com/oauth/callback",
-    "https://client.example.com/oauth/callback.evil.example/steal",
-    "https://client.example.com/oauth/callback/../open-redirect?next=https://untrusted.example",
-    "https://client.example.com/oauth/callback#frag",
+    ("合法精确回调", "https://client.example.com/oauth/callback"),
+    ("外部域名后缀绕过", "https://client.example.com.evil.example/steal"),
+    ("同域兄弟路径绕过", "https://client.example.com/oauth/callback-legacy"),
+    (
+        "同域目录穿越绕过",
+        "https://client.example.com/oauth/callback/../open-redirect?next=https://untrusted.example",
+    ),
+    ("Fragment 注入", "https://client.example.com/oauth/callback#frag"),
 ]
 
 print("=== [实验 A] redirect_uri 校验策略对比 ===")
 allowlist = {ALLOWED_REDIRECT_URI}
-for u in test_uris:
-    print(f"URI: {u}")
+for label, u in test_uris:
+    parsed_host = urlparse(u).hostname
+    print(f"[{label}] URI: {u}")
     print(
-        f"  -> 脆弱前缀校验: {vulnerable_validate_redirect(u)} "
+        f"  -> 解析主机名: {parsed_host} "
+        f"| 源站前缀校验: {vulnerable_origin_prefix_check(u)} "
+        f"| 路径前缀校验: {vulnerable_path_prefix_check(u)} "
         f"| 严格精确校验: {secure_validate_redirect(u, allowlist)}"
     )
 
@@ -392,26 +406,28 @@ print(
 
 ```text
 === [实验 A] redirect_uri 校验策略对比 ===
-URI: https://client.example.com/oauth/callback
-  -> 脆弱前缀校验: True | 严格精确校验: True
-URI: https://client.example.com/oauth/callback.evil.example/steal
-  -> 脆弱前缀校验: True | 严格精确校验: False
-URI: https://client.example.com/oauth/callback/../open-redirect?next=https://untrusted.example
-  -> 脆弱前缀校验: True | 严格精确校验: False
-URI: https://client.example.com/oauth/callback#frag
-  -> 脆弱前缀校验: True | 严格精确校验: False
+[合法精确回调] URI: https://client.example.com/oauth/callback
+  -> 解析主机名: client.example.com | 源站前缀校验: True | 路径前缀校验: True | 严格精确校验: True
+[外部域名后缀绕过] URI: https://client.example.com.evil.example/steal
+  -> 解析主机名: client.example.com.evil.example | 源站前缀校验: True | 路径前缀校验: False | 严格精确校验: False
+[同域兄弟路径绕过] URI: https://client.example.com/oauth/callback-legacy
+  -> 解析主机名: client.example.com | 源站前缀校验: True | 路径前缀校验: True | 严格精确校验: False
+[同域目录穿越绕过] URI: https://client.example.com/oauth/callback/../open-redirect?next=https://untrusted.example
+  -> 解析主机名: client.example.com | 源站前缀校验: True | 路径前缀校验: True | 严格精确校验: False
+[Fragment 注入] URI: https://client.example.com/oauth/callback#frag
+  -> 解析主机名: client.example.com | 源站前缀校验: True | 路径前缀校验: True | 严格精确校验: False
 
 === [实验 B] OAuth 2.0 授权码模式 + state + PKCE(S256) 安全校验 ===
-[客户端] 生成 state          : sg-yH91vyQQXUM1C... (长度 32)
-[客户端] 生成 code_verifier  : 6SQSfoU9N0z00Jjb... (仅保存在本地会话)
-[客户端] 发送 code_challenge : uyBnmPmGzqky_mei... (随授权请求发送)
+[客户端] 生成 state          : 9MiZt_5iZnfl-2_N... (长度 32)
+[客户端] 生成 code_verifier  : P76_RtEfDinpn86H... (仅保存在本地会话)
+[客户端] 发送 code_challenge : uY7ZYU58idGsFSNL... (随授权请求发送)
 场景 1 (异常 state): REJECTED: state 不匹配（疑似登录 CSRF 跨站绑定）
 场景 2 (错误 verifier): REJECTED: PKCE code_verifier 校验失败（拦截被窃取的授权码）
 场景 3 (合法闭环): ACCEPTED: state、redirect_uri 与 PKCE 全部通过，签发 access_token！
 场景 4 (重放 code): REJECTED: 授权码无效或已被重放使用
 ```
 
-从输出可以清晰看到：**即便前端通道中的 `auth_code` 因代理日志或中转页意外泄露，只要服务端强制启用 PKCE (`S256`)，拿不到客户端本地高熵 `code_verifier` 的任何第三方都无法将其兑换成 `access_token`**。
+实验 A 清楚展现了 URL 权威段（Host）与路径段（Path）的边界差异：无尾部 `/` 的源站前缀校验会直接把外部域名 `client.example.com.evil.example` 误判放行；而带路径的前缀校验虽然将主机名收敛在了 `client.example.com`，却依然会放行 `callback-legacy`、`/../open-redirect` 等同域非预期路径与 Fragment 注入，唯有**逐字节精确白名单校验**才能一次性堵住两类缝隙。实验 B 则进一步表明：**即便前端通道中的 `auth_code` 因代理日志或中转页意外泄露，只要服务端强制启用 PKCE (`S256`)，拿不到客户端本地高熵 `code_verifier` 的任何第三方都无法将其兑换成 `access_token`**。
 
 ---
 

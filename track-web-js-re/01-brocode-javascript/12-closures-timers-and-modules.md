@@ -379,6 +379,76 @@ console.log("3723450 ms ->", formatElapsed(3723450));
 3723450 ms -> 01:02:03:45
 ```
 
+配合 `setInterval()` 与 `clearInterval()` 管理周期定时器的完整秒表控制器代码如下（忠实对应原视频 `start` / `stop` / `reset` / `update` 结构，可直接用 Node.js 运行验证）：
+
+```javascript
+// 文件名：stopwatch_controller.js
+// 运行方式：node stopwatch_controller.js（浏览器中只需在 update/reset 中同步更新 DOM display.textContent）
+
+function formatElapsed(elapsedMs) {
+    const hours = Math.floor(elapsedMs / (1000 * 60 * 60));
+    const minutes = Math.floor((elapsedMs / (1000 * 60)) % 60);
+    const seconds = Math.floor((elapsedMs / 1000) % 60);
+    const centiseconds = Math.floor((elapsedMs % 1000) / 10);
+    return [hours, minutes, seconds, centiseconds]
+        .map(unit => String(unit).padStart(2, "0"))
+        .join(":");
+}
+
+let timer = null;
+let startTime = 0;
+let elapsedTime = 0;
+let isRunning = false;
+
+function update() {
+    elapsedTime = Date.now() - startTime;
+    // 浏览器页面中对应：display.textContent = formatElapsed(elapsedTime);
+}
+
+function start() {
+    if (!isRunning) { // 防重入守卫：避免重复点击 start 创建多个失控的周期定时器
+        startTime = Date.now() - elapsedTime;
+        timer = setInterval(update, 10);
+        isRunning = true;
+    }
+}
+
+function stop() {
+    if (isRunning) {
+        clearInterval(timer); // 显式释放定时器句柄，停止周期回调并防止内存泄漏
+        timer = null;
+        elapsedTime = Date.now() - startTime;
+        isRunning = false;
+    }
+}
+
+function reset() {
+    clearInterval(timer); // 无论处于运行态还是暂停态，重置前都先确保清除定时器句柄
+    timer = null;
+    startTime = 0;
+    elapsedTime = 0;
+    isRunning = false;
+    // 浏览器页面中对应：display.textContent = "00:00:00:00";
+}
+
+// 验证完整生命周期：启动（含重复启动保护） -> 运行约 120ms 后暂停 -> 重置归零
+start();
+start(); // 第 2 次调用会被 !isRunning 拦截，不会泄漏多余定时器
+setTimeout(() => {
+    stop();
+    console.log("暂停时读数 (约 0.12s):", formatElapsed(elapsedTime));
+    reset();
+    console.log("重置后读数:", formatElapsed(elapsedTime));
+}, 120);
+```
+
+实测输出（因系统定时器调度存在毫秒级抖动，暂停时厘秒尾数可能略有差异；脚本运行完毕后立即正常退出，也反向验证了 `clearInterval(timer)` 已成功释放周期句柄）：
+
+```text
+暂停时读数 (约 0.12s): 00:00:00:12
+重置后读数: 00:00:00:00
+```
+
 > [!TIP]
 > **逆向视角衔接：前端定时器与反调试循环机制分析**
 > 许多前端加固脚本会借助本节学到的 `setInterval` 或递归 `setTimeout`，每隔 500ms～2000ms 周期性触发 `debugger` 语句或检查 `Date.now()` 执行耗时差，一旦发现开发者工具打开就不断中断执行流干扰分析。
@@ -443,6 +513,26 @@ PI = 3.14159
 圆周长: 62.83 cm
 圆面积: 314.16 cm^2
 球体积: 4188.79 cm^3
+```
+
+当一个模块导出项较多、或希望避免与当前文件的局部标识符冲突时，还可以使用**命名空间导入（Namespace Import）**语法 `import * as 别名 from "..."`，将目标模块的全部导出统一挂载到一个只读的模块命名空间对象上（原模块的 `export default` 会挂载在该对象的 `.default` 属性上）：
+
+```javascript
+// 文件名：app_namespace.mjs
+// 运行方式：node app_namespace.mjs
+import * as MathUtil from "./mathUtil.mjs";
+
+console.log("命名空间读取常量 PI:", MathUtil.PI);
+console.log("命名空间调用命名导出:", MathUtil.getArea(10).toFixed(2));
+console.log("命名空间调用默认导出:", MathUtil.default(MathUtil.getCircumference(10), "cm"));
+```
+
+实测输出：
+
+```text
+命名空间读取常量 PI: 3.14159
+命名空间调用命名导出: 314.16
+命名空间调用默认导出: 62.83 cm
 ```
 
 如果想在浏览器 HTML 中加载 ES6 模块，必须在 `<script>` 标签上显式声明 `type="module"`：

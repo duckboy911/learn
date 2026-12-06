@@ -724,8 +724,8 @@ alice:x:1001:1001:Alice:/home/alice:/bin/bash
 # 方法一：使用 awk 精确判断第 3 字段是否等于 0，并打印第 1 字段（用户名）
 awk -F ':' '$3 == 0 {print $1}' /etc/passwd
 
-# 方法二：使用 cut 提取用户名与 UID，再用 grep 严格匹配 ":0$"
-cut -d ':' -f 1,3 /etc/passwd | grep ':0$'
+# 方法二：使用 cut 提取用户名与 UID，再用 grep 严格匹配 ":0$"，最后再截取第 1 列纯用户名
+cut -d ':' -f 1,3 /etc/passwd | grep ':0$' | cut -d ':' -f 1
 ```
 
 正常干净的 Linux 系统上，上述命令应该**只输出 `root` 一行**。一旦多出第二个名字，立刻说明存在异常特权账号！

@@ -43,7 +43,7 @@
 
 ## 一、课程背景与 32 位 x86 栈帧布局
 
-在上一课了解安全隐患与 CVE 情报背景后，本课（PicoCTF 2022 `buffer-overflow1`）回到经典的二进制内存安全模型：**32 位 x86 Linux 可执行程序中的栈帧结构与返回地址保护**。
+在上一课了解安全隐患与 CVE 情报背景后，本课（PicoCTF 2022 `buffer-overflow1`）回到经典的二进制内存安全模型：**32 位 x86 Linux 可执行程序中的栈帧结构、偏移测定与返回地址保护**。与第 2 课 `buffer-overflow0`“仅因越界写入触发程序崩溃”不同，`buffer-overflow1` 进一步引入了**返回地址控制流重定向（即经典的 32 位 `ret2win` 概念模型——理解越界覆盖 `Saved EIP` 如何使 `ret` 转向程序内的特定目标函数）**，从而帮助学习者从本质上掌握为什么控制流元数据必须受到严格防护。
 
 相比现代 64 位系统默认开启全套缓解机制，入门安全课程常用简化后的 32 位 x86 模型教学，原因是其栈结构高度直观：指针与寄存器统一为 **4 字节（32 位）**，且 `cdecl` 调用约定下函数参数、返回地址与局部缓冲区清晰地排列在同一片连续栈内存上。
 
@@ -126,7 +126,11 @@ objdump -d -M intel no_prot.o
   6c:   c3                      ret                     ; 从栈顶弹出返回地址写入 EIP
 ```
 
-可以看到：`local_buf` 起始于 `[ebp-0x20]`，其正上方紧邻保存的旧 `EBP`（`[ebp]`）与返回地址（`[ebp+0x4]`）。
+可以看到：在这个极简的无防护 `caller` 函数中，`local_buf` 起始于 `[ebp-0x20]`，其正上方紧邻保存的旧 `EBP`（`[ebp]`）与返回地址（`[ebp+0x4]`），距 `Saved EIP` 恰好是 `0x20 + 4 = 36` 字节。
+
+> [!NOTE]
+> **逆向偏移核查提醒：切勿盲算 `sizeof(buf) + 4`**
+> 在真实 32 位 ELF（包括 `buffer-overflow1` 等常见编译产物）的逆向审计中，由于编译器插入的**栈对齐填充**、其余局部变量的排布以及函数序言压栈的**被调保存寄存器**（如 `ebx`/`esi`/`edi`）等因素，局部缓冲区首地址到 `Saved EIP`（`[ebp+0x4]`）的实际字节距离**往往大于 `sizeof(buf) + 4`**。分析 32 位栈帧布局或理解 `ret2win` 控制流模型时，务必以反汇编中的 `[ebp - offset]` 或调试器实测地址差为准，切忌仅凭 C 源码的数组声明长度心算偏移。
 
 ### 实验 B：开启 `-fstack-protector-strong` 观察金丝雀插桩
 
@@ -222,7 +226,8 @@ echo "hello_security" | ./safe_input
 
 ```bash
 readelf -h safe_input | grep -E "Class:|Type:"
-readelf -l safe_input | grep -E "GNU_STACK|GNU_RELRO"
+readelf -lW safe_input | grep -E "GNU_STACK|GNU_RELRO"
+readelf -d safe_input | grep -E "BIND_NOW|FLAGS"
 nm -u safe_input | grep stack_chk
 ```
 
@@ -231,12 +236,18 @@ nm -u safe_input | grep stack_chk
 ```text
   Class:                             ELF64
   Type:                              DYN (Position-Independent Executable file)
-  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000
-  GNU_RELRO      0x0000000000002d98 0x0000000000003d98 0x0000000000003d98
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x002d98 0x0000000000003d98 0x0000000000003d98 0x000268 0x000268 R   0x1
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE
                  U __stack_chk_fail@GLIBC_2.4
 ```
 
-上述输出说明该程序已同时具备 **PIE**（`Type: DYN`）、**NX**（`GNU_STACK` 非可执行权限）、**RELRO** 与 **Stack Canary**（导入 `__stack_chk_fail` 符号）。
+上述输出说明该程序已同时具备四项核心防护：
+- **PIE**：ELF 头为 `Type: DYN (Position-Independent Executable file)`（与动态段 `FLAGS_1` 中的 `PIE` 对应）；
+- **NX**：`readelf -lW` 宽输出显示 `GNU_STACK` 权限标志为 `RW`（不含 `E` 执行位，表明栈区不可执行；注意必须加 `-W`，否则 ELF64 默认折行输出会导致 `grep` 丢弃权限列）；
+- **Full RELRO**：同时存在 `GNU_RELRO` 段与动态段 `BIND_NOW` / `FLAGS_1: NOW`（仅出现 `GNU_RELRO` 只能证明 Partial RELRO，须核验 `BIND_NOW` 才能确认 Full RELRO）；
+- **Stack Canary**：动态符号表导入了 `__stack_chk_fail`。
 
 ### 3. 在 GDB 中只读观察正常调用栈帧
 
@@ -256,17 +267,17 @@ gdb -q -batch \
 实测输出片段：
 
 ```text
-Breakpoint 1, read_user_note () at safe_input.c:4
-4	static void read_user_note(void) {
-#0  read_user_note () at safe_input.c:4
-#1  0x0000555555555281 in main () at safe_input.c:14
-Stack level 0, frame at 0x7fffffffd1e0:
- rip = 0x5555555551d5 in read_user_note (safe_input.c:4); saved rip = 0x555555555281
- called by frame at 0x7fffffffd1f0
+Breakpoint 1, read_user_note () at safe_input.c:5
+5	static void read_user_note(void) {
+#0  read_user_note () at safe_input.c:5
+#1  0x0000555555555281 in main () at safe_input.c:16
+Stack level 0, frame at 0x7fffffffd180:
+ rip = 0x5555555551d5 in read_user_note (safe_input.c:5); saved rip = 0x555555555281
+ called by frame at 0x7fffffffd190
  Saved registers:
-  rbp at 0x7fffffffd1d0, rip at 0x7fffffffd1d8
+  rbp at 0x7fffffffd170, rip at 0x7fffffffd178
 请输入备注（最多 31 字节）: 安全接收 (14 字节): hello_security
-[Inferior 1 (process 56397) exited normally]
+[Inferior 1 (process 99107) exited normally]
 ```
 
 从 `info frame` 可以直接核验：`saved rip` 指向 `main` 函数的返回位置，且与 `saved rbp` 在栈内存中紧密相邻，程序执行完毕后安全退出。
@@ -274,6 +285,8 @@ Stack level 0, frame at 0x7fffffffd1e0:
 > [!TIP]
 > **逆向视角衔接：教学靶场与生产环境的防护差异**
 > 许多入门级二进制靶场会刻意关闭 Canary、PIE 或 NX 以便初学者集中理解单点原理；而在现代 Linux 发行版（如 Ubuntu）的默认编译器配置下，上述保护均处于默认启用状态。拿到任何二进制样本时，第一步就应通过 `file`、`readelf` 或 `checksec` 盘点架构与保护开关。
+
+---
 
 > [!WARNING]
 > **常见坑点与安全开发警示**

@@ -150,30 +150,32 @@ int main(void)
 # 只执行预处理，结果保存到 hello.i
 gcc -E hello.c -o hello.i
 
-# 统计行数变化，并查看 hello.i 的最后 10 行
+# 统计行数变化，并查看 hello.i 的最后 11 行
 wc -l hello.c hello.i
-tail -n 10 hello.i
+tail -n 11 hello.i
 ```
 
 典型终端输出：
 
 ```text
-    7 hello.c
-  820 hello.i
-  827 total
+   10 hello.c
+  823 hello.i
+  833 total
 
-# 2 "hello.c" 2
+# 3 "hello.c" 2
 
 
-# 3 "hello.c"
+# 4 "hello.c"
 int main(void)
 {
+
     printf("hello, world\n");
+
     return 0;
 }
 ```
 
-可以看到，原本只有 7 行的 `hello.c`，仅仅引入了一个 `<stdio.h>`，展开后就暴涨到了 820 行，而且我们的中文注释已经被全部剥离。
+可以看到，原本只有 10 行的 `hello.c`，仅仅引入了一个 `<stdio.h>`，展开后就暴涨到了 823 行（不同系统 glibc 头文件版本下总行数可能略有差异），而且我们的中文注释已经被全部剥离。
 
 #### 第 2 阶段：编译（Compiling）
 
@@ -348,7 +350,7 @@ i is now 10
 当程序变大、函数层层嵌套时，满屏幕插 `printf` 又慢又乱。此时就该请出专业**调试器（Debugger）**。
 
 在 CS50 IDE 中，课程提供了图形化调试器 **`debug50`**（底层封装的正是标准 Linux 调试器 **`gdb`**）：
-1. 先在代码行号左侧点击打一个红色**断点（Breakpoint）**（例如第 6 行 `for` 循环处）；
+1. 先在代码行号左侧点击打一个红色**断点（Breakpoint）**（例如 `buggy0.c` 第 7 行 `for` 循环处）；
 2. 在终端运行 `debug50 ./buggy0`（注意修改代码后必须先重新编译）；
 3. 程序会在断点处暂停（该行高亮显示），右侧面板的 **`Local Variables`** 区域会实时列出局部变量 `i` 的当前值；
 4. 使用调试栏的四个核心控制按钮逐行“慢放”程序：
@@ -370,16 +372,16 @@ gdb -q ./buggy0
 进入 `(gdb)` 交互界面后，输入以下最常用的 6 条核心命令（括号内是常用缩写）：
 
 ```text
-(gdb) break 8          # 在第 8 行打断点（缩写 b 8）
-Breakpoint 1 at 0x117e: file buggy0_print.c, line 8.
-(gdb) run              # 开始运行程序（缩写 r），会在第 8 行自动暂停
-Breakpoint 1, main () at buggy0_print.c:8
-8           printf("i is now %i\n", i);
+(gdb) break 9          # 在第 9 行打断点（缩写 b 9）
+Breakpoint 1 at 0x117e: file buggy0_print.c, line 9.
+(gdb) run              # 开始运行程序（缩写 r），会在第 9 行自动暂停
+Breakpoint 1, main () at buggy0_print.c:9
+9           printf("i is now %i\n", i);
 (gdb) print i          # 打印变量 i 当前的值（缩写 p i）
 $1 = 0
 (gdb) next             # Step Over 单步步过当前行（缩写 n）
 i is now 0
-9           printf("#\n");
+10          printf("#\n");
 (gdb) next             # 再步过一行，打印出 #
 #
 6       for (int i = 0; i <= 10; i++)

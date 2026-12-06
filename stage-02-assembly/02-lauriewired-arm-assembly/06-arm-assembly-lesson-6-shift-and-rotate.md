@@ -510,11 +510,13 @@ RORS 0x12345678, #4 -> 0x81234567, C=1
 
 ### 1. 密码学与恶意代码加解密算法的“指纹级特征”
 现代对称加密算法（AES、ChaCha20、TEA/XTEA、RC5/RC6）与密码学哈希函数（MD5、SHA-1、SHA-256、CRC32）之所以能产生极强的“雪崩效应”（输入改 1 个比特，输出半数比特翻转），核心全靠 **ARX（Add-Rotate-XOR：加法 + 循环移位 + 异或）** 的多轮混合！
-- 例如 **SHA-256** 的核心混合函数 $\Sigma_0(x) = \text{ROTR}^2(x) \oplus \text{ROTR}^{13}(x) \oplus \text{ROTR}^{22}(x)$，在 ARM 汇编里直接编译为几条极具辨识度的 `EOR` + `ROR` 组合指令：
+- 例如 **SHA-256** 的核心混合函数 $\Sigma_0(x) = \text{ROTR}^2(x) \oplus \text{ROTR}^{13}(x) \oplus \text{ROTR}^{22}(x)$，在 ARM 汇编里只需 3 条极具辨识度的 `ROR` + `EOR` 组合指令即可精确算完（输入在 `R0`，结果输出到 `R1`）：
   ```armasm
-  EOR R1, R0, R0, ROR #11     @ 利用桶形移位器单周期融合 ROR 与 EOR！
-  EOR R1, R0, R1, ROR #2      @ 再接一次 ROR + EOR，效率极高
+  ROR R1, R0, #2              @ R1 = ROTR^2(x)
+  EOR R1, R1, R0, ROR #13     @ 利用桶形移位器单周期融合：R1 = ROTR^2(x) ^ ROTR^13(x)
+  EOR R1, R1, R0, ROR #22     @ 再接一次 ROR + EOR：R1 = ROTR^2(x) ^ ROTR^13(x) ^ ROTR^22(x)
   ```
+  *(注：部分编译器优化后也会将其折叠为数学上完全等价的嵌套旋转形式：`EOR R1, R0, R0, ROR #9` → `EOR R1, R0, R1, ROR #11` → `ROR R1, R1, #2`；以 `R0 = 0x12345678` 代入，两种写法均精确得到 `R1 = 0x66146474`。)*
 - 在逆向 Android 加固壳 `.so` 或勒索软件/木马时，只要在反汇编函数列表里搜索大量密集出现的 **`ROR` + `EOR`** 或 **`LSL` + `LSR` + `EOR`** 指令块，往往几分钟就能精准定位核心解密/签名校验函数！
 
 ### 2. 嵌入式固件开发与逆向：硬件寄存器位域提取（MMIO Bit-Fields）

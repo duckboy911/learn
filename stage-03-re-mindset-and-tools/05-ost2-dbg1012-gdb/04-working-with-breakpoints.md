@@ -35,7 +35,7 @@
 | **Ignore Count (`ignore`)** | 断点忽略计数 | 指定某断点跳过前 N 次命中，到第 N+1 次命中才真正中断 |
 | **Watchpoint (`watch`)** | 写入监视点（数据断点） | 监视某变量或内存地址的值变化，一旦被写入新值立即停在触发写入的指令之后 |
 | **Read / Access Watchpoint (`rwatch` / `awatch`)** | 读取 / 读写访问监视点 | `rwatch` 在内存被读取时断下；`awatch` 在读取或写入任一访问发生时均断下 |
-| **Location Watchpoint (`watch -l`)** | 按地址监视点 | 计算表达式的物理内存地址并持续监控该地址，避免普通局部监视点离开作用域后自动失效 |
+| **Location Watchpoint (`watch -l`)** | 按地址监视点 | 计算表达式的固定虚拟内存地址并持续监控该地址，避免普通局部监视点离开作用域后自动失效 |
 | **Pending Breakpoint** | 待定断点 | 针对尚未加载的动态共享库符号预先登记的断点，待 `.so` 被加载进进程后自动解析生效 |
 
 ---
@@ -498,14 +498,16 @@ break /tmp/ost2_dbg1012_lab/bp_lab.c:28
    ```text
    (gdb) delete
    (gdb) b verify_step if idx % 25 == 0
-   (gdb) commands 1
+   # 注意：delete 不会重置 GDB 断点编号计数器（同一会话下此处新断点编号为 3 而非 1）；
+   # 省略编号执行 commands（或写成 commands $bpnum）可自动作用于最新创建的断点，避免硬编码 1 报错
+   (gdb) commands
    > silent
    > printf "[sample] idx=%d, acc=0x%x\n", idx, acc
    > continue
    > end
    (gdb) run
    ```
-   运行后将自动无停顿输出 `idx=0`、`idx=25`、`idx=50`、`idx=75` 四次采样记录并正常结束。
+   运行后将自动无停顿输出 `idx=0`（`0x42`）、`idx=25`（`0x5d`）、`idx=50`（`0xef`）、`idx=75`（`0xa`）四次采样记录并正常结束。
 
 </details>
 

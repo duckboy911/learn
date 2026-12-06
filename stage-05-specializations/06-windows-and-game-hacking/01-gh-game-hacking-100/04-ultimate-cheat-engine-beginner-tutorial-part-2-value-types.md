@@ -460,7 +460,7 @@ for row in scan_all_types(mem, 99, float_mode="truncated"):
 </details>
 
 ### 练习 3：修改 `value_types_lab.c` 观察结构体字段顺序对内存大小的影响
-在本文实验 1 中，如果给 `InventorySlot` 新增一个 `uint32_t price` 和另一个 `uint8_t is_locked` 字段，对比以下两种定义顺序在 `sizeof` 上分别占用多少字节，并说明为什么在逆向还原结构体时要注意字段对齐：
+在本文实验 1 的 `value_types_lab.c` 中，新建一个仅包含 `quantity`、`price` 和 `is_locked` 三个字段的测试结构体，对比以下两种成员定义顺序在 `sizeof` 上分别占用多少字节，并说明为什么在逆向还原结构体时要注意字段对齐：
 - 方案 A：`uint8_t quantity; uint32_t price; uint8_t is_locked;`
 - 方案 B：`uint32_t price; uint8_t quantity; uint8_t is_locked;`
 

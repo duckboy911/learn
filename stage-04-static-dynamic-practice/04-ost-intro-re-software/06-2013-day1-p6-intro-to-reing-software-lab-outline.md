@@ -301,7 +301,9 @@ All demo phases defused! Ready to scale up to Phase 4-6.
 
 对比原课 32 位 x86 与现代 64 位 x86-64 下 `main()` 开头处理 `argc`/`argv` 的真实汇编，你会看到一个极其经典且高频的架构差异——**指针数组元素步长（4 字节 vs. 8 字节）**！
 
-#### 32 位 x86（OST 2013 原课 `cdecl`，`gcc -m32 -O1` 实测）
+#### 32 位 x86（OST 2013 原课 `cdecl`，独立分发函数 `main_dispatch` 经 `gcc -m32 -O1 -fno-pic -c` 实测）
+
+> 说明：为避免 GCC 在 32 位 `main` 入口自动插入额外的 `and esp, 0xfffffff0` 栈对齐序言干扰阅读，此处将上文 `main()` 中的参数分发逻辑抽离为独立目标文件函数 `main_dispatch(int argc, char *argv[])` 编译反汇编；因系未链接的 `.o` 目标文件，外部字符串与全局符号偏移在指令中以重定位占位 `0x0` 呈现。
 
 ```nasm
    6:  8b 45 08             mov    eax,DWORD PTR [ebp+0x8]    ; 取出第 1 参数 argc
@@ -309,11 +311,13 @@ All demo phases defused! Ready to scale up to Phase 4-6.
    c:  74 30                je     3e <main_dispatch+0x3e>    ; 若相等，设置 infile = stdin
    e:  83 f8 02             cmp    eax,0x2                    ; 判断 argc == 2 ?
   11:  75 56                jne    69 <main_dispatch+0x69>    ; 否则跳去打印 Usage 报错
-  16:  68 00 00 00 00       push   0x0                        ; [参数2] 模式字符串 "r"
+  13:  83 ec 08             sub    esp,0x8                    ; 16 字节栈对齐预留空间
+  16:  68 00 00 00 00       push   0x0                        ; [参数2] 模式字符串 "r"（重定位占位）
   1b:  8b 45 0c             mov    eax,DWORD PTR [ebp+0xc]    ; 取出第 2 参数 argv（char **）
   1e:  ff 70 04             push   DWORD PTR [eax+0x4]        ; [参数1] 取出 argv[1]（32位指针占 4 字节！）
-  21:  e8 fc ff ff ff       call   fopen                      ; 调用 fopen(argv[1], "r")
-  26:  a3 00 00 00 00       mov    ds:infile,eax              ; 保存返回的 FILE* 到全局变量 infile
+  21:  e8 fc ff ff ff       call   22 <main_dispatch+0x22>    ; 调用 fopen(argv[1], "r")（重定位项指向 fopen）
+  26:  a3 00 00 00 00       mov    ds:0x0,eax                 ; 保存返回的 FILE* 到全局变量 infile（重定位占位）
+  2b:  83 c4 10             add    esp,0x10                   ; cdecl 调用者平栈（回收 2 个参数 + 8 字节对齐空间）
   2e:  85 c0                test   eax,eax                    ; 检查文件是否打开失败（NULL）
   30:  74 18                je     4a <main_dispatch+0x4a>    ; 失败则报错退出
 ```
@@ -356,7 +360,7 @@ argv = [ebp + 0x0c]                             argv = RSI
 
 ## 三、六大关卡全景地图：C 语言语法结构与汇编模式的对应大纲
 
-OST《Intro Reverse Engineering Software》的 Day 1（P8–P15）与 Day 2（P16–P22）全部围绕 Bomb Lab 的 6 大关卡展开。讲师在 Lab Outline 中提前铺开全局地图的目的，是让你**在进入每一关前就知道“这一关要训练我识别哪一种编译器代码生成模式”**，从而建立结构化的模式识别库（Pattern Library）。
+OST《Intro Reverse Engineering Software》的 Day 1（P8–P15）与 Day 2（P1–P7，即全课第 16–22 讲）全部围绕 Bomb Lab 的 6 大关卡展开。讲师在 Lab Outline 中提前铺开全局地图的目的，是让你**在进入每一关前就知道“这一关要训练我识别哪一种编译器代码生成模式”**，从而建立结构化的模式识别库（Pattern Library）。
 
 ### 3.1 Bomb Lab Phase 1–6 (+ Secret Phase) 课程全景对照表
 

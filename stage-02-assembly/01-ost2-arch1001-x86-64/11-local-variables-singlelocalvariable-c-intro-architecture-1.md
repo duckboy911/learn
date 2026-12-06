@@ -138,7 +138,7 @@ mov [rsp], 0xbeef    ; 错误！歧义写法，汇编器无法确定要写几个
 64 位寄存器 RAX 与不同 PTR 宽度的视觉对应关系：
 位编号: 63                              32 31              16 15      8 7       0
        +----------------------------------+------------------+---------+---------+
-RAX:   |          高 32 位 (被清零!)       |       EAX        |   AH    |   AL    |  <- QWORD PTR (8 B)
+RAX:   |     高 32 位 (写 EAX 时清零)     |   EAX 高 16 位   |   AH    |   AL    |  <- QWORD PTR (8 B)
        +----------------------------------+------------------+---------+---------+
                                           |<---------- EAX (32-bit) ------------>|  <- DWORD PTR (4 B)
                                                              |<-- AX (16-bit) -->|  <- WORD  PTR (2 B)
@@ -245,7 +245,7 @@ OST2 第 11 课的核心目的是让你**先自己跑一遍实验、再带着问
 2. **下断点并开启关键调试窗口**：
    - 在 `main()` 中的 `return func();` 处按 **`F9`** 下断点，按 **`F5`** 启动调试。
    - 命中断点后，按 **`Ctrl+Alt+D`**（或菜单 `Debug → Windows → Disassembly`）打开反汇编窗口；右键反汇编窗口，确认勾选 `Show Address`、`Show Code Bytes`（推荐取消勾选 `Show Symbol Names`，以便直接看原始寄存器偏移 `[rsp]` 而不是 Visual Studio 自动替换成的变量名 `[i]`！）。
-   - 依次打开 **`Registers`（寄存器窗口：`Ctrl+Alt+G`）** 与 **`Memory 1`（内存窗口：`Ctrl+Alt+M, 1`）**，在 Memory 1 地址栏输入 `rsp`，右键选择 **4-byte Integer** 或 **1-byte Hex** 视图。
+   - 依次打开 **`Registers`（寄存器窗口：`Ctrl+Alt+G`）** 与 **`Memory 1`（内存窗口：`Ctrl+Alt+M, 1`）**，在 Memory 1 地址栏输入 `rsp`，右键选择 **4-byte Integer** 或 **1-byte Integer**（默认开启 Hexadecimal Display）视图。
 3. **单步追踪（Step Into）**：
    - 在反汇编窗口获得焦点时，反复按 **`F11`（Step Into）** 逐条执行汇编指令，盯紧 `RIP`、`RSP`、`RAX` 和 Memory 1 中栈顶区域数值的变化。
 

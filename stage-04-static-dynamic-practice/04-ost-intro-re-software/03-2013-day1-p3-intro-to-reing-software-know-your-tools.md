@@ -422,7 +422,7 @@ Contents of section .rodata:
 | :--- | :--- | :--- |
 | **函数传参 `verify_token(buf, 8)`** | `push 8` / `lea eax, [ebp-0x48]; push eax` / `call verify_token` / `add esp, 8` | `mov esi, 0x8` / `lea rax, [rbp-0x50]; mov rdi, rax` / `call 0x4011d6` |
 | **被调函数读取参数** | 第 1 参数 `[ebp+8]`，第 2 参数 `[ebp+0xc]` | 第 1 参数 `rdi`（存入 `[rbp-0x28]`），第 2 参数 `rsi`（存入 `[rbp-0x30]`） |
-| **读取全局常量地址** | 绝对地址 `mov eax, ds:0x0804A008[eax]` | RIP 相对寻址 `lea rdx, [rip+0xdd8] # 0x402008` |
+| **读取全局常量数组/地址** | 绝对基址 `mov edx, 0x0804A008` 或单字节查表 `movzx eax, BYTE PTR ds:0x0804A008[eax]` | RIP 相对寻址加载基址 `lea rdx, [rip+0xdd8] # 0x402008` + 单字节读取 `movzx eax, BYTE PTR [rax]` |
 | **函数返回值与校验** | `eax`（`test eax, eax; jz fail`） | 32 位 `int` 返回值仍用 `eax`（64 位指针/长整型用 `rax`） |
 
 ### 5. 第四步：Python 还原口令 + GDB 动态验证闭环

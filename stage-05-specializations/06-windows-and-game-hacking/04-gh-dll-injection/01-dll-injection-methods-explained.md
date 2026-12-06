@@ -151,6 +151,7 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserv
     switch (ul_reason_for_call) {
     case DLL_PROCESS_ATTACH:
         // 告知系统加载器本 DLL 不关心线程创建/退出通知，减少不必要开销
+        // 注意：微软官方文档要求调用 DisableThreadLibraryCalls 时必须链接动态 CRT（/MD），严禁用于静态 CRT（/MT）
         DisableThreadLibraryCalls(hModule);
         // 教学演示：输出挂载日志（生产环境应避免在 DllMain 内执行复杂 I/O）
         OutputDebugStringW(L"[benign_plugin] DLL_PROCESS_ATTACH 触发\n");
@@ -172,6 +173,9 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserv
 #define _WIN32_WINNT 0x0A00
 #include <windows.h>
 #include <tlhelp32.h>
+#include <io.h>
+#include <fcntl.h>
+#include <cstdio>
 #include <iostream>
 #include <iomanip>
 #include <string>
@@ -219,6 +223,10 @@ static bool IsModuleRegisteredInSelf(const std::wstring& moduleName) {
 }
 
 int wmain() {
+    // 将标准输出/错误流切换为 UTF-16 模式，避免 MSVC 默认 "C" locale 下 std::wcout 输出中文触发 failbit 截断
+    _setmode(_fileno(stdout), _O_U16TEXT);
+    _setmode(_fileno(stderr), _O_U16TEXT);
+
     const std::wstring dllName = L"benign_plugin.dll";
 
     std::wcout << L"=== 1. 加载前检查本进程 PEB 模块列表 ===\n";
@@ -259,11 +267,11 @@ int wmain() {
 
 ### 编译与本地运行输出示例
 
-在 Windows 的 **x64 Native Tools Command Prompt for VS** 中编译并运行：
+在 Windows 的 **x64 Native Tools Command Prompt for VS** 中编译并运行（`/utf-8` 确保中文系统代码页下正确解析 UTF-8 源码，`/MD` 使用动态 CRT 以满足 `DisableThreadLibraryCalls` 的微软官方前置要求）：
 
 ```bat
-cl /EHsc /LD benign_plugin.cpp /Fe:benign_plugin.dll
-cl /EHsc loader_observer.cpp /Fe:loader_observer.exe
+cl /utf-8 /EHsc /MD /LD benign_plugin.cpp /Fe:benign_plugin.dll
+cl /utf-8 /EHsc loader_observer.cpp /Fe:loader_observer.exe
 loader_observer.exe
 ```
 

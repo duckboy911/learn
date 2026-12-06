@@ -269,7 +269,7 @@ rip            0x555555555196      0x555555555196 <main+77>
     106e:   31 ed                   xor    ebp, ebp                     ; ★ 2B 布尔异或清零：sum = 0
     1070:   53                      push   rbx                          ; 保存 RBX（跨 printf 存放循环计数器 i！）
     1071:   31 db                   xor    ebx, ebx                     ; ★ 2B 布尔异或清零：i = 0（栈上 0 字节局部变量！）
-    1073:   0f 1f 44 00 00          nop    DWORD PTR [rax+rax*1+0x0]    ; 5B 多字节 NOP，把循环入口对齐到 16B 边界 0x1078
+    1073:   0f 1f 44 00 00          nop    DWORD PTR [rax+rax*1+0x0]    ; 5B 多字节 NOP，把循环入口对齐到 8B 边界 0x1078（因距下一 16B 边界 0x1080 需 13B 超过 GCC 默认 max-skip，回退对齐至 8B 边界）
 
     ; === 倒置后的紧凑循环体（0x1078 ~ 0x108e）：入口 jmp 被彻底消灭！ ===
     1078:   01 dd                   add    ebp, ebx                     ; sum += i（纯寄存器运算！）

@@ -78,14 +78,14 @@ WRAM 地址     十六进制示例    字段含义（wNumBagItems + wBagItems）
 0xD31E..D31F  04  0F         第 1 格：ItemID = 0x04 (精灵球),   数量 = 15
 0xD320..D321  14  05         第 2 格：ItemID = 0x14 (伤药),     数量 = 5
 0xD322..D323  1D  03         第 3 格：ItemID = 0x1D (离洞绳),   数量 = 3
-0xD324..D325  32  14         第 4 格：ItemID = 0x32 (高级球),   数量 = 20
+0xD324..D325  02  14         第 4 格：ItemID = 0x02 (高级球),   数量 = 20
 0xD326..D327  01  01         第 5 格：ItemID = 0x01 (大师球),   数量 = 1
 0xD328..D329  28  0B         ★ 第 6 格：ItemID = 0x28 (神奇糖果), 数量 = 11 (0xD329!)
 0xD32A        FF             列表结束终止符（0xFF）
 -------------------------------------------------------------------------
 ```
 
-在 SameBoy 调试器里往 `0xD329` 手动改写一个数字（比如 `write 0xD329 0x2A`），再重新打开游戏背包一看，第 6 格神奇糖果立刻变成了 `42` 个——**内存坐标 100% 实锤！**
+在 SameBoy 调试器里往 `0xD329` 手动改写一个数字（比如 `[0xD329] = 0x2A`），再重新打开游戏背包一看，第 6 格神奇糖果立刻变成了 `42` 个——**内存坐标 100% 实锤！**
 
 ---
 
@@ -103,7 +103,7 @@ LiveOverflow 在 `05:18 – 06:31` 亲身演示了这个常见的新手误区：
 
 ```text
 # 在 SameBoy 调试器中，对第 6 格物品数量地址 0xD329 下“写入观察点”
-watch -w 0xD329
+watch/w 0xD329
 
 # 恢复游戏运行，在红莲岛东海岸冲浪触发 MissingNo. 遭遇战……
 # 刹那间，模拟器在改写 0xD329 的精确指令处骤然暂停！
@@ -308,7 +308,7 @@ ITEM_NAMES = {
     0x14: "Potion (伤药)",
     0x1D: "Escape Rope (离洞绳)",
     0x28: "Rare Candy (神奇糖果)",
-    0x32: "Ultra Ball (高级球)",
+    0x02: "Ultra Ball (高级球)",
     0x01: "Master Ball (大师球)",
 }
 
@@ -348,7 +348,7 @@ class WatchpointWRAM:
             (0x04, 15),  # Slot 1: 精灵球 x15
             (0x14, 5),   # Slot 2: 伤药 x5
             (0x1D, 3),   # Slot 3: 离洞绳 x3
-            (0x32, 20),  # Slot 4: 高级球 x20
+            (0x02, 20),  # Slot 4: 高级球 x20
             (0x01, 1),   # Slot 5: 大师球 x1
             (0x28, 12),  # Slot 6: 神奇糖果 x12  <-- 数量位于 0xD329
         ]
@@ -471,7 +471,7 @@ if __name__ == "__main__":
   Slot 1: [0xD31E]=0x04 (Poke Ball (精灵球)       ) | [0xD31F]=0x0F ( 15)
   Slot 2: [0xD320]=0x14 (Potion (伤药)           ) | [0xD321]=0x05 (  5)
   Slot 3: [0xD322]=0x1D (Escape Rope (离洞绳)     ) | [0xD323]=0x03 (  3)
-  Slot 4: [0xD324]=0x32 (Ultra Ball (高级球)      ) | [0xD325]=0x14 ( 20)
+  Slot 4: [0xD324]=0x02 (Ultra Ball (高级球)      ) | [0xD325]=0x14 ( 20)
   Slot 5: [0xD326]=0x01 (Master Ball (大师球)     ) | [0xD327]=0x01 (  1)
   Slot 6: [0xD328]=0x28 (Rare Candy (神奇糖果)     ) | [0xD329]=0x0B ( 11)  <== 第 6 格！
 
@@ -489,7 +489,7 @@ if __name__ == "__main__":
   Slot 1: [0xD31E]=0x04 (Poke Ball (精灵球)       ) | [0xD31F]=0x0F ( 15)
   Slot 2: [0xD320]=0x14 (Potion (伤药)           ) | [0xD321]=0x05 (  5)
   Slot 3: [0xD322]=0x1D (Escape Rope (离洞绳)     ) | [0xD323]=0x03 (  3)
-  Slot 4: [0xD324]=0x32 (Ultra Ball (高级球)      ) | [0xD325]=0x14 ( 20)
+  Slot 4: [0xD324]=0x02 (Ultra Ball (高级球)      ) | [0xD325]=0x14 ( 20)
   Slot 5: [0xD326]=0x01 (Master Ball (大师球)     ) | [0xD327]=0x01 (  1)
   Slot 6: [0xD328]=0x28 (Rare Candy (神奇糖果)     ) | [0xD329]=0x8B (139)  <== 第 6 格！
 
@@ -508,7 +508,7 @@ if __name__ == "__main__":
 
 | 漏洞演化阶段 | Game Boy 本课表现 | 现代漏洞分类（CWE） | 现代工程防御与编译期缓解手段 |
 | :--- | :--- | :--- | :--- |
-| **1. 无符号减 1 下溢** | `dex_num = 0` 执行 `dec a` 回绕为 `255 (0xFF)` | **CWE-191**：无符号整数下溢（Integer Underflow） | 在减法之前显式校验 `if (dex == 0 || dex > MAX_DEX) return;`；C/C++ 测试期启用 `-fsanitize=unsigned-integer-overflow` |
+| **1. 无符号减 1 下溢** | `dex_num = 0` 执行 `dec a` 回绕为 `255 (0xFF)` | **CWE-191**：无符号整数下溢（Integer Underflow） | 在减法之前显式校验 `if (dex == 0 \|\| dex > MAX_DEX) return;`；C/C++ 测试期启用 `-fsanitize=unsigned-integer-overflow` |
 | **2. 位数组无界索引** | `FlagAction` 未校验 `byte_offset < 19` 直接 `add hl, de` | **CWE-787**：越界写入（Out-of-Bounds Write） | 通用位图 API 必须显式接收数组容量参数 `size_t cap_bits`，或在内存安全语言（如 Rust）中依赖切片边界检查 |
 | **3. 相邻全局布局污染** | `wPokedexSeen` 紧邻 `wBagItems`，溢出恰好篡改高价值业务字段 | **空间内存安全失效**（相邻全局变量/堆块相邻污染） | 开发期使用 **AddressSanitizer（ASan）** 在全局变量与堆块间插入隔离红区（Redzone）立刻捕杀越界写；生产环境结合硬件 MPU/MMU 隔离关键状态区 |
 

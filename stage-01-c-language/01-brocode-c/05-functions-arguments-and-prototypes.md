@@ -443,6 +443,7 @@ You are 21 years old.
 函数原型更核心的价值是**编译期类型与参数个数检查**。假设我们在 `05_bad_call.c` 中保留了 `void hello(const char name[], int age);` 原型，但在 `main()` 中不小心漏传了第 2 个参数 `age`：
 
 ```c
+// 错误示例（故意演示编译报错，无法直接编译）
 #include <stdio.h>
 
 void hello(const char name[], int age);
@@ -467,11 +468,11 @@ gcc -std=c17 -Wall -Wextra -o 05_bad_call 05_bad_call.c
 
 ```text
 05_bad_call.c: In function ‘main’:
-05_bad_call.c:6:5: error: too few arguments to function ‘hello’
-    6 |     hello("Bro"); // 故意漏传第 2 个参数 age
+05_bad_call.c:7:5: error: too few arguments to function ‘hello’
+    7 |     hello("Bro"); // 故意漏传第 2 个参数 age
       |     ^~~~~
-05_bad_call.c:3:6: note: declared here
-    3 | void hello(const char name[], int age);
+05_bad_call.c:4:6: note: declared here
+    4 | void hello(const char name[], int age);
       |      ^~~~~
 ```
 

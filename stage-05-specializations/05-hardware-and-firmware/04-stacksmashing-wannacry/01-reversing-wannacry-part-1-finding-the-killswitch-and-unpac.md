@@ -7,7 +7,7 @@
 > | **所属阶段** | [阶段 5：细分方向进阶（6 大方向全深度展开）](../../README.md) |
 > | **所属课程** | [5.5.4 stacksmashing — Reversing WannaCry](./README.md)（第 1 / 3 课） |
 > | **原视频 / 课程直达** | [YouTube: Reversing WannaCry Part 1 - Finding the killswitch and unpacking the malware in #Ghidra](https://www.youtube.com/watch?v=Sv8yu12y5zM&list=PLniOzp3l9V83Yf52IXJTvW9rjstdqkduP&index=1) |
-> | **时长 / 章节范围** | 22:31（Kill-Switch 静态定位、多阶段资源节结构与安全静态解包入门） |
+> | **时长 / 章节范围** | 22:31（Kill-Switch 静态定位、第一阶段安装与服务持久化分支识别、多阶段资源节静态解包） |
 > | **前置知识** | Windows PE 文件基础（节表与 `.rsrc`）、Ghidra 反编译与交叉引用基础、x86 汇编与 Python 3 基础 |
 > | **资料溯源与严谨度标注** | 基于本集原视频元数据与对应核心逆向技术原理编写，原样本逐帧细节与偏移请对照原视频；文内无害静态扫描示例在本地 Linux（Python 3.12.3）实测验证，全程遵循蓝队防御与恶意软件逆向分析视角 |
 
@@ -17,8 +17,9 @@
 
 1. 建立面对高危 Windows 样本时的**纯静态分析优先原则**，理解如何在不执行样本的前提下利用 Ghidra 从入口点与导入表快速定位核心逻辑。
 2. 阐明 WannaCry 著名的 **Kill-Switch（终止开关）**机制及其反向条件分支，理解恶意软件反沙箱检测与蓝队 **DNS Sinkhole（域名沉洞）**应急遏制之间的攻防关系。
-3. 掌握多阶段 PE 样本利用**资源节（`.rsrc`）**嵌套下一阶段载荷的组织方式，并能通过魔数扫描与香农熵评估实施只读静态提取。
-4. 从蓝队防御视角归纳第一阶段样本的高层行为归类与核心加固思路。
+3. 掌握第一阶段释放器的**安装与服务持久化分支**静态识别方法，能通过命令行参数判断及 `advapi32.dll` 服务管理 API 交叉引用理清安装驻留与二级子进程拉起边界。
+4. 掌握多阶段 PE 样本利用**资源节（`.rsrc`）**嵌套下一阶段载荷的组织方式，并能通过 Ghidra 两跳引用脚本、魔数扫描与香农熵评估实施只读静态提取。
+5. 从蓝队防御视角归纳第一阶段样本的高层行为归类与核心加固思路。
 
 ## 核心英文术语对照表
 
@@ -32,6 +33,8 @@
 | **Dropper** | 释放器 / 投递器 | 充当外层容器的第一阶段程序，主要负责环境检查并从内部提取真正的核心组件 |
 | **Resource Section (`.rsrc`)** | PE 资源节 | 原本用于存放图标、对话框或本地化字符串的 PE 节区，也常被恶意样本用来嵌入完整二级二进制文件 |
 | **Cross-Reference (XREF)** | 交叉引用 | 反汇编器记录的代码或数据引用关系，用于从已知导入 API 或字符串快速回溯调用函数 |
+| **IAT / Thunk** | 导入地址表槽位 / 跳板函数 | PE 中外部 API 调用通常经 `.idata` 的 IAT 指针槽或小型 Thunk 跳转函数转发，在 Ghidra 中追踪调用者需跨过该间接层 |
+| **SCM (Service Control Manager)** | Windows 服务控制管理器 | 管理系统后台服务的组件，恶意释放器常调用 `OpenSCManagerA` / `CreateServiceA` 注册自启服务以建立持久化 |
 | **Magic Bytes** | 文件魔数 | 位于文件或嵌套数据块头部的固定特征字节（如 PE 的 `4D 5A` 即 `MZ`），用于静态识别文件类型 |
 | **Static Unpacking** | 静态解包 | 无需运行样本，直接解析外层文件结构并提取内部嵌套载荷的安全分析方法 |
 
@@ -49,14 +52,15 @@ flowchart TD
     B --> C["追踪 WinINet 导入函数调用"]
     C --> D{"硬编码域名能否连通?"}
     D -- "可连通: 返回非空句柄" --> E["关闭句柄并立即退出 (Kill-Switch 触发)"]
-    D -- "不可连通: 返回 NULL" --> F["进入主业务分支"]
-    F --> G["解析 .rsrc 资源节定位内嵌 PE"]
-    G --> H["只读静态提取第二阶段样本供后续分析"]
+    D -- "不可连通: 返回 NULL" --> F["进入主业务分支: 命令行参数分流"]
+    F --> G["分支 1: 服务安装与持久化 (OpenSCManagerA / CreateServiceA)"]
+    F --> H["分支 2: 解析 .rsrc 资源节释放并拉起二级 PE"]
+    H --> I["蓝队只读静态提取第二阶段样本供后续分析"]
 ```
 
 当二进制加载进 Ghidra 后，自动分析器会将入口定位在编译器生成的 C 运行时（CRT）初始化例程。在反编译窗口中，分析师不必逐行阅读 CRT 模板代码，而是可以沿着两条捷径快速锁定核心函数：
 
-- **导入表回溯（Imports -> XREF）**：在 Symbol Tree 中展开 `Imports`，关注网络接口（`wininet.dll`）与资源管理接口（`kernel32.dll`）。
+- **导入表回溯（Imports -> XREF）**：在 Symbol Tree 中展开 `Imports`，重点关注网络接口（`wininet.dll`）、服务管理接口（`advapi32.dll`）与资源/进程管理接口（`kernel32.dll`）。
 - **字符串定位（Defined Strings）**：检索异常的长域名或资源标识符，并通过交叉引用直接跳转到引用该字符串的 `WinMain` 主函数。
 
 > [!TIP]
@@ -85,13 +89,41 @@ MalwareTech 在静态分析中识别出该未注册域名后，迅速将其注�
 
 ---
 
-## 三、PE 资源节（`.rsrc`）静态解包与无害本地验证
+## 三、第一阶段安装与服务持久化分支识别
 
-跳过 Kill-Switch 分支后，第一阶段样本的核心职责是从自身提取真正执行主体逻辑的第二阶段可执行文件。它并未采用复杂的自定义加壳算法，而是直接复用 Windows PE 标准的**资源节（`.rsrc`）**来承载内嵌二进制数据。
+穿过 Kill-Switch 检测后，样本并不会直接一步跳到加密界面，而是进入**安装驻留（Installation & Persistence）与载荷释放（Unpacking）的分流逻辑**。从蓝队静态分析视角看，理清这一阶段的控制流边界，可以快速区分哪些代码负责主机持久化、哪些代码负责提取并拉起第二阶段组件（本节仅从防御性逆向视角梳理静态调用链，不涉及任何网络漏洞利用细节）。
+
+### 1. 命令行参数判断与执行模式分流
+
+在 Ghidra 反编译的 `WinMain` 及后续主控函数中，程序会先检查启动时的命令行参数个数（例如是否不带参数直接运行，或由系统服务管理器带参拉起）。这种常见的双路径设计让同一个第一阶段 PE 兼具两种角色：
+
+- **首次落地模式（安装与服务注册）**：尝试将自身注册为后台 Windows 服务，确保系统重启后仍可自动恢复执行；
+- **载荷执行与释放模式**：直接进入资源定位、释放内嵌二级 PE 并拉起子进程的核心流程。
+
+### 2. 借助 `advapi32.dll` 与 `kernel32.dll` 导入链划定模块边界
+
+在未恢复全部函数名之前，分析师可通过追踪三类核心导入库的交叉引用，迅速给第一阶段函数贴上清晰的职责标签：
+
+| 导入库 | 关键 API 组合 | 静态分析识别出的职责边界 | 对应蓝队主机/网络检测抓手 |
+| :--- | :--- | :--- | :--- |
+| `wininet.dll` | `InternetOpenA` / `InternetOpenUrlA` | Kill-Switch 硬编码域名探测分支（反沙箱） | 出口 DNS 异常长域名查询监控与 Sinkhole 遏制 |
+| `advapi32.dll` | `OpenSCManagerA` / `CreateServiceA` / `StartServiceA` / `StartServiceCtrlDispatcherA` | 第一阶段服务安装、自启持久化（Persistence）与服务调度握手 | 审计 Windows 系统日志 **Event ID 7045**（新增服务）及异常服务路径 |
+| `kernel32.dll` | `FindResourceA` / `LoadResource` / `CreateFileA` / `WriteFile` / `CreateProcessA` | 从 `.rsrc` 提取内嵌二级二进制、写入落盘并拉起第二阶段进程 | 监控可疑进程树创建（如 **Sysmon Event ID 1**）与非授权可执行文件落地 |
+
+沿着 `OpenSCManagerA` -> `CreateServiceA` -> `StartServiceA` 的调用链回溯，可以在反编译窗口中直接观测到服务注册函数传入的服务名参数、自启动标志（如 `SERVICE_AUTO_START`）与当前可执行文件路径获取逻辑（如 `GetModuleFileNameA`）；而在释放分支中，沿着 `FindResourceA` 到 `CreateProcessA` 的数据流，即可清晰定位第一阶段将控制权移交给第二阶段可执行文件的交接点。
+
+> [!TIP]
+> **蓝队逆向小技巧**：面对多阶段释放器时，先在 Ghidra 中按“网络探测 / 服务持久化 / 资源释放与进程创建”把顶层函数重命名为语义清晰的占位名（如 `check_killswitch`、`install_service_stage`、`unpack_resource_stage`），能避免过早迷失在次要辅助函数中，直接提取出可用于端点检测的高置信度特征。
+
+---
+
+## 四、PE 资源节（`.rsrc`）静态解包与无害本地验证
+
+理清安装与服务持久化边界后，我们聚焦第一阶段样本的核心解包任务：如何从自身提取真正执行主体逻辑的第二阶段可执行文件。它并未采用复杂的自定义加壳算法，而是直接复用 Windows PE 标准的**资源节（`.rsrc`）**来承载内嵌二进制数据。
 
 ### 1. 外层 PE 与内嵌资源结构示意
 
-在运行态，Windows 程序通常按固定链路 `FindResourceA` -> `LoadResource` -> `LockResource` -> `SizeofResource` 读取资源块；但在蓝队静态分析中，我们完全无需执行样本，只需直接检查 `.rsrc` 节区的字节布局：
+在运行态，Windows 程序通常按固定链路 `FindResourceA` -> `LoadResource` -> `LockResource` -> `SizeofResource` 读取资源块，再通过文件与进程 API 落地拉起；但在蓝队静态分析中，我们完全无需执行样本，只需直接检查 `.rsrc` 节区的字节布局：
 
 ```text
 +-------------------------------------------------------------------+
@@ -99,9 +131,9 @@ MalwareTech 在静态分析中识别出该未注册域名后，迅速将其注�
 +-------------------------------------------------------------------+
 | DOS Header ("MZ") + PE Header + Section Table                     |
 +-------------------------------------------------------------------+
-| .text   | WinMain: Kill-Switch 检查 -> 资源定位逻辑                 |
+| .text   | WinMain: Kill-Switch -> 命令行分流与服务安装 -> 资源解包   |
 +-------------------------------------------------------------------+
-| .rdata  | 导入表 (wininet.dll / kernel32.dll) 与常量字符串          |
+| .rdata  | 导入表 (wininet / advapi32 / kernel32) 与常量字符串       |
 +-------------------------------------------------------------------+
 | .rsrc   | 资源目录树 -> 自定义资源项 (如特定类型/编号)                |
 |         |   +---------------------------------------------------+ |
@@ -111,41 +143,81 @@ MalwareTech 在静态分析中识别出该未注册域名后，迅速将其注�
 +-------------------------------------------------------------------+
 ```
 
-### 2. Ghidra 只读脚本：批量定位关键 API 交叉引用
+### 2. Ghidra 只读脚本：两跳追踪关键 API 的真实调用者
 
-在 Ghidra Script Manager 中，分析师可编写极简的只读 Python（Jython）脚本，自动枚举目标样本中与网络探测及资源读取相关的函数引用点，辅助快速绘制第一阶段控制流边界：
+在 Ghidra 分析 Windows PE 文件时，有一个非常容易踩的细节：导入 API 符号通常位于虚拟的 `EXTERNAL:` 地址空间，指向 `EXTERNAL:` 符号的**第一跳引用**往往只是 `.idata` / `.rdata` 中的 **IAT 指针槽**（不属于任何函数，`getFunctionContaining()` 会返回 `None`），或者是一个 **Thunk 跳板函数**（`func.isThunk()` 为 `True`），而不是直接落在 `WinMain` 等业务函数里。
+
+因此，在 Ghidra Script Manager 中编写只读 Python（Jython）辅助脚本时，应当采用**两跳追踪逻辑**：先获取指向 `EXTERNAL` 符号的引用源地址 `from_addr`，若它位于 IAT 指针槽或 Thunk 跳板中，再继续查询 `ref_manager.getReferencesTo(...)` 定位真实的 `CALL` 指令及其所属函数：
 
 ```python
 # -*- coding: utf-8 -*-
-# 文件用途：Ghidra 只读辅助脚本，枚举指定系统 API 的所有交叉引用位置
+# 文件用途：Ghidra 只读辅助脚本，经由 IAT 指针槽 / Thunk 跳板两跳追踪关键 API 调用者
 # 注意：本脚本仅在 Ghidra 静态数据库中查询符号与引用，不执行任何目标代码
 
-TARGET_APIS = ("InternetOpenUrlA", "FindResourceA", "LoadResource")
+TARGET_APIS = (
+    "InternetOpenUrlA",
+    "OpenSCManagerA",
+    "CreateServiceA",
+    "FindResourceA",
+    "LoadResource",
+)
 
 symbol_table = currentProgram.getSymbolTable()
 ref_manager = currentProgram.getReferenceManager()
 
-for api_name in TARGET_APIS:
-    # 按名称检索外部导入符号
-    symbols = symbol_table.getSymbols(api_name)
-    for sym in symbols:
-        addr = sym.getAddress()
-        print("[*] 目标导入符号: {} @ {}".format(api_name, addr))
-        # 遍历指向该导入表项的所有静态交叉引用
-        for ref in ref_manager.getReferencesTo(addr):
-            caller_addr = ref.getFromAddress()
-            caller_func = getFunctionContaining(caller_addr)
+def trace_callers(via_label, target_addr, visited):
+    """沿 IAT 指针槽或 Thunk 跳板入口执行第二跳查询，定位实际 CALL 指令及所属函数"""
+    if target_addr in visited:
+        return
+    visited.add(target_addr)
+
+    for call_ref in ref_manager.getReferencesTo(target_addr):
+        call_addr = call_ref.getFromAddress()
+        caller_func = getFunctionContaining(call_addr)
+        if caller_func is not None and caller_func.isThunk():
+            # 若 IAT 槽位被 Thunk 跳板引用，则继续展开指向 Thunk 入口点的真实调用
+            trace_callers("Thunk", caller_func.getEntryPoint(), visited)
+        else:
             func_name = caller_func.getName() if caller_func else "UNKNOWN"
-            print("    -> 被调用位置: {} (所属函数: {})".format(caller_addr, func_name))
+            print("    -> 经由 {} @ {} -> 调用指令: {} (所属函数: {})".format(
+                via_label, target_addr, call_addr, func_name
+            ))
+
+for api_name in TARGET_APIS:
+    # 仅检索位于 EXTERNAL 地址空间的外部导入符号
+    for sym in symbol_table.getSymbols(api_name):
+        if not sym.isExternal():
+            continue
+        ext_addr = sym.getAddress()
+        visited = set()
+        print("[*] 目标导入符号: {} @ {}".format(api_name, ext_addr))
+        # 第一跳：获取指向 EXTERNAL 符号的引用源（PE 中通常为 IAT 指针槽或 Thunk）
+        for ref in ref_manager.getReferencesTo(ext_addr):
+            from_addr = ref.getFromAddress()
+            func = getFunctionContaining(from_addr)
+            if func is None:
+                # 不属于任何函数：为 .idata/.rdata 中的 IAT 指针槽，执行第二跳追踪
+                trace_callers("IAT", from_addr, visited)
+            elif func.isThunk():
+                # 属于 Thunk 跳板函数：追踪指向该 Thunk 入口点的真实 CALL 指令
+                trace_callers("Thunk", func.getEntryPoint(), visited)
+            else:
+                print("    -> 直接引用位置: {} (所属函数: {})".format(
+                    from_addr, func.getName()
+                ))
 ```
 
-在 Ghidra 控制台运行后，脚本会输出类似如下的交叉引用清单（具体地址随目标二进制基址变化）：
+在 Ghidra 控制台运行后，脚本会如实呈现 IAT / Thunk 间接层与最终调用函数的对应关系（以下为示意性占位地址，具体偏移随样本加载基址与分析结果变化）：
 
 ```text
 [*] 目标导入符号: InternetOpenUrlA @ EXTERNAL:00000012
-    -> 被调用位置: 0040xxxx (所属函数: WinMain)
+    -> 经由 IAT @ 0040a1xx -> 调用指令: 0040xxxx (所属函数: WinMain)
+[*] 目标导入符号: OpenSCManagerA @ EXTERNAL:00000018
+    -> 经由 IAT @ 0040a0xx -> 调用指令: 0040wwww (所属函数: install_service_stage)
+[*] 目标导入符号: CreateServiceA @ EXTERNAL:0000001c
+    -> 经由 IAT @ 0040a0yy -> 调用指令: 0040zzzz (所属函数: install_service_stage)
 [*] 目标导入符号: FindResourceA @ EXTERNAL:00000024
-    -> 被调用位置: 0040yyyy (所属函数: unpack_resource_stage)
+    -> 经由 Thunk @ 00408xxx -> 调用指令: 0040yyyy (所属函数: unpack_resource_stage)
 ```
 
 ### 3. 无害本地复现：只读内嵌载荷扫描与熵值检查
@@ -208,7 +280,7 @@ if __name__ == "__main__":
 
 ---
 
-## 四、蓝队防御视角与下节衔接
+## 五、蓝队防御视角与下节衔接
 
 回顾 WannaCry 第一阶段的整体设计，我们可以清晰提炼出蓝队在纵深防御中的关键抓手：
 

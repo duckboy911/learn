@@ -5,7 +5,7 @@
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [补充支线：Web / JavaScript 逆向方向](../README.md) |
-> | **所属课程** | [W.5 Web 安全与逆向题解入门 — John Hammond PicoCTF 2022 Web](./README.md)（第 2 / 10 课） |
+> | **所属课程** | [W.4 Web 安全与逆向题解入门 — John Hammond PicoCTF 2022 Web](./README.md)（第 2 / 10 课） |
 > | **原视频 / 课程直达链接** | [HIDDEN SOURCE CODE (PicoCTF 2022 #13 'inspect-html')](https://www.youtube.com/watch?v=fLUyyhE1rFk&list=PL1H1sBF1VAKXlstTqPdp9L-CfyGoAu80J&index=2) |
 > | **时长 / 章节范围** | 3:51（PicoCTF 2022 Web 入门专题 `#13 'inspect-html'` 核心浏览器解析与 HTML 源码审计） |
 > | **前置知识** | 第 1 课前端三件套加载基础、HTML 标签与注释语法、Chrome DevTools 基础面板 |
@@ -74,8 +74,9 @@ flowchart LR
 
 ### 1. 创建本地教学演示页面 `index.html`
 
+将以下内容保存为 `/tmp/web_inspect_lab/index.html`：
+
 ```html
-<!-- 文件路径：/tmp/web_inspect_lab/index.html -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>

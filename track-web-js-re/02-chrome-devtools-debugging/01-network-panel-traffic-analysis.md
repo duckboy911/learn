@@ -60,7 +60,7 @@ flowchart LR
 
 > [!TIP]
 > **逆向视角衔接：DevTools 与 Burp Suite 如何分工？**
-> 当目标是在浏览器内**只读观测接口、追查 Initiator 源码行、快速复现请求参数**时，Chrome DevTools 的 Network 面板零配置、零证书冲突、且与 Sources 断点面板无缝打通，永远是第一选择；只有当你需要**在请求发出前于网络层中途拦截并改写报文、批量对比重放历史，或捕获非浏览器客户端流量**时，才需要引入后续 W.3 专题中的 Burp Suite 代理。
+> 当目标是在浏览器内**只读观测接口、追查 Initiator 源码行、快速复现请求参数**时，Chrome DevTools 的 Network 面板零配置、零证书冲突、且与 Sources 断点面板无缝打通，永远是第一选择；只有当你需要**在请求发出前于网络层中途拦截并改写报文、批量对比重放历史，或捕获非浏览器客户端流量**时，才需要引入后续 W.5 专题（PortSwigger Web 安全实验室）中的 Burp Suite 代理。
 
 ---
 
@@ -295,7 +295,7 @@ $ node /tmp/devtools_lab/server.mjs
 
 1. **红点录制开关（Record network log，`Ctrl+E`）**：亮红表示正在抓包；定位到关键请求后可以点暗暂停录制，避免后台轮询或埋点心跳把列表刷跑。
 2. **清空按钮（Clear，`Ctrl+L`）**：在点击目标按钮（如“查询笔记”）**之前**先点一次清空，能让新产生的请求干干净净地浮现在最前面。
-3. **Preserve log（保留日志）**：默认未勾选，一旦触发 `window.location.href` 跳转或 `302` 重定向，旧页面的请求记录会瞬间清空。点击演示站的“测试 302 跳转”前务必勾选它，才能同时看到 `GET /api/notes/redirect (302)` 与跳转后的 `GET /api/notes/detail?id=101 (200)`。
+3. **Preserve log（保留日志）**：默认未勾选，一旦页面发生顶层文档导航（如刷新、表单提交或执行 `window.location.href` 跳转），DevTools 会清空**跳转前原页面**的全部历史日志（包括首页 `GET /` 及其下发的 `Set-Cookie`、`/app.js` 和跳转前发出的 `POST /api/notes/search`；在多跳或前端 JS 二次跳转的登录链路中也会丢失前序页面记录）。虽然同一次服务端 `302 -> 200` 导航内的 `/api/notes/redirect (302)` 与目标 `/api/notes/detail?id=101 (200)` 共享同一个导航 `loaderId`（在 `All` 或 `Doc` 视图下仍会留在新导航列表里），但为了完整对照“跳转前首页种下的 Cookie / 业务请求 → `302` 跳转 → 目标页 `200`”全链路，点击“测试 302 跳转”前务必勾选 **`Preserve log`**（并确保资源过滤器未停留在仅限 `Fetch/XHR`，以免把文档级请求 `GET /` 与 `302` 隐藏掉）。
 4. **Disable cache（停用缓存）**：分析前端 JS 与接口行为时**强烈建议常驻勾选**。未勾选时浏览器可能直接从 `(memory cache)` 或 `(disk cache)` 返回 `utils.min.js`、`app.js` 甚至返回 `304 Not Modified`，导致你看不到完整的服务端响应头与最新脚本。
 
 ### 3.2 资源类型筛选与 Filter 搜索 DSL
@@ -314,7 +314,7 @@ $ node /tmp/devtools_lab/server.mjs
 | `-mime-type:image/png` | 前缀 `-` 表示排除某类请求 | 过滤掉图标、埋点图片等干扰项 |
 | `/api\/notes\/(search\|detail)/` | 用 `/.../` 包裹正则表达式 | 同时匹配多个核心业务端点 |
 
-此外，在 Network 面板中按下 **`Ctrl+Shift+F`**（macOS `Cmd+Option+F`）会弹出 **Network Search 侧边栏**，支持对**所有已捕获请求的 Headers 与 Response 正文做全文检索**。当你看到页面上显示了 `"Chrome Network 面板速查"` 却不知道它来自哪个接口时，全局搜这个字符串即可一秒命中源头接口！
+此外，焦点位于 Network 面板时按下 **`Ctrl+F`**（macOS `Cmd+F`，或直接点击 Network 工具栏中的放大镜搜索图标）会弹出 **Network Search 侧边栏**，支持对**所有已捕获请求的 Headers 与 Response 正文做全文检索**。当你看到页面上显示了 `"Chrome Network 面板速查"` 却不知道它来自哪个接口时，在 Network Search 中搜这个字符串即可一秒命中源头接口！（注意区分：**`Ctrl+Shift+F`** / macOS `Cmd+Option+F` 打开的是全局 **Search 抽屉**，只搜索 Sources 中已加载的静态源文件如 JS/HTML/CSS，不会搜索网络请求的 Headers 或 Fetch/XHR 动态 JSON 响应正文。）
 
 > [!WARNING]
 > **常见坑点与避坑指南**
@@ -354,8 +354,8 @@ X-Server-Mode: local-demo
    - **Response Headers**：重点观察 `Content-Type`、`Set-Cookie`（在本例的首页 `GET /` 中可见 `demo_session=sess_local_001; HttpOnly`）和自定义服务端头 `X-Server-Mode`。点击右上角 **`Raw`** 复选框可查看未经折叠的原始 HTTP 头文本。
    - **Request Headers**：重点关注 **`Cookie`**、**`Authorization`**、**`Content-Type`** 以及非标准 **`X-*` 自定义头**（本例的 `X-Request-Trace` 与 `X-Demo-Token`）。
 2. **Payload（载荷）**：
-   - 上半区 **Query String Parameters** 自动把 URL 中的 `lang=zh&client=web` 拆成键值对表格；
-   - 下半区 **Request Payload** 把 JSON 请求体拆成树形字段，点击 **`view source`** 可切换为原始紧凑字符串，点击 **`view URL-encoded`** 可避免自动解码干扰签名核对。
+   - 上半区 **Query String Parameters** 自动把 URL 中的 `lang=zh&client=web` 拆成键值对表格；点击右侧 **`view URL-encoded`** / **`view decoded`** 可在原始编码串与自动解码视图间切换（避免自动解码干扰签名核对；这一切换同样适用于 `application/x-www-form-urlencoded` 表单的 **Form Data** 区域）；
+   - 下半区 **Request Payload** 把 JSON 请求体拆成树形字段，点击 **`view source`** / **`view parsed`** 可在原始紧凑 JSON 字符串与解析后的树形结构间切换。
 3. **Preview 与 Response**：
    - `Preview` 适合直观浏览嵌套很深的 JSON 结构（甚至能直接右键某个字段选择 `Copy value`）；
    - `Response` 展示未经美化的服务端原始返回文本——当响应里存在不可见空白符、BOM 头或非标准 JSONP 包裹时，必须以 `Response` 为准。
@@ -517,16 +517,20 @@ if __name__ == "__main__":
 
 ## 课后动手小练习
 
-### 练习 1：用 `Preserve log` 与过滤 DSL 捕获 `302` 重定向链
+### 练习 1：用 `Preserve log` 与过滤 DSL 捕获完整跳转与 `Set-Cookie` 链路
 
-启动本文的 `server.mjs` 并访问 `http://127.0.0.1:3000/`。如果不勾选 `Preserve log` 直接点击“测试 302 跳转”，Network 面板里还能看到 `/api/notes/redirect` 这条请求吗？勾选 `Preserve log` 后再次点击，请写出两条过滤表达式：分别只筛选出状态码为 `302` 的请求，以及所有响应中包含 `Set-Cookie` 的请求。
+启动本文的 `server.mjs`，打开 Network 面板并将资源类型过滤器切回 **`All`**（或同时勾选 **`Doc`**，注意不能仅保留 `Fetch/XHR`）。先访问 `http://127.0.0.1:3000/` 并点击一次“查询笔记”，接着**不勾选 `Preserve log`** 直接点击“测试 302 跳转”：哪些请求会被清空、`/api/notes/redirect (302)` 是否仍会显示？随后勾选 **`Preserve log`** 重新执行上述流程，请写出两条过滤表达式：分别只筛选出状态码为 `302` 的请求，以及所有响应中包含 `Set-Cookie` 的请求。
 
 <details><summary>点击查看参考答案与解析</summary>
 
-1. **未勾选 `Preserve log` 时的现象**：无法看到 `/api/notes/redirect`。因为点击按钮触发了顶层页面导航（`window.location.href` 跳转到 `/api/notes/redirect` 并紧接着 302 跳转到 `/api/notes/detail?id=101`），浏览器发生文档级导航时会默认清空此前记录的日志。勾选 **`Preserve log`** 后，既能看到 `/api/notes/redirect (302)` 及其 `Response Headers` 里的 `Location: /api/notes/detail?id=101`，也能看到紧随其后的 `/api/notes/detail?id=101 (200)`。
+1. **未勾选 `Preserve log` 时的准确现象（理解 Chromium `loaderId` 机制）**：
+   - **会被清空的记录**：跳转前**原页面**的全部历史请求都会在顶层导航发生时被清除，包括首页 `GET /`（因此看不到服务端通过 `Set-Cookie` 下发的 `demo_session`）、`/utils.min.js`、`/app.js` 以及跳转前触发的 `POST /api/notes/search`（同理，在登录场景的多跳或 JS 二次跳转链路中，前序页面的接口记录也会丢失）。
+   - **仍会保留的记录**：点击“测试 302 跳转”执行的 `window.location.href = "/api/notes/redirect"` 触发的是一次服务端 `302 -> 200` 同导航重定向链，在 Chromium DevTools 底层，`/api/notes/redirect (302)` 与目标 `/api/notes/detail?id=101 (200)` 共享同一个 `mainFrame.loaderId`。因此只要资源过滤器处于 **`All`**（或包含 **`Doc`**），即使未勾选 `Preserve log`，`/api/notes/redirect (302)` 及其 `Location` 响应头仍会保留在列表中。
+   - **过滤器避坑**：如果沿用了 3.2 节的 `Fetch/XHR` 过滤器，文档级请求 `GET /` 与 `/api/notes/redirect (302)` 即使勾选了 `Preserve log` 也会被过滤隐藏，必须切回 **`All`**（或勾选 **`Doc`**）才能完整看到。
+   - 勾选 **`Preserve log`** 并在 `All` 视图下重做流程后，即可在同一份时间线上同时保留原页面的 `GET /`（含 `Set-Cookie`）、`POST /api/notes/search` 以及后续 `302 -> 200` 跳转链路。
 2. **两条 Network Filter DSL 过滤表达式**：
    - 仅筛选 `302` 重定向请求：`status-code:302`
-   - 仅筛选服务端下发了 Cookie 的请求：`has-response-header:Set-Cookie`（在本演示站中将精准命中首页 `GET /`）
+   - 仅筛选服务端下发了 Cookie 的请求：`has-response-header:Set-Cookie`（在本演示站中将精准命中跳转前的首页 `GET /`——若未勾选 `Preserve log`，跳转后这条记录已丢失，该过滤结果将为空）
 
 </details>
 

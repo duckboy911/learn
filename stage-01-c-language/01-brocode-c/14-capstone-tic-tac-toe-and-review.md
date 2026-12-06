@@ -98,7 +98,7 @@ flowchart TD
 
 Bro Code 原视频为了在 20 分钟内聚焦核心逻辑，使用了最简化的 `scanf("%d", &x)` 与 `scanf("%c")` 清理回车。但在真实 Linux/GCC 环境下，如果用户手滑输入了字母（如 `abc`）或越界数字（如 `5`），极简代码会立刻陷入**死循环刷屏**或**越界写坏内存**。
 
-下面这份 `tic_tac_toe.c` **完整保留了原视频的全部 7 个核心函数名、棋盘设计与对弈流程**，同时加入了一个小巧的辅助函数 `clearInputLine()` 以及 `scanf` 返回值与 `0–2` 数组边界检查，既忠于原课，又符合现代安全 C 编程标准。
+下面这份 `tic_tac_toe.c` **完整保留了原视频的全部 7 个核心函数名、棋盘设计与对弈流程**，同时加入了一个小巧的辅助函数 `clearInputLine()`，将 `playerMove()` 升级为返回 `int` 以在遇到标准输入 `EOF` 时安全退出，并补充了 `scanf` 返回值与 `0–2` 数组边界检查，既忠于原课，又符合现代安全 C 编程标准。
 
 ### 2.1 完整源码（逐行中文注释）
 
@@ -116,11 +116,11 @@ char board[3][3];
 const char PLAYER = 'X';
 const char COMPUTER = 'O';
 
-// 函数原型声明（与 Bro Code 原课结构保持一致）
+// 函数原型声明（与 Bro Code 原课结构保持一致；playerMove 返回 int 以便感知 EOF）
 void resetBoard(void);
 void printBoard(void);
 int checkFreeSpaces(void);
-void playerMove(void);
+int playerMove(void);
 void computerMove(void);
 char checkWinner(void);
 void printWinner(char winner);
@@ -143,7 +143,10 @@ int main(void) {
         while (winner == ' ' && checkFreeSpaces() != 0) {
             printBoard();
 
-            playerMove();
+            if (!playerMove()) {
+                printf("\nInput ended (EOF). Thanks for playing!\n");
+                return 0; // 遇到 EOF（如 Ctrl+D 或管道结束）时安全退出
+            }
             winner = checkWinner();
             if (winner != ' ' || checkFreeSpaces() == 0) {
                 break; // 玩家刚落子就分出胜负或棋盘已满，立即结束本局
@@ -213,13 +216,20 @@ int checkFreeSpaces(void) {
 }
 
 // 4. 玩家回合：读取 1~3 的行列号，转换为 0~2 数组下标并校验越界与占格
-void playerMove(void) {
+// 正常落子返回 1；若遇到标准输入 EOF（或流错误）返回 0，防止死循环
+int playerMove(void) {
     int x = 0;
     int y = 0;
 
     do {
+        int rc;
+
         printf("Enter row #(1-3): ");
-        if (scanf("%d", &x) != 1) {
+        rc = scanf("%d", &x);
+        if (rc == EOF) {
+            return 0; // 遇到 EOF（Ctrl+D 或管道结束）时安全通知调用方退出
+        }
+        if (rc != 1) {
             printf("Invalid input! Please enter a number between 1 and 3.\n");
             clearInputLine();
             continue;
@@ -228,7 +238,11 @@ void playerMove(void) {
         x--; // 将人类习惯的 1~3 映射为 C 数组下标 0~2
 
         printf("Enter column #(1-3): ");
-        if (scanf("%d", &y) != 1) {
+        rc = scanf("%d", &y);
+        if (rc == EOF) {
+            return 0;
+        }
+        if (rc != 1) {
             printf("Invalid input! Please enter a number between 1 and 3.\n");
             clearInputLine();
             continue;
@@ -246,7 +260,7 @@ void playerMove(void) {
             printf("Invalid move! That space is already taken.\n");
         } else {
             board[x][y] = PLAYER;
-            break;
+            return 1;
         }
     } while (1);
 }
@@ -368,15 +382,15 @@ Thanks for playing!
 
 > [!WARNING]
 > **控制台 C 小游戏里最常见的 3 个致命坑（也是真实漏洞挖掘的高发区）**
-> 1. **未检查 `scanf("%d", &x)` 返回值引发死循环**：如果用户敲入字母 `a`，`scanf` 匹配整数失败后会返回 `0`，并把 `'a'` **原封不动留在输入缓冲区里**。下一次循环再次调用 `scanf("%d")` 又撞到 `'a'`，瞬间无限死循环。正确做法永远是先判断 `scanf(...) != 1`，并用 `clearInputLine()` 清空残余行。
-> 2. **缺少数组边界校验导致 `.bss` 越界写（Out-of-Bounds Write）**：假如跳过 `if (x < 0 || x >= 3 || y < 0 || y >= 3)`，用户输入行 `1`、列 `20`，程序就会算出 `board[0][19]` 并把 `'X'`（`0x58`）直接写到全局数组后方第 19 字节处的相邻全局变量内存里！在真实 C 软件中，这就是典型的**数组越界写漏洞（CWE-787）**。
+> 1. **未检查 `scanf("%d", &x)` 返回值引发死循环**：如果用户敲入字母 `a`，`scanf` 匹配整数失败后会返回 `0`，并把 `'a'` **原封不动留在输入缓冲区里**。下一次循环再次调用 `scanf("%d")` 又撞到 `'a'`，瞬间无限死循环。正确做法永远是先判断 `scanf(...) == EOF`（遇到 `Ctrl+D` 或管道结束时及时退出）及 `!= 1`，并用 `clearInputLine()` 清空残余行。
+> 2. **缺少数组边界校验导致 `.bss` 越界写（Out-of-Bounds Write）**：假如跳过 `if (x < 0 || x >= 3 || y < 0 || y >= 3)`，用户输入行 `1`、列 `20`，程序就会算出 `board[0][19]` 并把 `'X'`（`0x58`）直接写到距 `board` 首地址偏移 `+19` 字节（即越出 9 字节数组末尾 10 字节）处的相邻内存里！在真实 C 软件中，这就是典型的**数组越界写漏洞（CWE-787）**。
 > 3. **未判空就调用 `computerMove()` 导致死锁**：棋盘 9 格全满时，`do { ... } while (board[x][y] != ' ');` 永远找不到空格，CPU 占用会飙升到 100% 且程序假死。因此在 `computerMove()` 入口保留 `if (checkFreeSpaces() > 0)` 是必须的防御底线。
 
 ---
 
 ## 三、深入内存视角剖析井字棋：变量住在进程哪里？
 
-学完语法只是写代码的第一步；作为逆向学习者，我们必须问一个更底层的问题：**刚刚编译出来的 `./tic_tac_toe` 加载进内存运行时，它的 8 个函数、2 个常量、全局棋盘 `board[3][3]` 和局部变量 `winner` 分别住在哪里？**
+学完语法只是写代码的第一步；作为逆向学习者，我们必须问一个更底层的问题：**刚刚编译出来的 `./tic_tac_toe` 加载进内存运行时，它的 9 个函数、2 个常量、全局棋盘 `board[3][3]` 和局部变量 `winner` 分别住在哪里？**
 
 ### 3.1 用 `nm` 和 `size` 直接透视 ELF 符号段
 
@@ -391,23 +405,23 @@ size tic_tac_toe
 
 ```text
 0000000000001269 T main
-000000000000138b T clearInputLine
-00000000000013af T resetBoard
-0000000000001407 T printBoard
-00000000000014d6 T checkFreeSpaces
-000000000000153e T playerMove
-00000000000016d4 T computerMove
-00000000000017a3 T checkWinner
-000000000000196e T printWinner
+00000000000013a8 T clearInputLine
+00000000000013cc T resetBoard
+0000000000001424 T printBoard
+00000000000014f3 T checkFreeSpaces
+000000000000155b T playerMove
+000000000000171c T computerMove
+00000000000017eb T checkWinner
+00000000000019b6 T printWinner
 0000000000002008 R PLAYER
 0000000000002009 R COMPUTER
 0000000000004018 B board
    text    data     bss     dec     hex filename
-   4736     672      24    5432    1538 tic_tac_toe
+   4848     672      24    5544    15a8 tic_tac_toe
 ```
 
 盯紧中间那一列单字母标记——它们就是逆向工程的“藏宝图”：
-- **`T`（`.text` 代码段）**：从偏移 `0x1269` 到 `0x196e`，9 个函数按编译顺序紧挨着排布在可执行代码页里。
+- **`T`（`.text` 代码段）**：从偏移 `0x1269` 到 `0x19b6`，9 个函数按编译顺序紧挨着排布在可执行代码页里。
 - **`R`（`.rodata` 只读数据段）**：`PLAYER`（`0x2008`）与 `COMPUTER`（`0x2009`）恰好相隔 1 字节，落在只读页面，试图强行通过指针改写它们会触发段错误（`SIGSEGV`）。
 - **`B`（`.bss` 未初始化数据段）**：`board` 位于 `0x4018`，占据 9 字节，在磁盘 ELF 文件中不占实际存储空间，程序启动时由操作系统自动分配并清零。
 

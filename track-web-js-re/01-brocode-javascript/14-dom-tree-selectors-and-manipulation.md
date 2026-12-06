@@ -86,7 +86,7 @@ document.title = "我的 DOM 逆向实验页";
 document.body.style.backgroundColor = "hsl(0, 0%, 15%)";
 document.body.style.color = "#ffffff";
 
-// 4. 根据当前用户名动态更新标题文案（对应 Bro Code 08:11:30 演示思路）
+// 4. 根据当前用户名动态更新标题文案（对应 Bro Code 08:09:26 小节演示思路）
 const username = "Alice"; // 尝试改为 ""（空字符串）观察效果
 const welcomeMsg = document.getElementById("welcome-msg");
 if (welcomeMsg) {
@@ -312,6 +312,10 @@ HTML 源码：
         nextOfApple.style.borderLeft = "4px solid #f76707";
         console.log("apple 的下一个兄弟:", nextOfApple.textContent); // "orange"
 
+        const nextList = fruitsUl.nextElementSibling;
+        nextList.style.borderColor = "#2b8a3e";
+        console.log("fruits 的下一个兄弟列表 ID:", nextList.id); // "vegetables"
+
         // 4. previousElementSibling：从 potatoes 往回找它的上一个兄弟 onions
         const potatoesEl = document.getElementById("potatoes");
         const prevOfPotatoes = potatoesEl.previousElementSibling;
@@ -340,6 +344,7 @@ HTML 源码：
 ```text
 fruits 最后一个子元素: banana
 apple 的下一个兄弟: orange
+fruits 的下一个兄弟列表 ID: vegetables
 potatoes 的上一个兄弟: onions
 cake 的父元素 ID: desserts
 desserts 子元素数量: 3
@@ -488,7 +493,7 @@ desserts 子元素数量: 3
 > **逆向视角衔接 #2：用 DOM 断点（DOM Breakpoints）精准揪出“到底是谁改了页面”**
 > 在分析网页交互、隐藏校验字段或动态渲染内容时，你经常看到页面上某个 `<div>` 的文字、隐藏 `<input>` 的 `value` 或者验证码图片突然刷新了，但在几万行压缩 JS 里根本搜不到关键字。此时只需在 Chrome DevTools 的 `Elements` 面板右键点击那个会变化的元素（或其父容器），选择 **Break on**：
 > - **`subtree modifications`**：该元素内部有子节点被 `append` / `insertBefore` / `remove` 时立刻断下；
-> - **`attribute modifications`**：该元素的 `class`、`value`、`src` 或 `data-*` 属性被改写时立刻断下；
+> - **`attribute modifications`**：该元素的 HTML 特性（Attribute，如 `class`、`src`、`data-*` 或通过 `setAttribute()` 修改的特性）被改写时立刻断下。**注意避坑**：此断点监控的是 **HTML 特性（Attribute）** 而非普通 DOM 属性（Property）——对于常见文本输入框（`<input type="text">` / `<input type="password">`），JS 执行 `el.value = "..."` 仅更新内部值状态而不会改写 HTML `value` 特性，通常**不会**触发此断点（需借助 `Object.defineProperty` Hook `HTMLInputElement.prototype.value` 或事件断点追踪）；而 `<input type="hidden">`（其 `.value` 默认反射至 HTML `value` 特性）或显式调用 `el.setAttribute("value", ...)` 才会触发；
 > - **`node removal`**：该节点本身被删除时断下。
 >
 > 一旦断住，立刻查看右侧 `Call Stack`，你就会精准停在执行 DOM 修改的那一行业务源码上！

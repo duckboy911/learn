@@ -441,14 +441,18 @@ uint32_t read_unsigned_byte(const uint8_t *p) {
 #!/usr/bin/env python3
 """ARM 32-bit 有符号/无符号补码换算与 AddWithCarry(NZCV) 验算小工具"""
 
+def to_signed32(u32: int) -> int:
+    u32 &= 0xFFFFFFFF
+    return u32 - 0x100000000 if (u32 & 0x80000000) else u32
+
 def inspect_32bit(value: int) -> None:
     """输入任意整数（正、负或十六进制），展示其 32 位补码全视图"""
-    u32 = value & 0xFFFFFFFF                                  # 截断为 32 位无符号比特模式
-    s32 = u32 - 0x100000000 if (u32 & 0x80000000) else u32    # 若 MSB(Bit 31)=1，减去 2^32 得有符号值
-    bin_str = f"{u32:032b}"                                   # 格式化为 32 位定长二进制字符串
+    u32 = value & 0xFFFFFFFF                                         # 截断为 32 位无符号比特模式
+    s32 = to_signed32(u32)                                           # 若 MSB(Bit 31)=1，减去 2^32 得有符号值
+    bin_str = f"{u32:032b}"                                          # 格式化为 32 位定长二进制字符串
     bin_grouped = " ".join(bin_str[i:i+4] for i in range(0, 32, 4))  # 每 4 位一组便于对照十六进制
-    inv = (~u32) & 0xFFFFFFFF                                 # 按位取反（MVN 结果）
-    neg = (inv + 1) & 0xFFFFFFFF                              # 取反加 1（补码相反数）
+    inv = (~u32) & 0xFFFFFFFF                                        # 按位取反（MVN 结果）
+    neg = (inv + 1) & 0xFFFFFFFF                                     # 取反加 1（补码相反数）
     sign_label = "负数 (MSB=1)" if (u32 & 0x80000000) else "非负 (MSB=0)"
 
     print(f"Hex: 0x{u32:08X} | {sign_label}")
@@ -458,10 +462,31 @@ def inspect_32bit(value: int) -> None:
     print(f"  ~x (MVN): 0x{inv:08X} | -x (~x+1): 0x{neg:08X} | 校验 (x + -x)&0xFFFFFFFF = 0x{(u32+neg)&0xFFFFFFFF:08X}")
     print("-" * 78)
 
+def add_with_carry(x: int, y: int, carry_in: int = 0, label: str = "") -> None:
+    """严格按 ARMv7 AddWithCarry(x, y, carry_in) 计算 32 位结果与 NZCV 标志位"""
+    ux, uy, cin = x & 0xFFFFFFFF, y & 0xFFFFFFFF, carry_in & 1
+    unsigned_sum = ux + uy + cin
+    signed_sum = to_signed32(ux) + to_signed32(uy) + cin
+    res = unsigned_sum & 0xFFFFFFFF
+    s_res = to_signed32(res)
+
+    n = (res >> 31) & 1                                              # Bit 31（符号位）
+    z = 1 if res == 0 else 0                                         # 结果是否为 0
+    c = 1 if unsigned_sum != res else 0                              # 无符号进位（减法中 1=无借位）
+    v = 1 if signed_sum != s_res else 0                              # 有符号补码溢出
+    print(f"{label:<18} => 0x{res:08X} (signed {s_res:>14,}) | N={n} Z={z} C={c} V={v}")
+
 if __name__ == "__main__":
-    # 依次验证本课核心示例：-42、-1957、-1337 与 INT_MIN
+    # 1. 验证本课核心补码示例：-42、-1957、-1337 与 INT_MIN
     for sample in [0xFFFFFFD6, 0xFFFFF85B, -1337, -2147483648]:
         inspect_32bit(sample)
+
+    # 2. 验证实验 B / C 与练习 3 的 ARM CPSR (N, Z, C, V) 标志位
+    add_with_carry(0xFFFFFFD6, 0x0000002A, 0, "ADDS -42 + 42")
+    add_with_carry(~0xFFFFFFD6, 0, 1, "RSBS 0 - (-42)")
+    add_with_carry(~0x80000000, 0, 1, "RSBS 0 - INT_MIN")
+    add_with_carry(0x7FFFFFFF, 1, 0, "ADDS INT_MAX + 1")
+    add_with_carry(0xFFFFFFFF, 1, 0, "ADDS -1 + 1")
 ```
 
 **运行示例输出：**
@@ -491,6 +516,11 @@ Hex: 0x80000000 | 负数 (MSB=1)
   Signed  : -2,147,483,648
   ~x (MVN): 0x7FFFFFFF | -x (~x+1): 0x80000000 | 校验 (x + -x)&0xFFFFFFFF = 0x00000000
 ------------------------------------------------------------------------------
+ADDS -42 + 42      => 0x00000000 (signed              0) | N=0 Z=1 C=1 V=0
+RSBS 0 - (-42)     => 0x0000002A (signed             42) | N=0 Z=0 C=0 V=0
+RSBS 0 - INT_MIN   => 0x80000000 (signed -2,147,483,648) | N=1 Z=0 C=0 V=1
+ADDS INT_MAX + 1   => 0x80000000 (signed -2,147,483,648) | N=1 Z=0 C=0 V=1
+ADDS -1 + 1        => 0x00000000 (signed              0) | N=0 Z=1 C=1 V=0
 ```
 
 ---
@@ -506,7 +536,7 @@ Hex: 0x80000000 | 负数 (MSB=1)
 ## 课后动手小练习
 
 ### 练习 1：32 位十六进制补码手工解码
-不借助计算器，手工将下面两个 32 位 ARM 寄存器中的十六进制数同时解释为**有符号十进制数**与**无符号十进制数**（无符号数可写为 `2^32 - |x|` 形式或算出精确值），并用加法归零法验算：
+不借助计算器，手工将下面三个 32 位 ARM 寄存器中的十六进制数同时解释为**有符号十进制数**与**无符号十进制数**（无符号数可写为 `2^32 - |x|` 形式或算出精确值），并用加法归零法验算：
 1. `R0 = 0xFFFFFF9C`
 2. `R1 = 0xFFFFFE0C`
 3. `R2 = 0x80000001`
@@ -559,7 +589,7 @@ Hex: 0x80000000 | 负数 (MSB=1)
 ---
 
 ### 练习 3：CPULator 动手实验——观察 `ADDS` 与 `CPSR` 标志位边界
-在 [CPULator (ARMv7)](https://cpulator.01xz.net/?sys=arm) 中编写并运行 3 条指令：
+在 [CPULator (ARMv7)](https://cpulator.01xz.net/?sys=arm) 中编写并运行如下 4 条指令（分 3 步）：
 1. 将 `0x7FFFFFFF`（`INT_MAX`）加载到 `R0`；
 2. 执行 `ADDS R1, R0, #1`；
 3. 将 `0xFFFFFFFF`（`-1`）加载到 `R2`，再执行 `ADDS R3, R2, #1`。

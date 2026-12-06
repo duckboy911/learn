@@ -702,9 +702,9 @@ def buggy_binary_search(nums, target):
     return False
 
 
-# 测试调用
+# 测试调用（提示：data 未排序，且查找 42 或 3 时还会因 right = mid 陷入死循环；若亲自运行卡住，请按 Ctrl+C 终止）
 data = [42, 7, 19, 3, 88]
-print(buggy_binary_search(data, 7))
+print(buggy_binary_search(data, 42))
 ```
 
 <details>
@@ -716,8 +716,8 @@ print(buggy_binary_search(data, 7))
    - 二分查找最多仅需约 **`16`–`17` 步**（比线性查找快了数千倍）。
 
 2. **两个坑点解析**：
-   - **坑点一（前提破坏）**：测试列表 `data = [42, 7, 19, 3, 88]` **没有排好序**！二分查找的正确性完全依赖于“中点左边都更小、右边都更大”的有序性质；对乱序列表直接二分查找会扔掉包含目标值的那一半。必须先排序（如 `sorted(data)`）才能使用二分查找。
-   - **坑点二（边界更新死循环）**：`right = mid` 漏写了 `- 1`！既然 `nums[mid]` 已经确认不等于 `target`，就应该把 `mid` 本身排除出搜索区间（写成 `right = mid - 1`）。当 `left == right == mid` 且 `target < nums[mid]` 时，`right = mid` 会导致区间永远不再缩小，`while left <= right` 彻底陷入**死循环（Infinite Loop）**！
+   - **坑点一（前提破坏）**：测试列表 `data = [42, 7, 19, 3, 88]` **没有排好序**！二分查找的正确性完全依赖于“中点左边都更小、右边都更大”的有序性质；对乱序列表直接二分查找会扔掉包含目标值的那一半（例如查找 `42` 时，首轮 `nums[2] = 19 < 42`，程序会错误地把包含 `42` 的左半边直接丢弃）。必须先排序（如 `sorted(data)`）才能使用二分查找。
+   - **坑点二（边界更新死循环）**：`right = mid` 漏写了 `- 1`！既然 `nums[mid]` 已经确认不等于 `target`，就应该把 `mid` 本身排除出搜索区间（写成 `right = mid - 1`）。当 `left == right == mid` 且 `target < nums[mid]` 时（如查找 `42` 走到末尾 `nums[4] = 88`，或查找 `3` 走到开头 `nums[0] = 42`），`right = mid` 会导致区间永远不再缩小，`while left <= right` 彻底陷入**死循环（Infinite Loop）**！
 
 **修正后的代码**：
 
@@ -738,7 +738,7 @@ def fixed_binary_search(nums, target):
 
 data = sorted([42, 7, 19, 3, 88])  # 先保证列表有序
 print("有序列表:", data)
-print("查找 7:", fixed_binary_search(data, 7))
+print("查找 42:", fixed_binary_search(data, 42))
 print("查找 1:", fixed_binary_search(data, 1))
 ```
 

@@ -5,7 +5,7 @@
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [补充支线：Web / JavaScript 逆向方向](../README.md) |
-> | **所属课程** | [W.5 Web 安全与逆向题解入门 — John Hammond PicoCTF 2022 Web](./README.md)（第 3 / 10 课） |
+> | **所属课程** | [W.4 Web 安全与逆向题解入门 — John Hammond PicoCTF 2022 Web](./README.md)（第 3 / 10 课） |
 > | **原视频 / 课程直达链接** | [Passwords in Client-Side JavaScript (PicoCTF 2022 #14 'local-authority') — YouTube](https://www.youtube.com/watch?v=QM6pkuR-pSA&list=PL1H1sBF1VAKXlstTqPdp9L-CfyGoAu80J&index=3) |
 > | **时长 / 章节范围** | 18:34（客户端认证反模式分析 / 多步登录跳转链路抓包 / 外部 JS 静态审计 / 服务端安全修复） |
 > | **前置知识** | HTML 表单提交（`POST`）、JavaScript 条件判断基础、Chrome DevTools Network 与 Sources 面板基础（建议先修 W.1 与 W.2） |
@@ -354,14 +354,15 @@ import urllib.request
 BASE_URL = "http://127.0.0.1:8081"
 
 
-def fetch_text(url: str, post_data: dict | None = None) -> tuple[int, str]:
-    """发起基础 HTTP GET/POST 请求，仅以纯文本形式读取响应体。"""
+def fetch_text(url: str, post_data: dict | None = None) -> tuple[int, int, str]:
+    """发起基础 HTTP GET/POST 请求，返回状态码、原始字节数与 UTF-8 解码文本。"""
     encoded = None
     if post_data is not None:
         encoded = urllib.parse.urlencode(post_data).encode("utf-8")
     req = urllib.request.Request(url, data=encoded)
     with urllib.request.urlopen(req, timeout=5) as resp:
-        return resp.status, resp.read().decode("utf-8", errors="replace")
+        raw = resp.read()
+        return resp.status, len(raw), raw.decode("utf-8", errors="replace")
 
 
 def scan_suspicious_lines(source_name: str, text: str) -> None:
@@ -380,11 +381,11 @@ def scan_suspicious_lines(source_name: str, text: str) -> None:
 
 def main() -> None:
     # 第一步：模拟提交测试凭据到 /login，观察中间页 HTML 源码
-    status, login_html = fetch_text(
+    status, byte_len, login_html = fetch_text(
         f"{BASE_URL}/login",
         post_data={"username": "audit_probe", "password": "wrong_password"},
     )
-    print(f"[+] POST /login -> HTTP {status} (长度 {len(login_html)} 字节)")
+    print(f"[+] POST /login -> HTTP {status} (长度 {byte_len} 字节)")
     scan_suspicious_lines("/login (HTML)", login_html)
 
     # 第二步：静态提取中间页引用的所有外部 <script src="..."> 资源
@@ -394,8 +395,8 @@ def main() -> None:
     # 第三步：仅作文本下载并静态审计，绝不调用 eval 或执行脚本
     for src in script_srcs:
         script_url = urllib.parse.urljoin(BASE_URL, src)
-        s_status, js_code = fetch_text(script_url)
-        print(f"[+] GET {src} -> HTTP {s_status} (长度 {len(js_code)} 字节)")
+        s_status, s_byte_len, js_code = fetch_text(script_url)
+        print(f"[+] GET {src} -> HTTP {s_status} (长度 {s_byte_len} 字节)")
         scan_suspicious_lines(src, js_code)
 
 
@@ -406,7 +407,7 @@ if __name__ == "__main__":
 运行该脚本的本地实测输出如下：
 
 ```text
-[+] POST /login -> HTTP 200 (长度 1067 字节)
+[+] POST /login -> HTTP 200 (长度 1257 字节)
 
 [*] 正在静态扫描：/login (HTML)
     [L14] (疑似隐藏表单/目标路由) <form id="portalForm" method="POST" action="/portal" hidden>
@@ -414,7 +415,7 @@ if __name__ == "__main__":
     [L24] (疑似静态令牌赋值) document.getElementById("tokenField").value = "demo_static_pass_token_9f2a";
 
 [+] 发现外部脚本引用：['/static/auth_guard.js']
-[+] GET /static/auth_guard.js -> HTTP 200 (长度 232 字节)
+[+] GET /static/auth_guard.js -> HTTP 200 (长度 322 字节)
 
 [*] 正在静态扫描：/static/auth_guard.js
     [L04] (疑似凭据比较) if (username === "lab_admin" && password === "LocalAuth#2026") {
@@ -432,11 +433,13 @@ curl -sS -X POST http://127.0.0.1:8081/portal -d "access_token=demo_static_pass_
 > **逆向视角衔接：遇到自动跳转太快、来不及在页面上查看源码怎么办？**
 > 实战中某些页面在加载完 `<script>` 后 10 毫秒内就会自动执行 `window.location.href = ...` 或 `form.submit()` 跳走。除了开启 Network 面板的 **Preserve log** 查看历史响应体之外，你还可以在 DevTools **Sources** 面板右侧展开 **Event Listener Breakpoints -> Script -> Script First Statement**（或勾选 `Load -> unload`），让浏览器在执行脚本第一行前自动暂停，或者干脆像上面方法 2 一样直接用 `curl` 获取未经渲染和跳转的原始 HTTP 响应体。
 
+---
+
 > [!WARNING]
 > **常见坑点与避坑指南**
 > 1. **漏开 Preserve log 导致“眼花缭乱”**：如果提交表单后页面立刻跳转或刷新，未勾选 `Preserve log` 会让 Network 面板瞬间清空，让你以为根本没加载外部 JS。
 > 2. **只看首页源码就下结论**：切忌在首页 `View Source` 没看到脚本就以为逻辑一定在服务端；务必沿着交互路径真正点一次提交，检查**每一次新返回的 HTML 及其动态加载的资源**。
-> 3. **严禁在宿主机盲目执行未知 JS**：面对来源不明的混淆或恶意前端脚本（尤其是后续 W.4 恶意 JS 样本分析时），绝对不要把拉下来的代码直接扔进本地 `node` 里用 `eval()` 或 `Function()` 执行；始终坚持先用纯文本阅读、正则、AST 或隔离沙箱进行离线静态分析。
+> 3. **严禁在宿主机盲目执行未知 JS**：面对来源不明的混淆或恶意前端脚本（尤其是 W.3 混淆 JS 样本拆解专题中的恶意脚本分析时），绝对不要把拉下来的代码直接扔进本地 `node` 里用 `eval()` 或 `Function()` 执行；始终坚持先用纯文本阅读、正则、AST 或隔离沙箱进行离线静态分析。
 
 ---
 
@@ -599,7 +602,7 @@ async function checkPassword(username, password) {
 
 改进思路（循序渐进）：
 1. **放宽特征关键字定位**：先定位敏感标识符与控制流位置（如匹配 `checkPassword`、`password`、`===`、`hidden`、`submit()` 所在行并打印前后 3 行上下文），由人工或后续工具细查，避免过度依赖固定字面量格式。
-2. **结合 AST（抽象语法树）离线常量折叠**：使用 Babel / Acorn / Tree-sitter 解析 JS AST，离线安全地合并 `"Local" + "Auth#2026"` 这类纯字符串常量表达式（**不执行任何运行时代码**），再执行规则匹配。这正是我们在后续 W.4 反混淆专题中会深入运用的核心方法。
+2. **结合 AST（抽象语法树）离线常量折叠**：使用 Babel / Acorn / Tree-sitter 解析 JS AST，离线安全地合并 `"Local" + "Auth#2026"` 这类纯字符串常量表达式（**不执行任何运行时代码**），再执行规则匹配。这正是我们在 W.3 混淆 JS 样本拆解专题中提到的进阶反混淆核心方法。
 
 </details>
 

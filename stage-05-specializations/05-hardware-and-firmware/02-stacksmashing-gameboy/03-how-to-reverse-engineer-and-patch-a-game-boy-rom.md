@@ -110,12 +110,12 @@ flowchart LR
 
 原视频简介特意列出了著名的社区逆向工程项目 **`pret/pokered`**（`https://github.com/pret/pokered`）。逆向高手从不拒绝站在巨人的肩膀上：对于《宝可梦红》这类已被社区完成近乎 100% 字节级精确反汇编（Matching Disassembly）的经典 ROM，开发者编译源码时会顺带生成 **`.sym` 符号表文件**（每行格式如 `01:4567 MyFunctionName`）。
 
-将其通过简单的 Ghidra Python 脚本批量导入（`createLabel`）后，原本冷冰冰的 `FUN_rom01_4567` 瞬间变成语义清晰的真实函数名与 WRAM 变量名，把数周的摸黑探索压缩到几分钟之内。
+将其通过简单的 Ghidra Python 脚本批量导入（`createLabel`）后，原本冷冰冰的 `FUN_rom1_4567` 瞬间变成语义清晰的真实函数名与 WRAM 变量名，把数周的摸黑探索压缩到几分钟之内。
 
 > [!TIP]
 > **逆向视角衔接：覆盖段（Overlay）中的跨 Bank 交叉引用盲区**
-> 即使装上了 GhidraBoy，静态分析多 Bank 固件时仍有一个必须由人脑介入的盲点：当 Bank 0 里的代码调用 `call 0x4567` 时，静态分析器很难自动知道此时卡带 MBC 切换寄存器到底选中了 `rom01` 还是 `rom1F`！
-> 实战中识别跨 Bank 调用的标准套路是：**紧盯目标调用前几条向 `0x2000–0x3FFF` 写入 Bank 编号的指令**（例如 `ld a, 0x05; ld [$2000], a; call $4567`），或者寻找游戏封装好的全局蹦床函数（Bankswitch Trampoline / `FarCall`），由此确定目标位于 `rom05::0x4567`，再在 Ghidra 中手动修正引用目标（`References -> Add/Edit`）。同样的技巧在分析 8051 键盘固件、老式车载 ECU 与分页 ARM Bootloader 时完全通用！
+> 即使装上了 GhidraBoy，静态分析多 Bank 固件时仍有一个必须由人脑介入的盲点：当 Bank 0 里的代码调用 `call 0x4567` 时，静态分析器很难自动知道此时卡带 MBC 切换寄存器到底选中了 `rom1` 还是 `rom31`（十进制 Bank 编号，对应 `0x1F`）！
+> 实战中识别跨 Bank 调用的标准套路是：**紧盯目标调用前几条向 `0x2000–0x3FFF` 写入 Bank 编号的指令**（例如 `ld a, 0x05; ld [$2000], a; call $4567`），或者寻找游戏封装好的全局蹦床函数（Bankswitch Trampoline / `FarCall`），由此确定目标位于 `rom5::0x4567`，再在 Ghidra 中手动修正引用目标（`References -> Add/Edit`）。同样的技巧在分析 8051 键盘固件、老式车载 ECU 与分页 ARM Bootloader 时完全通用！
 
 ---
 
@@ -176,6 +176,7 @@ flowchart LR
 # @category GameBoy
 # @description 按 Bank 顺序导出 GhidraBoy 修改后的 ROM 块并自动修正 0x014D / 0x014E-0x014F 校验和
 
+import jarray
 import re
 import struct
 
@@ -183,7 +184,8 @@ def export_patched_gb_rom():
     memory = currentProgram.getMemory()
     rom_blocks = []
 
-    # 1. 遍历所有内存块，筛选出 GhidraBoy 创建的 rom0 / rom1 / ... 已初始化块
+    # 1. 遍历所有内存块，筛选出 GhidraBoy 创建的十进制命名 ROM 块（rom0 / rom1 / ... / rom63）
+    #    注：若所用的加载器版本采用十六进制命名（如 rom00..rom3f），可将正则改为 r"^rom([0-9a-f]+)$" 并用 int(..., 16) 解析
     for block in memory.getBlocks():
         name = block.getName()
         match = re.match(r"^rom(\d+)$", name, re.IGNORECASE)
@@ -201,10 +203,12 @@ def export_patched_gb_rom():
     full_rom = bytearray()
     for bank_index, block in rom_blocks:
         size = int(block.getSize())
-        buf = bytearray(size)
-        # getBytes 会返回当前 Ghidra 数据库中最新（含补丁修改）的字节
+        # Ghidra 的 Jython 环境中，MemoryBlock.getBytes(Address, byte[]) 需要传入 Java 原生 byte[]
+        buf = jarray.zeros(size, "b")
+        # getBytes 会把当前 Ghidra 数据库中最新（含补丁修改）的字节写回 buf
         block.getBytes(block.getStart(), buf)
-        full_rom.extend(buf)
+        # Java byte[] 为有符号字节（-128..127），必须逐字节按位与 0xFF 转为无符号值再写入 Python bytearray
+        full_rom.extend(b & 0xFF for b in buf)
         println("已收集 Bank {:02d} ({} 字节)".format(bank_index, size))
 
     # 4. 重算并回填 0x014D 头部校验和（覆盖 0x0134..0x014C）
@@ -525,7 +529,7 @@ if __name__ == "__main__":
 
 ### 练习 1：多 Bank ROM 物理文件偏移换算
 
-某张 512 KiB 的 Game Boy 卡带在 GhidraBoy 中分析完毕后，你定位到目标函数位于 **`rom05::0x4A20`**（即 ROM Bank 5 的 CPU 地址 `0x4A20`）。如果不通过导出脚本，而是直接在十六进制编辑器里修改原始 `.gb` 文件，请问对应的**物理文件偏移（File Offset）**是多少？
+某张 512 KiB 的 Game Boy 卡带在 GhidraBoy 中分析完毕后，你定位到目标函数位于 **`rom5::0x4A20`**（即 ROM Bank 5 的 CPU 地址 `0x4A20`）。如果不通过导出脚本，而是直接在十六进制编辑器里修改原始 `.gb` 文件，请问对应的**物理文件偏移（File Offset）**是多少？
 
 <details>
 <summary>点击查看参考答案与解析</summary>

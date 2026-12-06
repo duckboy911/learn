@@ -128,7 +128,7 @@ GET https://portal.example.test/account/settings HTTP/1.1
 Host: another.example.test
 ```
 
-根据 RFC 9110 §5.4，当请求行包含绝对 URI 时，服务端在处理路由时应当以请求行中的目标主机为准（或要求两者必须一致）。然而现实中，前置代理可能依据请求行 `portal.example.test` 完成路由放行，后端业务代码却依然从 `Host` 请求头里读出了 `another.example.test`。
+根据 RFC 9112 §3.2.2，当请求行包含绝对 URI 时，源站在处理路由时应当以请求行中的目标主机为准（同时 RFC 9112 §3.2 规定缺失或重复 `Host` 头返回 `400 Bad Request`，安全网关实践中更常要求请求行目标主机与 `Host` 头严格一致）。然而现实中，前置代理可能依据请求行 `portal.example.test` 完成路由放行，后端业务代码却依然从 `Host` 请求头里读出了 `another.example.test`。
 
 ### 2.4 代理覆盖头（Override Headers）与持久连接状态错配
 
@@ -163,7 +163,7 @@ Host: another.example.test
 ## 四、本地教学实验：Python 模拟 RFC 9110 `Host` 严格校验与安全链接构造
 
 为了把抽象的协议规范转化为可运行、可观察的代码直觉，我们在本地用 Python 标准库编写一个**无害的 HTTP `Host` 协议解析与校验模拟器**。它清晰对比了：
-1. 严格遵循 RFC 9110 §7.2 与 §5.4 的 `Host` 校验器如何拦截缺失 `Host`、重复 `Host`、绝对 URI 冲突、畸形语法字符以及不在白名单内的域名；
+1. 严格遵循 RFC 9110 §7.2 与 RFC 9112 §3.2 / §3.2.2（规定缺失或重复 `Host` 头返回 400，以及绝对 URI 请求行优先于 `Host` 头的规则）的 `Host` 校验器如何拦截缺失 `Host`、重复 `Host`、绝对 URI 冲突、畸形语法字符以及不在白名单内的域名；
 2. 反面教材（拼接请求头）与生产级安全写法（使用静态规范源 `CANONICAL_ORIGIN`）在生成账号通知链接时的行为差异。
 
 将下面代码保存为本地学习脚本并运行（无需任何第三方依赖）：
@@ -185,7 +185,7 @@ def parse_and_validate_host(raw_headers, request_target):
     # 步骤 A：大小写不敏感地提取全部 Host 请求头
     host_values = [v.strip() for k, v in raw_headers if k.lower() == "host"]
 
-    # 步骤 B：RFC 9110 §7.2 强制要求存在且仅存在 1 个 Host 头
+    # 步骤 B：RFC 9110 §7.2 与 RFC 9112 §3.2 强制要求存在且仅存在 1 个合法 Host 头
     if len(host_values) == 0:
         return False, 400, "Bad Request: 缺少必需的 Host 请求头"
     if len(host_values) > 1:
@@ -352,6 +352,7 @@ server {
 // 服务端从受控环境变量加载合法主机白名单与规范源
 const ALLOWED_HOSTS = new Set(["portal.example.test", "www.portal.example.test"]);
 const CANONICAL_ORIGIN = process.env.APP_CANONICAL_ORIGIN || "https://portal.example.test";
+const HOST_HEADER_PATTERN = /^[a-z0-9.-]+(?::(\d{1,5}))?$/;
 
 function strictHostGuard(req, res, next) {
   // 1. 仅读取标准 Host 头，拒绝任何未受控覆盖头
@@ -360,13 +361,25 @@ function strictHostGuard(req, res, next) {
     return res.status(400).json({ error: "Missing Host header" });
   }
 
-  // 2. 去除合法端口后与精确白名单比对
+  // 2. 先校验主机名与可选端口的合法语法（拦截 :80@other.test、非法端口等畸形值）
+  const match = HOST_HEADER_PATTERN.exec(rawHost);
+  if (!match) {
+    return res.status(400).json({ error: "Invalid Host header syntax" });
+  }
+  if (match[1] !== undefined) {
+    const port = Number(match[1]);
+    if (!Number.isInteger(port) || port < 1 || port > 65535) {
+      return res.status(400).json({ error: "Invalid Host port" });
+    }
+  }
+
+  // 3. 去除合法端口后与精确白名单比对
   const hostname = rawHost.split(":")[0];
   if (!ALLOWED_HOSTS.has(hostname)) {
     return res.status(421).json({ error: "Untrusted Host header" });
   }
 
-  // 3. 将规范源挂载到请求上下文，要求所有业务代码统一使用该常量生成外链
+  // 4. 将规范源挂载到请求上下文，要求所有业务代码统一使用该常量生成外链
   req.canonicalOrigin = CANONICAL_ORIGIN;
   return next();
 }

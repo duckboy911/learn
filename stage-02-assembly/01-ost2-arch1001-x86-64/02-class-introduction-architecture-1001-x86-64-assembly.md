@@ -321,13 +321,13 @@ objdump -d -M intel arch_intro_lab | awk '/<sum4_win64>:/,/^$/'
 **观察 1：CISC 变长指令编码与立即数小端序（`cisc_len_demo`）**
 
 ```asm
-00000000000012c5 <cisc_len_demo>:
-    12c5: f3 0f 1e fa             endbr64                       ; 4 字节指令
-    12c9: 8d 87 78 56 34 12       lea    eax,[rdi+0x12345678]   ; 6 字节指令！注意末尾 78 56 34 12 是 0x12345678 的小端序编码
-    12cf: 48 ba 88 77 66 55 44    movabs rdx,0x1122334455667788 ; 10 字节指令！末尾 8 字节 88 77 66 55 44 33 22 11 同样是小端序
-          33 22 11
-    12d9: 48 01 d0                add    rax,rdx                ; 3 字节指令（48 是 64 位 REX.W 前缀）
-    12dc: c3                      ret                           ; 1 字节指令！
+0000000000001301 <cisc_len_demo>:
+    1301: f3 0f 1e fa             endbr64                       ; 4 字节指令
+    1305: 8d 87 78 56 34 12       lea    eax,[rdi+0x12345678]   ; 6 字节指令！注意末尾 78 56 34 12 是 0x12345678 的小端序编码
+    130b: 48 ba 88 77 66 55 44    movabs rdx,0x1122334455667788 ; 10 字节指令！末尾 8 字节 88 77 66 55 44 33 22 11 同样是小端序
+    1312: 33 22 11
+    1315: 48 01 d0                add    rax,rdx                ; 3 字节指令（48 是 64 位 REX.W 前缀）
+    1318: c3                      ret                           ; 1 字节指令！
 ```
 
 仅仅 5 条指令，长度就涵盖了 **1 字节、3 字节、4 字节、6 字节、10 字节**——这就是 x86-64 CISC 变长指令集的鲜明特征。
@@ -356,33 +356,33 @@ objdump -d -M intel arch_intro_lab | awk '/<sum4_win64>:/,/^$/'
 
 ```asm
 ; === 1) Linux System V AMD64 调用方与被调用方 ===
-0000000000001155 <caller_sysv>:
-    1155: f3 0f 1e fa             endbr64
-    1159: b9 04 00 00 00          mov    ecx,0x4                ; 第 4 参数 d = 4 -> ECX
-    115e: ba 03 00 00 00          mov    edx,0x3                ; 第 3 参数 c = 3 -> EDX
-    1163: be 02 00 00 00          mov    esi,0x2                ; 第 2 参数 b = 2 -> ESI
-    1168: bf 01 00 00 00          mov    edi,0x1                ; 第 1 参数 a = 1 -> EDI
-    116d: e8 d7 ff ff ff          call   1149 <sum4_sysv>       ; 无需 32 字节 Shadow Space
-    1172: c3                      ret
+00000000000012ad <caller_sysv>:
+    12ad: f3 0f 1e fa             endbr64
+    12b1: b9 04 00 00 00          mov    ecx,0x4                ; 第 4 参数 d = 4 -> ECX
+    12b6: ba 03 00 00 00          mov    edx,0x3                ; 第 3 参数 c = 3 -> EDX
+    12bb: be 02 00 00 00          mov    esi,0x2                ; 第 2 参数 b = 2 -> ESI
+    12c0: bf 01 00 00 00          mov    edi,0x1                ; 第 1 参数 a = 1 -> EDI
+    12c5: e8 d7 ff ff ff          call   12a1 <sum4_sysv>       ; 无需 32 字节 Shadow Space
+    12ca: c3                      ret
 
 ; === 2) Windows x64 (OST2 Visual Studio 同款 ABI) 调用方与被调用方 ===
-0000000000001181 <caller_win64>:
-    1181: f3 0f 1e fa             endbr64
-    1185: 48 83 ec 28             sub    rsp,0x28               ; 经典悬念现身！0x20(32B Shadow Space) + 0x08(16字节栈对齐)
-    1189: 41 b9 04 00 00 00       mov    r9d,0x4                ; 第 4 参数 d = 4 -> R9D
-    118f: 41 b8 03 00 00 00       mov    r8d,0x3                ; 第 3 参数 c = 3 -> R8D
-    1195: ba 02 00 00 00          mov    edx,0x2                ; 第 2 参数 b = 2 -> EDX
-    119a: b9 01 00 00 00          mov    ecx,0x1                ; 第 1 参数 a = 1 -> ECX
-    119f: e8 cf ff ff ff          call   1173 <sum4_win64>      ; 带着预留好的 32B Shadow Space 发起调用
-    11a4: 48 83 c4 28             add    rsp,0x28               ; 调用返回后回收 0x28 字节栈空间
-    11a8: c3                      ret
+00000000000012d9 <caller_win64>:
+    12d9: f3 0f 1e fa             endbr64
+    12dd: 48 83 ec 28             sub    rsp,0x28               ; 经典悬念现身！0x20(32B Shadow Space) + 0x08(16字节栈对齐)
+    12e1: 41 b9 04 00 00 00       mov    r9d,0x4                ; 第 4 参数 d = 4 -> R9D
+    12e7: 41 b8 03 00 00 00       mov    r8d,0x3                ; 第 3 参数 c = 3 -> R8D
+    12ed: ba 02 00 00 00          mov    edx,0x2                ; 第 2 参数 b = 2 -> EDX
+    12f2: b9 01 00 00 00          mov    ecx,0x1                ; 第 1 参数 a = 1 -> ECX
+    12f7: e8 cf ff ff ff          call   12cb <sum4_win64>      ; 带着预留好的 32B Shadow Space 发起调用
+    12fc: 48 83 c4 28             add    rsp,0x28               ; 调用返回后回收 0x28 字节栈空间
+    1300: c3                      ret
 
-00000000000012ad <sum4_win64>:
-    12ad: f3 0f 1e fa             endbr64
-    12b1: 01 d1                   add    ecx,edx                ; 第 1 + 第 2 参数（ECX + EDX）
-    12b3: 45 01 c8                add    r8d,r9d                ; 第 3 + 第 4 参数（R8D + R9D）
-    12b6: 42 8d 04 01             lea    eax,[rcx+r8*1]         ; 放入返回值寄存器 EAX
-    12ba: c3                      ret
+00000000000012cb <sum4_win64>:
+    12cb: f3 0f 1e fa             endbr64
+    12cf: 01 d1                   add    ecx,edx                ; 第 1 + 第 2 参数（ECX + EDX）
+    12d1: 45 01 c8                add    r8d,r9d                ; 第 3 + 第 4 参数（R8D + R9D）
+    12d4: 42 8d 04 01             lea    eax,[rcx+r8*1]         ; 放入返回值寄存器 EAX
+    12d8: c3                      ret
 ```
 
 下面这张精简对比表与栈帧预览图，能帮你从第 2 课起就彻底免疫“视频是 Windows、本机是 Linux”带来的所有困惑（更深入的多参数与 32 位调用约定将在第 27–30 课系统精讲）：

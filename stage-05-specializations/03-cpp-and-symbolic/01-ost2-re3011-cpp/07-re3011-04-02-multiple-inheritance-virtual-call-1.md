@@ -343,7 +343,7 @@ SmartSpeaker 堆对象 (40 字节, 起始地址 0x4172b0)           .rodata 中�
 ```
 
 请留意这里的微妙之处：在函数 `call_via_network_unoverridden` 内部，汇编指令看起来和普通单继承虚调用一模一样——它根本不知道也不关心传进来的 `rdi` 是一个独立的 `NetworkDevice`，还是嵌在 `SmartSpeaker` 内部 `+0x10` 处的子对象！
-因为 `SmartSpeaker` 没有覆写 `send_packet()`，次级虚表槽位 `+0x08` 直接存放着 `NetworkDevice::send_packet()`。该函数内部访问 `this->ip_addr` 时用的是 `[rdi+0x08]`，而此时 `rdi` 正好等于 `spk+0x10`，于是 `(spk+0x10) + 0x08 = spk+0x18`，**丝毫不差地命中了 `NetworkDevice::ip_addr`**！
+因为 `SmartSpeaker` 没有覆写 `send_packet()`，次级虚表槽位 `+0x08` 直接存放着 `NetworkDevice::send_packet()`（本例为精简输出仅打印了固定字符串，若该函数或其他未覆写的 `NetworkDevice` 成员函数内部访问 `this->ip_addr`，编译器使用的偏移便是 `[rdi+0x08]`）。而此时 `rdi` 正好等于 `spk+0x10`，于是 `(spk+0x10) + 0x08 = spk+0x18`，**丝毫不差地命中了 `NetworkDevice::ip_addr`**！
 
 ### 4. 路径三：经由派生类指针调用“未覆写”的次级基类虚函数（`call_network_from_derived`）
 
@@ -394,6 +394,8 @@ OST2 RE3011 的核心教学示例常在 IDA Pro 中分析 Windows MSVC（或跨�
 > - **指针成员（组合）**：需要先解引用一次取出指针（`mov rdi, [rdi+0x10]`），再读其虚表（`mov rax, [rdi]`），属于两层 `mov` 解引用；
 > - **多继承次级子对象**：传给 `this` 的是用 **`lea rdi, [rdi+0x10]`** 算出的偏移地址（无额外解引用），且派生类构造函数会直接往 `[rbx+0x10]` 写入次级虚表地址。
 
+---
+
 > [!TIP]
 > **安全与防御视角衔接**：在二进制安全审计中，准确区分主/次 `vptr` 与基类偏移至关重要。若程序在缺乏校验时将基类指针错误强转为不兼容的多继承派生类，会诱发**类型混淆（Type Confusion）**并导致虚调用错位。现代编译与硬件防御通过 **CFI（控制流完整性）**、MSVC **CFG** 与 Intel CET（前述汇编中的 `endbr64`）严格限制间接调用的合法目标集合。
 
@@ -401,7 +403,7 @@ OST2 RE3011 的核心教学示例常在 IDA Pro 中分析 Windows MSVC（或跨�
 
 ## 六、承上启下：经 `NetworkDevice*` 调用被覆写的 `connect()` 会怎样？
 
-本课我们通过 `NetworkDevice*` 调用的是**未覆写**的 `send_packet()`。现在思考一个关键问题：如果将 `net = upcast_to_network(spk)`（`0x4172c0`，即 `spk + 0x10`）传入通用函数并执行 **`net->connect()`**（已被 `SmartSpeaker` 覆写，且内部需读取 `[this+0x08]` 的 `volume` 与 `[this+0x20]` 的 `firmware_ver`）：
+本课我们通过 `NetworkDevice*` 调用的是**未覆写**的 `send_packet()`。现在思考一个关键问题：如果将 `net = upcast_to_network(spk)`（`0x4172c0`，即 `spk + 0x10`）传入通用函数并执行 **`net->connect()`**（已被 `SmartSpeaker` 覆写，且内部需读取 `[this+0x18]` 的 `ip_addr` 与 `[this+0x20]` 的 `firmware_ver`）：
 
 1. 调用方只知道静态类型是 `NetworkDevice*`，无从判断它究竟指向纯 `NetworkDevice` 还是 `SmartSpeaker`，因此不能自己减 `0x10`；
 2. 但 `SmartSpeaker::connect()` 本体假定入口 `this` 为完整对象首地址 `0x4172b0`，不修正 `rdi` 就会全盘读错成员甚至越界崩溃。

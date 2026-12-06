@@ -44,7 +44,7 @@
 
 ## 一、从断点到全景掌控：为什么 Ghidra 联动调试是“降维打击”？
 
-在[上一课（模块 4）](./04-compiling-targets-and-breakpoints.md)中，你已经编译了 OST2 标准教学程序 `fibber` 与 `echo`，学会了在 Ghidra Debugger 中通过 GDB/WinDbg 后端启动目标程序，并成功命中断点停在 `main` 函数入口。
+在[上一课（模块 4）](./04-compiling-targets-and-breakpoints.md)中，你已经亲手编译过迭代版 `fibber` 与交互版 `echo` 靶标，学会了在 Ghidra Debugger 中通过 GDB/WinDbg 后端启动目标程序，并成功命中断点停在 `main` 函数入口。
 
 但**停在断点只是开始**。纯命令行 GDB 虽然轻快，但在面对没有源码、去除符号（stripped）的二进制文件时，分析者往往要在“终端看原始汇编”和“脑内拼凑 C 语言逻辑”之间反复切换。而 **Ghidra Debugger** 最大的威力，就是把**静态反编译分析（CodeBrowser）**与**动态进程控制（GDB / WinDbg）**缝合在同一个工作台里。
 
@@ -65,7 +65,7 @@ flowchart LR
 
 ### 1.2 联动调试工作台视图布局一览
 
-进入 Ghidra **Debugger** 工具（带绿色小虫的龙形图标）并命中 `fibber_bin` 断点后，核心面板的联动关系如下：
+进入 Ghidra **Debugger** 工具（蓝色小虫子图标），以 PIE 样本 `fibber_pie` 在 `fibbonacci(3)` 刚算完 `fib(2) + fib(1)` 并停在 `0x555555555182` 的瞬间为例，核心面板的联动关系如下：
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -73,16 +73,16 @@ flowchart LR
 │          Control Mode: [ Control Target (Edits) ▼ ]   Thread: Thread 1       │
 ├─────────────────────────────┬──────────────────────────┬─────────────────────┤
 │  Dynamic Listing (实时内存)  │  Static Listing (静态库)  │ Decompiler (伪 C)   │
-│  0x5555555551bd CALL fib... │  0x001011bd CALL fib...  │ val = fibbonacci(i);│
+│  0x555555555182 MOV RBX,... │  0x00101182 MOV RBX,...  │ return fibbonacci.. │
 │  ◀── 追踪当前 PC (RIP) ──▶  │  ◀── Static Mapping ──▶  │ ◀── 同步高亮当前行   │
-├─────────────────────────────┴──────────────────────────┼─────────────────────┤
+├─────────────────────────────┼──────────────────────────┼─────────────────────┤
 │  Registers (变化值标红)      │  Stack (调用栈帧)         │ Watches (表达式监视) │
-│  RIP = 0x004011aa           │  #0 fibbonacci()         │ *:4 (RBP-0x14) = 3  │
-│  RDI = 0x00000003           │  #1 main()               │ RAX            = 2  │
-│  RAX = 0x00000002  [已变]   │  #2 __libc_start_main    │ *:16 (RDI)     = .. │
+│  RIP = 0x555555555182       │  #0 fibbonacci()         │ *:4 (RBP-0x14) = 3  │
+│  RBX = 0x00000001           │  #1 main()               │ RAX            = 2  │
+│  RAX = 0x00000002  [已变]   │  #2 __libc_start_main    │ RBX            = 1  │
 ├─────────────────────────────┴──────────────────────────┴─────────────────────┤
 │  Memory / Dynamic Bytes (十六进制 + ASCII 实时内存)  ｜  Terminal (原生 GDB)   │
-│  0x7fffffffd1e0: 48 65 6c 6c 6f 5f 47 68  Hello_Gh  ｜  (gdb) info reg rax   │
+│  0x555555556008: 46 69 72 73 74 20 25 75  First %u  ｜  (gdb) info reg rax   │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -94,10 +94,13 @@ flowchart LR
 
 ## 二、准备本地可复现实验目标（`fibber.c` 与 `echo.c`）
 
-为了让你在不依赖外部环境的情况下 100% 复现本课所有操作，我们在 Linux 终端准备与 OST2 Dbg1102 模块 4/5 对应主题一致的两个最小化 C 教学靶场：
+为了让你在不依赖外部环境的情况下 100% 复现本课所有操作，我们在 Linux 终端准备与 OST2 Dbg1102 模块 5 核心主题一一对应的两个最小化 C 教学靶场：
 
 - **`fibber.c`**：递归计算斐波那契数列，用来演练 **Step Into / Over / Out**、观察递归**调用栈（Stack）**生长以及**热修改寄存器返回值**；
 - **`echo.c`**：将字符串拷贝到栈缓冲区并输出，用来演练 **Memory（Dynamic Bytes）** 实时内存读取、指针解引用与**热修改内存字符串**。
+
+> [!NOTE]
+> **与模块 4 实验源码的差异提示**：模块 4 的 `fibber.c`（迭代版 `calc_fib(int n)`）与 `echo.c`（多行交互版 `process_line(const char *msg, int count)`）侧重演练命令行参数传递、stdin 交互与基本断点；而本课为重点演练**递归调用栈帧生长**与**单栈缓冲区字符串热修改**，特意改用了下面的递归版 `fibbonacci(unsigned int n)` 与单缓冲版 `echo_message(char *msg)`，并额外提供关闭 PIE（`-fno-pie -no-pie`）的版本方便逐地址核对汇编。**请勿直接沿用模块 4 的编译产物**，建议新建独立目录（如 `~/ost2_dbg1102_lab/mod05/`）重新保存、编译并导入 Ghidra，以免函数名、断点偏移或程序输出与下文对不上。
 
 ### 2.1 实验源码与编译脚本
 
@@ -152,7 +155,9 @@ int main(int argc, char **argv) {
 在终端中编译并验证（建议同时编译一份关闭 PIE 的 `fibber_bin` 便于核对地址，再编译一份默认开启 PIE 的 `fibber_pie` 用于演练 **Static Mapping**）：
 
 ```bash
-# 1. 创建实验目录并编译关闭 PIE 的版本（地址固定，便于对照指令）
+# 1. 新建独立实验目录（避免覆盖模块 4 的同名产物）并编译关闭 PIE 的版本（地址固定，便于对照指令）
+mkdir -p ~/ost2_dbg1102_lab/mod05 && cd ~/ost2_dbg1102_lab/mod05
+# （将上方源码保存为当前目录下的 fibber.c 与 echo.c 后执行编译）
 gcc -O0 -g -fno-pie -no-pie fibber.c -o fibber_bin
 gcc -O0 -g -fno-pie -no-pie echo.c   -o echo_bin
 
@@ -185,7 +190,7 @@ fib(7) = 13
 
 ## 三、单步执行控制：Step Into、Step Over 与 Step Out 深度拆解
 
-在 Ghidra Debugger 中，当你点击 **Configure and Launch（小虫子按钮）** 启动目标（Linux 选 `gdb`，Windows 选 `dbgeng`）并在 `main` 中的 `CALL fibbonacci` 处下断点并命中断点后，顶部的执行控制工具栏（`DebuggerControlPlugin`）会激活以下 5 个核心动作：
+在 Ghidra Debugger 中，当你点击 **Configure and Launch（蓝色小虫子按钮）** 启动目标（Linux 选 `gdb`，Windows 选 `dbgeng`）并在 `main` 中的 `CALL fibbonacci` 处下断点并命中断点后，顶部的执行控制工具栏（`DebuggerControlPlugin`）会激活以下 5 个核心动作：
 
 | Ghidra 工具栏动作 | 底层 GDB 等价命令 | 底层 WinDbg 等价命令 | 对 `RIP` 与调用栈的影响 | 典型使用场景 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -366,7 +371,7 @@ fib(0) = 999
    - `69 64 72 61 5f 44 65 62` → `idra_Deb`
    - `75 67 67 65 72 21 00` → `ugger!\0`
 5. 开启 **Memory** 窗口的 **Enable Edits** 按钮（同时保证 Control Mode 为 `Control Target`），将光标放在 `0x7fffffffd1e0` 的首字节 `48` 上，直接覆写为 `"Patched_RAM\0"` 对应的十六进制字节：
-   `50 61 74 63 68 65 64 5f 52 41 4d 00`（**切记末尾的 `00` 空终止符**，否则 `printf("%s")` 会继续往后把残留字符 `"_Debugger!"` 一并打印出来！）。
+   `50 61 74 63 68 65 64 5f 52 41 4d 00`（**切记写入第 12 字节的 `00` 空终止符**——原串 `"Hello_Ghidra_Debugger!"` 的前 11 字节为 `"Hello_Ghidr"`，第 12 字节索引 11 处为 `"Ghidra"` 末尾的 `'a'`（`0x61`）；写入 `0x00` 恰好覆盖该 `'a'` 从而截断后续字节，若漏写 `00`，`printf("%s")` 会继续往后把残留字符 `"a_Debugger!"` 一并打印出来，输出 `"Patched_RAMa_Debugger!"`！）。
 6. 点击 **`Resume`**，观察程序输出！
 
 **底层 GDB Terminal 等价命令与实测输出**：

@@ -76,7 +76,7 @@ flowchart TD
 | :--- | :--- | :--- |
 | `CryptAcquireContextA/W` | 获取加密服务提供者（CSP）句柄 | `dwProvType` 为 `0x18`（`PROV_RSA_AES`） |
 | `CryptImportKey` | 将二进制密钥 Blob 导入 CSP | 第 2 个参数指向 `PUBLICKEYBLOB` 或 `PRIVATEKEYBLOB` 缓冲区 |
-| `CryptGenKey` | 生成新的 RSA 密钥对 | `Algid` 为 `0x0000A400`（`CALG_RSA_KEYX`），高 16 位指定 `2048` 比特 |
+| `CryptGenKey` | 生成新的 RSA 密钥对 | `Algid` 为 `0x0000A400`（`CALG_RSA_KEYX`），`dwFlags` 高 16 位指定 `2048` 比特（常见如 `0x08000001`，含 `CRYPT_EXPORTABLE` 标志） |
 | `CryptExportKey` | 导出公钥或私钥 Blob 供持久化 | `dwBlobType` 为 `0x06`（公钥）或 `0x07`（私钥） |
 | `CryptGenRandom` | 生成高熵随机字节 | 缓冲长度 `0x10`（16 字节）通常对应 AES-128 密钥 |
 | `CryptEncrypt` / `CryptDecrypt` | 使用导入的 RSA 密钥执行加解密 | 输入长度 `0x10`、输出缓冲 `0x100` 指向 RSA-2048 包裹 AES 密钥 |

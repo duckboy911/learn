@@ -42,7 +42,7 @@
 
 ## 一、安全处理 `.ipa`：为什么“不要一下子全盘解压”？（00:00–02:29）
 
-在视频的 **01:41（`Don't Dump the whole thing!`）** 一节中，LaurieWired 强调了一个极具实战价值的分析习惯：**拿到一个 `.ipa` 样本后，绝对不要上来就直接 `unzip sample.ipa` 把所有东西倾倒在当前目录！**
+在原视频 **00:33（`Grabbing Sample`）** 展示如何获取 iOS 样本后，紧接着在 **01:41（`Don't Dump the whole thing!`）** 一节中，LaurieWired 强调了一个极具实战价值的分析习惯：**拿到一个 `.ipa` 样本后，绝对不要上来就直接 `unzip sample.ipa` 把所有东西倾倒在当前目录！**
 
 原因有三个：
 1. **防御归档类攻击（Zip Slip / Zip Bomb）**：当你在分析未知来源的恶意样本（如本课提到的 goontact）时，攻击者可能在 ZIP 条目名中构造 `../../` 路径穿越或超高压缩率炸弹文件；先用只读列表查看归档结构并检查路径合法性是基本安全素养。
@@ -86,7 +86,7 @@ unzip -j DemoAuditApp.ipa "Payload/*.app/Info.plist" -d ./work
 - 在 macOS 上可用内置命令 `plutil -p Info.plist` 或 `plutil -convert xml1 Info.plist` 查看；
 - 在 **Linux / Windows / macOS 全平台**上，直接使用 Python 3 标准库 **`plistlib`** 即可在内存中零依赖、安全地解析 XML 与 `bplist00` 两种格式！
 
-### 2. Mach-O 格式核心结构与关键魔数
+### 2. Mach-O 格式核心结构与关键魔数（03:40 `Mach-O Binary`）
 
 定位到 `CFBundleExecutable` 指向的主二进制后，我们正式接触 Apple 生态的核心二进制格式——**Mach-O（Mach Object）**。与 Linux 的 ELF、Windows 的 PE 类似，Mach-O 由头部、加载命令表与代码/数据段三部分构成：
 
@@ -131,7 +131,7 @@ unzip -j DemoAuditApp.ipa "Payload/*.app/Info.plist" -d ./work
 import plistlib
 import struct
 import zipfile
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 ipa_path = Path("DemoAuditApp.ipa")
 
@@ -188,8 +188,8 @@ with zipfile.ZipFile(ipa_path, "r") as zf:
     names = zf.namelist()
     print("[+] 归档内文件列表 (未落盘解压):")
     for n in names:
-        # 路径遍历安全校验，拦截 Zip Slip 恶意条目
-        if ".." in Path(n).parts or n.startswith("/"):
+        # 路径遍历安全校验，拦截 Zip Slip 恶意条目（ZIP 归档内按规范使用 POSIX 正斜杠）
+        if ".." in PurePosixPath(n).parts or n.startswith("/") or "\\" in n:
             raise ValueError(f"检测到危险路径条目: {n}")
         print(f"    - {n}")
 
@@ -202,9 +202,9 @@ with zipfile.ZipFile(ipa_path, "r") as zf:
     print(f"\n[+] 读取 {info_entry} 前 8 字节魔数: {raw_plist[:8]!r}")
     info = plistlib.loads(raw_plist)
 
-    # 通过 CFBundleExecutable 精确拼出主二进制路径
+    # 通过 CFBundleExecutable 精确拼出主二进制路径（使用 PurePosixPath 确保 Windows 下仍保持 '/' 分隔符）
     exe_name = info["CFBundleExecutable"]
-    macho_entry = f"{Path(info_entry).parent}/{exe_name}"
+    macho_entry = f"{PurePosixPath(info_entry).parent}/{exe_name}"
     print(f"[+] Bundle ID         : {info.get('CFBundleIdentifier')}")
     print(f"[+] CFBundleExecutable: {exe_name}  --> 锁定主程序: {macho_entry}")
     print(f"[+] Main Storyboard   : {info.get('UIMainStoryboardFile')}")
@@ -349,7 +349,9 @@ undefined8 entry(undefined4 argc, undefined8 argv) {
 ```
 
 > [!TIP]
-> **逆向视角衔接（盯紧 `UIApplicationMain` 第 4 个参数！）**：永远不要想当然地以为代理类一定叫 `AppDelegate`！在混淆后的商业软件或恶意样本里，它可能叫 `XYZCoreHandler` 或被随机化；甚至有时第 4 个参数直接传入 `nil`（`0`），那就说明代理类被指定在 `Info.plist` 的 `NSPrincipalClass` 或 Main Storyboard / XIB 配置中。顺着 `UIApplicationMain` 的第 4 参追踪，绝不会找错入口！
+> **逆向视角衔接（盯紧 `UIApplicationMain` 的第 3、4 个参数！）**：永远不要想当然地以为代理类一定叫 `AppDelegate`！在混淆后的商业软件或恶意样本里，代理类名可能叫 `XYZCoreHandler` 或被随机化。同时务必严格区分 `UIApplicationMain(argc, argv, principalClassName, delegateClassName)` 的后两个参数：
+> - **第 3 参数 `principalClassName`**：指定 `UIApplication` 或其自定义子类；当它为 `nil`（`0`）时，UIKit 会回退读取 `Info.plist` 中的 **`NSPrincipalClass`**（若未配置则默认使用 `UIApplication`）。
+> - **第 4 参数 `delegateClassName`**：指定应用代理类（如 `AppDelegate`）；当它为 `nil`（`0`）时，说明代理对象由主 Nib / Storyboard 负责加载实例化，此时还需结合 `Info.plist` 中的 `UIApplicationSceneManifest`（iOS 13+ 场景代理配置）以及是否通过自定义 `NSPrincipalClass` 子类自行接管代理逻辑来进行排查。顺着这两个参数与 `Info.plist` 交叉追踪，绝不会找错入口！
 
 ### 2. 第二站：进入 `AppDelegate` 的生命周期回调
 
@@ -382,7 +384,9 @@ undefined8 entry(undefined4 argc, undefined8 argv) {
    - 界面文案特征：登录按钮提示、报错弹窗文字。
 3. 选中命中的字符串后，在 Listing 视图查看右侧的 **`XREF[...]`（交叉引用）**，或者选中标签按下快捷键 **`Ctrl + Shift + F`**（Show References to），直接双击跳回引用该字符串的 Objective-C 方法中！
 
-结合本课全流程，我们总结出 **iOS `.ipa` 静态逆向标准 6 步工作流（Recap）**：
+### 本课复盘：iOS `.ipa` 静态逆向标准 6 步工作流（07:49 `Recap`）
+
+结合本课全流程，对照原视频 **07:49（`Recap`）**，我们总结出 **iOS `.ipa` 静态逆向标准 6 步工作流**：
 
 | 步骤 | 核心操作 | 关键产出 / 目标 |
 | :--- | :--- | :--- |
@@ -398,7 +402,7 @@ undefined8 entry(undefined4 argc, undefined8 argv) {
 ## 课后动手小练习
 
 ### 练习 1：从十六进制文件头快速诊断 Mach-O 文件
-你在分析三个不同来源提取出的 iOS 二进制文件时，用 `xxd -l 16` 查看它们的前 4 个字节分别得到如下结果：
+你在分析三个不同来源提取出的 iOS 二进制文件时，用 `xxd -l 16` 查看它们的文件头魔数字节（前 4–8 字节）分别得到如下结果：
 - 样本 A：`cf fa ed fe`
 - 样本 B：`ca fe ba be`
 - 样本 C：`62 70 6c 69 73 74 30 30`（ASCII 为 `bplist00`）

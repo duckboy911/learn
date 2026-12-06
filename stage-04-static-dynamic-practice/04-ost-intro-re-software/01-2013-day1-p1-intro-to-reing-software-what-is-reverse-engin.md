@@ -251,7 +251,7 @@ strings -n 6 sensor_check_64 | grep -E "Enter|ERR|OK|FAIL"
     123f:   c3                  ret                            ; 全程零栈操作，连 push rbp 都被彻底省略
 ```
 
-接着，在 `main` 函数的反汇编中，我们还能看到这条极其关键的校验指令（同时注意其机器码字节序列）：
+接着，切回未优化版本（`-O0` 编译的 `sensor_check_64`），在其 `main` 函数的反汇编中，我们还能看到这条极其关键的调用与校验指令（而在 `-O2` 编译的 `sensor_check_64_opt` 中，`compute_frame_tag` 会被编译器进一步内联进 `main`，不再保留独立的 `call` 指令；同时注意其机器码字节序列）：
 
 ```nasm
     122d:   e8 57 ff ff ff      call   1189 <compute_frame_tag> ; 调用校验计算函数，结果存入 eax

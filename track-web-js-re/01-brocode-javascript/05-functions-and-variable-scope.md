@@ -474,8 +474,9 @@ function fahrenheitToCelsius(f) {
 
 // 把决策与校验也封装为纯函数，便于测试
 function convertTemperature(rawInput, targetUnit) {
-    const value = Number(rawInput);
-    if (rawInput === "" || Number.isNaN(value)) {
+    const trimmed = String(rawInput).trim();
+    const value = Number(trimmed);
+    if (trimmed === "" || Number.isNaN(value)) {
         return "错误：请输入有效的数字温度";
     }
     if (targetUnit === "F") {
@@ -491,6 +492,7 @@ console.log("0°C -> F:", convertTemperature("0", "F"));
 console.log("100°C -> F:", convertTemperature("100", "F"));
 console.log("-40°C -> F:", convertTemperature("-40", "F"));
 console.log("98.6°F -> C:", convertTemperature("98.6", "C"));
+console.log("纯空格输入:", convertTemperature("   ", "F"));
 console.log("非法输入:", convertTemperature("abc", "F"));
 console.log("未选单位:", convertTemperature("25", ""));
 ```
@@ -502,6 +504,7 @@ console.log("未选单位:", convertTemperature("25", ""));
 100°C -> F: 212.0°F
 -40°C -> F: -40.0°F
 98.6°F -> C: 37.0°C
+纯空格输入: 错误：请输入有效的数字温度
 非法输入: 错误：请输入有效的数字温度
 未选单位: 请选择目标单位（C 或 F）
 ```
@@ -562,7 +565,7 @@ C: global
 1. 将输入转为数值（注意空字符串 `""` 用 `Number("")` 会变成 `0`，必须提前拦截！）；
 2. 检查是否为整数（可用 `Number.isInteger(port)`）；
 3. 检查端口范围是否在 `1` 到 `65535` 之间；
-4. 若合法则返回 `"合法端口: <端口号>"`（如果端口小于等于 `1024`，额外标注 `"(特权端口)"`），不合法则使用卫语句提前返回清晰的错误原因。
+4. 若合法则返回 `"合法端口: <端口号>"`（如果端口小于 `1024`（即 `1–1023`），额外标注 `"(特权端口)"`），不合法则使用卫语句提前返回清晰的错误原因。
 
 <details><summary>点击查看参考答案与解析</summary>
 
@@ -583,12 +586,13 @@ function validatePort(rawInput) {
         return "错误：端口范围必须在 1 到 65535 之间";
     }
 
-    const tag = port <= 1024 ? " (特权端口)" : "";
+    const tag = port < 1024 ? " (特权端口)" : "";
     return `合法端口: ${port}${tag}`;
 }
 
 // 快速测试
 console.log(validatePort("443"));    // 合法端口: 443 (特权端口)
+console.log(validatePort("1024"));   // 合法端口: 1024
 console.log(validatePort("8080"));   // 合法端口: 8080
 console.log(validatePort(""));       // 错误：端口不能为空
 console.log(validatePort("80.5"));   // 错误：端口必须是整数

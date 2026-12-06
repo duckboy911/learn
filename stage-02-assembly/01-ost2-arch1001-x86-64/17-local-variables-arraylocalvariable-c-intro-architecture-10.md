@@ -218,11 +218,11 @@ x86-64 的有符号乘法指令 `IMUL` 共有三种形式，在局部数组与�
 | :--- | :--- | :--- | :--- |
 | **1 操作数** | `imul r/m32` | `EDX:EAX = EAX × r/m32`（结果占双倍宽度） | 若结果高半部非低半部的符号扩展，则 `CF=1, OF=1`，否则 `CF=0, OF=0` |
 | **2 操作数** | `imul eax, DWORD PTR [rbp-0x30]` | `eax = eax × [rbp-0x30]`（结果截断为同宽） | 若截断丢失有效符号位则 `CF=1, OF=1`，否则 `0`；`SF/ZF/AF/PF` 未定义 |
-| **3 操作数** | `imul rax, rdx, 0x2` 或 `imul rax, rax, 0xc` | `rax = rdx × 2`（乘以立即数并存入目的寄存器） | 同 2 操作数形式 |
+| **3 操作数** | `imul rax, rdx, 0x2` 或 `imul rax, rax, 0xc` | `IMUL r64, r/m64, imm8/imm32`：第二操作数须为寄存器或内存，乘以立即数后存入目的寄存器 | 同 2 操作数形式 |
 
 为什么 `ArrayLocalVariable.c` 会特意引入 `IMUL`？
 - **在动态步长或非 2 的幂次元素大小（如 12 字节结构体数组）场景下**：SIB 寻址的 `Scale` 只能是 `1/2/4/8`，算不了 `idx * 12` 或 `idx * stride`，编译器必须先用 `imul` 算出字节偏移，再加到数组基址上。
-- **在 Windows MSVC `/Od`（零优化调试模式）下**：MSVC 甚至连 `b[1]`、`b[4]` 这种常量下标，都经常死板地先生成 `imul rax, 2, 1`（`sizeof(short) * 1`）和 `imul rax, 2, 4`（`sizeof(short) * 4`），再把结果放进 `[rsp + rax + disp]` 里去寻址！认识 `imul` 后，下一课读到这类指令你就会会心一笑。
+- **在 Windows MSVC `/Od`（零优化调试模式）下**：MSVC 甚至连 `b[1]`、`b[4]` 这种常量下标，都经常死板地按步长公式先生成两步指令序列 **`mov eax, 2; imul rax, rax, 1`**（计算 `sizeof(short) * 1`）和 **`mov eax, 2; imul rax, rax, 4`**（计算 `sizeof(short) * 4`），再把结果放进 `[rsp + rax + disp]` 里去寻址！注意：由于 x86-64 三操作数 `IMUL` 的编码格式为 `IMUL r64, r/m64, imm8/imm32`，第二操作数必须是寄存器或内存（`r/m`）、不能同时写两个立即数，所以编译器必须先用 `mov eax, 2` 把元素宽度 `2` 载入 `EAX/RAX`（32 位写入自动清零高 32 位），再执行 `imul rax, rax, 下标`。认识这一惯用套路后，下一课读到这类指令你就会会心一笑。
 
 ### 2. `MOVZX` vs `MOVSX` / `MOVSXD` / `CDQE`：小宽度向大宽度的精准扩张
 

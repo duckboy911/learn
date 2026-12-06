@@ -36,8 +36,8 @@
 | **Command-Line Arguments (`argc`, `argv`)** | 命令行参数 | 操作系统启动程序时传入 `main` 的两个参数：`argc` 为参数个数（`int`），`argv` 为字符串指针数组（`char**`） |
 | **Double Pointer (`char**`)** | 二级指针 / 指针数组 | 指向“指针数组首元素”的指针；在 x86-64 上每个元素是 8 字节的 `char*`，因此 `argv[i]` 位于 `argv + i * 8` |
 | **`atoi()` (ASCII to Integer)** | 字符串转整数库函数 | C 标准库 `<stdlib.h>` 函数，接收一个以 `'\0'` 结尾的 `char*` 数字字符串，返回对应的 32 位 `int` |
-| **Caller-Saved (Volatile) Register** | 调用者保存（易失）寄存器 | 被调用函数可随意覆盖的寄存器（如 `RAX/RCX/RDX/RDI/RSI`）；若跨 `CALL` 仍需其值，调用者须提前备份 |
-| **Callee-Saved (Non-Volatile) Register** | 被调用者保存（非易失）寄存器 | 函数返回前必须恢复原值的寄存器（如 `RBX/RBP/R12–R15`）；优化编译器常把跨调用变量放进 `RBX` |
+| **Caller-Saved (Volatile) Register** | 调用者保存（易失）寄存器 | 被调用函数可随意覆盖的寄存器（如 `RAX/RCX/RDX` 等；注意：`RDI/RSI` 仅在 System V AMD64 下为易失寄存器，在 Windows x64 下属于非易失寄存器）；若跨 `CALL` 仍需其值，调用者须提前备份 |
+| **Callee-Saved (Non-Volatile) Register** | 被调用者保存（非易失）寄存器 | 函数返回前必须恢复原值的寄存器（两套 ABI 均包含 `RBX/RBP/R12–R15`，Windows x64 还额外包含 `RDI/RSI`）；优化编译器常把跨调用变量放进 `RBX` |
 | **Shadow Space (Home Space)** | 影子空间（归位区） | Windows x64 ABI 强制要求调用者在 `CALL` 前预留的 32 字节（`0x20`）栈空间，供被调函数回存前 4 个寄存器参数 |
 | **System V AMD64 ABI** | Linux/macOS x86-64 调用约定 | 整数/指针前 6 参数依次用 `RDI/RSI/RDX/RCX/R8/R9` 传递，**无需 Shadow Space**，返回值存于 `RAX/EAX` |
 | **Microsoft x64 ABI** | Windows x64 调用约定 | 整数/指针前 4 参数依次用 `RCX/RDX/R8/R9` 传递，**必须预留 32 字节 Shadow Space**，返回值存于 `RAX/EAX` |
@@ -323,7 +323,7 @@ argv + 0x00            argv + 0x08            argv + 0x10 (NULL 终止)
 | **未优化构建备份 `argc`/`argv` 的位置** | 借用调用者预留的 **Shadow Space**（紧贴返回地址上方 `[rsp+0x8]`、`[rsp+0x10]`） | 在本函数自己开辟的栈帧中分配局部槽位（如 `[rbp-0x14]`、`[rbp-0x20]`） |
 | **调用 `atoi` 前是否需要 Shadow Space** | **必须！** `main` 本身是非叶函数，须在栈顶留出 `0x20`（32 字节）给 `atoi` | **不需要！** System V 没有 Shadow Space 概念 |
 | **传入 `atoi(argv[1])` 的参数寄存器** | **`RCX`**（存放 `char*` 字符串地址） | **`RDI`**（存放 `char*` 字符串地址） |
-| **`atoi()` 的返回值寄存器** | **`EAX`**（`RAX` 低 32 位，高 32 位零扩展） | **`EAX`**（`RAX` 低 32 位，高 32 位零扩展） |
+| **`atoi()` 的返回值寄存器** | **`EAX`**（`RAX` 低 32 位；ABI 不保证 `RAX` 高 32 位清零，调用者只应按 32 位 `EAX` 读取） | **`EAX`**（`RAX` 低 32 位；ABI 不保证 `RAX` 高 32 位清零，例如 Linux glibc 下 `atoi` 尾调用 `strtol` 在负数时会返回符号扩展的 64 位 `RAX`） |
 | **16 字节栈对齐要求** | **相同！** 执行 `call atoi` 瞬间 `RSP` 必须为 16 字节整数倍（末位为 `0`） | **相同！** 执行 `call atoi` 瞬间 `RSP` 必须为 16 字节整数倍（末位为 `0`） |
 | **优化构建（`/O2` vs `-O2`）的 `LEA` 核心** | 常将 `2*argc + a` 合并为 `lea eax, [rax + rbx*2]`（或 `rsi`/`rdi` 非易失寄存器） | 将 `atoi` 内联为 `strtol(argv[1], NULL, 10)`，随后单条 `lea eax, [rax + rbx*2]` |
 

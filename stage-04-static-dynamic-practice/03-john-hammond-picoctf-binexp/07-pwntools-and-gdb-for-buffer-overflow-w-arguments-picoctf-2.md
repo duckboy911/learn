@@ -196,7 +196,17 @@ flowchart LR
     C --> D["Python 自动化回归与合规测试"]
 ```
 
-原视频中还介绍了 `pwntools` 与 GDB 的联合使用方式。从软件工程视角看，`pwntools` 本质上是把三类基础能力封装成了便捷的 Python API：**字节序打包解包（如 `p32`/`u32`）**、**本地或网络进程 I/O 通信**以及**ELF 符号读取与 GDB 启动封装**。理解这些能力对应的 Python 标准库（`struct`、`subprocess`）与系统工具（`readelf`、`gdb`），能让你彻底看透工具黑盒，独立编写跨平台的自动化安全测试与二进制审计脚本。
+原视频中还介绍了 `pwntools` 与 GDB 的联合使用方式。从软件工程视角看，`pwntools` 本质上是把二进制解析、字节序序列化、进程/网络 I/O 以及调试器拉起封装成了统一的 Python API。看清其核心模块与 Python 标准库及系统 CLI 的对应关系，就能彻底打破工具黑盒：
+
+| `pwntools` 核心模块 / API | 对应 Python 标准库或系统 CLI | 核心工程职责与底层原理 |
+| :--- | :--- | :--- |
+| `ELF("./target")` / `checksec` | `readelf -h/-l/-d/-s`、`nm -D -u`、`objdump` | 解析 ELF 架构、符号地址、节偏移以及 PIE/RELRO/Canary/NX 防护属性 |
+| `p32(val)` / `u32(data)`（及 `p64`/`u64`） | `struct.pack("<I", val)` / `struct.unpack("<I", data)[0]` | 按目标架构位宽与字节序（小端/大端）执行整数与原始字节流互转 |
+| `process(["./target"])` / `remote(host, port)` | `subprocess.Popen` / `socket.create_connection` | 通过管道或 TCP 套接字与待测程序收发字节流，实现自动化交互测试 |
+| `gdb.attach(proc, gdbscript=...)` / `gdb.debug(...)` | `gdb -p <PID>` / `gdb -q -batch -ex ... ./target` | 自动附加或启动 GDB 并注入断点脚本，实现可复现的动态状态采样 |
+| `context.arch` / `context.endian` | 显式传入架构参数或 `struct` 格式前缀（`<`/`>`） | 统一管理当前目标的字长、字节序与日志级别，避免 32/64 位混用出错 |
+
+下面我们先用本地安全程序在 GDB 中分别完成 64 位寄存器传参与 **32 位 `cdecl` 栈帧布局**的只读动态核查，再用纯 Python 标准库（`struct`、`subprocess` 搭配 `readelf`/`nm`）实现一套透明可复用的合规测试与防护审计脚本。
 
 ### 1. 构建带边界保护的本地安全程序 `safe_service.c`
 
@@ -276,6 +286,63 @@ STATUS=PASS tag_a=0x11223344 tag_b=0x55667788
 
 从输出可以清晰印证：在进入 `check_audit_tags` 时，`edi` 准确承载 `0x11223344`，`esi` 准确承载 `0x55667788`，且 `saved rip`（`0x555555555344`）安全保存在 `rbp + 0x8`（`0x7fffffffd028`）处。
 
+#### 对照实测：32 位 `cdecl` 栈帧与双参数槽只读核查（`x/4wx $ebp`）
+
+回到原视频 `buffer-overflow2` 所处的 **32 位 x86 `cdecl`** 环境，我们还可以用 GDB 的 `x/4wx $ebp` 直接透视“Saved EBP → Saved EIP → 参数 1 → 参数 2”四个连续 4 字节栈槽在真实内存中的相邻排布。为了让纯 64 位 Linux（即便未安装 32 位 `libc`/`gcc-multilib`）也能零依赖一键复现，下面构建一个最小 32 位独立样本 `args32_gdb_lab.c`（通过 Linux 32 位 `sys_exit` 系统调用安全退出）：
+
+```c
+/* 无害 32 位 cdecl 本地调试样本（无需 32 位 libc，纯 64 位 Linux 可直接编译运行） */
+unsigned int verify_tags(unsigned int tag_a, unsigned int tag_b) {
+    if (tag_a == 0x11223344U && tag_b == 0x55667788U) {
+        return 1U;
+    }
+    return 0U;
+}
+
+void _start(void) {
+    unsigned int ok = verify_tags(0x11223344U, 0x55667788U);
+    unsigned int code = ok ? 0U : 1U;
+    __asm__ volatile ("mov $1, %%eax; mov %0, %%ebx; int $0x80" : : "r"(code) : "eax", "ebx");
+    __builtin_unreachable();
+}
+```
+
+编译为 32 位 ELF 并用 GDB 批处理模式只读检查 `$ebp` 起始的 4 个 32 位字（若本机已安装 `gcc-multilib`，也可按常规方式用 `gcc -m32 -O0 -g` 编译含 `main` 的 32 位程序进行同样检查）：
+
+```bash
+gcc -m32 -nostdlib -no-pie -O0 -g -fno-stack-protector args32_gdb_lab.c -o args32_gdb_lab
+gdb -q -batch \
+    -ex "break verify_tags" \
+    -ex "run" \
+    -ex "info registers ebp esp eip" \
+    -ex "x/4wx \$ebp" \
+    -ex "info frame" \
+    -ex "continue" \
+    ./args32_gdb_lab
+```
+
+实测输出：
+
+```text
+Breakpoint 1, verify_tags (tag_a=287454020, tag_b=1432778632) at args32_gdb_lab.c:3
+3	    if (tag_a == 0x11223344U && tag_b == 0x55667788U) {
+ebp            0xffffbda8          0xffffbda8
+esp            0xffffbda8          0xffffbda8
+eip            0x804900d           0x804900d <verify_tags+13>
+0xffffbda8:	0xffffbdcc	0x0804904d	0x11223344	0x55667788
+Stack level 0, frame at 0xffffbdb0:
+ eip = 0x804900d in verify_tags (args32_gdb_lab.c:3); saved eip = 0x804904d
+ Saved registers:
+  ebp at 0xffffbda8, eip at 0xffffbdac
+[Inferior 1 (process 104392) exited normally]
+```
+
+对照 `x/4wx $ebp` 连续打印出的 4 个 4 字节双字，第一节的理论栈帧图在真实内存中分毫不差地呈现出来：
+- `0xffffbda8`（`[ebp+0x00]`）：`0xffffbdcc` → 保存的调用者帧基址（Saved EBP）；
+- `0xffffbdac`（`[ebp+0x04]`）：`0x0804904d` → 保存的返回地址（Saved EIP，与 `info frame` 一致）；
+- `0xffffbdb0`（`[ebp+0x08]`）：`0x11223344` → 第 1 个函数参数 `tag_a`；
+- `0xffffbdb4`（`[ebp+0x0c]`）：`0x55667788` → 第 2 个函数参数 `tag_b`。
+
 ### 3. 纯 Python 标准库自动化测试与防护审计脚本 `audit_harness.py`
 
 下面脚本完全使用 Python 3 标准库实现字节序验证、进程交互测试与 ELF 防护巡检，帮助理解 `pwntools` 等工具底层的工程原理：
@@ -313,15 +380,23 @@ def run_functional_test(binary: str, test_input: str) -> None:
 
 
 def audit_elf_hardening(binary: str) -> None:
-    """调用 readelf 与 nm 对可执行文件执行基础安全防护审计"""
+    """调用 readelf 与 nm -D 对可执行文件执行基础安全防护审计（兼容 stripped ELF）"""
     hdr = subprocess.run(["readelf", "-h", binary], text=True, capture_output=True, check=True).stdout
     phdr = subprocess.run(["readelf", "-l", binary], text=True, capture_output=True, check=True).stdout
-    syms = subprocess.run(["nm", "-u", binary], text=True, capture_output=True, check=True).stdout
+    dyn = subprocess.run(["readelf", "-d", binary], text=True, capture_output=True, check=True).stdout
+    syms = subprocess.run(["nm", "-D", "-u", binary], text=True, capture_output=True, check=True).stdout
 
     is_pie = "Type:" in hdr and "DYN" in hdr
     has_relro = "GNU_RELRO" in phdr
+    has_bind_now = "BIND_NOW" in dyn
+    if has_relro and has_bind_now:
+        relro_mode = "Full"
+    elif has_relro:
+        relro_mode = "Partial"
+    else:
+        relro_mode = "None"
     has_canary = "__stack_chk_fail" in syms
-    print(f"[防护审计] PIE={is_pie} | RELRO={has_relro} | StackCanary={has_canary}")
+    print(f"[防护审计] PIE={is_pie} | RELRO={relro_mode} | StackCanary={has_canary}")
 
 
 if __name__ == "__main__":
@@ -338,18 +413,22 @@ if __name__ == "__main__":
 python3 audit_harness.py ./safe_service
 ```
 
-实测输出：
+实测输出（对经过 `strip --strip-all` 剥离本地符号后的发布版同样有效）：
 
 ```text
 [字节序核查] 原值=0x11223344 | Little-Endian=44 33 22 11 | Big-Endian=11 22 33 44 | 解包还原=0x11223344
 [交互测试] 输入='11223344 55667788' -> 退出码=0 | stdout=请输入两个十六进制标签 (例如 11223344 55667788): STATUS=PASS tag_a=0x11223344 tag_b=0x55667788
 [交互测试] 输入='00000001 00000002' -> 退出码=1 | stdout=请输入两个十六进制标签 (例如 11223344 55667788): STATUS=MISMATCH tag_a=0x00000001 tag_b=0x00000002
-[防护审计] PIE=True | RELRO=True | StackCanary=True
+[防护审计] PIE=True | RELRO=Full | StackCanary=True
 ```
+
+脚本中两处关键工程细节值得记住：第一，使用 `nm -D -u` 读取动态符号表 `.dynsym` 而非默认 `.symtab`，可避免审计已 `strip` 的生产二进制时触发 `nm: no symbols` 错误；第二，仅有程序头 `GNU_RELRO` 只能确认启用了 **Partial RELRO**，必须同时在动态节 `readelf -d` 中检测到 `BIND_NOW` 标志（对应编译选项 `-Wl,-z,relro,-z,now`），才能确认已启用 **Full RELRO**（完整只读重定位，彻底锁死 GOT 表）。
 
 > [!TIP]
 > **逆向视角衔接：用 GDB 批处理与 Python 测试套提升分析复现效率**
 > 在日常二进制逆向、补丁验证或崩溃分诊中，手工逐条在 GDB 里敲命令极易漏步骤。把高频检查写成 `gdb -batch -ex ...` 脚本并配合 Python `subprocess` 收集结构化日志，可以快速复现函数入口状态、比对补丁前后的寄存器变化，且天然适合接入持续集成（CI）安全门禁。
+
+---
 
 > [!WARNING]
 > **常见坑点与安全开发警示**

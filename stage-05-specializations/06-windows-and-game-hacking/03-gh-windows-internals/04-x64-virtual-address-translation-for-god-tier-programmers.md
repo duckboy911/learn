@@ -158,7 +158,7 @@ flowchart TD
 | **Bit 6** | **`D`** | Dirty | 仅在叶节点有效；只要 CPU **修改写入**过该页，硬件自动置 1。换出页面时若 `D=0`（干净页）可直接丢弃无需写回磁盘 |
 | **Bit 7** | **`PS`** | Page Size | 在 `PDE` 中置 1 表示 **2 MB 大页**；在 `PDPTE` 中置 1 表示 **1 GB 巨页**；在 4 KB 叶节点 `PTE` 中该位复用为 `PAT`（内存缓存类型） |
 | **Bit 8** | **`G`** | Global | 置 1 表示全局页（常见于内核公共代码区），在进程切换刷新 `CR3` 时保留其 TLB 缓存项以提升性能 |
-| **Bits 11..9** | **`AVL`** | Available to OS | 硬件不干涉，供操作系统自由使用（例如 Windows 在硬件 PTE 中利用 Bit 11 标记 **Copy-on-Write 写时复制**） |
+| **Bits 11..9** | **`AVL`** | Available to OS | 硬件不干涉，供操作系统自由使用（例如 Windows 在硬件 PTE `_MMPTE_HARDWARE` 中利用 Bit 9 标记 **Copy-on-Write 写时复制**，Bit 10 为 Prototype/Unused，Bit 11 为软件 Write 位） |
 | **Bits 51..12** | **`PFN`** | Page Frame Number | 指向下级页表或最终物理内存页的 **4 KB 对齐物理基址**（实际有效物理位宽由 CPU `MAXPHYADDR` 决定，常见 36–52 位） |
 | **Bit 63** | **`NX / XD`** | No-Execute / Execute Disable | `1` = 严禁 CPU 从该页取指执行（需 `IA32_EFER.NXE=1` 开启），任何跳往此页的指令流都会立刻触发 `#PF`——这正是 Windows **DEP（数据执行保护）** 的底层硬件实现 |
 

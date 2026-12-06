@@ -193,7 +193,7 @@ wc -l hello.c hello.i hello.s
 file hello.c hello.i hello.s hello.o hello
 ```
 
-本地实测输出如下：
+本地实测输出如下（以下基于去除注释后的 7 行精简版 `hello.c`；若直接沿用第三节含中文注释的完整版，`hello.c` 为 `13` 行、`508` 字节且 `file` 会显示 `Unicode text, UTF-8 text`，但预处理会自动移除所有注释，因此 `hello.i` 仍为纯 `ASCII text`、约 826 行，后续生成的 `.s`/`.o`/可执行文件完全一致）：
 
 ```text
 -rwxrwxr-x 1 user user  16K Dec  5 06:30 hello
@@ -213,7 +213,7 @@ hello:   ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically li
 ```
 
 关键观察：
-- **为什么 7 行 `hello.c` 预处理后变成 820 行（21KB）的 `hello.i`？** `#include <stdio.h>` 会把 `/usr/include/stdio.h` 及其依赖声明完整展开到源码顶部。
+- **为什么 7 行精简版 `hello.c`（含中文注释版为 13 行）预处理后变成 820 多行（21KB）的 `hello.i`？** `#include <stdio.h>` 会把 `/usr/include/stdio.h` 及其依赖声明完整展开到源码顶部。
 - **`hello.o` 与 `hello` 的差异**：`hello.o` 是 **`relocatable`**（可重定位目标文件，库函数地址尚未解析，不可运行）；`hello` 是 **`pie executable`**（已链接启动代码 `_start` 与动态库信息，可直接执行）。
 - **`not stripped` 的含义**：文件保留了 `main` 等符号名。逆向拿到未知程序时，起手侦察永远是 `file` 与 `strings`：
 
@@ -370,7 +370,7 @@ Contents of section .rodata:
 对照十六进制可见三个底层事实：
 1. 偏移 `2008`：`31 09 32 09 33 0a ... 39 00` —— `\t` 占单字节 `09`，`\n` 占单字节 `0a`，末尾因 `puts` 优化直接以 `00` 结束。
 2. 偏移 `2020`：`22 49 ...` —— `\"` 存为单字节 `0x22`（`"`）。
-3. 偏移 `2058`：`43 3a 5c 55 ...` —— `\\` 存为单字节 `0x5c`（`\`）。
+3. 偏移 `2056`：`43 3a 5c 55 ...` —— 其中偏移 `2058` 处的 `\\` 存为单字节 `0x5c`（`\`）。
 
 > [!TIP]
 > **逆向视角 2：无注释的裸二进制与 `0x00` 结尾字符串**

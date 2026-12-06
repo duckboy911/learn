@@ -199,7 +199,7 @@ PortSwigger 官网专题将 MCP 认证缺陷单列为重点章节，因为 MCP �
 当 MCP 服务端作为 OAuth 2.1 资源服务器对接外部身份提供商时，以下经典与协议级缺陷尤为致命（与 [23 OAuth 2.0 authentication vulnerabilities](./23-oauth.md) 和 [24 JWT attacks](./24-jwt.md) 紧密衔接）：
 
 - **缺失受众校验（Missing Audience Validation）**：未验证访问令牌中的 `aud` 声明是否严格等于本 MCP 服务器的规范资源 URI（RFC 8707）。若缺失此校验，原本签发给其他普通 API 的合法令牌可能被混用来调用高敏 MCP 服务（混淆代理 / 跨服务令牌滥用）。
-- **令牌透传反模式（Token Passthrough）**：MCP 安全规范明令禁止服务端把客户端传来的 MCP 访问令牌原封不动地转发给下游第三方上游 API。MCP 服务端应仅接受受众为自己的令牌，调用下游服务时须通过规范的令牌交换（Token Exchange）或独立最小权限凭证完成。
+- **令牌透传反模式（Token Passthrough）**：MCP 安全规范明令禁止服务端把客户端传来的 MCP 访问令牌原封不动地转发给下游第三方 API。MCP 服务端应仅接受受众为自己的令牌，调用下游服务时须通过规范的令牌交换（Token Exchange）或独立最小权限凭证完成。
 - **元数据与动态客户端注册（DCR）配置缺陷**：授权服务器若未严格校对 `redirect_uri`、未强制要求 PKCE（`code_challenge`），或在解析客户端提交的 `jwks_uri` / 元数据 URL 时缺乏出站校验，会衍生出授权码劫持或 SSRF 风险。
 
 下面的流程图归纳了符合纵深防御标准的 MCP 服务端请求校验管道（严格遵循失败关闭原则）：
@@ -247,6 +247,8 @@ from urllib.parse import unquote, urlsplit
 
 # 本 MCP 服务器的规范资源标识符（遵循 RFC 8707 OAuth Resource Indicators）
 EXPECTED_AUDIENCE = "https://mcp-shop.example.com/mcp"
+# 遵循 RFC 9728 §3.1 与 RFC 8615：well-known 路径必须插在域名与资源路径之间
+RESOURCE_METADATA_URL = "https://mcp-shop.example.com/.well-known/oauth-protected-resource/mcp"
 
 # 模拟经签名验证后的 OAuth 2.1 访问令牌载荷表（生产环境应校验 JWKS 签名、iss 与 exp）
 VALID_TOKENS: Dict[str, Dict[str, Any]] = {
@@ -332,15 +334,18 @@ class SecureMCPServer:
 
         # 第一步：校验客户端声明的 Accept 头，确保符合 Streamable HTTP 约定
         accept = headers.get("Accept", "")
-        if "application/json" not in accept:
-            return {"http_status": 406, "error": "Not Acceptable: Accept 头必须包含 application/json"}
+        if "application/json" not in accept or "text/event-stream" not in accept:
+            return {
+                "http_status": 406,
+                "error": "Not Acceptable: Accept 头必须同时包含 application/json 与 text/event-stream",
+            }
 
         # 第二步：每个 JSON-RPC 方法均强制先通过失败关闭认证（绝不依赖 Mcp-Session-Id 代替认证）
         identity, auth_err = self._authenticate_fail_closed(headers)
         if auth_err is not None or identity is None:
             return {
                 "http_status": 401,
-                "www_authenticate": f'Bearer resource_metadata="{EXPECTED_AUDIENCE}/.well-known/oauth-protected-resource"',
+                "www_authenticate": f'Bearer resource_metadata="{RESOURCE_METADATA_URL}"',
                 "jsonrpc": "2.0",
                 "id": req_id,
                 "error": {"code": -32001, "message": auth_err},

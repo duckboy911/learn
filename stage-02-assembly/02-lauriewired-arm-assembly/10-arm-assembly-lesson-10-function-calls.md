@@ -264,7 +264,7 @@ ARMv7 默认采用 **满递减栈（Full Descending Stack）**：
 将以下完整程序复制到 **[CPULator ARMv7 模拟器](https://cpulator.01xz.net/?sys=arm)** 中，点击 `Compile and Load (F5)` 即可直接单步调试验证！
 
 ```armasm
-@ 文件示例：function_calls_demo.s（适用于 CPULator ARMv7 / ARMv7 Linux）
+@ 文件示例：function_calls_demo.s（适用于 CPULator ARMv7 模拟器，裸机/教学演示）
 @ 等价 C 逻辑：
 @   int add_two(int x, int y) { return x + y; }
 @   int calc_expr(int a, int b) { int s = add_two(a, b); return s + a; }
@@ -275,8 +275,8 @@ ARMv7 默认采用 **满递减栈（Full Descending Stack）**：
 
 @ ======================== 主程序 _start ========================
 _start:
-    MOV SP, #0x10000        @ 显式初始化满递减栈顶为 0x00010000（合法单条 32 位 ARM 立即数，
-                            @ 兼顾裸机模式安全运行与手工观察；真实系统/DE1-SoC 默认也会预设高地址 SP）
+    MOV SP, #0x10000        @ 仅用于 CPULator 裸机/教学演示：显式初始化满递减栈顶为 0x00010000 便于观察内存
+                            @ 注意：若交叉编译至真实 ARMv7 Linux 或 qemu-arm 运行，需删去此行以直接使用操作系统预分配的用户栈
     MOV R0, #5              @ AAPCS 第 1 参数：a = 5
     MOV R1, #7              @ AAPCS 第 2 参数：b = 7
     MOV R4, #99             @ 调用者在 Callee-saved 寄存器 R4 存放重要值 99 (0x63)
@@ -422,7 +422,7 @@ max_two:
 
 ```armasm
 _start:
-    MOV SP, #0x10000
+    MOV SP, #0x10000        @ 仅用于 CPULator 裸机演示；若在真实 ARMv7 Linux / qemu-arm 中运行需删去此行
     MOV R4, #77             @ 主程序想保留的校验值
     MOV R0, #10             @ 参数 x = 10
     BL  triple_plus_one

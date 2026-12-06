@@ -31,7 +31,7 @@
 | :--- | :--- | :--- |
 | **Capture The Flag (CTF)** | 夺旗赛 / 靶场挑战 | 以合法公开靶标为核心的信息安全竞赛与训练形式，通常通过逆向分析还原指定格式的通关凭证（Flag） |
 | **picoGym** | picoCTF 常驻练习题库 | picoCTF 官方开放的全年在线练习库，汇总历届入门到中阶题目，支持按 Reverse Engineering、Binary Exploitation 等分类检索 |
-| **Dojo / Belt System** | 道场与带级体系 | pwn.college 独创的模块化渐进式实战体系，学习者通过系统化攻克各模块关卡逐步晋升白、黄、橙、绿、蓝、黑带 |
+| **Dojo / Belt System** | 道场与带级体系 | pwn.college 独创的模块化渐进式实战体系，学习者通过系统化攻克各模块关卡逐步晋升白、橙、黄、绿、蓝带（White → Orange → Yellow → Green → Blue） |
 | **Crackme / Keygenme** | 逆向解谜靶标 / 注册机挑战 | 社区开发者专门编写的合法小型可执行程序，内置口令或序列号校验逻辑，供学习者演练静态与动态逆向分析 |
 | **Triage** | 样本初筛 / 快速分诊 | 接触未知二进制文件后的前 5 分钟标准化侦察动作，用于确认文件格式、架构、保护机制、导入表与字符串线索 |
 | **Sandbox / Snapshot Isolation** | 沙箱与快照隔离 | 在独立虚拟机中关闭外网并配合干净快照运行未知样本的安全规范，防止样本异常行为影响宿主机 |
@@ -218,10 +218,12 @@ fi
 
 # 2. 判断 NX：检查 GNU_STACK 段权限标志是否不含可执行权限 'E'
 STACK_FLAGS=$(readelf -lW "$TARGET" 2>/dev/null | awk '/GNU_STACK/ {print $7}')
-if [[ "$STACK_FLAGS" == *"E"* ]]; then
+if [[ -z "$STACK_FLAGS" ]]; then
+    echo "  NX     : Unknown (No GNU_STACK header)"
+elif [[ "$STACK_FLAGS" == *"E"* ]]; then
     echo "  NX     : Disabled (GNU_STACK = $STACK_FLAGS)"
 else
-    echo "  NX     : Enabled (GNU_STACK = ${STACK_FLAGS:-RW})"
+    echo "  NX     : Enabled (GNU_STACK = $STACK_FLAGS)"
 fi
 
 # 3. 判断 RELRO：同时具备 GNU_RELRO 段与 BIND_NOW 标志则为 Full RELRO
@@ -235,8 +237,8 @@ else
     echo "  RELRO  : No RELRO"
 fi
 
-# 4. 判断 Stack Canary：查看动态符号表是否引入栈金丝雀失败钩子函数
-if readelf -sW "$TARGET" 2>/dev/null | grep -q "__stack_chk_fail"; then
+# 4. 判断 Stack Canary：查看符号表是否引入栈金丝雀失败钩子函数（完整读取管道，避免 pipefail 下 SIGPIPE 误判）
+if readelf -sW "$TARGET" 2>/dev/null | grep -F "__stack_chk_fail" >/dev/null; then
     echo "  Canary : Enabled (__stack_chk_fail found)"
 else
     echo "  Canary : Disabled"
@@ -246,10 +248,9 @@ echo ""
 echo "============================================================"
 echo "[3] 动态导入函数线索（前 15 条外部库函数符号）"
 echo "============================================================"
-# 筛选类型为 FUNC 且位于未定义节（UND）的外部导入函数，快速判断输入输出与加密库
+# 筛选类型为 FUNC 且位于未定义节（UND）的外部导入函数（awk 内部计数限流，避免 head 截断管道触发 SIGPIPE）
 readelf --dyn-syms -W "$TARGET" 2>/dev/null \
-    | awk '$4 == "FUNC" && $7 == "UND" {print "  - " $8}' \
-    | head -n 15
+    | awk '$4 == "FUNC" && $7 == "UND" { if (++n <= 15) print "  - " $8 }'
 
 echo ""
 echo "============================================================"
@@ -556,7 +557,11 @@ def main() -> None:
 
     # 若命令行传入目标二进制路径，则自动喂入输入并检验程序退出码
     if len(sys.argv) == 2:
-        binary_path = Path(sys.argv[1])
+        # 使用 resolve() 转为绝对路径，避免 Path("./bin") 规范化剥离前导 "./" 后在 $PATH 中触发 FileNotFoundError
+        binary_path = Path(sys.argv[1]).resolve()
+        if not binary_path.is_file():
+            print(f"[!] 错误: 找不到目标文件 {binary_path}", file=sys.stderr)
+            sys.exit(1)
         proc = subprocess.run(
             [str(binary_path)],
             input=f"{token}\n",

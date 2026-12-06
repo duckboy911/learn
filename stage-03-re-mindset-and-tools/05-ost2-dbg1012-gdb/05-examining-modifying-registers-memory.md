@@ -347,8 +347,8 @@ gdb -q ./mem_reg_lab
 **真实 GDB 实测输出与逐行解读**：
 
 ```text
-Breakpoint 1, check_access (input_token=4660, secret_token=3735928559) at mem_reg_lab.c:12
-12	    if (input_token == secret_token) {
+Breakpoint 1, check_access (input_token=4660, secret_token=3735928559) at mem_reg_lab.c:14
+14	    if (input_token == secret_token) {
 
 rdi            0x1234              4660          <-- 第 1 参数 input_token (0x1234)
 rsi            0xdeadbeef          3735928559    <-- 第 2 参数 secret_token (0xDEADBEEF)
@@ -386,7 +386,7 @@ $3 = 1000000010                                  <-- p/t $eflags (bit 9=IF=1, bi
 **真实 GDB 实测输出**：
 
 ```text
-0x0000555555555224 in main () at mem_reg_lab.c:29
+0x0000555555555224 in main () at mem_reg_lab.c:35
 Value returned is $4 = 0
 
 0x7fffffffd478:	0x88	0x77	0x66	0x55	0x44	0x33	0x22	0x11   <-- x/8xb：低地址存 0x88
@@ -441,7 +441,7 @@ Value returned is $4 = 0
 **真实 GDB 实测输出**：
 
 ```text
-Breakpoint 1, 0x000055555555519d in check_access (input_token=4660, secret_token=3735928559) at mem_reg_lab.c:12
+Breakpoint 1, 0x000055555555519d in check_access (input_token=4660, secret_token=3735928559) at mem_reg_lab.c:14
 eflags         0x213               [ CF AF IF ]          <-- 修改前：无 ZF
 => 0x55555555519d <check_access+20>:	jne    0x5555555551a6 <check_access+29>
    0x55555555519f <check_access+22>:	mov    eax,0x1
@@ -449,7 +449,7 @@ eflags         0x213               [ CF AF IF ]          <-- 修改前：无 ZF
 
 eflags         0x253               [ CF AF ZF IF ]       <-- 修改后：ZF 已激活！
 
-0x0000555555555224 in main () at mem_reg_lab.c:29
+0x0000555555555224 in main () at mem_reg_lab.c:35
 Value returned is $1 = 1                                 <-- check_access 成功返回 1
 eax            0x1                 1
 
@@ -528,7 +528,7 @@ eax            0x1                 1
   ```
   因为程序随后把 `$edi` 和 `$esi` 分别存入 `[rbp-0x4]` 和 `[rbp-0x8]` 再比较，两者相等自然返回 `1`！（注意：如果断点打在 `b check_access`，GDB 会跳过序言，此时参数已经被拷贝进栈内存，需要修改内存 `[rbp-0x4]` 或改用 `b *check_access`。）
 
-- **策略 B（修改返回值寄存器 `$eax`）**：让 `check_access` 正常跑完（返回 `0`），执行 `finish` 回到 `main` 的 `call check_access` 下一条指令 `mov DWORD PTR [rbp-0x4], eax` 之前，直接改写返回值寄存器：
+- **策略 B（修改返回值寄存器 `$eax`）**：让 `check_access` 正常跑完（返回 `0`），执行 `finish` 回到 `main` 的 `call check_access` 下一条指令 `mov DWORD PTR [rbp-0x2c], eax`（具体栈偏移随编译器布局略有差异；本例因结构体含 `char label[16]` 触发默认 Stack Canary 保存于 `[rbp-0x8]`，故局部变量 `ok` 位于 `[rbp-0x2c]`）之前，直接改写返回值寄存器：
   ```gdb
   (gdb) b check_access
   (gdb) run

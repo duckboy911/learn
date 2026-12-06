@@ -263,7 +263,7 @@ Payload: {"sub": "administrator", ...}  -> eyJzdWIiOiJhZG1pbmlzdHJhdG9yIi...
 
 在大型系统中，服务端通常会同时维护多把密钥以支持定期轮换，Header 中的 **`kid`（Key ID）** 字段用来告诉服务端“该去密钥库里取哪一把密钥”。由于规范对 `kid` 的字符串格式没有强制限制，糟糕的服务端实现极易在此处埋雷：
 
-- **文件系统路径遍历**：若后端直接写 `open(f"/app/keys/{header['kid']}.key")` 读取对称密钥文件，传入 `../../../../dev/null` 会让服务端读取到**空字节串 `""`** 作为 HMAC 密钥——一个所有人都提前知道的零熵固定值！
+- **文件系统路径遍历**：若后端直接写 `open(f"/app/keys/{header['kid']}")` 读取对称密钥文件，传入 `../../../../dev/null` 会让服务端读取到**空字节串 `""`** 作为 HMAC 密钥——一个所有人都提前知道的零熵固定值！
 - **SQL 注入**：若后端把 `kid` 直接拼接进数据库查询 `SELECT key_value FROM jwt_keys WHERE kid = '<kid>'`，则可能通过 SQL 注入控制查询返回的密钥值为攻击者预期的固定字符串。
 
 ### 4.4 算法混淆漏洞（Algorithm Confusion：`RS256` -> `HS256`）
@@ -388,6 +388,9 @@ def secure_verify_jwt(token: str) -> tuple[bool, str]:
         provided_sig = b64url_decode(s_b64)
     except Exception:
         return False, "REJECTED: Base64URL 或 JSON 格式非法"
+
+    if not isinstance(header, dict) or not isinstance(payload, dict):
+        return False, "REJECTED: Header 或 Payload 必须为 JSON 对象"
 
     # 防线 1：服务端硬编码强制指定允许的算法，彻底拒绝 'none'、大小写变体及算法混淆
     if header.get("alg") != "HS256":

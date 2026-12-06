@@ -309,8 +309,8 @@ gcc -std=c11 -Wall -Wextra -Werror number_guessing_game.c -o number_guessing_gam
 > [!TIP]
 > **逆向视角衔接：交互式猜数字游戏与“CrackMe 密码校验程序”同源同构**
 > 从控制流图（CFG）的角度看，这个猜数字程序和你在阶段 3、阶段 4 会逆向的绝大多数 CrackMe 几乎一模一样：
-> - **目标值存放在栈上**：局部变量 `answer` 在 `rand()` 返回后就被写入了 `main` 函数的栈帧中（比如 `[rbp - 0x10]`）。在 GDB 或 x64dbg 动态调试时，只要在 `rand()` 返回处下断点，读取返回值寄存器 `EAX` 或直接查看该栈地址，甚至不用猜一次就能看到答案！
-> - **三分支跳转指纹**：`if (guess > answer)` / `else if (guess < answer)` / `else` 编译成 x86-64 汇编后，对应一条 `cmp` 指令紧跟 `jg`（大于跳转）与 `jl`（小于跳转）；而在循环末尾的 `while (guess != answer)` 对应一条向高地址回跳的 `jne` 指令。认出这种“先执行、末尾回跳”的结构，就能一眼判断源码用的是 `do-while` 循环！
+> - **目标值存放在栈上**：局部变量 `answer` 在 `rand()` 返回并完成取模加偏移后，才会被写入 `main` 函数的栈帧中（比如 `[rbp - 0x10]`）。在 GDB 或 x64dbg 动态调试时，如果在 `rand()` 返回处下断点，读取返回值寄存器 `EAX` 拿到的是尚未取模和加偏移的原始伪随机数，需按 `(EAX % (MAX - MIN + 1)) + MIN` 换算才能得到答案；或者单步执行完取模、加偏移并写入栈槽的指令后，再直接查看 `[rbp - 0x10]`，甚至不用猜一次就能读出最终 `answer`！
+> - **三分支跳转指纹**：`if (guess > answer)` / `else if (guess < answer)` / `else` 编译成 x86-64 汇编后，对应一条 `cmp` 指令紧跟 `jg`（大于跳转）与 `jl`（小于跳转）；而在循环末尾的 `while (guess != answer)` 对应一条向低地址回跳的 `jne` 指令。认出这种“先执行、末尾回跳”的结构，就能一眼判断源码用的是 `do-while` 循环！
 
 ---
 

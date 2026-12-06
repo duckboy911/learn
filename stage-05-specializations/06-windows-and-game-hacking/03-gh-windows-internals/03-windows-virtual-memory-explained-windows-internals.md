@@ -189,6 +189,8 @@ flowchart TD
 > 1. **未关联映像的 RWX 内存（Unbacked Executable Memory）**：正常编译加载的 EXE/DLL 代码页，在 `VirtualQuery` 中其 `Type` 必定为 `MEM_IMAGE`，且保护属性通常是 `PAGE_EXECUTE_READ`（RX）。如果内存中出现 `Type == MEM_PRIVATE` 且保护属性为 `PAGE_EXECUTE_READWRITE`（RWX）或 `PAGE_EXECUTE_READ`（RX）的匿名可执行页，极可能是反射加载、手工映射（Manual Mapping）或 JIT 动态生成代码，这是现代 EDR 内存扫描的首要高危信号。
 > 2. **检测共享页写时复制漂移（COW Tampering Detection）**：反作弊与安全防护模块可通过 `QueryWorkingSetEx` 检查 `ntdll.dll`、`kernel32.dll` 或游戏主模块 `.text` 节的 `PSAPI_WORKING_SET_EX_BLOCK.Shared` 标志位。如果原本所有进程共享的只读代码页在当前进程中突然变成了 `Shared == 0`（私有页），说明极有可能发生了针对代码页的 Inline Patch 或软件断点修改！
 
+---
+
 > [!WARNING]
 > **常见避坑指南：不要混淆 `MEM_RESERVE` 与 `MEM_COMMIT`，更不要忽略 `VirtualFree` 的释放陷阱！**
 > 1. **仅 `MEM_RESERVE` 就读写必崩**：新手常误以为 `VirtualAlloc(NULL, size, MEM_RESERVE, PAGE_READWRITE)` 返回非空指针就可以直接 `memcpy`，结果第一行就抛出 `0xC0000005`（Access Violation）——必须同时传入 `MEM_RESERVE | MEM_COMMIT`，或分两步先 Reserve 再 Commit。

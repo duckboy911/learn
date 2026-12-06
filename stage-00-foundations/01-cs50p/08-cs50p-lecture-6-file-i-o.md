@@ -268,6 +268,8 @@ hello, Ron
 > 2. **大文件慎用 `file.readlines()`**：`readlines()` 会把整个文件全部载入 RAM。如果读取几个 GB 的日志或内存转储文件，程序会直接因内存耗尽（OOM）崩溃；使用 `for line in file:` 逐行流式处理才是生产级习惯。
 > 3. **文件不存在报错**：用 `"r"` 打开不存在的文件会触发 `FileNotFoundError`，编写健壮工具时可配合 Lecture 3 学过的 `try ... except FileNotFoundError:` 处理。
 
+---
+
 > [!TIP]
 > **逆向视角衔接（Linux 文件描述符与 `strace` 追踪）**：Python 的 `open()` 底层并不是魔法，在 Linux 上它最终会调用操作系统的 `openat()` 系统调用，内核会返回一个非负整数——**文件描述符（File Descriptor, FD）**。每个进程默认占用 `0`（标准输入 `stdin`）、`1`（标准输出 `stdout`）、`2`（标准错误 `stderr`），你用 `open()` 打开的新文件通常从 `3` 开始编号。日后逆向分析陌生 Linux 二进制程序时，用 `strace ./target` 观察它的 `openat` / `read` / `write` / `close` 调用链，往往一眼就能揪出程序悄悄读取了哪个密钥文件或写入了什么后门！
 
@@ -503,6 +505,8 @@ with open("students.csv", "a", newline="") as file:
 > [!NOTE]
 > 如果是新建一个全新的 CSV 文件（使用 `"w"` 模式），记得在写入数据行之前先调用一次 **`writer.writeheader()`**，把 `fieldnames` 自动写成首行表头。
 
+---
+
 > [!TIP]
 > **逆向视角衔接（安全日志与分析结果批处理）**：在动态调试和恶意软件分析中，你经常要面对成千上万行的结构化导出数据——例如 Windows Process Monitor 导出的行为追踪 CSV、Wireshark 导出的数据包 CSV、或者你用 Ghidra/IDA 脚本导出的函数符号与交叉引用表。用 `csv.DictReader` 读取，再用 `sorted(..., key=lambda row: int(row["Address"], 16))` 按内存地址排序过滤，几行 Python 就能秒杀人工翻表格。
 
@@ -601,6 +605,8 @@ print("十六进制表示:  ", header.hex(" ").upper())
 > **常见坑点（切勿用文本模式 `"r"` 打开二进制文件）**：
 > 如果你误用 `open("costumes.gif", "r")`（文本模式）去读图片或可执行文件，Python 会试图把每一个字节按 UTF-8 解码成人类文字，几乎必然在遇到非法字节序列（如 `0x80`、`0xff`）时抛出 **`UnicodeDecodeError`** 崩溃；即便侥幸没崩，跨平台换行符自动转换（`\r\n` ↔ `\n`）也会悄悄篡改原始字节数据。**凡是处理非纯文本文件，必须无条件使用 `"rb"` / `"wb"`！**
 
+---
+
 > [!TIP]
 > **逆向视角衔接（二进制逆向的第一行脚本）**：欢迎正式敲开逆向工程的大门！在未来的所有逆向实战里，你面对的目标文件几乎清一色是二进制文件——Linux 可执行文件（ELF）开头一定是 `7F 45 4C 46`（`b"\x7fELF"`），Windows 可执行文件（PE / `.exe` / `.dll`）开头一定是 `4D 5A`（`b"MZ"`），ZIP/APK 压缩包开头则是 `50 4B 03 04`（`b"PK\x03\x04"`）。无论是给加密的样本做异或（XOR）解密、提取内嵌壳代码，还是直接给程序打二进制补丁（Binary Patching），你的 Python 脚本第一行几乎永远都是：
 > ```python
@@ -655,7 +661,7 @@ def main():
     try:
         with open(filepath, "r", encoding="utf-8") as file:
             for line in file:
-                # lstrip() 去掉行首缩进和行尾空白（用 strip() 也可）
+                # strip() 同时去掉行首缩进和行尾空白/换行符（仅判断空行与行首 # 时用 lstrip() 也可）
                 stripped = line.strip()
                 # 跳过空行和以 "#" 开头的注释行
                 if stripped == "" or stripped.startswith("#"):

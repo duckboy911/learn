@@ -146,7 +146,7 @@ Cheat Engine 的 **Freeze 本质是一个后台定时轮询写回线程**：
 
 ### 3. 单向冻结：Allow Increase 与 Allow Decrease
 
-在勾选冻结后，如果右键点击地址列表中的条目（或在部分版本中双击/右键进入冻结子菜单 `Set/Change hotkey` 旁的冻结选项，或右键 → **Allow increase / Allow decrease**），你会看到除了普通的“死锁”之外，还有两个极其优雅的模式：
+在勾选 `Active` 复选框启用冻结后，Cheat Engine 的地址列表右键菜单中并不直接提供单独的 `Allow increase / Allow decrease` 菜单项；实际切换操作是**点击 `Active` 复选框右侧微小的状态图标区域**循环切换（或在选中该条目后直接按小键盘 `+` / `-` 键），即可在普通冻结（精确锁定）、**Allow Increase**（绿色向上箭头，仅允许增加）与 **Allow Decrease**（红色向下箭头，仅允许减少）之间切换；也可以在右键打开 `Set/Change hotkeys` 后，为条目绑定 `Toggle freeze and allow increase` 或 `Toggle freeze and allow decrease` 热键动作。三种模式的后台轮询逻辑如下：
 
 | 冻结模式 | 后台轮询逻辑（设基准值为 `B`，当前读取内存值为 `C`） | 典型单机调试场景 |
 | :--- | :--- | :--- |
@@ -418,25 +418,31 @@ print(f"  受击掉血至 420 -> 轮询后内存值: {read_i32(mem, TRUE_HP_OFF)
 核心演示代码如下（可直接追加到 `scan_simulator.py` 末尾运行）：
 
 ```python
+def poll_strict_freeze(buf: bytearray, off: int, target: int) -> None:
+    """模拟勾选普通 Freeze 后的单次定时轮询：无论当前值如何，强制写回 target"""
+    write_i32(buf, off, target)
+
 # 演示普通 Freeze 的竞态窗口（Race Window）
 is_dead = False
 freeze_target = 500
 write_i32(mem, TRUE_HP_OFF, freeze_target)
 
-# 假设两次 100ms 轮询之间，游戏逻辑在 1 帧内计算了 600 点伤害
-new_hp = read_i32(mem, TRUE_HP_OFF) - 600
-write_i32(mem, TRUE_HP_OFF, new_hp)
-if read_i32(mem, TRUE_HP_OFF) <= 0:
-    is_dead = True  # 游戏立即执行死亡判定
+# 假设两次 100ms 轮询间隙内，角色连续受到两次 300 点伤害
+for hit_idx in (1, 2):
+    new_hp = read_i32(mem, TRUE_HP_OFF) - 300
+    write_i32(mem, TRUE_HP_OFF, new_hp)
+    print(f"第 {hit_idx} 次受击 (-300) 后内存 HP={read_i32(mem, TRUE_HP_OFF)}")
+    if read_i32(mem, TRUE_HP_OFF) <= 0:
+        is_dead = True  # 游戏立即执行死亡判定
 
-# 50ms 后，定时轮询器才醒来把内存写回 500
-write_i32(mem, TRUE_HP_OFF, freeze_target)
+# 轮询定时器随后醒来，调用 poll_strict_freeze 把内存强行写回 500
+poll_strict_freeze(mem, TRUE_HP_OFF, freeze_target)
 print(f"轮询写回后内存 HP={read_i32(mem, TRUE_HP_OFF)}, 但角色死亡状态 is_dead={is_dead}")
 ```
 
 **原理解析**：
 - Cheat Engine 的 Freeze 是**异步轮询覆盖**，它并未阻止游戏代码执行 `sub` 扣血指令，也未拦截 `if (hp <= 0)` 的状态机跳转。
-- 一旦单次伤害超过当前最大血量（或在极短间隔内连续结算多段伤害），游戏线程会在轮询间隙中先把 `hp` 减至 `<= 0` 并置位死亡状态；后续轮询再把血量写回 `500` 也无法逆转已触发的死亡事件。要从根本上改变逻辑分支，需要后续进阶课程中的代码分析与指令级调试知识。
+- 一旦单次伤害超过当前最大血量（或在极短间隔内连续结算多段伤害，如本例两次 `-300` 伤害在轮询间隙内先后落地），游戏线程会在轮询间隙中先把 `hp` 减至 `<= 0` 并置位死亡状态；后续 `poll_strict_freeze` 再把血量写回 `500` 也无法逆转已触发的死亡事件。要从根本上改变逻辑分支，需要后续进阶课程中的代码分析与指令级调试知识。
 
 </details>
 

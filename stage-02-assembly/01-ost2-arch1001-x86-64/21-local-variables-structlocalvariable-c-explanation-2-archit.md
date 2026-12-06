@@ -84,6 +84,14 @@ short struct_local(void) {
     foo.b[4] = foo.b[1] + foo.c;
     return foo.b[4];
 }
+
+int main(void) {
+    short r1 = array_locals();
+    short r2 = struct_local();
+    printf("array_locals = %hd (0x%04hx), struct_local = %hd (0x%04hx)\n",
+           r1, (unsigned short)r1, r2, (unsigned short)r2);
+    return 0;
+}
 ```
 
 分别用关闭栈保护和开启栈保护两种参数编译：
@@ -521,9 +529,9 @@ typedef struct packet {
 
 ---
 
-### 练习 2：看汇编反推编译特征（MSVC `/Od` + `packed` + `sret` 综合识图）
+### 练习 2：看汇编反推编译特征（Windows x64 保留 `RBP` 帧指针 + `packed` + `sret` 综合识图）
 
-你在分析一段无符号 **Windows x64** 反汇编时，发现某函数 `sub_140001200` 的关键片段如下：
+你在分析一段无符号 **Windows x64** 反汇编（保留 `RBP` 帧指针，与 GCC `ms_abi -O0` 输出风格一致）时，发现某函数 `sub_140001200` 的关键片段如下：
 
 ```asm
 sub_140001200:
@@ -535,8 +543,10 @@ sub_140001200:
     mov    DWORD PTR [rbp-0x17], 0x00001f90
     mov    WORD PTR  [rbp-0x13], 0x0001
     mov    rax, QWORD PTR [rbp+0x10]
-    mov    rcx, QWORD PTR [rbp-0x18]
-    mov    QWORD PTR [rax], rcx
+    mov    edx, DWORD PTR [rbp-0x18]
+    mov    DWORD PTR [rax], edx
+    mov    edx, DWORD PTR [rbp-0x15]
+    mov    DWORD PTR [rax+0x3], edx
     mov    rax, QWORD PTR [rbp+0x10]
     leave
     ret
@@ -545,21 +555,22 @@ sub_140001200:
 请逐一回答：
 1. `mov QWORD PTR [rbp+0x10], rcx` 正在往栈上的什么区域写入？`RCX` 里装的是什么角色的值？
 2. 观察 `[rbp-0x18]`、`[rbp-0x17]`、`[rbp-0x13]` 的偏移规律与宽度，判断局部结构体有什么特殊编译属性？它总共包含哪 3 个字段、实际占用多少字节？
-3. 为什么结尾把 8 字节拷贝进 `[rax]` 之后，还要再次执行 `mov rax, QWORD PTR [rbp+0x10]`？
+3. 为什么结尾用两段重叠的 4 字节拷贝（`[rax]` 与 `[rax+0x3]`）来拷贝该结构体，而不是直接用一条 8 字节 `QWORD` 写入？且拷贝完成后为何还要再次执行 `mov rax, QWORD PTR [rbp+0x10]`？
 
 <details><summary>点击查看参考答案与解析</summary>
 
 1. **`[rbp+0x10]` 与 `RCX` 的身份**：
    - 在 Windows x64 调用约定中，`[rbp+0x00]` 是 Saved `RBP`，`[rbp+0x08]` 是返回地址，**`[rbp+0x10 .. rbp+0x2f]` 是调用者预留的 32 字节 Shadow Space（Home Space）**。
-   - `RCX` 是 Windows x64 的第 1 参数，结合末尾将结果写入 `[rcx]` 又原样返回给 `RAX` 的行为，可确认为**按值返回结构体的隐藏返回指针（`sret`）**。
+   - `RCX` 是 Windows x64 的第 1 参数，结合末尾将结果写入调用者缓冲区（`[rax]`，即 `[rcx]`）又原样返回给 `RAX` 的行为，可确认为**按值返回结构体的隐藏返回指针（`sret`）**。
 
 2. **结构体属性与字段布局还原（以 `&s = rbp - 0x18` 为基准）**：
    - `+0x00`（`[rbp-0x18]`）：`BYTE PTR`（1 字节 `uint8_t` / `char`）= `0x50`（`'P'`）
    - `+0x01`（`[rbp-0x17]`）：`DWORD PTR`（4 字节 `uint32_t` / `int`）= `0x1f90`（十进制 `8080`）
    - `+0x05`（`[rbp-0x13]`）：`WORD PTR`（2 字节 `uint16_t` / `short`）= `0x0001`
-   - 4 字节整数和 2 字节整数全部落在**奇数偏移**（`+0x01`、`+0x05`），说明结构体定义了 **`#pragma pack(1)` / `__attribute__((packed))`**！总大小为 `1 + 4 + 2 = 7` 字节！（正因 7 字节不是 Windows x64 允许寄存器返回的 `1/2/4/8` 字节大小，Windows x64 才会被迫走 `sret` 隐藏指针返回！）
+   - 4 字节整数和 2 字节整数全部落在**奇数偏移**（`+0x01`、`+0x05`），说明结构体定义了 **`#pragma pack(1)` / `__attribute__((packed))`**！总大小为 `1 + 4 + 2 = 7` 字节（占 `[rbp-0x18 .. rbp-0x12]`）。（正因 7 字节不是 Windows x64 允许寄存器返回的 `1/2/4/8` 字节大小，Windows x64 才会被迫走 `sret` 隐藏指针返回！）
 
-3. **为何结尾再次执行 `mov rax, QWORD PTR [rbp+0x10]`**：
+3. **为何采用两段重叠 `DWORD` 拷贝 7 字节，并再次执行 `mov rax, QWORD PTR [rbp+0x10]`**：
+   - 调用者提供的 `sret` 目标缓冲区大小严格只有 7 字节（`[rax+0x0 .. rax+0x6]`），若直接发射 8 字节 `QWORD` 写入就会向 `[rax+0x7]` 造成 **1 字节越界写**，可能踩坏相邻局部变量。因此真实编译器（如 GCC `ms_abi`）会生成两段重叠的 4 字节拷贝——先搬运 `[rbp-0x18 .. rbp-0x15]` 到 `[rax+0x0 .. rax+0x3]`，再搬运 `[rbp-0x15 .. rbp-0x12]` 到 `[rax+0x3 .. rax+0x6]`（偏移 `+0x3` 处重叠 1 字节，精准覆盖全部 7 字节且绝不越界；部分编译器也会发射 `4+2+1` 字节分段拷贝）。
    - Windows x64 ABI 明确规定：使用 `sret` 隐藏指针按值返回结构体时，被调函数必须在返回前把该隐藏指针原封不动地放入 **`RAX`** 交还调用者（虽然这里 `RAX` 原本已等于它，但未优化编译会在每条 C/IR 语句间重新加载）。
 
 </details>

@@ -31,7 +31,7 @@
 | **`KTHREAD` / `KAPC_STATE`** | 内核线程对象与 APC 状态块 | 内核为每条线程维护的结构，保存内核态与用户态两条独立的 APC 双向链表 |
 | **`KiUserApcDispatcher`** | 用户态 APC 分发器 | `ntdll.dll` 内部入口，内核投递用户态 APC 时由其在用户栈展开执行目标回调 |
 | **`SleepEx` / `WaitForSingleObjectEx`** | 可告警等待接口 | `bAlertable=TRUE` 且队列非空时，派发完队列回调后返回 `WAIT_IO_COMPLETION` |
-| **Special User APC** | 特殊用户态 APC | Windows 10 后期引入（`QueueUserAPC2`），无需等待 Alertable 状态即可强制触发 |
+| **Special User APC** | 特殊用户态 APC | 自 Windows 10 RS5 (1809) 经 `NtQueueApcThreadEx` 引入（Win10 20H1 扩展为 `NtQueueApcThreadEx2`，公开 Win32 封装接口 `QueueUserAPC2` 自 Windows 11 / Server 2022 起提供），无需等待 Alertable 状态即可在返回用户态时触发 |
 | **Early Bird Pattern** | 早期初始化队列模式 | 挂起创建目标线程并在恢复主逻辑前向其队列排入 APC 的典型调度时序特征 |
 | **`GetProcessId`** | 获取进程标识符 API | 根据进程句柄反查目标 PID 的基础接口，常用于核验句柄归属与过滤线程 |
 | **`GetTickCount`** | 系统运行毫秒计数器 | 获取系统启动后经过毫秒数的计时接口，常用于异步等待超时控制防止死等 |
@@ -64,7 +64,7 @@ stateDiagram-v2
 
 ### 1.2 常规用户 APC 与 Special User APC 的演进
 
-若目标线程长期处于纯计算或非可告警等待，常规用户态 APC 会一直滞留。自 Windows 10 RS5 起，微软引入了 **Special User APC**（对应 `QueueUserAPC2` / `NtQueueApcThreadEx`），允许内核在目标线程下次返回用户态时直接触发回调，不再强制要求 Alertable 状态。无论哪种形式，都必须经过内核线程句柄权限校验（要求 `THREAD_SET_CONTEXT`）与内核入队路径。
+若目标线程长期处于纯计算或非可告警等待，常规用户态 APC 会一直滞留。自 Windows 10 RS5 (1809) 起，微软经原生接口 `NtQueueApcThreadEx`（传入 `QUEUE_USER_APC_SPECIAL_USER_APC` 保留句柄标记）引入了 **Special User APC** 机制，并在 Windows 10 20H1 扩展为 `NtQueueApcThreadEx2`；公开 Win32 封装接口 `QueueUserAPC2` 则自 Windows 11 (Build 22000) / Windows Server 2022 起正式提供。该机制允许内核在目标线程下次返回用户态时直接触发回调，不再强制要求 Alertable 状态。无论哪种形式，都必须经过内核线程句柄权限校验（要求 `THREAD_SET_CONTEXT`）与内核入队路径。
 
 ---
 
@@ -287,7 +287,7 @@ g++ -std=c++17 -O2 -Wall -Wextra /tmp/apc_alertable_lab.cpp -o /tmp/apc_alertabl
 3. **挂起初始化时序关联（Early Bird 检测）**：监测到挂起创建子进程并在 `ResumeThread` 恢复主线程前排入匿名 APC 时，直接按异常初始化序列告警。
 
 > [!TIP]
-> **逆向视角衔接**：使用 **x64dbg** 或 **WinDbg** 分析采用 APC 的本地实验样本时，可在调用侧对 **`ntdll!NtQueueApcThread`** 下断点读取目标线程句柄与 `ApcRoutine`；在目标侧对 **`ntdll!KiUserApcDispatcher`** 下断点，即可在回调即将展开的瞬间准确断下。
+> **逆向视角衔接**：使用 **x64dbg** 或 **WinDbg** 分析采用 APC 的本地实验样本时，可在调用侧对 **`ntdll!NtQueueApcThread`** 下断点读取目标线程句柄与回调参数：若样本经由 Win32 `QueueUserAPC` 调用，在 `ntdll!NtQueueApcThread` 处 `ApcRoutine`（x64 `RDX`）通常为 `ntdll!RtlDispatchAPC`，真正的用户回调 `PAPCFUNC` 位于 `ApcArgument1`（`R8`）；仅当样本直接调用 `NtQueueApcThread` 时，目标回调才直接位于 `ApcRoutine`（`RDX`）。同时可在目标侧对 **`ntdll!KiUserApcDispatcher`** 下断点，即可在回调即将展开的瞬间准确断下。
 
 ### 3.1 动手复现：静态 APC 特征与内核入队遥测离线审计脚本
 

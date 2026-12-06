@@ -309,6 +309,8 @@ after rep stosd (0xCC)  = cccccccc cccccccc cccccccc cccccccc
 > `lea rdi, [rbp-...]` → `mov ecx, N` → `mov eax, 0xcccccccc` → `rep stosd`。
 > 为什么偏偏选 `0xCC`？因为 **`0xCC` 是 x86 软断点指令 `INT 3` 的单字节机器码**！如果程序因栈内存损坏错误地跳转到了未初始化的栈区执行，CPU 撞上 `0xCC` 会立刻暂停并交回调试器；同时在 GBK 编码中，两个字节 `0xCC 0xCC` 恰好对应汉字**“烫”**——这就是 Windows C/C++ 新手打印未初始化局部字符数组时满屏输出“烫烫烫烫烫”的底层汇编真相！当你在 IDA 或 x64dbg 中看到这一段序言 `rep stosd`，可以瞬间判定：“这是 MSVC Debug 编译的栈初始化模板，直接跳过它看后面的核心业务逻辑！”
 
+---
+
 > [!TIP]
 > **逆向视角衔接 2：用 `REP STOS` 精准反推未知结构体的大小！**
 > 当你在分析一个去掉了全部符号（stripped）的二进制程序，面对一个完全未知的结构体或局部数组时，`rep stos` 是你最好的“免费尺寸测量仪”！
@@ -368,7 +370,7 @@ eflags         0x206               [ PF IF ]           ; ★ 标志位全程未�
 
 > [!WARNING]
 > **常见坑点与调试避坑指南（实战必看！）**
-> 1. **调试器单步卡死错觉（`si` 单迭代机制）**：如上面的帧 2 所示，x86 硬件单步陷阱（`RFLAGS.TF = 1`）在遇到 `REP` 前缀指令时，每执行 **1 次迭代** 就会触发一次调试中断，`RIP` 根本不会往下走！如果某段代码正在用 `rep stosb` 清零 4KB（`RCX = 0x1000`）的缓冲区，你狂按 `si` 会按到手抽筋！**正确跨过姿势**：在 GDB 中使用 `until *($rip+3)`（或对下一条地址 `tbreak *next_addr` 再 `c`），在 x64dbg / Visual Studio / WinDbg 中把光标点到下一条指令按 **Run to Cursor（F4 / Ctrl+F10）**！
+> 1. **调试器单步卡死错觉（`si` 单迭代机制）**：如上面的帧 2 所示，x86 硬件单步陷阱（`RFLAGS.TF = 1`）在遇到 `REP` 前缀指令时，每执行 **1 次迭代** 就会触发一次调试中断，`RIP` 根本不会往下走！如果某段代码正在用 `rep stosb` 清零 4KB（`RCX = 0x1000`）的缓冲区，你狂按 `si` 会按到手抽筋！**正确跨过姿势**：在 GDB 中务必先区分指令的机器码字节长度——针对 **2 字节**的 `rep stosb`（`f3 aa`）/`rep stosd`（`f3 ab`）使用 `until *($rip+2)`，针对 **3 字节**的 `rep stosw`/`rep stosq`（如前文 GDB 实测的 `rep stosq`，`f3 48 ab`）才使用 `until *($rip+3)`；实战中更推荐优先用 `x/2i $rip` 查看下一条指令的精确地址后，再执行 `until *next_addr`（或对下一条地址 `tbreak *next_addr` 再 `c`），避免算错长度断进指令中间！在 x64dbg / Visual Studio / WinDbg 中把光标点到下一条指令按 **Run to Cursor（F4 / Ctrl+F10）**！
 > 2. **忘记清零 `DF`（Direction Flag 脏状态安全隐患）**：x86-64 的两大 ABI 都强约定进入/离开函数时 `DF` 必须为 `0`，因此编译器生成的 `rep stos` 前通常**省略 `cld`**。但如果你在分析手写汇编、驱动/内核中断处理程序或恶意 Shellcode，万一前面某处执行了 `std`（`DF = 1`）却忘了 `cld`，`rep stos` 就会**反向往低地址一路狂写**，瞬间踩穿栈顶或触发越界内存破坏！在历史真实漏洞（如早期 Linux 内核与浏览器 JIT 的 `DF` 泄露漏洞）中，未重置的 `DF = 1` 曾导致严重提权与崩溃！
 
 ---

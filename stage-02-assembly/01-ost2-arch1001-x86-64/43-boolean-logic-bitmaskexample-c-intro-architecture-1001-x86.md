@@ -501,7 +501,7 @@ int allow_v2(uint32_t flags) {
 
 3. **`test eax, eax` + `js handle_error`**：
    - `eax & eax` 的最高位 Bit 31 决定了 `SF`；`js` 在 `SF == 1` 时跳转，即 32 位有符号整数为负数（或无符号最高位为 1）。
-   - 等价 C：`if ((int32_t)ret < 0) goto handle_error;`（极高频出现在 Linux 系统调用/库函数如 `open()`/`read()` 返回 `-1` 错误码检查，以及 Windows `NTSTATUS` 宏 `NT_ERROR`/`!NT_SUCCESS(status)` 检查中！）。
+   - 等价 C：`if ((int32_t)ret < 0) goto handle_error;`（极高频出现在 Linux 系统调用/库函数如 `open()`/`read()` 返回 `-1` 错误码检查，以及 Windows `!NT_SUCCESS(status)` 与 COM `FAILED(hr)` 检查中！）。（注：`NT_ERROR(status)` 实际检查最高两位 `((ULONG)status >> 30) == 3`，而非仅测符号位 Bit 31。）
 
 4. **`test BYTE PTR [rdi+0x10], 0x01` + `je skip_init`**：
    - 直接读取结构体指针 `rdi` 偏移 `0x10` 处的 1 字节字段并测试 Bit 0，若为 `0`（`ZF=1`）则跳过初始化。

@@ -5,7 +5,7 @@
 > | 项目 | 内容 |
 > | :--- | :--- |
 > | **所属阶段** | [补充支线：Web / JavaScript 逆向方向](../README.md) |
-> | **所属课程** | [W.5 Web 安全与逆向题解入门 — John Hammond PicoCTF 2022 Web](./README.md)（第 4 / 10 课） |
+> | **所属课程** | [W.4 Web 安全与逆向题解入门 — John Hammond PicoCTF 2022 Web](./README.md)（第 4 / 10 课） |
 > | **原视频 / 课程直达链接** | [Search Across Web Elements (PicoCTF #22 'search-source') — YouTube](https://www.youtube.com/watch?v=7PqL1g_25QQ&list=PL1H1sBF1VAKXlstTqPdp9L-CfyGoAu80J&index=4) |
 > | **时长 / 章节范围** | 8:25（多资产前端结构剖析 / DevTools 跨文件全局搜索 / 命令行递归镜像与正则检索 / 发布前敏感信息门禁） |
 > | **前置知识** | HTML/CSS/JS 资源引用关系、Chrome DevTools 基础操作、Linux 终端基础命令（`wget`、`grep`）或 Python 3 基础 |
@@ -357,13 +357,14 @@ def crawl_and_audit(start_url: str) -> None:
         try:
             with urllib.request.urlopen(url, timeout=5) as resp:
                 ctype = resp.headers.get("Content-Type", "")
-                text = resp.read().decode("utf-8", errors="replace")
+                raw = resp.read()
+                text = raw.decode("utf-8", errors="replace")
         except Exception as exc:
             print(f"[!] 请求失败 {url}: {exc}")
             continue
 
         path = urllib.parse.urlparse(url).path or "/"
-        print(f"[+] 已拉取 ({len(text):4d} bytes) {path}  [{ctype.split(';')[0]}]")
+        print(f"[+] 已拉取 ({len(raw):4d} bytes) {path}  [{ctype.split(';')[0]}]")
 
         # 对所有文本资产执行静态规则扫描
         for line_no, rule_name, snippet in scan_text(path, text):
@@ -388,16 +389,16 @@ if __name__ == "__main__":
 运行 `python3 web_asset_scanner.py` 的实测输出：
 
 ```text
-[+] 已拉取 ( 642 bytes) /  [text/html]
-[+] 已拉取 ( 234 bytes) /assets/css/base.css  [text/css]
-[+] 已拉取 ( 280 bytes) /assets/css/theme-layout.css  [text/css]
+[+] 已拉取 ( 824 bytes) /  [text/html]
+[+] 已拉取 ( 246 bytes) /assets/css/base.css  [text/css]
+[+] 已拉取 ( 348 bytes) /assets/css/theme-layout.css  [text/css]
     -> 命中 [教学标记 (LAB_AUDIT_TOKEN)] /assets/css/theme-layout.css:3 | ...(dev): 临时调试标记，发布前务必删除 -> LAB_AUDIT_TOKEN{hidden_in_css_comment_demo} */...
     -> 命中 [疑似待清理 TODO/FIXME 注释] /assets/css/theme-layout.css:3 | .../* TODO(dev): 临时调试标记，发布前务必删除 -> LAB_AUDIT_TOKEN{hidden_in_css_comment_demo} */...
 [+] 已拉取 ( 160 bytes) /assets/js/vendor.min.js  [application/javascript]
     -> 命中 [疑似内部调试路径] /assets/js/vendor.min.js:1 | ...st _legacyDebugEndpoint="/internal/debug/healthcheck";window.__UI_READY__=t(e...
-[+] 已拉取 ( 151 bytes) /assets/js/app-config.js  [application/javascript]
-[+] 已拉取 ( 310 bytes) /about.html  [text/html]
-[+] 已拉取 ( 219 bytes) /assets/js/about-extra.js  [application/javascript]
+[+] 已拉取 ( 207 bytes) /assets/js/app-config.js  [application/javascript]
+[+] 已拉取 ( 386 bytes) /about.html  [text/html]
+[+] 已拉取 ( 287 bytes) /assets/js/about-extra.js  [application/javascript]
     -> 命中 [教学标记 (LAB_AUDIT_TOKEN)] /assets/js/about-extra.js:3 | ...onst ABOUT_AUDIT_NOTE = "LAB_AUDIT_TOKEN{only_loaded_on_subpage_demo}";...
 
 [*] 静态审计完成，共检查 7 个同源资源。
@@ -406,6 +407,8 @@ if __name__ == "__main__":
 > [!TIP]
 > **逆向视角衔接：当静态爬虫遇上单页应用（SPA）动态路由与懒加载分片**
 > 传统的 HTML `<a>` 标签提取适用于多页模板站点；而面对 React / Vue 打包的 SPA（单页应用），路由表和按需加载的分片文件名（例如 `chunk-4f8a1b.js`）通常写在主入口 `app.js` 或 `manifest.json` 里。此时可以先用 DevTools 全局搜索 `import(`、`.chunk.js` 或 `routes`，把动态分片清单提取出来，再统一拉取做静态分析——这种“动态发现资产清单 + 离线静态搜索”的组合拳，正是大型前端逆向的标准套路。
+
+---
 
 > [!WARNING]
 > **常见坑点与避坑指南**
@@ -435,6 +438,7 @@ import re
 import sys
 
 # 需要拦截的高风险文件后缀与内容特征
+# 注：点文件 .env 在 pathlib 中 .suffix 为空，.env.local 的 .suffix 为 .local，因此需额外按文件名匹配
 FORBIDDEN_SUFFIXES = {".map", ".bak", ".old", ".env"}
 SECRET_PATTERNS = [
     ("遗留调试标记", re.compile(r"LAB_AUDIT_TOKEN\{[^}]+\}")),
@@ -448,8 +452,13 @@ def check_dist_dir(dist_dir: Path) -> int:
     for file_path in sorted(dist_dir.rglob("*")):
         if not file_path.is_file():
             continue
-        # 检查禁止直接发布到公网目录的文件类型（例如公开的 Source Map）
-        if file_path.suffix.lower() in FORBIDDEN_SUFFIXES:
+        # 检查禁止直接发布到公网目录的文件类型与点文件（例如 .map、.env、.env.local）
+        name_lower = file_path.name.lower()
+        if (
+            name_lower == ".env"
+            or name_lower.startswith(".env.")
+            or file_path.suffix.lower() in FORBIDDEN_SUFFIXES
+        ):
             print(f"[FAIL] 禁止发布文件类型：{file_path}")
             violations += 1
             continue

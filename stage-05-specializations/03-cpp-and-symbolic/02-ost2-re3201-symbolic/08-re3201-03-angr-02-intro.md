@@ -367,7 +367,7 @@ Enter 8-byte diagnostic token:
    - `readelf -h check_token_pie` 中的 `Type` 会从 `EXEC` 变为 `DYN (Position-Independent Executable file)`；
    - `objdump` 中 `main` 的地址不再是 `0x401231`，而是相对于映像基址的小偏移（例如 `0x0000000000001231` 附近）。
 2. **PIE 安全地址计算写法**：
-   利用 `proj.loader.main_object.min_addr`（`angr` 为 PIE 主程序分配的默认基址，通常为 `0x400000`）或通过 `main_opts={'base_addr': 0}` 统一基址后再叠加静态偏移：
+   统一推荐使用 `proj.loader.main_object.min_addr + offset`（`angr` 为 PIE 主程序分配的默认基址，通常为 `0x400000`）动态计算运行时虚拟地址；若需要与 GDB / IDA 的默认基址对齐，也可通过 `main_opts={"base_addr": 0x555555554000}` 显式指定**非零**基址后再叠加静态偏移（避免将 PIE 映射到 `0x0`，以免与空指针 `NULL` 区域重叠、干扰空指针检查或引发未初始化指针误读写）：
 
 ```python
 proj = angr.Project("./check_token_pie", auto_load_libs=False)

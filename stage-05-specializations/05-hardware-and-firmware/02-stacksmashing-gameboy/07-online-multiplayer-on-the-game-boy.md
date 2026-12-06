@@ -170,7 +170,7 @@ flowchart LR
 ### 3.1 硬件层与电平安全（`02:39 Hardware setup`）
 
 在硬件逆向改造中，**电气兼容性永远排在写代码之前**：
-- **电压鸿沟**：初代 Game Boy（DMG）及 Game Boy Pocket/Color 的联机口数据与时钟线工作在 **5V（DMG）或 3.3V–5V** 逻辑电平，而 Raspberry Pi Pico 搭载的 **RP2040** 微控制器 GPIO 标称工作电压为 **3.3V（非 5V 容忍）**。如果直接用杜邦线把 DMG 的 `SOUT`/`SCK` 接到 Pico 引脚，长期或瞬间过压极易击穿 MCU 内部保护二极管。
+- **电压鸿沟**：初代 Game Boy（DMG）、Game Boy Pocket（MGB）与 Game Boy Color（GBC）内部均通过 DC-DC 升压提供 5V 系统电源，其联机口数据与时钟线统一工作在 **5V 逻辑电平**（直到后续的 Game Boy Advance / GBA 才改为 3.3V 逻辑电平）；而 Raspberry Pi Pico 搭载的 **RP2040** 微控制器 GPIO 标称工作电压为 **3.3V（非 5V 容忍）**。如果直接用杜邦线把 DMG/MGB/GBC 的 `SOUT`/`SCK` 接到 Pico 引脚，过压极易击穿 MCU 内部保护二极管，因此必须加装电平转换电路。
 - **电平转换（Level Shifting）**：作者在定制 PCB 适配器上加入了双向/定向电平转换电路（如专用 Level Shifter 芯片或保护分压网络），把 Game Boy 侧的 5V 信号安全降至 3.3V 送给 RP2040，同时把 RP2040 输出的 3.3V 信号拉升回 Game Boy 可稳定识别的高电平阈值。
 - **物理接口适配**：DMG-01 的第一代大号联机口与 GBP/GBC/GBA 的第二代小号联机口形状不同，但底层 4 根核心串口信号完全兼容，因此转接板可以同时提供兼容不同机型的焊盘/插座。
 
@@ -232,13 +232,13 @@ bool gb_serial_transfer_slave(uint8_t tx_byte, uint8_t *out_rx_byte, uint32_t ti
     uint32_t deadline = time_us_32() + timeout_us;
 
     for (int bit = 7; bit >= 0; --bit) {
-        /* 提前预置待发送位，确保 Game Boy 下一个时钟上升沿能准确采样 */
-        gpio_write(PIN_GB_SOUT, (tx_byte >> bit) & 0x01);
-
-        /* 等待 SCK 下降沿 */
+        /* 等待 SCK 下降沿（SPI Mode 3：CPOL=1, CPHA=1，时钟空闲为高） */
         while (gpio_read(PIN_GB_SCK)) {
             if ((int32_t)(time_us_32() - deadline) >= 0) return false;
         }
+        /* 在 SCK 下降沿之后更新待发送位，既满足上一位上升沿保持时间，又确保本位在上升沿前稳定 */
+        gpio_write(PIN_GB_SOUT, (tx_byte >> bit) & 0x01);
+
         /* 等待 SCK 上升沿，在上升沿瞬间读取 Game Boy 发出的位 */
         while (!gpio_read(PIN_GB_SCK)) {
             if ((int32_t)(time_us_32() - deadline) >= 0) return false;

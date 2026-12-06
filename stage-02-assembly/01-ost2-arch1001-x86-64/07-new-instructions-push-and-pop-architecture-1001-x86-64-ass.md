@@ -435,6 +435,8 @@ OST2 Architecture 1001 课程同时面向 Windows（Visual Studio / WinDbg）和
 > 2. **伪装跳转（反反汇编 / 混淆）**：有些恶意软件不用正常的 `jmp target`，而是写成 `push target_addr; ret`——先把目标地址压栈，再借助 `ret` 弹出到 `RIP` 完成跳转，用来干扰静态分析工具的控制流图（CFG）重建。
 > 3. **脱壳找 OEP（原始入口点）**：在 32 位经典 UPX 壳中，壳代码入口第一条常是 `pushad`（一次性把所有 32 位通用寄存器压栈保护），解压缩完成后执行对应的 `popad` 恢复现场再跳转到 OEP；x86-64 取消了 `pushad`/`popad`，因此 64 位壳往往会手写一整排 `push rax; push rcx; push rdx; ...` 与对应的逆序 `pop`，看到这组“长龙对称压栈/弹栈”就是寻找脱壳 OEP 的黄金地标！
 
+---
+
 > [!WARNING]
 > **初学者必踩的 4 个高频大坑（避坑指南）**：
 > 1. **栈不平衡（Stack Imbalance）导致程序瞬间崩溃**：如果在函数里写了 3 次 `push` 却只写了 2 次 `pop`（或中间某条分支 `return` 跳过了 `pop`），到达函数结尾执行 `ret` 时，栈顶 `[RSP]` 指向的就不再是返回地址，而是你忘记弹出的旧寄存器值——CPU 会直接把那个数值当代码地址跳过去，立即触发 `SIGSEGV`（Segmentation Fault / Access Violation）！

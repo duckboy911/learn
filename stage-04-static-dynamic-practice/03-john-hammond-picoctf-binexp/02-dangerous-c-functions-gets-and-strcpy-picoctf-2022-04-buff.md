@@ -43,9 +43,24 @@
 
 C 语言将内存管理的全部信任交给了程序员，而早期标准库中的 `gets(char *s)` 与 `strcpy(char *dst, const char *src)` 在 API 签名层面**根本没有要求传入目标缓冲区的最大容量**。当外部输入长度不受约束时，这类函数会不断向高地址方向顺序写入字节，直接越过局部数组边界，造成典型的**内存边界错误**。
 
-在 `buffer-overflow0` 这类入门级栈安全教学题中，核心安全机理非常清晰：程序先通过无界字符串读取与拷贝操作将不可信数据写入定长栈缓冲区，超出容量的写入会破坏栈帧上相邻保存的旧帧指针或函数返回地址。当函数尝试返回并跳转至受损地址时，CPU 触发非法内存访问，操作系统内核随即向进程投递 `SIGSEGV`（段错误）信号；该教学靶场预先注册了自定义 POSIX 信号处理器，因此在捕获段错误后转向处理回调而非直接默认退出。
+在 `buffer-overflow0` 这类入门级栈安全教学题中，核心缺陷并不仅仅是单一函数的越界，而是经典的**两级缓冲区长度不匹配（Two-Stage Size Mismatch）**叠加**自定义 `SIGSEGV` 信号处理**机制：
 
-下面通过概念化栈帧示意图与故障/防御链流程图展示这一底层过程：
+1. **外层较大缓冲 → 内层更小缓冲的未校验传播**：主函数先用无界读取函数把外部输入读入一个容量相对较大的栈缓冲区（例如概念上的 `outer_buf[100]`），随后未检查字符串长度，直接把指针传给内层辅助函数；内层函数又用无界 `strcpy()` 将其复制到容量明显更小的局部缓冲区（例如 `inner_buf[16]`）。即使输入尚未撑爆外层缓冲区，只要长度超过内层缓冲容量，就会在内层栈帧中立刻发生越界写入，破坏相邻保存的旧帧指针或返回地址。
+2. **自定义 `SIGSEGV` 信号处理器接管异常**：程序在初始化阶段预先向操作系统注册了针对 `SIGSEGV`（段错误）信号的回调函数。当内层函数返回并尝试跳转至被破坏的返回地址时，CPU 触发非法内存访问，内核向进程投递 `SIGSEGV`，程序随即转向预设的信号处理器执行收尾逻辑，而非走默认的段错误崩溃退出流程。
+
+下面通过概念化两级传播示意、栈帧结构图与最小 `sigaction` 语法分别直观呈现这两部分机理：
+
+```text
+[两级缓冲长度不匹配的数据传播路径（概念示意）]
+
+stdin 不可信输入 ──(无界读入)──▶ main() 外层缓冲 outer_buf[较大容量，如 100 字节]
+                                       │
+                                       │ 直接传递指针，未校验 strlen(outer_buf) < sizeof(inner_buf)
+                                       ▼
+                              vuln_copy() 内层缓冲 inner_buf[较小容量，如 16 字节]
+                                       │
+                                       └──(无界 strcpy 越界写入)──▶ 覆盖相邻 Saved FP / Return Addr
+```
 
 ```text
 高地址  +----------------------------------+
@@ -55,8 +70,41 @@ C 语言将内存管理的全部信任交给了程序员，而早期标准库中
         +----------------------------------+
         |  [可选] 栈哨兵 (Stack Canary)      |  <-- 开启防护后用于函数返回前完整性校验
         +----------------------------------+
-        |     局部字符缓冲区 buf[N]          |  --> 无界拷贝从低地址向高地址顺序填充
+        |     局部字符缓冲区 inner_buf[N]    |  --> 无界拷贝从低地址向高地址顺序填充
 低地址  +----------------------------------+
+```
+
+在 POSIX / Linux 系统中，注册自定义 `SIGSEGV` 信号处理器的最小安全语法如下（原课传统 C 代码常使用老式 `signal(SIGSEGV, handler)`，在现代工程中更推荐使用语义明确且跨平台一致的 `sigaction()`，且回调函数内只调用 `write()`、`_exit()` 等异步信号安全函数）：
+
+```c
+// 文件名：sigaction_demo.c（无害本地教学示例：演示注册自定义 SIGSEGV 信号处理器的最小语法）
+// 编译命令：gcc -Wall -Wextra -Werror -std=c11 -O2 sigaction_demo.c -o sigaction_demo
+#define _POSIX_C_SOURCE 200809L
+#include <signal.h>
+#include <unistd.h>
+
+static void segv_handler(int sig) {
+    (void)sig;
+    const char msg[] = "[INFO] Caught SIGSEGV in custom handler.\n";
+    ssize_t unused = write(STDERR_FILENO, msg, sizeof(msg) - 1);
+    (void)unused;
+    _exit(128 + SIGSEGV);
+}
+
+int main(void) {
+    struct sigaction sa;
+    sa.sa_handler = segv_handler;
+    sigemptyset(&sa.sa_mask);
+    sa.sa_flags = 0;
+
+    if (sigaction(SIGSEGV, &sa, NULL) != 0) {
+        return 1;
+    }
+    const char ok[] = "[OK] Custom SIGSEGV handler registered safely.\n";
+    ssize_t unused = write(STDOUT_FILENO, ok, sizeof(ok) - 1);
+    (void)unused;
+    return 0;
+}
 ```
 
 ```mermaid
@@ -128,7 +176,7 @@ int main(void) {
 
 ### 本地编译、功能测试与静态符号审计输出
 
-在 Linux 终端开启现代安全编译选项，测试常规输入与超长标签的受控截断行为，并用 `nm -u` 检查外部符号：
+在 Linux 终端开启现代安全编译选项，测试常规输入与超长标签的受控截断行为，并同时用 `nm -u` 与 `objdump -T` 检查动态导入符号（即使目标文件后续被 `strip` 剥离了本地符号表，动态符号表仍完整可见）：
 
 ```bash
 gcc -Wall -Wextra -Werror -std=c11 -O2 -fstack-protector-strong -D_FORTIFY_SOURCE=2 \
@@ -136,6 +184,7 @@ gcc -Wall -Wextra -Werror -std=c11 -O2 -fstack-protector-strong -D_FORTIFY_SOURC
 printf "demo_tag\n" | ./safe_copy_demo
 printf "example_long_module_name\n" | ./safe_copy_demo
 nm -u safe_copy_demo | grep -E "fgets|snprintf|stack_chk"
+objdump -T safe_copy_demo | grep -E "fgets|snprintf|stack_chk"
 ```
 
 终端输出示例：
@@ -146,9 +195,70 @@ Enter a label: [TRUNCATED] Input exceeded 15 bytes; safely stored: "example_long
                  U fgets@GLIBC_2.2.5
                  U snprintf@GLIBC_2.2.5
                  U __stack_chk_fail@GLIBC_2.4
+0000000000000000      DF *UND*	0000000000000000 (GLIBC_2.4)  __stack_chk_fail
+0000000000000000      DF *UND*	0000000000000000 (GLIBC_2.2.5) snprintf
+0000000000000000      DF *UND*	0000000000000000 (GLIBC_2.2.5) fgets
 ```
 
-可以看到，超长文本被优雅截断并强制保留了末尾空字符，同时 `nm -u` 显示编译器已自动织入 `__stack_chk_fail` 栈哨兵检测符号；此外，由于 `fgets` 传入了编译期已知的 `sizeof(input)`，编译器确认本次调用安全无越界。
+可以看到，超长文本被优雅截断并强制保留了末尾空字符，同时 `nm -u` 与 `objdump -T`（其中 `DF *UND*` 表示来自共享库的未定义动态函数）均清晰显示编译器已自动织入 `__stack_chk_fail` 栈哨兵检测符号，且程序中未导入 `gets` 或无界 `strcpy`。
+
+### 测试期动态越界审计：使用 AddressSanitizer (`-fsanitize=address`) 实测
+
+除了静态符号审计，研发与测试阶段最立竿见影的防线是在编译时启用 **AddressSanitizer（ASan）**。它会在局部数组两侧自动安插“红区（Redzone）”，一旦程序发生哪怕 1 字节的栈越界读/写，都能在测试阶段当场报错并给出源码行号。
+
+先验证我们的安全版本 `safe_copy_demo.c` 在 ASan 下输入超长字符串时依然零报错：
+
+```bash
+gcc -Wall -Wextra -Werror -std=c11 -O1 -g -fsanitize=address -fno-omit-frame-pointer \
+    safe_copy_demo.c -o safe_copy_asan
+printf "example_long_module_name\n" | ./safe_copy_asan
+```
+
+输出为：
+
+```text
+Enter a label: [TRUNCATED] Input exceeded 15 bytes; safely stored: "example_long_mo"
+```
+
+作为对比，下面用一段极短的局部反例验证：**盲目使用 `strncpy()` 且忘记手动补写 `'\0'` 会如何在 ASan 下立刻暴露栈越界读缺陷**（无害本地调试实验，仅用于演示 ASan 诊断机制）：
+
+```c
+// 文件名：asan_strncpy_pitfall.c（反例教学：演示 strncpy 遗漏 '\0' 被 ASan 捕获）
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char dst[8];
+    const char *src = "0123456789";
+    /* 缺陷：src 长度 >= sizeof(dst)，strncpy 填满 8 字节后不会补写 '\0' */
+    strncpy(dst, src, sizeof(dst));
+    /* 后续按 C 字符串扫描 dst 时将冲出 8 字节栈边界触发越界读 */
+    printf("len=%zu\n", strlen(dst));
+    return 0;
+}
+```
+
+开启 ASan 编译并运行（`-Wno-stringop-truncation` 仅用于抑制 GCC 自身就已给出的编译期截断警告，便于观察运行期拦截）：
+
+```bash
+gcc -O1 -g -fsanitize=address -fno-omit-frame-pointer -Wno-stringop-truncation \
+    asan_strncpy_pitfall.c -o asan_strncpy_pitfall
+./asan_strncpy_pitfall
+```
+
+ASan 会立即中止进程并精准定位到 `dst` 栈变量边界与源码行号（节选实测诊断）：
+
+```text
+==103889==ERROR: AddressSanitizer: stack-buffer-overflow on address ...
+READ of size 9 at ... thread T0
+    #0 ... in strlen ...
+    #1 ... in main asan_strncpy_pitfall.c:10
+  This frame has 1 object(s):
+    [32, 40) 'dst' (line 5) <== Memory access at offset 40 overflows this variable
+SUMMARY: AddressSanitizer: stack-buffer-overflow ... in strlen
+```
+
+将上述 `strncpy` 替换为显式限制精度的 `snprintf(dst, sizeof(dst), "%.*s", (int)(sizeof(dst) - 1), src)`（或在普通非常量源串上检查 `snprintf(dst, sizeof(dst), "%s", src)` 返回值）后再次编译运行，ASan 告警立即清零，程序安全输出 `len=7`。
 
 ### 现代 Linux 编译期与运行期核心防御矩阵
 
@@ -168,7 +278,7 @@ Enter a label: [TRUNCATED] Input exceeded 15 bytes; safely stored: "example_long
 ## 课后动手小练习
 
 ### 练习 1：为何 C11 标准选择彻底移除 `gets()`？
-从函数参数设计与调用者契约的角度思考：为什么标准委员会不是仅仅“建议谨慎使用 `gets()`”，而是先在 C99 弃用、最终在 C11 将其彻底移除？
+从函数参数设计与调用者契约的角度思考：为什么标准委员会不是仅仅“建议谨慎使用 `gets()`”，而是先在 C99 TC3（2007）中弃用、最终在 C11 将其彻底移除？
 
 <details><summary>点击查看参考答案与解析</summary>
 
@@ -182,6 +292,38 @@ Enter a label: [TRUNCATED] Input exceeded 15 bytes; safely stored: "example_long
 <details><summary>点击查看参考答案与解析</summary>
 
 `__stack_chk_fail` 的存在表明该二进制在编译阶段启用了栈哨兵（Stack Canary）保护，一旦关键栈帧中的局部缓冲区发生连续越界写入，函数返回前的校验指令会主动触发异常终止以阻断控制流劫持。同时未导入遗留无界函数降低了明显的高危面，但仍需结合源码或反编译核查 `memcpy`、循环索引等自定义边界逻辑是否严谨。
+
+</details>
+
+### 练习 3：动手实操——用 `objdump -T` 与 ASan 验证有界拷贝修复
+请在 `/tmp` 临时目录中完成以下三步本地防御验证实验（完成后记得删除临时文件）：
+1. 按第二节代码分别编译 `safe_copy_demo.c`（带 `-fstack-protector-strong`）与 `asan_strncpy_pitfall.c`（带 `-fsanitize=address -g`）；
+2. 对 `safe_copy_demo` 执行 `strip --strip-all` 模拟无符号发布包后，分别对比 `nm -u` 与 `objdump -T` 的输出差异，验证哪个命令在剥离本地符号后仍能稳定列出外部动态函数；
+3. 将 `asan_strncpy_pitfall.c` 中的 `strncpy` 修复为 `snprintf(dst, sizeof(dst), "%.*s", (int)(sizeof(dst) - 1), src)`（或手工在末位补 `'\0'`），重新用 `-fsanitize=address` 编译运行并确认 `stack-buffer-overflow` 诊断彻底消失。
+
+<details><summary>点击查看参考答案与解析</summary>
+
+参考命令如下：
+
+```bash
+# 1. 编译安全版本并剥离本地符号，对比 nm -u 与 objdump -T
+gcc -Wall -Wextra -Werror -std=c11 -O2 -fstack-protector-strong safe_copy_demo.c -o /tmp/safe_demo
+strip --strip-all /tmp/safe_demo
+nm -u /tmp/safe_demo || true                    # 提示 no symbols（无法读取已剥离的 .symtab）
+objdump -T /tmp/safe_demo | grep -E "fgets|snprintf|stack_chk"  # 读取 .dynsym，仍完整可见
+
+# 2. 将 asan_strncpy_pitfall.c 中的 strncpy 改为 snprintf(dst, sizeof(dst), "%.*s", (int)(sizeof(dst) - 1), src) 后重新检测
+gcc -Wall -Wextra -Werror -std=c11 -O1 -g -fsanitize=address -fno-omit-frame-pointer \
+    asan_strncpy_pitfall.c -o /tmp/asan_fixed
+/tmp/asan_fixed   # 预期安全输出 len=7，且 ASan 零报错
+
+# 3. 清理临时文件
+rm -f /tmp/safe_demo /tmp/asan_fixed
+```
+
+**关键收获**：
+- 实际二进制审计面对的往往是 `stripped` 发行版程序，因此使用 `objdump -T`（或 `nm -D -u`、`readelf --dyn-syms`）读取 `.dynsym` 动态符号表比单纯 `nm -u` 更可靠；
+- AddressSanitizer（`-fsanitize=address`）能在研发测试阶段把隐蔽的 `'\0'` 缺失、两级缓冲区尺寸不匹配与 off-by-one 越界拦截在发布之前。
 
 </details>
 

@@ -69,7 +69,7 @@ nRF52832 遵循 ARM CoreSight 调试标准，引出了两线制的 **SWD（Seria
 
 ### 2. 第一道防线：读取保护（Read-Out Protection / APPROTECT）
 
-商业产品在出厂前绝不会把 `MEM-AP` 敞开留给外界。厂商会在烧录固件后，将芯片非易失配置区 **UICR（User Information Configuration Registers）** 中的 **`APPROTECT`** 寄存器置为启用保护状态（在早期 nRF52 架构中，写入非 `0x5A` 值即激活保护）。
+商业产品在出厂前绝不会把 `MEM-AP` 敞开留给外界。厂商会在烧录固件后，将芯片非易失配置区 **UICR（User Information Configuration Registers）** 中的 **`APPROTECT`** 寄存器置为启用保护状态（在早期受故障注入影响的 nRF52832 Rev 1 / Rev 2 硅片中，擦除默认值 `0xFF` 表示关闭保护，写入 `0x00` 即启用保护；修复后的 Rev 3 才将 `0x5A` 定义为 `HwDisabled`，其余任何值含 `0xFF` 均默认硬件锁死实现 Fail-Closed，并要求固件显式写入 `APPROTECT.DISABLE = 0x5A` 才能解锁）。
 
 一旦 `APPROTECT` 生效，通过 SWD 连接芯片后：
 - 访问 `MEM-AP` 读取 Flash 会被硬件直接拒绝；
@@ -162,7 +162,12 @@ flowchart TD
 #include <stdint.h>
 #include <stdio.h>
 
-/* 模拟烧录在 UICR 非易失存储区中的调试保护配置值（0x00000000 = 启用保护） */
+/*
+ * 模拟烧录在 UICR 非易失存储区中的调试保护配置值（0x00000000 = 启用保护）。
+ * 注：为便于在单一仿真中直观对比两代架构，此处统一用 0x5A 抽象表示“关闭保护”值
+ * （实际硅片中：早期 nRF52832 Rev 1 / Rev 2 以擦除态 0xFF 表示关闭保护、写入 0x00 启用保护；
+ *   修复后的 Rev 3 才引入 0x5A 表示 HwDisabled，且需固件再显式写入 APPROTECT.DISABLE=0x5A 解锁）。
+ */
 #define UICR_APPROTECT_ENABLED  0x00000000u
 #define UICR_APPROTECT_DISABLED 0x0000005Au
 
@@ -185,6 +190,7 @@ typedef enum {
 static int vulnerable_boot_approtect(uint32_t uicr_val, FaultType fault) {
     int debug_locked = 0; /* 危险：默认开放（Fail-Open），依赖后续代码主动上锁 */
 
+    /* 注：早期 Rev 1/2 实际以擦除态 0xFF 为未保护态，此处复用抽象常量 UICR_APPROTECT_DISABLED 模拟总线读值受扰 */
     uint32_t read_val = (fault == FAULT_CORRUPT_FLASH_READ) ? UICR_APPROTECT_DISABLED : uicr_val;
 
     /* 单次判定：一旦该比较/跳转被毛刺跳过，debug_locked 将停留在 0（解锁态） */

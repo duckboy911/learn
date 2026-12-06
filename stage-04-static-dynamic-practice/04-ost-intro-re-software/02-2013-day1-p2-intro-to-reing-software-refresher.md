@@ -359,7 +359,7 @@ objdump -d -M intel cc_sysv64.o
 | 大于（`A > B`） | **`jg`**（Greater） | **`ja`**（Above） | 有符号：`ZF==0 && SF==OF`；无符号：`CF==0 && ZF==0` |
 | 大于等于（`A >= B`） | **`jge`**（Greater or Equal） | **`jae`**（Above or Equal） | 有符号：`SF == OF`；无符号：`CF == 0` |
 | 小于（`A < B`） | **`jl`**（Less） | **`jb`**（Below） | 有符号：`SF != OF`；无符号：`CF == 1` |
-| 小于等于（`A <= B`） | **`jle`**（Less or Equal） | **`jbe`**（Below or Equal） | 有符号：`ZF==1 || SF!=OF`；无符号：`CF==1 || ZF==1` |
+| 小于等于（`A <= B`） | **`jle`**（Less or Equal） | **`jbe`**（Below or Equal） | 有符号：`ZF==1 \|\| SF!=OF`；无符号：`CF==1 \|\| ZF==1` |
 
 记一个永不混淆的英文口诀：**有符号用 Greater / Less（G/L），无符号用 Above / Below（A/B）**！
 

@@ -90,10 +90,11 @@ flowchart LR
 
 ### 2.1 编写 Python 静态加壳初筛脚本（完整可复现）
 
-下面这份零依赖 Python 3 脚本可一次性完成 64 位 ELF 文件头解析、整体香农熵计算与 UPX 标记扫描：
+下面这份零依赖 Python 3 脚本（请保存为 `/tmp/packer_triage.py`）可一次性完成 64 位 ELF 文件头解析、整体香农熵计算与 UPX 标记扫描：
 
 ```python
 #!/usr/bin/env python3
+# 保存路径: /tmp/packer_triage.py
 """静态加壳初筛工具：解析 ELF 头、计算香农熵并检测 UPX 魔数特征"""
 
 import math
@@ -160,9 +161,22 @@ if __name__ == "__main__":
         inspect_binary(Path(arg))
 ```
 
-在本地 Linux 环境测试三类文件：系统程序 `/bin/ls`、上节课编译的小型 ELF `demo_bloat_stripped`，以及用 `zlib` 压缩并写入教学模拟头（`e_shnum=0` + `UPX!`）的模拟样本 `sim_packed_elf.bin`：
+在本地 Linux 环境测试三类文件：系统程序 `/bin/ls`、上节课编译的小型 ELF `/tmp/demo_bloat_stripped`，以及用 `zlib` 压缩并写入教学模拟头（`e_phnum=2`、`e_shnum=0` + `UPX!` 魔数）的模拟样本 `/tmp/sim_packed_elf.bin`。先运行下方命令生成 `/tmp/sim_packed_elf.bin`（需先按第 9 课步骤编译出 `/tmp/demo_bloat_stripped`），再调用初筛脚本：
 
 ```bash
+# 1. 生成教学模拟加壳样本 /tmp/sim_packed_elf.bin（64 字节 ELF64 模拟头 + zlib 压缩载荷 + "UPX!" 标记）
+python3 -c '
+import struct, zlib
+from pathlib import Path
+hdr = bytearray(64)
+hdr[0:6] = b"\x7fELF\x02\x01"
+struct.pack_into("<H", hdr, 56, 2)  # e_phnum = 2
+struct.pack_into("<H", hdr, 60, 0)  # e_shnum = 0
+payload = zlib.compress(Path("/tmp/demo_bloat_stripped").read_bytes(), level=9)
+Path("/tmp/sim_packed_elf.bin").write_bytes(bytes(hdr) + payload + b"UPX!")
+'
+
+# 2. 对三类样本执行静态初筛对比（若已安装 upx-ucl，也可用 cp /bin/ls /tmp/ls_copy && upx -o /tmp/ls_upx /tmp/ls_copy 生成真实 UPX 样本测试）
 python3 /tmp/packer_triage.py /bin/ls /tmp/demo_bloat_stripped /tmp/sim_packed_elf.bin
 ```
 

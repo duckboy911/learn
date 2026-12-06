@@ -98,6 +98,8 @@
 > - `addsd xmm1, qword ptr [rdi+0x10]` → `+0x10` 是 8 字节 `double`。
 > 这就是反编译阶段“重建结构体定义（Struct Reconstruction）”的铁律：**指令的操作数宽度（`byte`/`word`/`dword`/`qword`）+ 指令族（整数 `mov`/`add` 还是浮点 `movss`/`movsd`）+ 偏移量间隔**，三者合起来就能严丝合缝地拼出原始 C 结构体布局。
 
+---
+
 > [!WARNING]
 > **安全审计坑点：未初始化 Padding 字节导致的内存信息泄露（Kernel / Protocol Info Leak）**
 > 当你在 C 语言中声明一个局部结构体并逐个给字段赋值时：

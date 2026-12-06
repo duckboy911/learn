@@ -56,17 +56,17 @@
 
 ```mermaid
 sequenceDiagram
-    participant R1 as "并发请求 1 (Worker A)"
-    participant R2 as "并发请求 2 (Worker B)"
-    participant DB as "关系型数据库 (coupons 表)"
+    participant R1 as 并发请求 1 (Worker A)
+    participant R2 as 并发请求 2 (Worker B)
+    participant DB as 关系型数据库 (coupons 表)
 
-    R1->>DB: "1. SELECT used FROM coupons (读取为 0)"
-    R2->>DB: "2. SELECT used FROM coupons (读取仍为 0)"
-    Note over R1,R2: "系统进入未落库的临时子状态 (Race Window)"
-    R1->>R1: "3. 校验通过，计算并应用订单折扣"
-    R2->>R2: "4. 校验同样通过，重复应用订单折扣"
-    R1->>DB: "5. UPDATE coupons SET used = 1"
-    R2->>DB: "6. UPDATE coupons SET used = 1 (覆盖写入)"
+    R1->>DB: 1. SELECT used FROM coupons (读取为 0)
+    R2->>DB: 2. SELECT used FROM coupons (读取仍为 0)
+    Note over R1,R2: 系统进入未落库的临时子状态 (Race Window)
+    R1->>R1: 3. 校验通过，计算并应用订单折扣
+    R2->>R2: 4. 校验同样通过，重复应用订单折扣
+    R1->>DB: 5. UPDATE coupons SET used = 1
+    R2->>DB: 6. UPDATE coupons SET used = 1 (覆盖写入)
 ```
 
 在有限状态机视角下，从“未使用”迁往“已核销”之间隐藏着一个短暂的**临时子状态（Sub-state）**：
@@ -88,6 +88,18 @@ sequenceDiagram
 2. **HTTP/1.1 末字节同步**：多条并行 TCP 连接先发送除末字节外的全部请求内容，待就绪后同步发出末字节，同样可将服务端触发时间差压缩至亚毫秒级。
 
 因此，**绝不能将网络延迟或代码执行快慢当作隐性并发屏障**；正确性必须由显式同步与原子事务原语保障。
+
+#### 研究脉络与授权实验环境并发验证工具链
+
+在 **PortSwigger Research** 演进史上，研究员 James Kettle 于 Black Hat USA 2023 发表《*Smashing the state machine: the true potential of web race conditions*》，系统提出了基于 HTTP/2 多路复用的 **单包并发技术（Single-Packet Attack）**，使跨越公网的多条请求能在微秒级同步抵达服务端，大幅提升了窄窗口状态机竞态缺陷的可观测性与验证稳定性。围绕这一机理，PortSwigger 官网专题配套了两条标准化的**授权靶场与预发环境并发自测工具链**：
+
+1. **Burp Repeater 请求分组验证（适用于常规 20–30 并发内的限额与状态机评估）**：
+   - **`Send group in parallel`（并行分组发送）**：将多条待测请求归入同一 Tab Group 后并行触发；若目标协商为 HTTP/2，Repeater 会自动以单 TCP 包模式并发发出（`single-packet`），若仅支持 HTTP/1.1 则自动回退至末字节同步（Last-Byte Sync），是排查优惠券、库存与限流接口**限制超额（Limit Overrun）**的首选方式。
+   - **`Send group in sequence (single connection)`（单连接顺序发送）**：将分组内请求沿同一条持久连接依次串行发送，既可用于**连接预热（Connection Warming）**消除首次 TLS 握手与连接池冷启动带来的耗时偏差，也可作为无并发交错时的对照组基准。
+2. **Turbo Intruder `gate` 同步屏障脚本（适用于超过 20–30 并发或复杂时序对齐场景）**：
+   - 当需要在授权靶场或预发环境发起更高并发或编排多端点错峰时序时，PortSwigger 的 **Turbo Intruder** 扩展提供了脚本级门控屏障：先通过 `engine.queue(req, gate='race_sync')` 将批量请求（保留尾帧/末字节）预先排入同一同步门并驻留缓冲区，待全部就绪后再调用 `engine.openGate('race_sync')` 统一开闸释放，从而以极小时间离散度复现并回归验证并发事务防护效果。
+
+**合规边界提示**：上述工具与并发验证脚本仅限用于 PortSwigger 官方练习靶场、本地隔离容器或已获书面授权的预发测试环境，严禁对未授权线上目标发起并发测试。
 
 > [!TIP]
 > **逆向分析与动态性能剖析视角**：排查并发异常时，仅看 HTTP 返回码远远不够。可在隔离环境通过 **OpenTelemetry 分布式链路追踪（Span 微秒级时间轴）** 核对并发请求在 DB 层的重叠度；结合 PostgreSQL `pg_locks` / `pg_stat_activity` 或 MySQL `SHOW ENGINE INNODB STATUS` 观察行锁等待；并在 **Wireshark** 中检查 HTTP/2 多路 `HEADERS`/`DATA` 帧是否位于同一 TCP 序号段内，以精确测量服务端状态机的实际竞态窗口。
@@ -395,19 +407,28 @@ def transfer_funds_safely(conn, from_id: int, to_id: int, amount: int, idem_key:
             conn.rollback()
             return
 
-        # 2. 按确定顺序加行级排他锁，读取最新已提交余额
+        # 2. 按确定顺序加行级排他锁，核验收付双方账户均存在后再读取最新已提交余额
         cur.execute(
             "SELECT id, balance FROM accounts WHERE id IN (%s, %s) ORDER BY id ASC FOR UPDATE",
             (first_id, second_id),
         )
         rows = dict(cur.fetchall())
-        if rows.get(from_id, 0) < amount:
+        if from_id not in rows or to_id not in rows:
+            conn.rollback()
+            raise ValueError("收款或付款账户不存在")
+        if rows[from_id] < amount:
             conn.rollback()
             raise ValueError("源账户余额不足")
 
-        # 3. 锁保护下执行相对扣减与流水状态完结
+        # 3. 锁保护下执行相对扣减，并核验每条更新均恰好命中 1 行以防资金静默丢失
         cur.execute("UPDATE accounts SET balance = balance - %s WHERE id = %s", (amount, from_id))
+        if cur.rowcount != 1:
+            conn.rollback()
+            raise RuntimeError("付款账户扣款行校验失败")
         cur.execute("UPDATE accounts SET balance = balance + %s WHERE id = %s", (amount, to_id))
+        if cur.rowcount != 1:
+            conn.rollback()
+            raise RuntimeError("收款账户入账行校验失败")
         cur.execute(
             "UPDATE transfer_ledger SET status = 'COMPLETED' WHERE idempotency_key = %s",
             (idem_key,),

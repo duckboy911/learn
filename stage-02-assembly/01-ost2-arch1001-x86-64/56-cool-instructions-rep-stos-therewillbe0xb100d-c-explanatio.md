@@ -136,7 +136,7 @@ int fill_and_patch_win64(uint8_t fill_byte) {
     11d2:   ba 28 00 00 00          mov    edx, 0x28                        ; ★ Windows x64 第 2 参走 EDX = 40（而非 ESI！）
     11d7:   53                      push   rbx                              ; 保存非易失寄存器 RBX
     11d8:   69 c0 01 01 01 01       imul   eax, eax, 0x1010101              ; 单字节广播成 4 字节重复字 0xcccccccc
-    11de:   48 83 ec 58             sub    rsp, 0x58                        ; ★★ 分配 88B：0x20 Shadow Space + 0x08 对齐 + 0x28 buf！
+    11de:   48 83 ec 58             sub    rsp, 0x58                        ; ★★ 分配 88B：0x20 Shadow Space + 0x08 下方对齐 + 0x28 buf + 0x08 上方填充槽
     11e2:   48 8d 5c 24 28          lea    rbx, [rsp+0x28]                  ; buf 被迫抬高到 [rsp+0x28]，避让底部的 32B Shadow Space！
     11e7:   48 89 df                mov    rdi, rbx                         ; RDI = &buf[0]
     11ea:   f3 ab                   rep stos DWORD PTR es:[rdi], eax        ; ★ 40 字节批量填充（会推进 RDI 并归零 RCX）
@@ -167,13 +167,15 @@ int fill_and_patch_win64(uint8_t fill_byte) {
     +------------------------------------+           +------------------------------------+
     | [rsp+0x2f] buf[39] = 0x2a (42)  1B |           | [rsp+0x58] Saved RBX            8B |
     | [rsp+0x08] buf[0..38] = 0xcc   39B |           +------------------------------------+
-    +------------------------------------+           | [rsp+0x4f] buf[39] = 0x2a (42)  1B |
-    | [rsp+0x00] 对齐填充槽           8B |           | [rsp+0x28] buf[0..38] = 0xcc   39B |
-    +------------------------------------+ <-- RSP   +------------------------------------+
-                                                     | [rsp+0x20] 对齐填充槽           8B |
+    +------------------------------------+           | [rsp+0x50] 对齐/填充槽          8B |
+    | [rsp+0x00] 对齐填充槽           8B |           +------------------------------------+
+    +------------------------------------+ <-- RSP   | [rsp+0x4f] buf[39] = 0x2a (42)  1B |
+                                                     | [rsp+0x28] buf[0..38] = 0xcc   39B |
     总帧跨度 = 8(ret)+8(rbx)+48 = 64B (4x16)         +------------------------------------+
-    buf[0]  = [rsp+0x08]                             | [rsp+0x18] Shadow Space (R9)    8B |
-    buf[39] = [rsp+0x2f]                             | [rsp+0x10] Shadow Space (R8)    8B |
+    buf[0]  = [rsp+0x08]                             | [rsp+0x20] 对齐填充槽           8B |
+    buf[39] = [rsp+0x2f]                             +------------------------------------+
+                                                     | [rsp+0x18] Shadow Space (R9)    8B |
+                                                     | [rsp+0x10] Shadow Space (R8)    8B |
                                                      | [rsp+0x08] Shadow Space (RDX)   8B |
                                                      | [rsp+0x00] Shadow Space (RCX)   8B |
                                                      +------------------------------------+ <-- RSP

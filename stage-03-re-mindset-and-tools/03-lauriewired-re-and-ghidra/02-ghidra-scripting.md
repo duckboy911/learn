@@ -67,6 +67,7 @@ Script Manager 窗口的左侧按分类树（`Analysis`、`Functions`、`Python`
 新建 Python 脚本后，文件顶部会自动生成以 `#@` 开头的**元信息注解头（Metadata Header）**，Ghidra 靠它们注册脚本的分类与快捷键：
 
 ```python
+# -*- coding: utf-8 -*-
 # 打印当前程序的所有函数并为入口点自动添加注释
 # @author YourName
 # @category _Custom.Tutorial
@@ -87,7 +88,7 @@ Script Manager 窗口的左侧按分类树（`Analysis`、`Functions`、`Python`
 > **版本演进与常见语法坑点（Jython 2.7 vs Ghidra 11.3+ PyGhidra）**：
 > 1. 在 Ghidra 10.x / 11.0–11.2 的默认 Jython 环境下，引擎运行的是 **Python 2.7**！因此 **不能使用 Python 3 专属语法**（如 f-string `f"{name}"`、变量类型注解 `x: int = 1`），也不能直接 `pip install` 依赖 C 扩展的第三方库（如 `numpy`、`capstone`）。
 > 2. 从 **Ghidra 11.3+** 开始，官方已内置原生支持 CPython 3 的 **PyGhidra**（通过 JPype 桥接）。如果你在新版 Ghidra 里使用 PyGhidra 运行脚本，则是完整 Python 3 环境。
-> 3. **最佳实践**：为了让你写的脚本在旧版 Jython 2.7 和新版 PyGhidra Python 3 中**零报错通用**，请在文件开头加上 `from __future__ import print_function`，并使用 `"{}".format(x)` 替代 f-string！本课后续全部脚本均严格采用该双版本兼容写法。
+> 3. **最佳实践**：为了让你写的脚本在旧版 Jython 2.7 和新版 PyGhidra Python 3 中**零报错通用**，请牢记三条规则：① 只要脚本中包含中文注释或中文字符串，必须在第 1 行（或第 2 行）声明 PEP 263 编码头 `# -*- coding: utf-8 -*-`（否则 Jython 2.7 会直接触发 `SyntaxError: Non-ASCII character ... but no encoding declared`）；② 在文件顶部导入 `from __future__ import print_function, unicode_literals`（确保 Python 2.7 中的中文字符串以 Unicode 对象正确桥接给 Java `String` 接口，避免调用 `setEOLComment` / `setPlateComment` / `code_unit.setComment` 时产生乱码或编解码异常）；③ 使用 `"{}".format(x)` 替代 f-string。本课后续全部脚本均严格采用该双版本兼容写法。
 
 ---
 
@@ -254,13 +255,14 @@ Report -> header_ok=1, checksum=0x09
 在 Python 脚本里写入注释有**两种完全等价的主流方式**：
 
 1. **`FlatProgramAPI` 快捷函数（最简推荐）**：直接调用 `setPlateComment(addr, text)`、`setPreComment(addr, text)`、`setEOLComment(addr, text)`、`setPostComment(addr, text)`。
-2. **底层 `CodeUnit` / `Listing` 接口（适合精细读写）**：通过 `listing.getCodeUnitAt(addr)` 拿到 `CodeUnit` 对象后，调用 `code_unit.setComment(CodeUnit.EOL_COMMENT, text)`。
+2. **底层 `CodeUnit` / `Listing` 接口（适合精细读写）**：通过 `listing.getCodeUnitAt(addr)` 拿到 `CodeUnit` 对象后，调用 `code_unit.setComment(CodeUnit.EOL_COMMENT, text)`（**版本提示**：`CodeUnit.PRE_COMMENT` / `EOL_COMMENT` 等整型常量自 Ghidra 11.4 起废弃并在 Ghidra 12.0 中移除，新版推荐使用 `from ghidra.program.model.listing import CommentType` 与 `CommentType.EOL` / `CommentType.PRE`，或直接使用跨版本稳定的 `FlatProgramAPI` 快捷方法如 `setPreComment(addr, text)`）。
 
 ### 3.3 实战脚本 1（基础主线）：枚举函数并自动写入行尾与标题注释
 
 在 Script Manager 中新建脚本 `list_functions_and_comment.py`（写入 `~/ghidra_scripts/`）：
 
 ```python
+# -*- coding: utf-8 -*-
 # 遍历当前程序所有非外部函数，打印名称/地址/体积，并在入口点写入自动注释
 # @author ReverseEngineeringTextbook
 # @category _Custom.Tutorial
@@ -268,7 +270,7 @@ Report -> header_ok=1, checksum=0x09
 # @menupath Tools.Custom.List Functions And Comment
 # @toolbar
 
-from __future__ import print_function
+from __future__ import print_function, unicode_literals
 from ghidra.program.model.listing import CodeUnit
 
 
@@ -310,7 +312,9 @@ def run():
         eol_text = "[Auto] Entry of {} ({} bytes)".format(func_name, byte_size)
         setEOLComment(entry_addr, eol_text)
 
-        # 5. 方式 B：演示通过 Listing -> CodeUnit 底层接口读取并验证注释
+        # 5. 方式 B：演示通过 Listing -> CodeUnit 底层接口写入前置注释（PRE_COMMENT）
+        #    注：Ghidra 11.4+/12.x 推荐使用 CommentType.PRE（from ghidra.program.model.listing import CommentType），
+        #    或直接使用跨版本稳定的 FlatProgramAPI 快捷方法 setPreComment(entry_addr, ...)
         code_unit = listing.getCodeUnitAt(entry_addr)
         if code_unit is not None:
             # 对大于 60 字节的函数额外补加一条前置注释提醒人工重点审查
@@ -333,11 +337,12 @@ if __name__ == "__main__":
 结合原视频简介里给出的官方 `Reference` API 文档，下面再写一个真正能在大型逆向项目里省下数小时的实用脚本 `annotate_call_xrefs.py`——自动统计每个函数被多少处 `CALL` 指令调用，并把“高复用度辅助函数（例如日志、字符串解密、内存分配封装）”用 Plate Comment 高亮标出：
 
 ```python
+# -*- coding: utf-8 -*-
 # 自动统计所有内部函数的调用交叉引用（Call XREFs），并写入 Plate Comment 摘要
 # @author ReverseEngineeringTextbook
 # @category _Custom.Tutorial
 
-from __future__ import print_function
+from __future__ import print_function, unicode_literals
 
 
 def run():
@@ -467,11 +472,12 @@ annotate_call_xrefs.py> Finished!
 <summary>点击查看参考答案与解析</summary>
 
 ```python
+# -*- coding: utf-8 -*-
 # 自动扫描经典不安全字符串函数调用点并添加 EOL 审计提醒
 # @author SecurityAuditLab
 # @category _Custom.Audit
 
-from __future__ import print_function
+from __future__ import print_function, unicode_literals
 
 DANGEROUS_FUNCS = set(["strcpy", "sprintf", "gets"])
 
@@ -480,7 +486,8 @@ def run():
     func_manager = currentProgram.getFunctionManager()
     hit_count = 0
 
-    # 遍历所有函数（注意：这里不能跳过 External/Thunk，因为导入库函数往往是 Thunk 或 External）
+    # 注意：getFunctions(True) 仅遍历程序内存空间内的非外部函数（包含 Linux ELF 的 .plt Thunk 函数，
+    # 不含 EXTERNAL: 地址空间的纯外部函数）；此处切勿跳过 Thunk，否则会漏掉 .plt 跳板调用
     for func in func_manager.getFunctions(True):
         if monitor.isCancelled():
             break
@@ -509,8 +516,9 @@ if __name__ == "__main__":
 ```
 
 **关键知识点解析**：
-1. 千万**不要**在此处 `if func.isThunk(): continue`，因为在 Linux ELF 二进制中，业务代码 `call strcpy@PLT` 实际指向的正是 `.plt` 里的 Thunk 函数！
-2. `getFunctionContaining(call_addr)` 是 `FlatProgramAPI` 非常好用的辅助方法，可以直接根据调用指令地址反查它归属于哪个上层调用函数。
+1. **`getFunctions(True)` 的遍历范围**：按 Ghidra 官方 `FunctionManager` 规范，`getFunctions(True)` **仅包含程序内存空间内的非外部函数**（其中包括 Linux ELF 的 `.plt` Thunk 函数，因此此处千万**不要**写 `if func.isThunk(): continue`，因为业务代码 `call strcpy@PLT` 实际指向的正是 `.plt` 里的 Thunk 函数），但**不会**返回位于 `EXTERNAL:` 地址空间的纯外部函数。
+2. **覆盖纯 External 导入函数（如 Windows PE 直接 IAT 引用）**：在直接通过 IAT 引用外部符号、没有内存内 Thunk 包装的 PE 等二进制中，如需同时覆盖 `EXTERNAL:` 空间的纯外部导入函数，应额外遍历 `func_manager.getExternalFunctions()`，或使用 `getGlobalFunctions(name)` / 符号表 `currentProgram.getSymbolTable().getSymbols(name)` 查询目标函数（并用集合对调用地址去重）。
+3. `getFunctionContaining(call_addr)` 是 `FlatProgramAPI` 非常好用的辅助方法，可以直接根据调用指令地址反查它归属于哪个上层调用函数。
 
 </details>
 
@@ -522,11 +530,12 @@ if __name__ == "__main__":
 <summary>点击查看参考答案与解析</summary>
 
 ```python
+# -*- coding: utf-8 -*-
 # 输出当前程序中体积最大的前 5 个内部函数
 # @author ReverseEngineeringTextbook
 # @category _Custom.Tutorial
 
-from __future__ import print_function
+from __future__ import print_function, unicode_literals
 
 
 def run():
@@ -576,7 +585,7 @@ for f in fm.getFunctions(True):
 存在以下 **2 处错误**：
 
 1. **f-string 语法错误（`SyntaxError`）**：Ghidra 10.4 默认使用基于 Python 2.7 的 Jython，而 f-string（`f"..."`）是 Python 3.6 才引入的语法。
-   - **修复**：顶部添加 `from __future__ import print_function`，并改用 `print("Function {} at {}".format(f.getName(), addr))`。
+   - **修复**：顶部添加 `from __future__ import print_function`（若脚本含中文，还应在第 1 行声明 `# -*- coding: utf-8 -*-` 并一并导入 `unicode_literals`），并改用 `print("Function {} at {}".format(f.getName(), addr))`。
 2. **参数类型错误（`TypeError`）**：`setEOLComment(Address address, String comment)` 的第一个参数要求传入 Ghidra 的 **`Address` 对象**，而代码里写成了 `str(addr)`（字符串），导致 Java 方法重载匹配失败！
    - **修复**：直接传入 `Address` 对象本身，即 `setEOLComment(addr, "visited")`（如果手头只有字符串地址如 `"0x00401156"`，应先用 `toAddr("0x00401156")` 转换为 `Address` 对象）。
 

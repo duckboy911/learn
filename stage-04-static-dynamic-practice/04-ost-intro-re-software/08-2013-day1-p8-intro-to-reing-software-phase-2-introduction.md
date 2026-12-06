@@ -249,11 +249,13 @@ x86 指令集支持极其强大的 **SIB（Scale-Index-Base）**寻址公式：
 
 循环边界条件和数值校验中，条件跳转助记符直接揭示编译器眼中的数据类型：
 
-| 比较语义 | 有符号整数（`int`） | 无符号整数（`unsigned` / `size_t` / 指针） | 检查的标志位 |
+| 比较语义 | 有符号整数（`int`） | 无符号整数（`unsigned` / `size_t` / 指针） | 检查的标志位（有符号 vs 无符号） |
 | :--- | :--- | :--- | :--- |
-| 相等 / 不等 | `je` (`jz`) / `jne` (`jnz`) | `je` (`jz`) / `jne` (`jnz`) | `ZF` |
-| 小于 / 小于等于 | `jl` / `jle` | `jb` / `jbe` | `SF != OF` vs `CF == 1` |
-| 大于 / 大于等于 | `jg` / `jge` | `ja` / `jae` | `ZF==0 && SF==OF` vs `CF==0 && ZF==0` |
+| 相等 / 不等 | `je` (`jz`) / `jne` (`jnz`) | `je` (`jz`) / `jne` (`jnz`) | `ZF == 1` / `ZF == 0` |
+| 小于（严格） | `jl` | `jb` | `SF != OF` vs `CF == 1` |
+| 小于等于 | `jle` | `jbe` | `ZF == 1 \|\| SF != OF` vs `CF == 1 \|\| ZF == 1` |
+| 大于（严格） | `jg` | `ja` | `ZF == 0 && SF == OF` vs `CF == 0 && ZF == 0` |
+| 大于等于 | `jge` | `jae` | `SF == OF` vs `CF == 0` |
 
 ---
 
@@ -416,7 +418,7 @@ phase_2_demo:
     mov     eax, DWORD PTR [ebp-36+ebx*4]      ; 关键！ebp-36 = ebp-32 - 4 => nums[i - 1]
     lea     eax, [ebx+eax*2]                   ; eax = i + nums[i - 1] * 2
     cmp     DWORD PTR [ebp-32+ebx*4], eax      ; 比较 nums[i] 与 eax
-    je      .L7                                ; 相等 -> 步进继续循环（回边指向 .L8）
+    je      .L7                                ; 相等 -> 跳回 .L7 步进并判断边界（回边指向 .L7，未达 6 时顺序落入 .L8）
     call    explode_bomb
     jmp     .L7
 .L12:

@@ -24,7 +24,7 @@
 | :--- | :--- | :--- |
 | **`.gdbinit`** | GDB 初始化配置文件 | GDB 启动时自动逐行执行的命令脚本，用于固化个人调试偏好与加载插件 |
 | **Disassembly Flavor** | 反汇编语法风格 | GDB 默认采用 AT&T 语法（`att`），逆向分析通常切换为更易读的 Intel 语法（`intel`） |
-| **TUI (Text User Interface)** | 终端文本分屏界面 | 原生 GDB 内置的诅咒库（curses）多窗格模式，可同屏显示汇编、寄存器与命令框 |
+| **TUI (Text User Interface)** | 终端文本分屏界面 | 原生 GDB 内置的 curses/ncurses 终端界面库多窗格模式，可同屏显示汇编、寄存器与命令框 |
 | **Auto-Display (`display`)** | 自动监视表达式 | 注册在 GDB 中的观测项，每次程序暂停时自动重新求值并打印（如 `display/4i $rip`） |
 | **User-Defined Command (`define`)** | 用户自定义宏命令 | 在 `.gdbinit` 中将多条 GDB 指令打包成一个新命令，配合 `hook-stop` 可实现迷你上下文面板 |
 | **Catchpoint (`catch`)** | 事件捕获断点 | 并非按地址断下，而是在特定系统调用（`syscall`）、动态库加载（`load`）或 `fork` 事件时中断 |
@@ -153,10 +153,10 @@ $1 = {
 
 # 在 compute_token 断下
 (gdb) b compute_token
-Breakpoint 1 at 0x1199: file vault_demo.c, line 14.
+Breakpoint 1 at 0x1199: file vault_demo.c, line 15.
 (gdb) run
-Breakpoint 1, compute_token (s=0x7fffffffd5e0) at vault_demo.c:14
-14	    unsigned int acc = s->magic ^ (unsigned int)(s->id * 0x1337);
+Breakpoint 1, compute_token (s=0x7fffffffd5e0) at vault_demo.c:15
+15	    unsigned int acc = s->magic ^ (unsigned int)(s->id * 0x1337);
 
 # 1. 从指针 s 开始往后 64 字节搜索 4 字节魔数 0xdeadbeef
 (gdb) find /w s, +64, 0xdeadbeef
@@ -326,12 +326,12 @@ alias gdb-pwndbg='gdb -nx -x ~/tools/pwndbg/gdbinit.py'
 
 ```text
 ─────────────────────────────[ REGISTERS / show-flags off ]─────────────────────────────
-*RAX  0x7fffffffc790 —▸ 0x00000007 (int id = 7)
+*RAX  0x7fffffffc790 ◂— 0x6c616e6100000007       <-- 低 32 位为 int id=7，高 32 位为 "anal"
  RBX  0x0
-*RDI  0x7fffffffc790 —▸ 0x00000007               <-- 第 1 参数 s，指针箭头自动解引用！
+*RDI  0x7fffffffc790 ◂— 0x6c616e6100000007       <-- 第 1 参数 s，按 64 位字自动解引用！
 *RIP  0x555555555199 (compute_token+16) ◂— mov rax, qword ptr [rbp - 0x18]
- RSP  0x7fffffffc750 —▸ 0x0000005000000019
- RBP  0x7fffffffc770 —▸ 0x7fffffffc7b0 —▸ 0x1
+ RSP  0x7fffffffc750 ◂— 0x5000000019
+ RBP  0x7fffffffc770 —▸ 0x7fffffffc7b0 ◂— 0x1
 ──────────────────────────────[ DISASM / x86-64 / set emulate on ]──────────────────────
    0x555555555195 <compute_token+12>    mov    qword ptr [rbp - 0x18], rdi
  ► 0x555555555199 <compute_token+16>    mov    rax, qword ptr [rbp - 0x18]
@@ -340,7 +340,7 @@ alias gdb-pwndbg='gdb -nx -x ~/tools/pwndbg/gdbinit.py'
    0x5555555551a4 <compute_token+27>    mov    eax, dword ptr [rax]
 ──────────────────────────────────────[ STACK ]─────────────────────────────────────────
 00:0000│ rsp 0x7fffffffc750 ◂— 0x5000000019
-01:0008│-018 0x7fffffffc758 —▸ 0x7fffffffc790 ◂— 0x7
+01:0008│-018 0x7fffffffc758 —▸ 0x7fffffffc790 ◂— 0x6c616e6100000007
 02:0010│-010 0x7fffffffc760 ◂— 0x0
 03:0018│-008 0x7fffffffc768 ◂— 0x0
 04:0020│ rbp 0x7fffffffc770 —▸ 0x7fffffffc7b0 ◂— 0x1
@@ -354,7 +354,7 @@ alias gdb-pwndbg='gdb -nx -x ~/tools/pwndbg/gdbinit.py'
 学会读这张面板只需要记住 3 个视觉线索：
 1. **星号 `*` 与高亮**：寄存器名前带 `*` 表示该寄存器在**刚刚执行的上一条指令中发生了变化**，单步跟踪数据时再也不用人工对比前后数值；
 2. **指针链箭头 `—▸` 与终结箭头 `◂—`**：`pwndbg` 会自动沿着有效虚拟地址递归解引用，如果指向代码段就反汇编该指令（如 `main+94 ◂— mov ...`），如果指向可读字符串就直接打印字符串内容；
-3. **语义配色映射（可通过 `theme` 命令查看与修改）**：默认情况下不同内存段有固定颜色编码——例如**可执行代码段（红）**、**栈（黄/粉）**、**堆（绿）**、**可写数据段（紫）**，一眼就能判断某个指针落在哪片内存区。
+3. **语义配色映射（可通过 `theme` 命令查看与修改）**：默认情况下不同内存段有固定颜色编码——例如**可执行代码段（红）**、**栈（黄）**、**堆（蓝）**、**可写数据段（紫）**，一眼就能判断某个指针落在哪片内存区。
 
 ### 4.1 逆向高频 9 大核心命令速查表
 
@@ -484,7 +484,7 @@ $2 = 41
 </details>
 
 ### 练习 3：给自定义 Python 命令 `stack-preview` 增加自动识别空指针与文本提示
-回顾第五节的 `mini_inspector.py`，如果我们在 `stack-preview` 的循环里不仅想看到十六进制值 `0x...`，还希望当某一行栈值正好等于 `0` 时在行尾标注 `(NULL)`，而等于当前 `$rbp` 时在行尾标注 `<-- RBP`，你应该如何修改 `invoke` 方法中的循环逻辑？
+回顾第五节的 `mini_inspector.py`，如果我们在 `stack-preview` 的循环里不仅想看到十六进制值 `0x...`，还希望当某一行栈值正好等于 `0` 时在行尾标注 `(NULL)`，而该行栈槽地址正好等于当前 `$rbp` 时在行尾标注 `<-- current RBP`，你应该如何修改 `invoke` 方法中的循环逻辑？
 
 <details><summary>点击查看参考答案与解析</summary>
 

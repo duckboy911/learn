@@ -148,7 +148,7 @@ Reading symbols from ./lab_debug...
 | **`file <路径>`** | ✅ 是 | ✅ 是 | 最常用：一步加载目标程序并读取其内嵌（或 debuglink 关联）的符号；切换调试目标或重新编译后重载 |
 | **`exec-file <路径>`** | ✅ 是 | ❌ 否 | 仅指定要运行的二进制文件，刻意不加载其中符号（模拟无符号视角或准备外挂外部符号） |
 | **`symbol-file <路径>`** | ❌ 否 | ✅ 是 | 为当前已加载的 Stripped 二进制外挂一份匹配的 `.debug` 或未剥离符号文件 |
-| **`add-symbol-file <路径> <基址>`** | ❌ 否 | ✅ 追加 | 在内核/固件/手动加载模块逆向时，把额外模块的符号叠加到指定内存地址上 |
+| **`add-symbol-file <路径> <.text地址>`** | ❌ 否 | ✅ 追加 | 在内核/固件/手动加载模块逆向时，把额外模块的符号叠加到指定地址上（位置参数指定 `.text` 节地址；若按整体映像基址偏移加载所有节，需使用 `add-symbol-file <路径> -o <基址偏移>`） |
 
 让我们结合第 1 课制作的 `lab_split.debug`，亲手演练一次经典的**“运行无符号主程序 + 手动外挂独立符号文件”**实战流程！先从 `lab_debug` 复制并彻底剥离出一个**不带 `.gnu_debuglink`** 的纯 Stripped 副本（确保 Build ID 与代码偏移与 `lab_split.debug` 100% 匹配）：
 
@@ -173,7 +173,7 @@ Reading symbols from ./lab_split.debug...
 All functions matching regular expression "main":
 
 File gdb_lab.c:
-32:	int main(int, char **);
+37:	int main(int, char **);
 (gdb) ptype compute_tag
 type = int (const char *, int)
 ```
@@ -187,7 +187,7 @@ type = int (const char *, int)
 | 启动选项 | 完整写法 | 核心用途与示例 |
 | :--- | :--- | :--- |
 | **`-q`** | `--quiet` | 隐藏启动版权横幅，保持终端清爽：`gdb -q ./lab_debug` |
-| **`-nx`** | `--nh` / `-n` | 跳过加载 `~/.gdbinit` 与系统默认初始化脚本，排查插件（如 pwndbg/GEF）冲突时必备 |
+| **`-nx`** | `--nx` / `-n` | 跳过加载任何目录的 `.gdbinit` / `.gdbearlyinit` 初始化脚本（排查插件如 pwndbg/GEF 冲突时必备）；若只想跳过 `~/.gdbinit` 而保留系统/本地初始化脚本，则使用 `-nh` / `--nh` |
 | **`-ex "<命令>"`** | `--eval-command` | 加载文件后立即自动执行一条 GDB 命令，可多次叠加：`gdb -q -ex "set disassembly-flavor intel" ./lab_debug` |
 | **`-x <脚本>`** | `--command` | 从指定文本文件按行批量执行 GDB 命令：`gdb -q -x init_lab.gdb ./lab_debug` |
 | **`-batch`** | `--batch` | 批处理模式：执行完所有 `-ex` / `-x` 命令后自动退出且关闭交互分页，适合脚本化提取信息 |
@@ -318,9 +318,9 @@ Local exec file:
 All defined functions:
 
 File gdb_lab.c:
-10:	int compute_tag(const char *, int);
-32:	int main(int, char **);
-27:	void print_banner(const char *, int);
+12:	int compute_tag(const char *, int);
+37:	int main(int, char **);
+31:	void print_banner(const char *, int);
 
 Non-debugging symbols:
 0x0000000000001080  strlen@plt
@@ -336,16 +336,16 @@ type = int (const char *, int)
 
 # 4. 直接查看 C 源码（依赖 DWARF .debug_line + 本地 gdb_lab.c）
 (gdb) list main
-27	void print_banner(const char *user, int tag) {
-28	    printf("[OST2-GDB-Lab] User: %s | Factor-Tag: 0x%08x (runs=%d)\n",
-29	           user, tag, g_run_count);
-30	}
-31	
-32	int main(int argc, char *argv[]) {
-33	    if (argc < 2) {
-34	        fprintf(stderr, "Usage: %s <username> [factor]\n", argv[0]);
-35	        return 1;
-36	    }
+32	    printf("[OST2-GDB-Lab] User: %s | Factor-Tag: 0x%08x (runs=%d)\n",
+33	           user, tag, g_run_count);
+34	}
+35	
+36	/* 主入口函数：接收命令行参数 argv[1]（用户名）与可选参数 argv[2]（倍率） */
+37	int main(int argc, char *argv[]) {
+38	    // 参数不足时向标准错误流打印用法提示并返回退出码 1
+39	    if (argc < 2) {
+40	        fprintf(stderr, "Usage: %s <username> [factor]\n", argv[0]);
+41	        return 1;
 ```
 
 ### 4.2 加载 `lab_nodebug`（半血状态：无 DWARF，但保留 `.symtab`）
@@ -603,7 +603,7 @@ gdb -q \
    (gdb) file ./lab_debug
    Reading symbols from ./lab_debug...
    (gdb) info functions main
-   # 输出：File gdb_lab.c: 32: int main(int, char **);
+   # 输出：File gdb_lab.c: 37: int main(int, char **);
    ```
 2. **原理解析**：
    - `exec-file` 仅告知 GDB“要运行哪个二进制映像”，完全跳过符号解析，因此在 `info functions` 中看不到任何自定义符号；
